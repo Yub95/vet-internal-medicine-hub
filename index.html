@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="내과 스터디" />
+  <title>내과 데일리 스터디 허브</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #edf1f7;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e9f0;
+      --primary: #0f766e;
+      --primary-soft: #e6f4f2;
+      --primary-text: #0f5d57;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fef3c7;
+      --accent-green: #15803d;
+      --accent-green-soft: #dcfce7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-full: 999px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1117;
+      --bg-elevated: #141c24;
+      --bg-subtle: #1c2632;
+      --text: #f3f6fb;
+      --text-secondary: #b8c2cf;
+      --text-muted: #8b96a6;
+      --border: #253140;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: rgba(96, 165, 250, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.15);
+      --accent-green: #4ade80;
+      --accent-green-soft: rgba(74, 222, 128, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.viewer-open { overflow: hidden; height: 100dvh; }
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(16px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+      transition: padding-bottom 0.2s ease;
+    }
+    body.audio-open .app-shell {
+      padding-bottom: calc(210px + var(--safe-bottom));
+    }
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--primary-text);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      font-size: 16px;
+      transition: transform 0.12s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    /* Summary card */
+    .summary-card {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+    [data-theme="dark"] .summary-card {
+      background: linear-gradient(135deg, #134e4a 0%, #0f3d3e 55%, #1e293b 100%);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+    }
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .summary-label { font-size: 12px; opacity: 0.88; font-weight: 600; }
+    .summary-headline { font-size: 19px; font-weight: 800; margin: 2px 0 0; letter-spacing: -0.02em; }
+    .summary-pct { font-size: 26px; font-weight: 800; line-height: 1; }
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #5eead4;
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .stat-cap { font-size: 11px; opacity: 0.86; margin-top: 2px; }
+    .sync-meta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      opacity: 0.84;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    /* Notice banner (only shown in offline/fallback preview) */
+    .notice-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .notice-banner.visible { display: block; }
+    /* Search & Filters */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 38px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      font-size: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      font-size: 14px;
+    }
+    .clear-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .chip.active { color: #062825; }
+    .filter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .toggle-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+    /* Cards */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .topic-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .topic-card:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+    .badge-sys { background: var(--accent-blue-soft); color: var(--accent-blue); }
+    .badge-done { background: var(--accent-green-soft); color: var(--accent-green); }
+    .badge-wait { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .card-date { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .card-ref {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .btn-primary { color: #062825; }
+    .btn-audio {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary-text);
+    }
+    .btn-disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+    /* Fullscreen In-App Viewer */
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+    }
+    .viewer-overlay.open { display: flex; }
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + var(--safe-top)) 12px 10px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+    }
+    .viewer-back {
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .viewer-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .viewer-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+    /* Bottom Docked Audio Player */
+    .audio-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(10px + var(--safe-bottom));
+      width: min(calc(100% - 20px), 688px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      display: none;
+    }
+    .audio-dock.open { display: block; }
+    .audio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .audio-info { min-width: 0; flex: 1; }
+    .audio-kicker { font-size: 10.5px; font-weight: 700; color: var(--primary-text); }
+    .audio-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .audio-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .time-txt {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+    }
+    .time-txt.right { text-align: right; }
+    .seek-slider {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctrl-main { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-play {
+      min-width: 44px;
+      height: 38px;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-size: 14px;
+    }
+    [data-theme="dark"] .ctrl-play { color: #062825; }
+    .speed-group { display: flex; gap: 4px; flex-wrap: wrap; }
+    .speed-btn {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ctrl-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <div class="brand-eyebrow">VET INTERNAL MEDICINE</div>
+        <h1 class="brand-title">내과 데일리 스터디 허브</h1>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="icon-btn" type="button" title="목록 새로고침" aria-label="목록 새로고침">↻</button>
+        <button id="themeBtn" class="icon-btn" type="button" title="테마 전환" aria-label="테마 전환">🌙</button>
+      </div>
+    </header>
+    <section class="summary-card" aria-label="학습 진도 요약">
+      <div class="summary-top">
+        <div>
+          <div class="summary-label">전체 학습 진도율</div>
+          <div id="summaryHeadline" class="summary-headline">불러오는 중...</div>
+        </div>
+        <div id="summaryPct" class="summary-pct">0%</div>
+      </div>
+      <div class="progress-track">
+        <div id="summaryBar" class="progress-fill"></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-pill">
+          <div id="statTotal" class="stat-num">0</div>
+          <div class="stat-cap">전체 주제</div>
+        </div>
+        <div class="stat-pill">
+          <div id="statDone" class="stat-num">0</div>
+          <div class="stat-cap">학습 완료</div>
+        </div>
+        <div class="stat-pill">
+          <div id="statHtml" class="stat-num">0</div>
+          <div class="stat-cap">통합 HTML</div>
+        </div>
+        <div class="stat-pill">
+          <div id="statAudio" class="stat-num">0</div>
+          <div class="stat-cap">출퇴근 MP3</div>
+        </div>
+      </div>
+      <div class="sync-meta">
+        <span id="syncUpdatedAt">데이터 소스: topics.json</span>
+        <span>자동 동기화: 매일 06:20 · 17:20 KST</span>
+      </div>
+    </section>
+    <div id="noticeBanner" class="notice-banner" role="status"></div>
+    <section class="toolbar" aria-label="검색 및 필터">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" class="search-input" type="search" placeholder="주제, 계통, 가이드라인 검색..." />
+        <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div id="systemChips" class="chip-scroll" role="tablist" aria-label="계통 필터"></div>
+      <div class="filter-meta">
+        <span id="resultCount">0개 주제</span>
+        <label class="toggle-mini">
+          <input id="readyOnlyToggle" type="checkbox" />
+          <span>HTML/MP3 준비된 항목만</span>
+        </label>
+      </div>
+    </section>
+    <main id="topicList" class="topic-list" aria-live="polite"></main>
+  </div>
+  <!-- Fullscreen In-App HTML Viewer -->
+  <div id="viewerOverlay" class="viewer-overlay" role="dialog" aria-modal="true" aria-label="주제 학습 뷰어">
+    <div class="viewer-bar">
+      <button id="viewerBackBtn" class="viewer-back" type="button">← 허브로 돌아가기</button>
+      <div id="viewerTitle" class="viewer-title">학습 자료</div>
+      <a id="viewerExternalBtn" class="viewer-back" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">새 탭 ↗</a>
+    </div>
+    <iframe id="viewerFrame" class="viewer-frame" title="학습 HTML 뷰어" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <!-- Bottom Docked Audio Player -->
+  <aside id="audioDock" class="audio-dock" aria-label="출퇴근 오디오 플레이어">
+    <div class="audio-head">
+      <div class="audio-info">
+        <div id="audioMeta" class="audio-kicker">출퇴근 오디오</div>
+        <div id="audioTitle" class="audio-title">선택된 오디오 없음</div>
+      </div>
+      <button id="audioCloseBtn" class="audio-close" type="button" aria-label="플레이어 닫기">✕</button>
+    </div>
+    <div class="seek-row">
+      <span id="audioCurrent" class="time-txt">0:00</span>
+      <input id="audioSeek" class="seek-slider" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치 탐색" />
+      <span id="audioDuration" class="time-txt right">0:00</span>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-main">
+        <button id="rewindBtn" class="ctrl-btn" type="button">-10s</button>
+        <button id="playPauseBtn" class="ctrl-btn ctrl-play" type="button" aria-label="재생 또는 일시정지">▶</button>
+        <button id="forwardBtn" class="ctrl-btn" type="button">+10s</button>
+      </div>
+      <div id="speedGroup" class="speed-group" aria-label="재생 속도">
+        <button class="speed-btn" type="button" data-rate="0.75">0.75x</button>
+        <button class="speed-btn active" type="button" data-rate="1">1.0x</button>
+        <button class="speed-btn" type="button" data-rate="1.25">1.25x</button>
+        <button class="speed-btn" type="button" data-rate="1.5">1.5x</button>
+        <button class="speed-btn" type="button" data-rate="1.75">1.75x</button>
+        <button class="speed-btn" type="button" data-rate="2">2.0x</button>
+      </div>
+    </div>
+    <audio id="audioElement" preload="metadata"></audio>
+  </aside>
+  <script>
+    (() => {
+      // topics.json을 찾을 수 없을 때(로컬 미리보기 등) 표시할 진도표 스냅샷
+      const FALLBACK_DATA = {
+        updatedAt: "미리보기 모드 (GitHub Pages 배포 시 topics.json 자동 로드)",
+        topics: [
+          { id: "20261217-pm-12", date: "2026-12-17 (오후)", system: "종양", title: "개·고양이 림프종 (Lymphoma: 진단·면역표현형·UW-25/LOPP/LOPH/LGAL·VCOG-CTCAE v2)", status: "완료", references: "Nelson Ch 79 & Ettinger Ch 322, VCOG-CTCAE v2 (2021)", htmlPath: null, audioPath: null, audioDuration: "14분 48초", pendingNote: "topics.json 동기화 대기" },
+          { id: "20261217-am-11", date: "2026-12-17", system: "감염", title: "고양이 전염성 복막염 · FIP (ABCD·ISFM·GS-441524 최신)", status: "완료", references: "iCatCare/ISFM FIP Update (2025), FelineVMA (2025), ABCD FIP", htmlPath: null, audioPath: null, audioDuration: "15분 02초", pendingNote: "topics.json 동기화 대기" },
+          { id: "20261216-am-10", date: "2026-12-16", system: "내분비", title: "개 부신피질기능항진증·쿠싱 증후군 (ACVIM·ALIVE·AAHA)", status: "완료", references: "AAHA Selected Endocrinopathies (2023), ACVIM Consensus (2013)", htmlPath: null, audioPath: null, audioDuration: "12분 44초", pendingNote: "topics.json 동기화 대기" },
+          { id: "20261215-am-9", date: "2026-12-15", system: "비뇨기", title: "개·고양이 만성 신장병 (IRIS CKD 2026)", status: "완료", references: "IRIS Guidelines 2026 Revision, FelineVMA 2025", htmlPath: null, audioPath: null, audioDuration: "15분 02초", pendingNote: "topics.json 동기화 대기" },
+          { id: "20261214-am-8", date: "2026-12-14", system: "간담도·췌장", title: "고양이 췌장염 (ACVIM 2021)", status: "완료", references: "ACVIM Feline Pancreatitis (Forman et al., JVIM 2021)", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
+          { id: "20261213-am-7", date: "2026-12-13", system: "소화기", title: "개 만성 염증성 장병증(CIE)·단백소실성 장병증(PLE) (ACVIM 2026)", status: "완료", references: "ACVIM CIE Consensus (2026), WSAVA GI, Nelson 03", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
+          { id: "20261212-am-6", date: "2026-12-12", system: "호흡기", title: "개·고양이 세균성·흡인성 폐렴 (ISCAID)", status: "완료", references: "ISCAID Respiratory (2017), Nelson 02", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
+          { id: "20261211-am-5", date: "2026-12-11", system: "신경", title: "두개경추이행부 이상(CJA)·CM·SM·뇌수두증", status: "완료", references: "Rusbridge (2024/2026), Dewey (2013), Nelson 09", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
+          { id: "20261211-am-4", date: "2026-12-11", system: "혈액·면역", title: "개·고양이 파종성 혈관내 응고 (DIC)", status: "완료", references: "Critical Care Part 10, Nelson 13, CURATIVE", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
+          { id: "20261210-am-3", date: "2026-12-10", system: "순환기", title: "개 점액종성 승모판 질환 (MMVD)", status: "완료", references: "ACVIM MMVD (2019), Nelson 01, Bruyette Sec 3", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
+          { id: "20261210-am-2", date: "2026-12-10", system: "신경", title: "FCEM (섬유연골색전성 척수병증)", status: "완료", references: "내과 교과서, Guideline", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" }
+        ]
+      };
+      const state = {
+        topics: [],
+        updatedAt: "",
+        system: "전체",
+        query: "",
+        readyOnly: false,
+        isFallback: false
+      };
+      const el = {
+        themeBtn: document.getElementById("themeBtn"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        summaryHeadline: document.getElementById("summaryHeadline"),
+        summaryPct: document.getElementById("summaryPct"),
+        summaryBar: document.getElementById("summaryBar"),
+        statTotal: document.getElementById("statTotal"),
+        statDone: document.getElementById("statDone"),
+        statHtml: document.getElementById("statHtml"),
+        statAudio: document.getElementById("statAudio"),
+        syncUpdatedAt: document.getElementById("syncUpdatedAt"),
+        noticeBanner: document.getElementById("noticeBanner"),
+        searchInput: document.getElementById("searchInput"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        systemChips: document.getElementById("systemChips"),
+        readyOnlyToggle: document.getElementById("readyOnlyToggle"),
+        resultCount: document.getElementById("resultCount"),
+        topicList: document.getElementById("topicList"),
+        viewerOverlay: document.getElementById("viewerOverlay"),
+        viewerBackBtn: document.getElementById("viewerBackBtn"),
+        viewerTitle: document.getElementById("viewerTitle"),
+        viewerExternalBtn: document.getElementById("viewerExternalBtn"),
+        viewerFrame: document.getElementById("viewerFrame"),
+        audioDock: document.getElementById("audioDock"),
+        audioMeta: document.getElementById("audioMeta"),
+        audioTitle: document.getElementById("audioTitle"),
+        audioCloseBtn: document.getElementById("audioCloseBtn"),
+        audioElement: document.getElementById("audioElement"),
+        audioCurrent: document.getElementById("audioCurrent"),
+        audioDuration: document.getElementById("audioDuration"),
+        audioSeek: document.getElementById("audioSeek"),
+        rewindBtn: document.getElementById("rewindBtn"),
+        playPauseBtn: document.getElementById("playPauseBtn"),
+        forwardBtn: document.getElementById("forwardBtn"),
+        speedGroup: document.getElementById("speedGroup")
+      };
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        try { localStorage.setItem("vet-hub-theme", theme); } catch (_) {}
+      }
+      function initTheme() {
+        let saved = "light";
+        try {
+          saved = localStorage.getItem("vet-hub-theme") ||
+            (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        } catch (_) {}
+        applyTheme(saved);
+      }
+      async function loadTopics() {
+        el.refreshBtn.disabled = true;
+        try {
+          const res = await fetch("./topics.json", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data.topics) ? data.topics : []);
+          state.topics = list;
+          state.updatedAt = (data && data.updatedAt) ? data.updatedAt : "최신";
+          state.isFallback = false;
+          el.noticeBanner.classList.remove("visible");
+          el.noticeBanner.textContent = "";
+        } catch (_) {
+          state.topics = FALLBACK_DATA.topics;
+          state.updatedAt = FALLBACK_DATA.updatedAt;
+          state.isFallback = true;
+          el.noticeBanner.textContent = "미리보기 모드입니다. GitHub Pages에 topics.json이 생성되면 실제 학습 파일이 자동으로 연결됩니다.";
+          el.noticeBanner.classList.add("visible");
+        } finally {
+          el.refreshBtn.disabled = false;
+          renderAll();
+        }
+      }
+      function renderSummary() {
+        const total = state.topics.length;
+        const done = state.topics.filter(t => String(t.status || "").includes("완료")).length;
+        const htmlCnt = state.topics.filter(t => Boolean(t.htmlPath)).length;
+        const audioCnt = state.topics.filter(t => Boolean(t.audioPath)).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        el.statTotal.textContent = String(total);
+        el.statDone.textContent = String(done);
+        el.statHtml.textContent = String(htmlCnt);
+        el.statAudio.textContent = String(audioCnt);
+        el.summaryPct.textContent = `${pct}%`;
+        el.summaryBar.style.width = `${pct}%`;
+        el.summaryHeadline.textContent = total > 0 ? `${done} / ${total} 주제 완료` : "등록된 주제가 없습니다";
+        el.syncUpdatedAt.textContent = `최근 동기화: ${state.updatedAt}`;
+      }
+      function renderSystemChips() {
+        const counts = new Map();
+        state.topics.forEach(t => {
+          const sys = (t.system || "기타").trim();
+          counts.set(sys, (counts.get(sys) || 0) + 1);
+        });
+        const systems = ["전체", ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, "ko"))];
+        if (!systems.includes(state.system)) state.system = "전체";
+        el.systemChips.innerHTML = systems.map(sys => {
+          const count = sys === "전체" ? state.topics.length : counts.get(sys);
+          const active = sys === state.system ? "active" : "";
+          return `<button class="chip ${active}" type="button" data-sys="${esc(sys)}">${esc(sys)} (${count})</button>`;
+        }).join("");
+        el.systemChips.querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.system = btn.getAttribute("data-sys") || "전체";
+            renderSystemChips();
+            renderList();
+          });
+        });
+      }
+      function getFilteredTopics() {
+        const q = state.query.trim().toLowerCase();
+        return state.topics.filter(t => {
+          if (state.system !== "전체" && (t.system || "기타").trim() !== state.system) return false;
+          if (state.readyOnly && !t.htmlPath && !t.audioPath) return false;
+          if (!q) return true;
+          const hay = `${t.title || ""} ${t.system || ""} ${t.date || ""} ${t.references || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+      function openViewer(topic) {
+        if (!topic || !topic.htmlPath) return;
+        el.viewerTitle.textContent = topic.title || "학습 자료";
+        el.viewerFrame.src = topic.htmlPath;
+        el.viewerExternalBtn.href = topic.htmlPath;
+        el.viewerOverlay.classList.add("open");
+        document.body.classList.add("viewer-open");
+      }
+      function closeViewer() {
+        el.viewerOverlay.classList.remove("open");
+        el.viewerFrame.src = "about:blank";
+        document.body.classList.remove("viewer-open");
+      }
+      function openAudio(topic) {
+        if (!topic || !topic.audioPath) return;
+        el.audioMeta.textContent = `${topic.system || "내과"} · ${topic.date || ""}${topic.audioDuration ? " · " + topic.audioDuration : ""}`;
+        el.audioTitle.textContent = topic.title || "출퇴근 오디오";
+        if (el.audioElement.getAttribute("src") !== topic.audioPath) {
+          el.audioElement.src = topic.audioPath;
+          el.audioSeek.value = "0";
+          el.audioCurrent.textContent = "0:00";
+          el.audioDuration.textContent = "0:00";
+        }
+        el.audioDock.classList.add("open");
+        document.body.classList.add("audio-open");
+        el.audioElement.play().catch(() => {});
+      }
+      function closeAudio() {
+        el.audioElement.pause();
+        el.audioDock.classList.remove("open");
+        document.body.classList.remove("audio-open");
+      }
+      function renderList() {
+        const items = getFilteredTopics();
+        el.resultCount.textContent = `${items.length}개 주제 표시`;
+        if (!items.length) {
+          el.topicList.innerHTML = `<div class="empty-state">조건에 맞는 주제가 없습니다. 검색어나 필터를 초기화해 보세요.</div>`;
+          return;
+        }
+        el.topicList.innerHTML = items.map(t => {
+          const isDone = String(t.status || "").includes("완료");
+          const statusCls = isDone ? "badge-done" : "badge-wait";
+          const statusLabel = isDone ? "완료" : (t.status || "대기");
+          const htmlBtn = t.htmlPath
+            ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">📄 통합 HTML 열기</button>`
+            : (t.htmlDriveUrl
+              ? `<a class="btn" href="${esc(t.htmlDriveUrl)}" target="_blank" rel="noopener noreferrer">↗ Drive HTML</a>`
+              : `<button class="btn btn-disabled" type="button" disabled>${esc(t.pendingNote || "HTML 대기")}</button>`);
+          const audioBtn = t.audioPath
+            ? `<button class="btn btn-audio" type="button" data-action="play-audio" data-id="${esc(t.id)}">🎧 출퇴근 MP3${t.audioDuration ? " · " + esc(t.audioDuration) : ""}</button>`
+            : (t.audioDriveUrl
+              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer">↗ Drive MP3</a>`
+              : "");
+          return `
+            <article class="topic-card">
+              <div class="card-top">
+                <div class="badge-group">
+                  <span class="badge badge-sys">${esc(t.system || "기타")}</span>
+                  <span class="badge ${statusCls}">${esc(statusLabel)}</span>
+                </div>
+                <span class="card-date">${esc(t.date || "")}</span>
+              </div>
+              <h2 class="card-title">${esc(t.title)}</h2>
+              ${t.references ? `<p class="card-ref">${esc(t.references)}</p>` : ""}
+              <div class="card-actions">
+                ${htmlBtn}
+                ${audioBtn}
+              </div>
+            </article>
+          `;
+        }).join("");
+        el.topicList.querySelectorAll("[data-action='open-html']").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
+            openViewer(topic);
+          });
+        });
+        el.topicList.querySelectorAll("[data-action='play-audio']").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
+            openAudio(topic);
+          });
+        });
+      }
+      function renderAll() {
+        renderSummary();
+        renderSystemChips();
+        renderList();
+      }
+      // Event listeners
+      el.themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+      el.refreshBtn.addEventListener("click", loadTopics);
+      el.searchInput.addEventListener("input", () => {
+        state.query = el.searchInput.value;
+        el.clearSearchBtn.classList.toggle("visible", Boolean(state.query));
+        renderList();
+      });
+      el.clearSearchBtn.addEventListener("click", () => {
+        state.query = "";
+        el.searchInput.value = "";
+        el.clearSearchBtn.classList.remove("visible");
+        renderList();
+        el.searchInput.focus();
+      });
+      el.readyOnlyToggle.addEventListener("change", () => {
+        state.readyOnly = el.readyOnlyToggle.checked;
+        renderList();
+      });
+      el.viewerBackBtn.addEventListener("click", closeViewer);
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && el.viewerOverlay.classList.contains("open")) {
+          closeViewer();
+        }
+      });
+      // Audio controls
+      el.audioCloseBtn.addEventListener("click", closeAudio);
+      el.playPauseBtn.addEventListener("click", () => {
+        if (!el.audioElement.src) return;
+        if (el.audioElement.paused) el.audioElement.play().catch(() => {});
+        else el.audioElement.pause();
+      });
+      el.rewindBtn.addEventListener("click", () => {
+        el.audioElement.currentTime = Math.max(0, (el.audioElement.currentTime || 0) - 10);
+      });
+      el.forwardBtn.addEventListener("click", () => {
+        const dur = el.audioElement.duration || 0;
+        el.audioElement.currentTime = Math.min(dur, (el.audioElement.currentTime || 0) + 10);
+      });
+      el.audioSeek.addEventListener("input", () => {
+        const dur = el.audioElement.duration || 0;
+        if (dur > 0) {
+          el.audioElement.currentTime = (Number(el.audioSeek.value) / 100) * dur;
+        }
+      });
+      el.audioElement.addEventListener("play", () => { el.playPauseBtn.textContent = "❚❚"; });
+      el.audioElement.addEventListener("pause", () => { el.playPauseBtn.textContent = "▶"; });
+      el.audioElement.addEventListener("ended", () => { el.playPauseBtn.textContent = "▶"; });
+      el.audioElement.addEventListener("loadedmetadata", () => {
+        el.audioDuration.textContent = formatTime(el.audioElement.duration);
+      });
+      el.audioElement.addEventListener("timeupdate", () => {
+        const cur = el.audioElement.currentTime || 0;
+        const dur = el.audioElement.duration || 0;
+        el.audioCurrent.textContent = formatTime(cur);
+        if (dur > 0) {
+          el.audioDuration.textContent = formatTime(dur);
+          el.audioSeek.value = String((cur / dur) * 100);
+        }
+      });
+      el.speedGroup.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rate = Number(btn.getAttribute("data-rate") || "1");
+          el.audioElement.playbackRate = rate;
+          el.speedGroup.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
+        });
+      });
+      initTheme();
+      loadTopics();
+    })();
+  </script>
+</body>
+</html>
