@@ -128,68 +128,20 @@
     }
     .icon-btn:active { transform: scale(0.94); }
 
-    /* Summary card */
-    .summary-card {
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #1e3a8a 100%);
-      color: #fff;
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 14px;
-    }
-    [data-theme="dark"] .summary-card {
-      background: linear-gradient(135deg, #134e4a 0%, #0f3d3e 55%, #1e293b 100%);
-      border: 1px solid rgba(94, 234, 212, 0.22);
-    }
-    .summary-top {
+    /* Compact sync meta line (replaces removed learning progress card) */
+    .sync-line {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .summary-label { font-size: 12px; opacity: 0.88; font-weight: 600; }
-    .summary-headline { font-size: 19px; font-weight: 800; margin: 2px 0 0; letter-spacing: -0.02em; }
-    .summary-pct { font-size: 26px; font-weight: 800; line-height: 1; }
-    .progress-track {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #5eead4;
-      border-radius: var(--radius-full);
-      transition: width 0.35s ease;
-    }
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-    .stat-num { font-size: 16px; font-weight: 800; line-height: 1.2; }
-    .stat-cap { font-size: 11px; opacity: 0.86; margin-top: 2px; }
-    .sync-meta {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      opacity: 0.84;
+      justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      margin: -6px 0 12px;
+      padding: 0 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    /* Notice banner (only shown in offline/fallback preview) */
+        /* Notice banner (only shown in offline/fallback preview) */
     .notice-banner {
       display: none;
       margin-bottom: 12px;
@@ -281,9 +233,76 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
+    }
+    .filter-meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sort-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .sort-select {
+      height: 34px;
+      padding: 0 28px 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .sort-select:focus { border-color: var(--primary); }
+    .card-sub {
+      margin: -2px 0 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .card-opened {
+      margin: -2px 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary-text);
+    }
+    .study-toggle-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .study-toggle-btn:active { transform: scale(0.95); }
+    .study-toggle-btn.checked {
+      background: var(--accent-green-soft);
+      border-color: color-mix(in srgb, var(--accent-green) 35%, transparent);
+      color: var(--accent-green);
     }
     .toggle-mini {
       display: inline-flex;
@@ -558,7 +577,6 @@
     }
 
     @media (max-width: 480px) {
-      .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ctrl-row { justify-content: center; }
     }
   </style>
@@ -575,55 +593,35 @@
       </div>
     </header>
 
-    <section class="summary-card" aria-label="학습 진도 요약">
-      <div class="summary-top">
-        <div>
-          <div class="summary-label">전체 학습 진도율</div>
-          <div id="summaryHeadline" class="summary-headline">불러오는 중...</div>
-        </div>
-        <div id="summaryPct" class="summary-pct">0%</div>
-      </div>
-      <div class="progress-track">
-        <div id="summaryBar" class="progress-fill"></div>
-      </div>
-      <div class="stat-row">
-        <div class="stat-pill">
-          <div id="statTotal" class="stat-num">0</div>
-          <div class="stat-cap">전체 주제</div>
-        </div>
-        <div class="stat-pill">
-          <div id="statDone" class="stat-num">0</div>
-          <div class="stat-cap">학습 완료</div>
-        </div>
-        <div class="stat-pill">
-          <div id="statHtml" class="stat-num">0</div>
-          <div class="stat-cap">통합 HTML</div>
-        </div>
-        <div class="stat-pill">
-          <div id="statAudio" class="stat-num">0</div>
-          <div class="stat-cap">출퇴근 MP3</div>
-        </div>
-      </div>
-      <div class="sync-meta">
-        <span id="syncUpdatedAt">데이터 소스: topics.json</span>
-        <span>자동 동기화: 매일 06:20 · 17:20 KST</span>
-      </div>
-    </section>
+    <div class="sync-line" aria-label="동기화 정보">
+      <span id="syncUpdatedAt">마지막 동기화: 불러오는 중...</span>
+    </div>
 
-    <div id="noticeBanner" class="notice-banner" role="status"></div>
+        <div id="noticeBanner" class="notice-banner" role="status"></div>
 
     <section class="toolbar" aria-label="검색 및 필터">
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="searchInput" class="search-input" type="search" placeholder="주제, 계통, 가이드라인 검색..." />
+        <input id="searchInput" class="search-input" type="search" placeholder="질환명(영문/한글), 계통, 가이드라인 검색..." />
         <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
       </div>
       <div id="systemChips" class="chip-scroll" role="tablist" aria-label="계통 필터"></div>
       <div class="filter-meta">
-        <span id="resultCount">0개 주제</span>
-        <label class="toggle-mini">
-          <input id="readyOnlyToggle" type="checkbox" />
-          <span>HTML/MP3 준비된 항목만</span>
+        <div class="filter-meta-left">
+          <span id="resultCount">0개 주제</span>
+          <label class="toggle-mini">
+            <input id="readyOnlyToggle" type="checkbox" />
+            <span>준비된 항목만</span>
+          </label>
+        </div>
+        <label class="sort-control" for="sortSelect">
+          <span>정렬</span>
+          <select id="sortSelect" class="sort-select" aria-label="주제 정렬 기준">
+            <option value="latest">최신순</option>
+            <option value="recent">마지막으로 열어본 순서</option>
+            <option value="status">완료 여부</option>
+            <option value="name">이름순 (A→Z)</option>
+          </select>
         </label>
       </div>
     </section>
@@ -692,26 +690,88 @@
         ]
       };
 
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        sort: "vet-hub-sort",
+        lastOpened: "vet-hub-last-opened",
+        localDone: "vet-hub-local-done"
+      };
+
+      const DISPLAY_TITLE_RULES = [
+        [/\bFCEM\b|섬유연골색전성\s*척수병증/i, "FCEM"],
+        [/\bMMVD\b|점액종성\s*승모판/i, "MMVD (Canine)"],
+        [/\bDIC\b|파종성\s*혈관내\s*응고/i, "DIC"],
+        [/CJA.*CM.*SM|두개경추이행부\s*이상.*뇌수두증/i, "CJA·CM·SM & Hydrocephalus (Canine)"],
+        [/세균성.*흡인성\s*폐렴|Bacterial.*Aspiration\s*Pneumonia/i, "Bacterial & Aspiration Pneumonia"],
+        [/\bCIE\b.*\bPLE\b|만성\s*염증성\s*장병증.*단백소실성/i, "CIE & PLE (Canine)"],
+        [/고양이\s*췌장염|Feline\s*Pancreatitis/i, "Pancreatitis (Feline)"],
+        [/IRIS\s*CKD\s*2026|만성\s*신장병.*CKD|\bCKD\b/i, "CKD"],
+        [/쿠싱\s*증후군|부신피질기능항진증|Cushing/i, "Cushing\u2019s syndrome (Canine)"],
+        [/\bFIP\b|고양이\s*전염성\s*복막염/i, "FIP (Feline)"],
+        [/림프종|\bLymphoma\b/i, "Lymphoma"]
+      ];
+
+      function getDisplayTitle(topic) {
+        if (!topic) return "";
+        const raw = String(topic.displayTitle || topic.title || "").trim();
+        for (const [pattern, mapped] of DISPLAY_TITLE_RULES) {
+          if (pattern.test(raw)) return mapped;
+        }
+        const orig = String(topic.originalTitle || topic.title || "").trim();
+        for (const [pattern, mapped] of DISPLAY_TITLE_RULES) {
+          if (pattern.test(orig)) return mapped;
+        }
+        return raw || orig;
+      }
+
+      function getOriginalTitle(topic) {
+        if (!topic) return "";
+        return String(topic.originalTitle || topic.title || "").trim();
+      }
+
+      function readJsonStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJsonStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function readSortPref() {
+        const valid = new Set(["latest", "recent", "status", "name"]);
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.sort);
+          if (saved && valid.has(saved)) return saved;
+        } catch (_) {}
+        return "latest";
+      }
+
       const state = {
         topics: [],
         updatedAt: "",
         system: "전체",
         query: "",
         readyOnly: false,
+        sort: readSortPref(),
+        lastOpened: readJsonStorage(STORAGE_KEYS.lastOpened, {}),
+        localDone: readJsonStorage(STORAGE_KEYS.localDone, {}),
         isFallback: false
       };
 
       const el = {
         themeBtn: document.getElementById("themeBtn"),
         refreshBtn: document.getElementById("refreshBtn"),
-        summaryHeadline: document.getElementById("summaryHeadline"),
-        summaryPct: document.getElementById("summaryPct"),
-        summaryBar: document.getElementById("summaryBar"),
-        statTotal: document.getElementById("statTotal"),
-        statDone: document.getElementById("statDone"),
-        statHtml: document.getElementById("statHtml"),
-        statAudio: document.getElementById("statAudio"),
         syncUpdatedAt: document.getElementById("syncUpdatedAt"),
+        sortSelect: document.getElementById("sortSelect"),
         noticeBanner: document.getElementById("noticeBanner"),
         searchInput: document.getElementById("searchInput"),
         clearSearchBtn: document.getElementById("clearSearchBtn"),
@@ -794,20 +854,7 @@
       }
 
       function renderSummary() {
-        const total = state.topics.length;
-        const done = state.topics.filter(t => String(t.status || "").includes("완료")).length;
-        const htmlCnt = state.topics.filter(t => Boolean(t.htmlPath)).length;
-        const audioCnt = state.topics.filter(t => Boolean(t.audioPath)).length;
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-        el.statTotal.textContent = String(total);
-        el.statDone.textContent = String(done);
-        el.statHtml.textContent = String(htmlCnt);
-        el.statAudio.textContent = String(audioCnt);
-        el.summaryPct.textContent = `${pct}%`;
-        el.summaryBar.style.width = `${pct}%`;
-        el.summaryHeadline.textContent = total > 0 ? `${done} / ${total} 주제 완료` : "등록된 주제가 없습니다";
-        el.syncUpdatedAt.textContent = `최근 동기화: ${state.updatedAt}`;
+        el.syncUpdatedAt.textContent = `마지막 동기화: ${state.updatedAt || "확인 중"}`;
       }
 
       function renderSystemChips() {
@@ -834,20 +881,99 @@
         });
       }
 
+      function getDateSortKey(topic) {
+        const dk = String(topic.dateKey || "").trim();
+        if (dk && /^\d{8}$/.test(dk)) return dk;
+        const m = String(topic.date || "").match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+        if (m) return `${m[1]}${String(Number(m[2])).padStart(2, "0")}${String(Number(m[3])).padStart(2, "0")}`;
+        return "00000000";
+      }
+
+      function compareLatest(a, b) {
+        const da = getDateSortKey(a);
+        const db = getDateSortKey(b);
+        if (da !== db) return db.localeCompare(da);
+        const sa = (a.session === "오후" || String(a.date || "").includes("오후")) ? 1 : 0;
+        const sb = (b.session === "오후" || String(b.date || "").includes("오후")) ? 1 : 0;
+        if (sa !== sb) return sb - sa;
+        return String(b.id || "").localeCompare(String(a.id || ""));
+      }
+
+      function isSheetDone(topic) {
+        return String(topic.status || "").includes("완료");
+      }
+
+      function isUserDone(topic) {
+        return Boolean(topic && state.localDone[topic.id]);
+      }
+
+      function formatOpenedAt(ts) {
+        if (!ts || !Number.isFinite(ts)) return "";
+        const d = new Date(ts);
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mi = String(d.getMinutes()).padStart(2, "0");
+        return `${mm}/${dd} ${hh}:${mi}`;
+      }
+
+      function recordTopicOpened(topic) {
+        if (!topic || !topic.id) return;
+        state.lastOpened[topic.id] = Date.now();
+        writeJsonStorage(STORAGE_KEYS.lastOpened, state.lastOpened);
+        renderList();
+      }
+
+      function toggleLocalDone(topic) {
+        if (!topic || !topic.id) return;
+        state.localDone[topic.id] = !Boolean(state.localDone[topic.id]);
+        writeJsonStorage(STORAGE_KEYS.localDone, state.localDone);
+        renderList();
+      }
+
       function getFilteredTopics() {
         const q = state.query.trim().toLowerCase();
-        return state.topics.filter(t => {
+        const filtered = state.topics.filter(t => {
           if (state.system !== "전체" && (t.system || "기타").trim() !== state.system) return false;
           if (state.readyOnly && !t.htmlPath && !t.audioPath) return false;
           if (!q) return true;
-          const hay = `${t.title || ""} ${t.system || ""} ${t.date || ""} ${t.references || ""}`.toLowerCase();
+          const disp = getDisplayTitle(t);
+          const orig = getOriginalTitle(t);
+          const hay = `${disp} ${orig} ${t.system || ""} ${t.date || ""} ${t.references || ""}`.toLowerCase();
           return hay.includes(q);
+        });
+
+        return filtered.slice().sort((a, b) => {
+          if (state.sort === "recent") {
+            const ta = Number(state.lastOpened[a.id] || 0);
+            const tb = Number(state.lastOpened[b.id] || 0);
+            if (ta !== tb) return tb - ta;
+            return compareLatest(a, b);
+          }
+          if (state.sort === "status") {
+            const ua = isUserDone(a) ? 1 : 0;
+            const ub = isUserDone(b) ? 1 : 0;
+            if (ua !== ub) return ub - ua;
+            const sa = isSheetDone(a) ? 1 : 0;
+            const sb = isSheetDone(b) ? 1 : 0;
+            if (sa !== sb) return sb - sa;
+            return compareLatest(a, b);
+          }
+          if (state.sort === "name") {
+            const na = getDisplayTitle(a);
+            const nb = getDisplayTitle(b);
+            const cmp = na.localeCompare(nb, "en", { sensitivity: "base" });
+            if (cmp !== 0) return cmp;
+            return compareLatest(a, b);
+          }
+          return compareLatest(a, b);
         });
       }
 
       function openViewer(topic) {
         if (!topic || !topic.htmlPath) return;
-        el.viewerTitle.textContent = topic.title || "학습 자료";
+        recordTopicOpened(topic);
+        el.viewerTitle.textContent = getDisplayTitle(topic) || "학습 자료";
         el.viewerFrame.src = topic.htmlPath;
         if (el.viewerExternalBtn) el.viewerExternalBtn.href = topic.htmlPath;
         el.viewerOverlay.classList.add("open");
@@ -862,8 +988,9 @@
 
       function openAudio(topic) {
         if (!topic || !topic.audioPath) return;
+        recordTopicOpened(topic);
         el.audioMeta.textContent = `${topic.system || "내과"} · ${topic.date || ""}${topic.audioDuration ? " · " + topic.audioDuration : ""}`;
-        el.audioTitle.textContent = topic.title || "출퇴근 오디오";
+        el.audioTitle.textContent = getDisplayTitle(topic) || "출퇴근 오디오";
         if (el.audioElement.getAttribute("src") !== topic.audioPath) {
           el.audioElement.src = topic.audioPath;
           el.audioSeek.value = "0";
@@ -883,7 +1010,7 @@
 
       function renderList() {
         const items = getFilteredTopics();
-        el.resultCount.textContent = `${items.length}개 주제 표시`;
+        el.resultCount.textContent = `${items.length}개 주제`;
 
         if (!items.length) {
           el.topicList.innerHTML = `<div class="empty-state">조건에 맞는 주제가 없습니다. 검색어나 필터를 초기화해 보세요.</div>`;
@@ -891,20 +1018,26 @@
         }
 
         el.topicList.innerHTML = items.map(t => {
-          const isDone = String(t.status || "").includes("완료");
+          const dispTitle = getDisplayTitle(t);
+          const origTitle = getOriginalTitle(t);
+          const showSub = origTitle && origTitle !== dispTitle;
+          const isDone = isSheetDone(t);
+          const userDone = isUserDone(t);
           const statusCls = isDone ? "badge-done" : "badge-wait";
           const statusLabel = isDone ? "완료" : (t.status || "대기");
+          const openedTs = Number(state.lastOpened[t.id] || 0);
+          const openedLabel = openedTs ? formatOpenedAt(openedTs) : "";
 
           const htmlBtn = t.htmlPath
             ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">📄 통합 HTML 열기</button>`
             : (t.htmlDriveUrl
-              ? `<a class="btn" href="${esc(t.htmlDriveUrl)}" target="_blank" rel="noopener noreferrer">↗ Drive HTML</a>`
+              ? `<a class="btn" href="${esc(t.htmlDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive HTML</a>`
               : `<button class="btn btn-disabled" type="button" disabled>${esc(t.pendingNote || "HTML 대기")}</button>`);
 
           const audioBtn = t.audioPath
             ? `<button class="btn btn-audio" type="button" data-action="play-audio" data-id="${esc(t.id)}">🎧 출퇴근 MP3${t.audioDuration ? " · " + esc(t.audioDuration) : ""}</button>`
             : (t.audioDriveUrl
-              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer">↗ Drive MP3</a>`
+              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive MP3</a>`
               : "");
 
           return `
@@ -913,10 +1046,13 @@
                 <div class="badge-group">
                   <span class="badge badge-sys">${esc(t.system || "기타")}</span>
                   <span class="badge ${statusCls}">${esc(statusLabel)}</span>
+                  <button class="study-toggle-btn ${userDone ? "checked" : ""}" type="button" data-action="toggle-done" data-id="${esc(t.id)}" aria-pressed="${userDone ? "true" : "false"}" title="로컬 학습 완료 표시 전환">${userDone ? "✓ 학습완료" : "○ 학습전"}</button>
                 </div>
                 <span class="card-date">${esc(t.date || "")}</span>
               </div>
-              <h2 class="card-title">${esc(t.title)}</h2>
+              <h2 class="card-title">${esc(dispTitle)}</h2>
+              ${showSub ? `<p class="card-sub">${esc(origTitle)}</p>` : ""}
+              ${openedLabel ? `<p class="card-opened">최근 열람: ${esc(openedLabel)}</p>` : ""}
               ${t.references ? `<p class="card-ref">${esc(t.references)}</p>` : ""}
               <div class="card-actions">
                 ${htmlBtn}
@@ -936,6 +1072,18 @@
           btn.addEventListener("click", () => {
             const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
             openAudio(topic);
+          });
+        });
+        el.topicList.querySelectorAll("[data-action='open-drive']").forEach(link => {
+          link.addEventListener("click", () => {
+            const topic = state.topics.find(x => x.id === link.getAttribute("data-id"));
+            recordTopicOpened(topic);
+          });
+        });
+        el.topicList.querySelectorAll("[data-action='toggle-done']").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
+            toggleLocalDone(topic);
           });
         });
       }
@@ -972,6 +1120,15 @@
         state.readyOnly = el.readyOnlyToggle.checked;
         renderList();
       });
+
+      if (el.sortSelect) {
+        el.sortSelect.value = state.sort;
+        el.sortSelect.addEventListener("change", () => {
+          state.sort = el.sortSelect.value || "latest";
+          try { localStorage.setItem(STORAGE_KEYS.sort, state.sort); } catch (_) {}
+          renderList();
+        });
+      }
 
       el.viewerBackBtn.addEventListener("click", closeViewer);
       document.addEventListener("keydown", e => {
