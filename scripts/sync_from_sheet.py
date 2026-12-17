@@ -690,27 +690,59 @@ def inject_enhancements(html_text: str, force_update: bool = False) -> tuple[str
     return cleaned + "\n" + ENHANCE_SNIPPET, True
 
 
+PROTECTED_BLOCK_RE = re.compile(
+    r"(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>)",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
 def sanitize_html(html_text: str) -> tuple[str, int]:
-    """HTML 내부 금지 문구 안전 제거 및 잔여 구분자 정리."""
+    """HTML 내부 금지 문구 안전 제거 및 잔여 구분자 정리.
+
+    <script>/<style> 블록을 임시 플레이스홀더로 분리한 뒤 HTML 본문 텍스트에만
+    금지 문구 및 구분자(·, |) 정리 정규식을 적용하고 마지막에 원복하여,
+    자바스크립트 논리 OR 연산자(||)나 JSON/CSS 구문이 손상되지 않도록 보장한다.
+    """
     removed = 0
-    out = html_text
+    token = "__VH_PROTECTED_BLOCK_"
+    while token in html_text:
+        token += "X"
+
+    protected_blocks: list[str] = []
+
+    def _stash(match: re.Match[str]) -> str:
+        idx = len(protected_blocks)
+        protected_blocks.append(match.group(0))
+        return f"{token}{idx}__"
+
+    # 1) <script> 및 <style> 블록 보호 (임시 플레이스홀더 치환)
+    body = PROTECTED_BLOCK_RE.sub(_stash, html_text)
+
+    # 2) HTML 본문 텍스트에만 금지 문구 및 확장 정규식 제거 적용
     for rgx in EXTRA_SANITIZE_REGEXES:
-        matches = rgx.findall(out)
+        matches = rgx.findall(body)
         if matches:
             removed += len(matches)
-            out = rgx.sub('', out)
+            body = rgx.sub("", body)
+
     for phrase in FORBIDDEN_PHRASES:
         pattern = re.compile(re.escape(phrase), re.IGNORECASE)
-        matches = pattern.findall(out)
+        matches = pattern.findall(body)
         if matches:
             removed += len(matches)
-            out = pattern.sub("", out)
+            body = pattern.sub("", body)
 
+    # 3) 본문에서 제거된 항목이 있을 때만 잔여 구분자(·, |) 및 수평 연속 공백 정리
     if removed:
-        out = re.sub(r"\s*[·|]\s*(?=[·|<])", "", out)
-        out = re.sub(r"(?<=>)\s*[·|]\s*", "", out)
-        out = re.sub(r"[ \t]{2,}", " ", out)
-    return out, removed
+        body = re.sub(r"[ \t]*[·|][ \t]*(?=[·|<])", "", body)
+        body = re.sub(r"(?<=>)[ \t]*[·|][ \t]*", "", body)
+        body = re.sub(r"[ \t]{2,}", " ", body)
+
+    # 4) 보호해 둔 <script>/<style> 블록을 원본 그대로 복원
+    for idx, block in enumerate(protected_blocks):
+        body = body.replace(f"{token}{idx}__", block, 1)
+
+    return body, removed
 
 
 def inject_accordion(html_text: str, force_update: bool = False) -> tuple[str, bool]:
