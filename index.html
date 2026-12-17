@@ -579,6 +579,33 @@
     @media (max-width: 480px) {
       .ctrl-row { justify-content: center; }
     }
+    .viewer-error {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      background: var(--bg);
+    }
+    .viewer-error.visible { display: flex; }
+    .viewer-error-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .viewer-error-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 340px;
+    }
+    .viewer-frame.hidden { display: none; }
   </style>
 </head>
 <body>
@@ -610,8 +637,8 @@
         <div class="filter-meta-left">
           <span id="resultCount">0개 주제</span>
           <label class="toggle-mini">
-            <input id="readyOnlyToggle" type="checkbox" />
-            <span>준비된 항목만</span>
+            <input id="unstudiedOnlyToggle" type="checkbox" />
+            <span>학습전</span>
           </label>
         </div>
         <label class="sort-control" for="sortSelect">
@@ -619,7 +646,6 @@
           <select id="sortSelect" class="sort-select" aria-label="주제 정렬 기준">
             <option value="latest">최신순</option>
             <option value="recent">마지막으로 열어본 순서</option>
-            <option value="status">완료 여부</option>
             <option value="name">이름순 (A→Z)</option>
           </select>
         </label>
@@ -635,6 +661,11 @@
       <button id="viewerBackBtn" class="viewer-back" type="button">← 허브로 돌아가기</button>
       <div id="viewerTitle" class="viewer-title">학습 자료</div>
 </div>
+    <div id="viewerError" class="viewer-error" role="alert">
+      <p id="viewerErrorTitle" class="viewer-error-title">학습 HTML 파일이 아직 연결되지 않았습니다</p>
+      <p id="viewerErrorDesc" class="viewer-error-desc">GitHub 저장소의 topics/ 폴더에 해당 HTML 파일이 업로드되지 않았습니다. 아래 오디오 버튼으로 먼저 들으실 수 있습니다.</p>
+      <a id="viewerErrorDriveLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">↗ Drive에서 열기</a>
+    </div>
     <iframe id="viewerFrame" class="viewer-frame" title="학습 HTML 뷰어" referrerpolicy="no-referrer"></iframe>
   </div>
 
@@ -694,7 +725,8 @@
         theme: "vet-hub-theme",
         sort: "vet-hub-sort",
         lastOpened: "vet-hub-last-opened",
-        localDone: "vet-hub-local-done"
+        localDone: "vet-hub-local-done",
+        audioDurations: "vet-hub-audio-durations"
       };
 
       const DISPLAY_TITLE_RULES = [
@@ -747,7 +779,7 @@
       }
 
       function readSortPref() {
-        const valid = new Set(["latest", "recent", "status", "name"]);
+        const valid = new Set(["latest", "recent", "name"]);
         try {
           const saved = localStorage.getItem(STORAGE_KEYS.sort);
           if (saved && valid.has(saved)) return saved;
@@ -760,10 +792,13 @@
         updatedAt: "",
         system: "전체",
         query: "",
-        readyOnly: false,
+        unstudiedOnly: false,
         sort: readSortPref(),
         lastOpened: readJsonStorage(STORAGE_KEYS.lastOpened, {}),
         localDone: readJsonStorage(STORAGE_KEYS.localDone, {}),
+        audioDurations: readJsonStorage(STORAGE_KEYS.audioDurations, {}),
+        missingHtmlIds: new Set(),
+        probedAudioIds: new Set(),
         isFallback: false
       };
 
@@ -776,7 +811,7 @@
         searchInput: document.getElementById("searchInput"),
         clearSearchBtn: document.getElementById("clearSearchBtn"),
         systemChips: document.getElementById("systemChips"),
-        readyOnlyToggle: document.getElementById("readyOnlyToggle"),
+        unstudiedOnlyToggle: document.getElementById("unstudiedOnlyToggle"),
         resultCount: document.getElementById("resultCount"),
         topicList: document.getElementById("topicList"),
         viewerOverlay: document.getElementById("viewerOverlay"),
@@ -784,6 +819,10 @@
         viewerTitle: document.getElementById("viewerTitle"),
         viewerExternalBtn: document.getElementById("viewerExternalBtn"),
         viewerFrame: document.getElementById("viewerFrame"),
+        viewerError: document.getElementById("viewerError"),
+        viewerErrorTitle: document.getElementById("viewerErrorTitle"),
+        viewerErrorDesc: document.getElementById("viewerErrorDesc"),
+        viewerErrorDriveLink: document.getElementById("viewerErrorDriveLink"),
         audioDock: document.getElementById("audioDock"),
         audioMeta: document.getElementById("audioMeta"),
         audioTitle: document.getElementById("audioTitle"),
@@ -812,6 +851,82 @@
         const m = Math.floor(sec / 60);
         const s = Math.floor(sec % 60);
         return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function formatDurationMMSS(raw) {
+        if (raw === null || raw === undefined) return "";
+        if (typeof raw === "number" && Number.isFinite(raw) && raw > 0) {
+          const total = Math.round(raw);
+          const m = Math.floor(total / 60);
+          const s = total % 60;
+          return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+        const str = String(raw).trim();
+        if (!str) return "";
+        const mCol = str.match(/^(\d+):(\d{2})$/);
+        if (mCol) return `${String(Number(mCol[1])).padStart(2, "0")}:${mCol[2]}`;
+        const mKr = str.match(/^(\d+)\s*분(?:\s*(\d+)\s*초?)?$/);
+        if (mKr) return `${String(Number(mKr[1])).padStart(2, "0")}:${String(Number(mKr[2] || 0)).padStart(2, "0")}`;
+        return "";
+      }
+
+      function getTopicAudioDuration(topic) {
+        if (!topic) return "";
+        const fromJson = formatDurationMMSS(topic.audioDuration);
+        if (fromJson) return fromJson;
+        const fromCache = formatDurationMMSS(state.audioDurations[topic.id]);
+        return fromCache || "";
+      }
+
+      function getAudioButtonLabel(topic) {
+        const dur = getTopicAudioDuration(topic);
+        return dur ? `오디오 (${dur})` : "오디오";
+      }
+
+      function probeMissingAudioDurations() {
+        if (state.isFallback) return;
+        state.topics.forEach(t => {
+          if (!t || !t.id || !t.audioPath) return;
+          if (getTopicAudioDuration(t)) return;
+          if (state.probedAudioIds.has(t.id)) return;
+          state.probedAudioIds.add(t.id);
+          const probe = new Audio();
+          probe.preload = "metadata";
+          const cleanup = () => {
+            probe.removeEventListener("loadedmetadata", onMeta);
+            probe.removeEventListener("error", cleanup);
+            probe.src = "";
+          };
+          const onMeta = () => {
+            const mmss = formatDurationMMSS(probe.duration);
+            if (mmss) {
+              state.audioDurations[t.id] = mmss;
+              writeJsonStorage(STORAGE_KEYS.audioDurations, state.audioDurations);
+              const btn = el.topicList.querySelector(`[data-action='play-audio'][data-id='${CSS.escape(t.id)}']`);
+              if (btn) btn.textContent = `오디오 (${mmss})`;
+            }
+            cleanup();
+          };
+          probe.addEventListener("loadedmetadata", onMeta);
+          probe.addEventListener("error", cleanup);
+          probe.src = t.audioPath;
+        });
+      }
+
+      async function checkHtmlAvailability() {
+        if (state.isFallback || location.protocol === "file:") return;
+        const candidates = state.topics.filter(t => t && t.id && t.htmlPath);
+        let changed = false;
+        await Promise.all(candidates.map(async t => {
+          try {
+            const res = await fetch(t.htmlPath, { method: "HEAD", cache: "no-store" });
+            if (!res.ok) {
+              state.missingHtmlIds.add(t.id);
+              changed = true;
+            }
+          } catch (_) {}
+        }));
+        if (changed) renderList();
       }
 
       function applyTheme(theme) {
@@ -850,6 +965,8 @@
         } finally {
           if (el.refreshBtn) el.refreshBtn.disabled = false;
           renderAll();
+          checkHtmlAvailability();
+          probeMissingAudioDurations();
         }
       }
 
@@ -899,10 +1016,6 @@
         return String(b.id || "").localeCompare(String(a.id || ""));
       }
 
-      function isSheetDone(topic) {
-        return String(topic.status || "").includes("완료");
-      }
-
       function isUserDone(topic) {
         return Boolean(topic && state.localDone[topic.id]);
       }
@@ -935,7 +1048,7 @@
         const q = state.query.trim().toLowerCase();
         const filtered = state.topics.filter(t => {
           if (state.system !== "전체" && (t.system || "기타").trim() !== state.system) return false;
-          if (state.readyOnly && !t.htmlPath && !t.audioPath) return false;
+          if (state.unstudiedOnly && isUserDone(t)) return false;
           if (!q) return true;
           const disp = getDisplayTitle(t);
           const orig = getOriginalTitle(t);
@@ -950,15 +1063,6 @@
             if (ta !== tb) return tb - ta;
             return compareLatest(a, b);
           }
-          if (state.sort === "status") {
-            const ua = isUserDone(a) ? 1 : 0;
-            const ub = isUserDone(b) ? 1 : 0;
-            if (ua !== ub) return ub - ua;
-            const sa = isSheetDone(a) ? 1 : 0;
-            const sb = isSheetDone(b) ? 1 : 0;
-            if (sa !== sb) return sb - sa;
-            return compareLatest(a, b);
-          }
           if (state.sort === "name") {
             const na = getDisplayTitle(a);
             const nb = getDisplayTitle(b);
@@ -970,26 +1074,63 @@
         });
       }
 
-      function openViewer(topic) {
+      function showViewerError(topic) {
+        el.viewerFrame.classList.add("hidden");
+        el.viewerFrame.src = "about:blank";
+        if (el.viewerError) {
+          el.viewerErrorTitle.textContent = "학습 HTML 파일이 아직 준비되지 않았습니다";
+          el.viewerErrorDesc.textContent = `${getDisplayTitle(topic)} HTML 파일이 저장소의 topics/ 폴더에 없어 열 수 없습니다. 오디오가 있는 주제는 허브의 '오디오' 버튼으로 먼저 들으실 수 있습니다.`;
+          if (topic && topic.htmlDriveUrl) {
+            el.viewerErrorDriveLink.href = topic.htmlDriveUrl;
+            el.viewerErrorDriveLink.style.display = "inline-flex";
+          } else {
+            el.viewerErrorDriveLink.style.display = "none";
+          }
+          el.viewerError.classList.add("visible");
+        }
+      }
+
+      async function openViewer(topic) {
         if (!topic || !topic.htmlPath) return;
         recordTopicOpened(topic);
         el.viewerTitle.textContent = getDisplayTitle(topic) || "학습 자료";
-        el.viewerFrame.src = topic.htmlPath;
-        if (el.viewerExternalBtn) el.viewerExternalBtn.href = topic.htmlPath;
+        if (el.viewerError) el.viewerError.classList.remove("visible");
+        el.viewerFrame.classList.remove("hidden");
         el.viewerOverlay.classList.add("open");
         document.body.classList.add("viewer-open");
+
+        if (state.missingHtmlIds.has(topic.id)) {
+          showViewerError(topic);
+          return;
+        }
+        if (location.protocol !== "file:") {
+          try {
+            const res = await fetch(topic.htmlPath, { method: "HEAD", cache: "no-store" });
+            if (!res.ok) {
+              state.missingHtmlIds.add(topic.id);
+              renderList();
+              showViewerError(topic);
+              return;
+            }
+          } catch (_) {}
+        }
+        el.viewerFrame.src = topic.htmlPath;
+        if (el.viewerExternalBtn) el.viewerExternalBtn.href = topic.htmlPath;
       }
 
       function closeViewer() {
         el.viewerOverlay.classList.remove("open");
         el.viewerFrame.src = "about:blank";
+        el.viewerFrame.classList.remove("hidden");
+        if (el.viewerError) el.viewerError.classList.remove("visible");
         document.body.classList.remove("viewer-open");
       }
 
       function openAudio(topic) {
         if (!topic || !topic.audioPath) return;
         recordTopicOpened(topic);
-        el.audioMeta.textContent = `${topic.system || "내과"} · ${topic.date || ""}${topic.audioDuration ? " · " + topic.audioDuration : ""}`;
+        const metaDur = getTopicAudioDuration(topic);
+        el.audioMeta.textContent = `${topic.system || "내과"} · ${topic.date || ""}${metaDur ? " · " + metaDur : ""}`;
         el.audioTitle.textContent = getDisplayTitle(topic) || "출퇴근 오디오";
         if (el.audioElement.getAttribute("src") !== topic.audioPath) {
           el.audioElement.src = topic.audioPath;
@@ -997,6 +1138,7 @@
           el.audioCurrent.textContent = "0:00";
           el.audioDuration.textContent = "0:00";
         }
+        el.audioElement.dataset.topicId = topic.id || "";
         el.audioDock.classList.add("open");
         document.body.classList.add("audio-open");
         el.audioElement.play().catch(() => {});
@@ -1021,23 +1163,22 @@
           const dispTitle = getDisplayTitle(t);
           const origTitle = getOriginalTitle(t);
           const showSub = origTitle && origTitle !== dispTitle;
-          const isDone = isSheetDone(t);
           const userDone = isUserDone(t);
-          const statusCls = isDone ? "badge-done" : "badge-wait";
-          const statusLabel = isDone ? "완료" : (t.status || "대기");
           const openedTs = Number(state.lastOpened[t.id] || 0);
           const openedLabel = openedTs ? formatOpenedAt(openedTs) : "";
+          const htmlAvailable = Boolean(t.htmlPath) && !state.missingHtmlIds.has(t.id);
+          const audioLabel = getAudioButtonLabel(t);
 
-          const htmlBtn = t.htmlPath
-            ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">📄 통합 HTML 열기</button>`
+          const htmlBtn = htmlAvailable
+            ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">공부하기</button>`
             : (t.htmlDriveUrl
               ? `<a class="btn" href="${esc(t.htmlDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive HTML</a>`
-              : `<button class="btn btn-disabled" type="button" disabled>${esc(t.pendingNote || "HTML 대기")}</button>`);
+              : `<button class="btn btn-disabled" type="button" disabled>${esc(t.pendingNote || "HTML 준비 중")}</button>`);
 
           const audioBtn = t.audioPath
-            ? `<button class="btn btn-audio" type="button" data-action="play-audio" data-id="${esc(t.id)}">🎧 출퇴근 MP3${t.audioDuration ? " · " + esc(t.audioDuration) : ""}</button>`
+            ? `<button class="btn btn-audio" type="button" data-action="play-audio" data-id="${esc(t.id)}">${esc(audioLabel)}</button>`
             : (t.audioDriveUrl
-              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive MP3</a>`
+              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive 오디오</a>`
               : "");
 
           return `
@@ -1045,7 +1186,6 @@
               <div class="card-top">
                 <div class="badge-group">
                   <span class="badge badge-sys">${esc(t.system || "기타")}</span>
-                  <span class="badge ${statusCls}">${esc(statusLabel)}</span>
                   <button class="study-toggle-btn ${userDone ? "checked" : ""}" type="button" data-action="toggle-done" data-id="${esc(t.id)}" aria-pressed="${userDone ? "true" : "false"}" title="로컬 학습 완료 표시 전환">${userDone ? "✓ 학습완료" : "○ 학습전"}</button>
                 </div>
                 <span class="card-date">${esc(t.date || "")}</span>
@@ -1116,10 +1256,12 @@
         el.searchInput.focus();
       });
 
-      el.readyOnlyToggle.addEventListener("change", () => {
-        state.readyOnly = el.readyOnlyToggle.checked;
-        renderList();
-      });
+      if (el.unstudiedOnlyToggle) {
+        el.unstudiedOnlyToggle.addEventListener("change", () => {
+          state.unstudiedOnly = el.unstudiedOnlyToggle.checked;
+          renderList();
+        });
+      }
 
       if (el.sortSelect) {
         el.sortSelect.value = state.sort;
@@ -1162,6 +1304,14 @@
       el.audioElement.addEventListener("ended", () => { el.playPauseBtn.textContent = "▶"; });
       el.audioElement.addEventListener("loadedmetadata", () => {
         el.audioDuration.textContent = formatTime(el.audioElement.duration);
+        const tid = el.audioElement.dataset.topicId;
+        const mmss = formatDurationMMSS(el.audioElement.duration);
+        if (tid && mmss) {
+          state.audioDurations[tid] = mmss;
+          writeJsonStorage(STORAGE_KEYS.audioDurations, state.audioDurations);
+          const btn = el.topicList.querySelector(`[data-action='play-audio'][data-id='${CSS.escape(tid)}']`);
+          if (btn) btn.textContent = `오디오 (${mmss})`;
+        }
       });
       el.audioElement.addEventListener("timeupdate", () => {
         const cur = el.audioElement.currentTime || 0;
