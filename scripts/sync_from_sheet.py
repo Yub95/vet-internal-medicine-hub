@@ -290,6 +290,33 @@ ACCORDION_BLOCK_RE = re.compile(
     re.DOTALL,
 )
 
+# 표준 영문 질환명 매핑 (종 특화 질환은 괄호 표기, 공통 질환은 괄호 없음)
+DISPLAY_TITLE_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bFCEM\b|섬유연골색전성\s*척수병증", re.I), "FCEM"),
+    (re.compile(r"\bMMVD\b|점액종성\s*승모판", re.I), "MMVD (Canine)"),
+    (re.compile(r"\bDIC\b|파종성\s*혈관내\s*응고", re.I), "DIC"),
+    (re.compile(r"CJA.*CM.*SM|두개경추이행부\s*이상.*뇌수두증", re.I), "CJA·CM·SM & Hydrocephalus (Canine)"),
+    (re.compile(r"세균성.*흡인성\s*폐렴|Bacterial.*Aspiration\s*Pneumonia", re.I), "Bacterial & Aspiration Pneumonia"),
+    (re.compile(r"\bCIE\b.*\bPLE\b|만성\s*염증성\s*장병증.*단백소실성", re.I), "CIE & PLE (Canine)"),
+    (re.compile(r"고양이\s*췌장염|Feline\s*Pancreatitis", re.I), "Pancreatitis (Feline)"),
+    (re.compile(r"IRIS\s*CKD\s*2026|만성\s*신장병.*CKD|\bCKD\b", re.I), "CKD"),
+    (re.compile(r"쿠싱\s*증후군|부신피질기능항진증|Cushing", re.I), "Cushing\u2019s syndrome (Canine)"),
+    (re.compile(r"\bFIP\b|고양이\s*전염성\s*복막염", re.I), "FIP (Feline)"),
+    (re.compile(r"림프종|\bLymphoma\b", re.I), "Lymphoma"),
+]
+
+
+def resolve_display_title(raw_title: str) -> str:
+    """원본 시트 제목을 표준 영문 질환명(종 특화 괄호 표기)으로 매핑."""
+    text = (raw_title or "").strip()
+    if not text:
+        return ""
+    for pattern, display_name in DISPLAY_TITLE_RULES:
+        if pattern.search(text):
+            return display_name
+    return text
+
+
 # Google Drive 링크에서 File ID 추출 정규식 패턴
 DRIVE_ID_PATTERNS = [
     re.compile(r"/file/d/([a-zA-Z0-9_-]{20,})"),
@@ -960,6 +987,8 @@ def sync(dry_run: bool = False, force: bool = False, force_reprocess: bool = Fal
             "session": "오후" if "오후" in date_str else "오전",
             "system": system or "기타",
             "title": title,
+            "displayTitle": resolve_display_title(title),
+            "originalTitle": title,
             "status": status or ("완료" if html_ready else "대기"),
             "references": refs,
             "htmlPath": html_rel_path or prev.get("htmlPath"),
