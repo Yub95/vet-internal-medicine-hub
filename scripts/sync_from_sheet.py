@@ -21,6 +21,8 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -329,6 +331,83 @@ DRIVE_ID_PATTERNS = [
 FILENAME_HTML_RE = re.compile(r"([a-zA-Z0-9][a-zA-Z0-9._-]*\.html)", re.IGNORECASE)
 FILENAME_MP3_RE = re.compile(r"([a-zA-Z0-9][a-zA-Z0-9._-]*\.mp3)", re.IGNORECASE)
 DURATION_RE = re.compile(r"(\d+\s*분\s*\d*\s*초?|\d{1,2}:\d{2})")
+
+
+def format_mmss(seconds: float) -> str:
+    """초 단위 길이를 mm:ss 형식으로 변환 (예: 825 -> '13:45')."""
+    if seconds is None or seconds <= 0:
+        return ""
+    total = int(round(seconds))
+    mins, secs = divmod(total, 60)
+    return f"{mins:02d}:{secs:02d}"
+
+
+def normalize_duration_str(raw: str) -> str:
+    """'15분 02초', '12분44초', '13:45' 등을 'mm:ss'로 통일."""
+    if not raw:
+        return ""
+    s = str(raw).strip()
+    m_col = re.match(r"^(\d+):(\d{2})$", s)
+    if m_col:
+        return f"{int(m_col.group(1)):02d}:{int(m_col.group(2)):02d}"
+    m_kr = re.match(r"^(\d+)\s*분(?:\s*(\d+)\s*초?)?$", s)
+    if m_kr:
+        mins = int(m_kr.group(1))
+        secs = int(m_kr.group(2) or 0)
+        return f"{mins:02d}:{secs:02d}"
+    return s
+
+
+def probe_mp3_duration(path: Path) -> str:
+    """로컬 MP3 파일의 실제 재생 길이를 'mm:ss' 문자열로 반환."""
+    if not path or not path.exists() or path.stat().st_size == 0:
+        return ""
+    # 1) mutagen이 설치된 경우
+    try:
+        from mutagen.mp3 import MP3  # type: ignore
+        audio = MP3(str(path))
+        if audio.info and audio.info.length > 0:
+            return format_mmss(float(audio.info.length))
+    except Exception:
+        pass
+    # 2) ffprobe가 설치된 경우
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe:
+        try:
+            proc = subprocess.run(
+                [
+                    ffprobe,
+                    "-v", "error",
+                    "-show_entries", "format=duration",
+                    "-of", "default=noprint_wrappers=1:nokey=1",
+                    str(path),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                return format_mmss(float(proc.stdout.strip()))
+        except Exception:
+            pass
+    return ""
+
+
+def verify_repo_relpath(rel_path: Optional[str]) -> Optional[str]:
+    """상대 경로('./topics/foo.html')가 실제 저장소에 존재할 때만 반환해 404를 방지."""
+    if not rel_path:
+        return None
+    cleaned = str(rel_path).strip()
+    if not cleaned:
+        return None
+    norm = cleaned[2:] if cleaned.startswith("./") else cleaned
+    candidate = REPO_ROOT / norm
+    try:
+        if candidate.is_file() and candidate.stat().st_size > 0:
+            return f"./{norm}"
+    except OSError:
+        return None
+    return None
 
 
 def extract_drive_id(text: str) -> Optional[str]:
@@ -973,13 +1052,30 @@ def sync(dry_run: bool = False, force: bool = False, force_reprocess: bool = Fal
         elif local_audio_path.exists():
             audio_rel_path = f"./audio/{audio_filename}"
 
-        dur_match = DURATION_RE.search(audio_cell)
-        audio_duration = dur_match.group(1).strip() if dur_match else ""
-
-        html_ready = html_rel_path is not None
-        audio_ready = audio_rel_path is not None
-
         prev = existing_map.get(topic_id, {})
+
+        # 실제 저장소에 존재하는 파일만 경로로 기록 (404 원천 차단)
+        verified_html_path = verify_repo_relpath(html_rel_path) or verify_repo_relpath(prev.get("htmlPath"))
+        verified_audio_path = verify_repo_relpath(audio_rel_path) or verify_repo_relpath(prev.get("audioPath"))
+
+        if html_rel_path and not verified_html_path:
+            print(f"  [경고] HTML 파일 없음(404 방지 제외): {html_rel_path}")
+        if audio_rel_path and not verified_audio_path:
+            print(f"  [경고] MP3 파일 없음(404 방지 제외): {audio_rel_path}")
+
+        html_ready = verified_html_path is not None
+        audio_ready = verified_audio_path is not None
+
+        # 실제 MP3 길이 계산 (mm:ss). 실패 시 시트/기존 값 정규화 사용
+        audio_duration = ""
+        if verified_audio_path:
+            local_audio_check = REPO_ROOT / verified_audio_path.lstrip("./")
+            audio_duration = probe_mp3_duration(local_audio_check)
+        if not audio_duration:
+            dur_match = DURATION_RE.search(audio_cell)
+            raw_dur = dur_match.group(1).strip() if dur_match else str(prev.get("audioDuration") or "")
+            audio_duration = normalize_duration_str(raw_dur)
+
         topic_entry = {
             "id": topic_id,
             "date": date_str,
@@ -991,19 +1087,17 @@ def sync(dry_run: bool = False, force: bool = False, force_reprocess: bool = Fal
             "originalTitle": title,
             "status": status or ("완료" if html_ready else "대기"),
             "references": refs,
-            "htmlPath": html_rel_path or prev.get("htmlPath"),
-            "htmlFileName": html_filename if html_ready else "",
+            "htmlPath": verified_html_path,
+            "htmlFileName": Path(verified_html_path).name if verified_html_path else "",
             "htmlDriveId": html_id or "",
             "htmlDriveUrl": f"https://drive.google.com/file/d/{html_id}/view" if html_id else "",
-            "audioPath": audio_rel_path or prev.get("audioPath"),
-            "audioFileName": audio_filename if audio_ready else "",
+            "audioPath": verified_audio_path,
+            "audioFileName": Path(verified_audio_path).name if verified_audio_path else "",
             "audioDriveId": audio_id or "",
             "audioDriveUrl": f"https://drive.google.com/file/d/{audio_id}/view" if audio_id else "",
             "audioDuration": audio_duration,
-            "ready": html_ready or bool(prev.get("htmlPath")),
-            "pendingNote": "" if (html_ready or audio_ready) else (
-                html_cell if html_cell in ("재제작 대기", "대기", "") else html_cell
-            ),
+            "ready": html_ready,
+            "pendingNote": "" if html_ready else "HTML 준비 중",
         }
         topics_out.append(topic_entry)
 
