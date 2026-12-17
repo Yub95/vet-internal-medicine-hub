@@ -768,12 +768,12 @@
  <div class="header-top">
  <div class="badge-row">
  <span class="pill-tag teal">감염 · 2026-12-17</span>
- <span class="pill-tag">iPhone 13 최적화</span>
+ 
  </div>
  <span class="pill-tag" id="headerModeLabel">18 Cards</span>
  </div>
  <h1 class="header-title">고양이 전염성 복막염 (FIP)</h1>
- <p class="header-sub">출처 제한: @Gemini Notebook 「내과 교과서, Guideline」 전용</p>
+ 
  </header>
 
  <main class="app-main">
@@ -1520,211 +1520,507 @@
 
 <!-- vet-hub-accordion-v1 -->
 <style data-vh-acc>
-  .vh-acc-bar {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin: 8px 0 12px;
-  }
-  .vh-acc-btn {
-    appearance: none;
-    -webkit-appearance: none;
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-  }
-  .vh-acc-btn:active { transform: scale(0.97); }
-  .vh-acc-head {
-    cursor: pointer;
-    user-select: none;
-    display: flex !important;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .vh-acc-chev {
-    font-size: 13px;
-    color: #64748b;
-    flex-shrink: 0;
-    margin-left: auto;
-    transition: transform 0.2s ease;
-  }
-  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
-    display: none !important;
-  }
-  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
-    transform: rotate(-90deg);
-  }
-  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
-    margin-bottom: 0 !important;
-  }
+ .vh-acc-bar {
+ display: flex;
+ justify-content: flex-end;
+ gap: 8px;
+ margin: 8px 0 12px;
+ }
+ .vh-acc-btn {
+ appearance: none;
+ -webkit-appearance: none;
+ border: 1px solid #cbd5e1;
+ background: #ffffff;
+ color: #0f172a;
+ font-size: 12px;
+ font-weight: 700;
+ padding: 6px 12px;
+ border-radius: 999px;
+ cursor: pointer;
+ box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+ }
+ .vh-acc-btn:active { transform: scale(0.97); }
+ .vh-acc-head {
+ cursor: pointer;
+ user-select: none;
+ display: flex !important;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ }
+ .vh-acc-chev {
+ font-size: 13px;
+ color: #64748b;
+ flex-shrink: 0;
+ margin-left: auto;
+ transition: transform 0.2s ease;
+ }
+ .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+ display: none !important;
+ }
+ .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+ transform: rotate(-90deg);
+ }
+ .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+ margin-bottom: 0 !important;
+ }
 </style>
 <script data-vh-acc>
 (function () {
-  function findReportPanel() {
-    return (
-      document.getElementById('tab-report') ||
-      document.getElementById('tab-summary') ||
-      document.getElementById('panel-report') ||
-      document.getElementById('panel-summary') ||
-      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel')
-    );
-  }
+ function findReportPanel() {
+ return (
+ document.getElementById('tab-report')|
+ document.getElementById('tab-summary')|
+ document.getElementById('panel-report')|
+ document.getElementById('panel-summary')|
+ document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel')
+ );
+ }
 
-  function insertToolbar(panel, expandAll, collapseAll) {
-    if (panel.querySelector('.vh-acc-bar')) return;
-    var bar = document.createElement('div');
-    bar.className = 'vh-acc-bar';
-    var bOpen = document.createElement('button');
-    bOpen.type = 'button';
-    bOpen.className = 'vh-acc-btn';
-    bOpen.textContent = '모두 펼치기';
-    bOpen.addEventListener('click', expandAll);
-    var bClose = document.createElement('button');
-    bClose.type = 'button';
-    bClose.className = 'vh-acc-btn';
-    bClose.textContent = '모두 접기';
-    bClose.addEventListener('click', collapseAll);
-    bar.appendChild(bOpen);
-    bar.appendChild(bClose);
-    panel.insertBefore(bar, panel.firstChild);
-  }
+ function insertToolbar(panel, expandAll, collapseAll) {
+ if (panel.querySelector('.vh-acc-bar')) return;
+ var bar = document.createElement('div');
+ bar.className = 'vh-acc-bar';
+ var bOpen = document.createElement('button');
+ bOpen.type = 'button';
+ bOpen.className = 'vh-acc-btn';
+ bOpen.textContent = '모두 펼치기';
+ bOpen.addEventListener('click', expandAll);
+ var bClose = document.createElement('button');
+ bClose.type = 'button';
+ bClose.className = 'vh-acc-btn';
+ bClose.textContent = '모두 접기';
+ bClose.addEventListener('click', collapseAll);
+ bar.appendChild(bOpen);
+ bar.appendChild(bClose);
+ panel.insertBefore(bar, panel.firstChild);
+ }
 
-  function init() {
-    var panel = findReportPanel();
-    if (!panel) return;
+ function init() {
+ var panel = findReportPanel();
+ if (!panel) return;
 
-    // 1) 이미 <details> 아코디언 구조인 경우: 기존 구조 유지 + 전체 열기/닫기 버튼만 추가
-    var detailsList = panel.querySelectorAll('details');
-    if (detailsList.length > 0) {
-      insertToolbar(
-        panel,
-        function () { detailsList.forEach(function (d) { d.open = true; }); },
-        function () { detailsList.forEach(function (d) { d.open = false; }); }
-      );
-      return;
-    }
+ // 1) 이미 <details> 아코디언 구조인 경우: 기존 구조 유지 + 전체 열기/닫기 버튼만 추가
+ var detailsList = panel.querySelectorAll('details');
+ if (detailsList.length > 0) {
+ insertToolbar(
+ panel,
+ function () { detailsList.forEach(function (d) { d.open = true; }); },
+ function () { detailsList.forEach(function (d) { d.open = false; }); }
+ );
+ return;
+ }
 
-    // 2) 이미 자체 sec-card 아코디언(예: 림프종 toggleSec) 구조인 경우: 기존 토글 유지 + 전체 버튼만 추가
-    var nativeCards = panel.querySelectorAll('.sec-card .sec-body');
-    if (nativeCards.length > 0 && panel.querySelector('.sec-card button.sec-head')) {
-      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll('.sec-card'));
-      insertToolbar(
-        panel,
-        function () { wrapCards.forEach(function (c) { c.classList.add('open'); }); },
-        function () { wrapCards.forEach(function (c) { c.classList.remove('open'); }); }
-      );
-      return;
-    }
+ // 2) 이미 자체 sec-card 아코디언(예: 림프종 toggleSec) 구조인 경우: 기존 토글 유지 + 전체 버튼만 추가
+ var nativeCards = panel.querySelectorAll('.sec-card .sec-body');
+ if (nativeCards.length > 0 && panel.querySelector('.sec-card button.sec-head')) {
+ var wrapCards = Array.prototype.slice.call(panel.querySelectorAll('.sec-card'));
+ insertToolbar(
+ panel,
+ function () { wrapCards.forEach(function (c) { c.classList.add('open'); }); },
+ function () { wrapCards.forEach(function (c) { c.classList.remove('open'); }); }
+ );
+ return;
+ }
 
-    // 3) 펼쳐진 고정 섹션 카드들을 아코디언으로 변환 (기본: 1번 섹션만 열림)
-    var cards = Array.prototype.slice.call(
-      panel.querySelectorAll('article.card, article.sec-card, section.card, div.sec-card')
-    ).filter(function (c) {
-      return !c.classList.contains('vh-acc-item') && c.querySelector('.sec-head, h2, h3');
-    });
+ // 3) 펼쳐진 고정 섹션 카드들을 아코디언으로 변환 (기본: 1번 섹션만 열림)
+ var cards = Array.prototype.slice.call(
+ panel.querySelectorAll('article.card, article.sec-card, section.card, div.sec-card')
+ ).filter(function (c) {
+ return !c.classList.contains('vh-acc-item') && c.querySelector('.sec-head, h2, h3');
+ });
 
-    if (cards.length < 2) return;
+ if (cards.length < 2) return;
 
-    var items = [];
-    cards.forEach(function (card, idx) {
-      var head = card.querySelector(':scope > .sec-head') ||
-                 card.querySelector(':scope > h2') ||
-                 card.querySelector(':scope > h3') ||
-                 card.querySelector('.sec-head, h2, h3');
-      if (!head) return;
+ var items = [];
+ cards.forEach(function (card, idx) {
+ var head = card.querySelector(':scope > .sec-head')|
+ card.querySelector(':scope > h2')|
+ card.querySelector(':scope > h3')|
+ card.querySelector('.sec-head, h2, h3');
+ if (!head) return;
 
-      // section-kicker가 별도 직계 요소인 경우 제목 위가 아닌 body에 남지 않도록 함께 고려
-      var kicker = card.querySelector(':scope > .section-kicker');
-      var body = document.createElement('div');
-      body.className = 'vh-acc-body';
+ // section-kicker가 별도 직계 요소인 경우 제목 위가 아닌 body에 남지 않도록 함께 고려
+ var kicker = card.querySelector(':scope > .section-kicker');
+ var body = document.createElement('div');
+ body.className = 'vh-acc-body';
 
-      var nodesToMove = [];
-      Array.prototype.forEach.call(card.childNodes, function (node) {
-        if (node === head || node === kicker) return;
-        nodesToMove.push(node);
-      });
-      nodesToMove.forEach(function (n) { body.appendChild(n); });
-      card.appendChild(body);
+ var nodesToMove = [];
+ Array.prototype.forEach.call(card.childNodes, function (node) {
+ if (node === head| node === kicker) return;
+ nodesToMove.push(node);
+ });
+ nodesToMove.forEach(function (n) { body.appendChild(n); });
+ card.appendChild(body);
 
-      head.classList.add('vh-acc-head');
-      head.setAttribute('role', 'button');
-      head.setAttribute('tabindex', '0');
+ head.classList.add('vh-acc-head');
+ head.setAttribute('role', 'button');
+ head.setAttribute('tabindex', '0');
 
-      if (!head.querySelector('.vh-acc-chev')) {
-        var chev = document.createElement('span');
-        chev.className = 'vh-acc-chev';
-        chev.setAttribute('aria-hidden', 'true');
-        chev.textContent = '▾';
-        head.appendChild(chev);
-      }
+ if (!head.querySelector('.vh-acc-chev')) {
+ var chev = document.createElement('span');
+ chev.className = 'vh-acc-chev';
+ chev.setAttribute('aria-hidden', 'true');
+ chev.textContent = '▾';
+ head.appendChild(chev);
+ }
 
-      card.classList.add('vh-acc-item');
-      var collapsed = idx !== 0; // 기본값: 1번 섹션만 펼침
-      if (collapsed) card.classList.add('vh-acc-collapsed');
-      head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+ card.classList.add('vh-acc-item');
+ var collapsed = idx !== 0; // 기본값: 1번 섹션만 펼침
+ if (collapsed) card.classList.add('vh-acc-collapsed');
+ head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
 
-      function toggle() {
-        var isCollapsed = card.classList.toggle('vh-acc-collapsed');
-        head.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-      }
-      head.addEventListener('click', toggle);
-      head.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggle();
-        }
-      });
-      items.push({ card: card, head: head });
-    });
+ function toggle() {
+ var isCollapsed = card.classList.toggle('vh-acc-collapsed');
+ head.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+ }
+ head.addEventListener('click', toggle);
+ head.addEventListener('keydown', function (e) {
+ if (e.key === 'Enter'| e.key === ' ') {
+ e.preventDefault();
+ toggle();
+ }
+ });
+ items.push({ card: card, head: head });
+ });
 
-    insertToolbar(
-      panel,
-      function () {
-        items.forEach(function (it) {
-          it.card.classList.remove('vh-acc-collapsed');
-          it.head.setAttribute('aria-expanded', 'true');
-        });
-      },
-      function () {
-        items.forEach(function (it) {
-          it.card.classList.add('vh-acc-collapsed');
-          it.head.setAttribute('aria-expanded', 'false');
-        });
-      }
-    );
+ insertToolbar(
+ panel,
+ function () {
+ items.forEach(function (it) {
+ it.card.classList.remove('vh-acc-collapsed');
+ it.head.setAttribute('aria-expanded', 'true');
+ });
+ },
+ function () {
+ items.forEach(function (it) {
+ it.card.classList.add('vh-acc-collapsed');
+ it.head.setAttribute('aria-expanded', 'false');
+ });
+ }
+ );
 
-    // 상단 목차 칩 클릭 시 해당 섹션을 자동으로 펼쳐서 이동
-    panel.querySelectorAll('[data-jump], a[href^="#sec"]').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var targetId = chip.getAttribute('data-jump') || (chip.getAttribute('href') || '').replace(/^#/, '');
-        if (!targetId) return;
-        var target = document.getElementById(targetId);
-        if (!target) return;
-        var accItem = target.classList.contains('vh-acc-item') ? target : target.closest('.vh-acc-item');
-        if (accItem) {
-          accItem.classList.remove('vh-acc-collapsed');
-          var h = accItem.querySelector('.vh-acc-head');
-          if (h) h.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-  }
+ // 상단 목차 칩 클릭 시 해당 섹션을 자동으로 펼쳐서 이동
+ panel.querySelectorAll('[data-jump], a[href^="#sec"]').forEach(function (chip) {
+ chip.addEventListener('click', function () {
+ var targetId = chip.getAttribute('data-jump')| (chip.getAttribute('href')| '').replace(/^#/, '');
+ if (!targetId) return;
+ var target = document.getElementById(targetId);
+ if (!target) return;
+ var accItem = target.classList.contains('vh-acc-item') ? target : target.closest('.vh-acc-item');
+ if (accItem) {
+ accItem.classList.remove('vh-acc-collapsed');
+ var h = accItem.querySelector('.vh-acc-head');
+ if (h) h.setAttribute('aria-expanded', 'true');
+ }
+ });
+ });
+ }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+ if (document.readyState === 'loading') {
+ document.addEventListener('DOMContentLoaded', init);
+ } else {
+ init();
+ }
 })();
 </script>
 <!-- /vet-hub-accordion-v1 -->
+
+
+<!-- vet-hub-enhancements-v2 -->
+<style data-vh-enhance>
+  /* (4) 슬라이드 뷰어 고정 프레임 + 내부 스크롤 (버튼 위치 흔들림 방지) */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-viewport .slide-item,
+  .slide-viewport .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway {
+    flex: 0 0 auto !important;
+  }
+
+  /* (7) 출처 팝업 버튼 & 모달(바텀시트) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-enhance>
+(function () {
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    // 1) Explicit data-sources buttons (max 3 sources)
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    // 2) Fallback: attach compact 출처 button to major summary report headings if doc has reference list
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #report h2, .report-section h2, section.card h2"
+    );
+    if (!targets.length) {
+      targets = document.querySelectorAll("h2");
+    }
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    initCiteModal();
+    attachCiteButtons();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
 
 </body>
 </html>

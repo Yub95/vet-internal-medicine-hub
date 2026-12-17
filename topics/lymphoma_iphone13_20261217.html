@@ -1258,5 +1258,301 @@ renderSlides();
 </script>
 <!-- /vet-hub-accordion-v1 -->
 
+
+<!-- vet-hub-enhancements-v2 -->
+<style data-vh-enhance>
+  /* (4) 슬라이드 뷰어 고정 프레임 + 내부 스크롤 (버튼 위치 흔들림 방지) */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-viewport .slide-item,
+  .slide-viewport .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway {
+    flex: 0 0 auto !important;
+  }
+
+  /* (7) 출처 팝업 버튼 & 모달(바텀시트) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-enhance>
+(function () {
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    // 1) Explicit data-sources buttons (max 3 sources)
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    // 2) Fallback: attach compact 출처 button to major summary report headings if doc has reference list
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #report h2, .report-section h2, section.card h2"
+    );
+    if (!targets.length) {
+      targets = document.querySelectorAll("h2");
+    }
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    initCiteModal();
+    attachCiteButtons();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+
 </body>
 </html>
