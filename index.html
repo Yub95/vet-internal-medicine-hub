@@ -34,6 +34,7 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     [data-theme="dark"] {
       --bg: #0b1117;
       --bg-elevated: #141c24;
@@ -55,7 +56,9 @@
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
       --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -65,7 +68,9 @@
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
+
     body.viewer-open { overflow: hidden; height: 100dvh; }
+
     .app-shell {
       max-width: 720px;
       margin: 0 auto;
@@ -73,9 +78,11 @@
       padding: calc(16px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
       transition: padding-bottom 0.2s ease;
     }
+
     body.audio-open .app-shell {
       padding-bottom: calc(210px + var(--safe-bottom));
     }
+
     /* Header */
     .app-header {
       display: flex;
@@ -119,6 +126,7 @@
       transition: transform 0.12s ease;
     }
     .icon-btn:active { transform: scale(0.94); }
+
     /* Summary card */
     .summary-card {
       background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #1e3a8a 100%);
@@ -179,6 +187,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     /* Notice banner (only shown in offline/fallback preview) */
     .notice-banner {
       display: none;
@@ -192,6 +201,7 @@
       font-weight: 600;
     }
     .notice-banner.visible { display: block; }
+
     /* Search & Filters */
     .toolbar {
       display: flex;
@@ -238,6 +248,7 @@
       font-size: 14px;
     }
     .clear-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
+
     .chip-scroll {
       display: flex;
       gap: 7px;
@@ -264,6 +275,7 @@
       color: #ffffff;
     }
     [data-theme="dark"] .chip.active { color: #062825; }
+
     .filter-meta {
       display: flex;
       align-items: center;
@@ -281,6 +293,7 @@
       color: var(--text-secondary);
       user-select: none;
     }
+
     /* Cards */
     .topic-list {
       display: flex;
@@ -373,6 +386,7 @@
       opacity: 0.52;
       cursor: not-allowed;
     }
+
     .empty-state {
       text-align: center;
       padding: 36px 20px;
@@ -382,6 +396,7 @@
       color: var(--text-muted);
       font-size: 13.5px;
     }
+
     /* Fullscreen In-App Viewer */
     .viewer-overlay {
       position: fixed;
@@ -431,6 +446,7 @@
       border: none;
       background: #fff;
     }
+
     /* Bottom Docked Audio Player */
     .audio-dock {
       position: fixed;
@@ -539,6 +555,7 @@
       border-color: var(--primary);
       color: var(--primary-text);
     }
+
     @media (max-width: 480px) {
       .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ctrl-row { justify-content: center; }
@@ -556,6 +573,7 @@
 <button id="themeBtn" class="icon-btn" type="button" title="테마 전환" aria-label="테마 전환">🌙</button>
       </div>
     </header>
+
     <section class="summary-card" aria-label="학습 진도 요약">
       <div class="summary-top">
         <div>
@@ -590,7 +608,9 @@
         <span>자동 동기화: 매일 06:20 · 17:20 KST</span>
       </div>
     </section>
+
     <div id="noticeBanner" class="notice-banner" role="status"></div>
+
     <section class="toolbar" aria-label="검색 및 필터">
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">🔍</span>
@@ -606,8 +626,10 @@
         </label>
       </div>
     </section>
+
     <main id="topicList" class="topic-list" aria-live="polite"></main>
   </div>
+
   <!-- Fullscreen In-App HTML Viewer -->
   <div id="viewerOverlay" class="viewer-overlay" role="dialog" aria-modal="true" aria-label="주제 학습 뷰어">
     <div class="viewer-bar">
@@ -616,6 +638,7 @@
 </div>
     <iframe id="viewerFrame" class="viewer-frame" title="학습 HTML 뷰어" referrerpolicy="no-referrer"></iframe>
   </div>
+
   <!-- Bottom Docked Audio Player -->
   <aside id="audioDock" class="audio-dock" aria-label="출퇴근 오디오 플레이어">
     <div class="audio-head">
@@ -647,6 +670,7 @@
     </div>
     <audio id="audioElement" preload="metadata"></audio>
   </aside>
+
   <script>
     (() => {
       // topics.json을 찾을 수 없을 때(로컬 미리보기 등) 표시할 진도표 스냅샷
@@ -666,6 +690,7 @@
           { id: "20261210-am-2", date: "2026-12-10", system: "신경", title: "FCEM (섬유연골색전성 척수병증)", status: "완료", references: "내과 교과서, Guideline", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" }
         ]
       };
+
       const state = {
         topics: [],
         updatedAt: "",
@@ -674,6 +699,7 @@
         readyOnly: false,
         isFallback: false
       };
+
       const el = {
         themeBtn: document.getElementById("themeBtn"),
         refreshBtn: document.getElementById("refreshBtn"),
@@ -710,6 +736,7 @@
         forwardBtn: document.getElementById("forwardBtn"),
         speedGroup: document.getElementById("speedGroup")
       };
+
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -718,17 +745,20 @@
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
       }
+
       function formatTime(sec) {
         if (!Number.isFinite(sec) || sec < 0) return "0:00";
         const m = Math.floor(sec / 60);
         const s = Math.floor(sec % 60);
         return `${m}:${String(s).padStart(2, "0")}`;
       }
+
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         el.themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
         try { localStorage.setItem("vet-hub-theme", theme); } catch (_) {}
       }
+
       function initTheme() {
         let saved = "light";
         try {
@@ -737,6 +767,7 @@
         } catch (_) {}
         applyTheme(saved);
       }
+
       async function loadTopics() {
         if (el.refreshBtn) el.refreshBtn.disabled = true;
         try {
@@ -760,12 +791,14 @@
           renderAll();
         }
       }
+
       function renderSummary() {
         const total = state.topics.length;
         const done = state.topics.filter(t => String(t.status || "").includes("완료")).length;
         const htmlCnt = state.topics.filter(t => Boolean(t.htmlPath)).length;
         const audioCnt = state.topics.filter(t => Boolean(t.audioPath)).length;
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
         el.statTotal.textContent = String(total);
         el.statDone.textContent = String(done);
         el.statHtml.textContent = String(htmlCnt);
@@ -775,6 +808,7 @@
         el.summaryHeadline.textContent = total > 0 ? `${done} / ${total} 주제 완료` : "등록된 주제가 없습니다";
         el.syncUpdatedAt.textContent = `최근 동기화: ${state.updatedAt}`;
       }
+
       function renderSystemChips() {
         const counts = new Map();
         state.topics.forEach(t => {
@@ -783,11 +817,13 @@
         });
         const systems = ["전체", ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, "ko"))];
         if (!systems.includes(state.system)) state.system = "전체";
+
         el.systemChips.innerHTML = systems.map(sys => {
           const count = sys === "전체" ? state.topics.length : counts.get(sys);
           const active = sys === state.system ? "active" : "";
           return `<button class="chip ${active}" type="button" data-sys="${esc(sys)}">${esc(sys)} (${count})</button>`;
         }).join("");
+
         el.systemChips.querySelectorAll(".chip").forEach(btn => {
           btn.addEventListener("click", () => {
             state.system = btn.getAttribute("data-sys") || "전체";
@@ -796,6 +832,7 @@
           });
         });
       }
+
       function getFilteredTopics() {
         const q = state.query.trim().toLowerCase();
         return state.topics.filter(t => {
@@ -806,6 +843,7 @@
           return hay.includes(q);
         });
       }
+
       function openViewer(topic) {
         if (!topic || !topic.htmlPath) return;
         el.viewerTitle.textContent = topic.title || "학습 자료";
@@ -814,11 +852,13 @@
         el.viewerOverlay.classList.add("open");
         document.body.classList.add("viewer-open");
       }
+
       function closeViewer() {
         el.viewerOverlay.classList.remove("open");
         el.viewerFrame.src = "about:blank";
         document.body.classList.remove("viewer-open");
       }
+
       function openAudio(topic) {
         if (!topic || !topic.audioPath) return;
         el.audioMeta.textContent = `${topic.system || "내과"} · ${topic.date || ""}${topic.audioDuration ? " · " + topic.audioDuration : ""}`;
@@ -833,32 +873,39 @@
         document.body.classList.add("audio-open");
         el.audioElement.play().catch(() => {});
       }
+
       function closeAudio() {
         el.audioElement.pause();
         el.audioDock.classList.remove("open");
         document.body.classList.remove("audio-open");
       }
+
       function renderList() {
         const items = getFilteredTopics();
         el.resultCount.textContent = `${items.length}개 주제 표시`;
+
         if (!items.length) {
           el.topicList.innerHTML = `<div class="empty-state">조건에 맞는 주제가 없습니다. 검색어나 필터를 초기화해 보세요.</div>`;
           return;
         }
+
         el.topicList.innerHTML = items.map(t => {
           const isDone = String(t.status || "").includes("완료");
           const statusCls = isDone ? "badge-done" : "badge-wait";
           const statusLabel = isDone ? "완료" : (t.status || "대기");
+
           const htmlBtn = t.htmlPath
             ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">📄 통합 HTML 열기</button>`
             : (t.htmlDriveUrl
               ? `<a class="btn" href="${esc(t.htmlDriveUrl)}" target="_blank" rel="noopener noreferrer">↗ Drive HTML</a>`
               : `<button class="btn btn-disabled" type="button" disabled>${esc(t.pendingNote || "HTML 대기")}</button>`);
+
           const audioBtn = t.audioPath
             ? `<button class="btn btn-audio" type="button" data-action="play-audio" data-id="${esc(t.id)}">🎧 출퇴근 MP3${t.audioDuration ? " · " + esc(t.audioDuration) : ""}</button>`
             : (t.audioDriveUrl
               ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer">↗ Drive MP3</a>`
               : "");
+
           return `
             <article class="topic-card">
               <div class="card-top">
@@ -877,6 +924,7 @@
             </article>
           `;
         }).join("");
+
         el.topicList.querySelectorAll("[data-action='open-html']").forEach(btn => {
           btn.addEventListener("click", () => {
             const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
@@ -890,22 +938,27 @@
           });
         });
       }
+
       function renderAll() {
         renderSummary();
         renderSystemChips();
         renderList();
       }
+
       // Event listeners
       el.themeBtn.addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme") || "light";
         applyTheme(cur === "dark" ? "light" : "dark");
       });
+
       if (el.refreshBtn) el.refreshBtn.addEventListener("click", loadTopics);
+
       el.searchInput.addEventListener("input", () => {
         state.query = el.searchInput.value;
         el.clearSearchBtn.classList.toggle("visible", Boolean(state.query));
         renderList();
       });
+
       el.clearSearchBtn.addEventListener("click", () => {
         state.query = "";
         el.searchInput.value = "";
@@ -913,16 +966,19 @@
         renderList();
         el.searchInput.focus();
       });
+
       el.readyOnlyToggle.addEventListener("change", () => {
         state.readyOnly = el.readyOnlyToggle.checked;
         renderList();
       });
+
       el.viewerBackBtn.addEventListener("click", closeViewer);
       document.addEventListener("keydown", e => {
         if (e.key === "Escape" && el.viewerOverlay.classList.contains("open")) {
           closeViewer();
         }
       });
+
       // Audio controls
       el.audioCloseBtn.addEventListener("click", closeAudio);
       el.playPauseBtn.addEventListener("click", () => {
@@ -965,6 +1021,7 @@
           el.speedGroup.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
         });
       });
+
       initTheme();
       loadTopics();
     })();
