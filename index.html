@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="내과 스터디" />
+  <title>내과 데일리 스터디 허브</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #edf1f7;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e9f0;
+      --primary: #0f766e;
+      --primary-soft: #e6f4f2;
+      --primary-text: #0f5d57;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fef3c7;
+      --accent-purple: #6d28d9;
+      --accent-purple-soft: #f5f3ff;
+      --accent-green: #15803d;
+      --accent-green-soft: #dcfce7;
+      --tab-bg: rgba(255, 255, 255, 0.94);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-full: 999px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1117;
+      --bg-elevated: #141c24;
+      --bg-subtle: #1c2632;
+      --text: #f3f6fb;
+      --text-secondary: #b8c2cf;
+      --text-muted: #8b96a6;
+      --border: #253140;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: rgba(96, 165, 250, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.15);
+      --accent-purple: #a78bfa;
+      --accent-purple-soft: rgba(167, 139, 250, 0.14);
+      --accent-green: #4ade80;
+      --accent-green-soft: rgba(74, 222, 128, 0.14);
+      --tab-bg: rgba(20, 28, 36, 0.94);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.viewer-open {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: calc(14px + var(--safe-top)) 16px calc(92px + var(--safe-bottom));
+      position: relative;
+      transition: padding-bottom 0.2s ease;
+    }
+
+    body.audio-open .app-shell {
+      padding-bottom: calc(250px + var(--safe-bottom));
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-group { min-width: 0; }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+
+    [data-theme="dark"] .summary-card {
+      background: linear-gradient(135deg, #134e4a 0%, #0f3d3e 55%, #1e293b 100%);
+      border: 1px solid rgba(94, 234, 212, 0.2);
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-label { font-size: 12px; opacity: 0.88; font-weight: 600; }
+    .summary-headline { font-size: 20px; font-weight: 800; margin: 2px 0 0; letter-spacing: -0.02em; }
+    .summary-pct { font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #5eead4;
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-num { font-size: 19px; font-weight: 800; line-height: 1.1; }
+    .stat-text { font-size: 11px; opacity: 0.9; margin-top: 3px; }
+
+    /* Quick Links */
+    .quick-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quick-link-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-link-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quick-link-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Search Bar */
+    .search-wrap { position: relative; margin-bottom: 12px; }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 42px 0 40px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible { display: inline-flex; }
+
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .chip.active { color: #062522; }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 10px;
+      gap: 8px;
+    }
+
+    .section-title { font-size: 15px; font-weight: 800; margin: 0; color: var(--text); }
+    .section-count { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+    .sort-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Status Toggle */
+    .segment-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .segment-btn {
+      min-height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .segment-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Topic Cards */
+    .card-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .topic-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topic-card.is-ready { border-left: 4px solid var(--primary); }
+    .topic-card.is-pending { border-left: 4px solid #d97706; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .date-tag { font-size: 12px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .sys-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .status-ready { background: var(--accent-green-soft); color: var(--accent-green); }
+    .status-pending { background: var(--accent-amber-soft); color: var(--accent-amber); }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .card-note { margin: 0 0 12px; font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .link-btn:active { transform: scale(0.97); }
+    .btn-span-2 { grid-column: 1 / -1; }
+
+    .btn-html { background: var(--primary); color: #ffffff; }
+    [data-theme="dark"] .btn-html { color: #062522; }
+
+    .btn-audio {
+      background: var(--accent-purple-soft);
+      color: var(--accent-purple);
+      border-color: rgba(109, 40, 217, 0.22);
+    }
+
+    .btn-audio.is-playing {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .btn-docs {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border-color: rgba(29, 78, 216, 0.2);
+    }
+
+    .btn-slides {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border-color: rgba(180, 83, 9, 0.2);
+    }
+
+    .btn-notebook {
+      grid-column: 1 / -1;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Guide */
+    .guide-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .step-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--text-secondary); }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .code-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+      margin: 10px 0;
+    }
+
+    .copy-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Fullscreen In-App Viewer */
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      animation: slideUp 0.2s ease;
+    }
+
+    .viewer-overlay.active { display: flex; }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(8px + var(--safe-top)) 10px 8px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .viewer-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 40px;
+      padding: 0 12px 0 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .viewer-title-wrap {
+      min-width: 0;
+      flex: 1;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .viewer-type {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      margin-bottom: 1px;
+    }
+
+    .viewer-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viewer-ext-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .viewer-notice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+      border-bottom: 1px solid rgba(180, 83, 9, 0.2);
+      flex-shrink: 0;
+    }
+
+    .viewer-notice.show { display: flex; }
+
+    .viewer-notice-close {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .viewer-body {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .viewer-body { background: #0b1117; }
+
+    .viewer-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+
+    .viewer-loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .viewer-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: transparent;
+    }
+
+    /* In-App Audio Player Bar */
+    .audio-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(68px + var(--safe-bottom));
+      width: calc(100% - 20px);
+      max-width: 520px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      display: none;
+    }
+
+    .audio-dock.active { display: block; animation: slideUp 0.2s ease; }
+
+    .audio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .audio-info { min-width: 0; flex: 1; }
+    .audio-label { font-size: 10.5px; font-weight: 800; color: var(--accent-purple); letter-spacing: 0.03em; }
+    .audio-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .audio-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .audio-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+    }
+
+    .audio-seek {
+      flex: 1;
+      accent-color: var(--accent-purple);
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audio-transport {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-skip {
+      min-height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .audio-play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-purple);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .speed-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .speed-row::-webkit-scrollbar { display: none; }
+
+    .speed-btn {
+      min-height: 30px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speed-btn.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .audio-error {
+      display: none;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--accent-amber);
+    }
+
+    .audio-error.show { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 150;
+      white-space: nowrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--tab-bg);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 8px 12px calc(8px + var(--safe-bottom));
+      z-index: 50;
+    }
+
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary-text);
+      background: var(--primary-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-eyebrow">Veterinary Internal Medicine</div>
+        <h1 class="brand-title">내과 데일리 스터디 허브</h1>
+      </div>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="다크/라이트 모드 전환" title="테마 전환">
+        <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-label="홈">
+      <div class="summary-card">
+        <div class="summary-top">
+          <div>
+            <div class="summary-label">iPhone 13 통합 HTML · 인앱 오디오 진도</div>
+            <h2 class="summary-headline" id="progressHeadline">통합 자료 4 / 11 완료</h2>
+          </div>
+          <div class="summary-pct" id="progressPct">36%</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 36%;"></div>
+        </div>
+        <div class="summary-stats">
+          <div class="stat-pill">
+            <div class="stat-num" id="statReady">4</div>
+            <div class="stat-text">통합 완료</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="statPending">7</div>
+            <div class="stat-text">재제작 대기</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="statTotal">11</div>
+            <div class="stat-text">전체 주제</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-links">
+        <a class="quick-link-btn" href="https://docs.google.com/spreadsheets/d/1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU/edit?usp=drivesdk&ouid=101545446482404961559" target="_blank" rel="noopener noreferrer">
+          <span class="quick-link-icon" style="background: var(--accent-green-soft); color: var(--accent-green);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </span>
+          <span>
+            진도표 열기
+            <span class="quick-link-sub">Google Sheets</span>
+          </span>
+        </a>
+        <a class="quick-link-btn" href="https://drive.google.com/drive/folders/1DvOUsTKE8dc5Ty3oheuZBcN05SaUJqxN" target="_blank" rel="noopener noreferrer">
+          <span class="quick-link-icon" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span>
+            Drive 자료실
+            <span class="quick-link-sub">HTML · MP3 백업</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="homeSearch" class="search-input" type="search" placeholder="주제명, 계통, 가이드라인 검색..." />
+        <button id="homeSearchClear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+
+      <div id="homeSystemChips" class="chip-row" aria-label="계통별 필터"></div>
+
+      <div class="section-bar">
+        <h3 class="section-title">학습 주제 <span id="homeResultCount" class="section-count"></span></h3>
+        <button id="homeSortBtn" class="sort-btn" type="button">최신순 ↓</button>
+      </div>
+
+      <div id="homeCardList" class="card-list"></div>
+    </section>
+
+    <!-- STUDY VIEW -->
+    <section id="view-study" class="view" aria-label="전체 스터디 목록">
+      <div class="segment-group" role="tablist" aria-label="상태 필터">
+        <button class="segment-btn active" data-status="all" type="button">전체 (11)</button>
+        <button class="segment-btn" data-status="완료" type="button">통합 완료 (4)</button>
+        <button class="segment-btn" data-status="재제작 대기" type="button">재제작 대기 (7)</button>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="studySearch" class="search-input" type="search" placeholder="주제·날짜·계통으로 빠르게 찾기..." />
+        <button id="studySearchClear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+
+      <div id="studySystemChips" class="chip-row" aria-label="계통별 필터"></div>
+
+      <div class="section-bar">
+        <h3 class="section-title">목록 <span id="studyResultCount" class="section-count"></span></h3>
+        <button id="studySortBtn" class="sort-btn" type="button">최신순 ↓</button>
+      </div>
+
+      <div id="studyCardList" class="card-list"></div>
+    </section>
+
+    <!-- GUIDE VIEW -->
+    <section id="view-guide" class="view" aria-label="사용 가이드">
+      <div class="guide-card">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          아이폰 13 Safari '홈 화면에 추가' 가이드
+        </h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span>Safari에서 이 허브 공개 주소를 엽니다.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span>하단 중앙의 <strong>공유 버튼</strong>(네모에서 위쪽 화살표)을 누릅니다.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span><strong>'홈 화면에 추가'</strong>를 눌러 이름을 <strong>내과 스터디</strong>로 두고 <strong>추가</strong>를 누릅니다.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <span>통합 HTML(4개)과 출퇴근 오디오(4개)는 <strong>허브 내부</strong>에서 다운로드 없이 즉시 열리고 재생됩니다.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          인앱 Docs · Slides 미리보기 안내
+        </h3>
+        <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.55;">
+          Google Docs는 <code>/preview</code>, Slides는 <code>/embed</code> 주소로 허브 내부 뷰어에서 바로 열립니다. 만약 해당 파일이 '비공개' 상태거나 브라우저에 Google 로그인이 안 되어 있으면 화면이 비어 보일 수 있으니, 이럴 땐 우측 상단 <strong>외부에서 열기 아이콘</strong>을 누르거나 Drive에서 파일 권한을 '링크가 있는 모든 사용자(뷰어)'로 바꿔 주세요.
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          새 주제 추가 템플릿 (JSON 배열)
+        </h3>
+        <p style="margin: 0 0 8px; font-size: 13px; color: var(--text-secondary);">
+          스크립트 상단 <code>STUDY_TOPICS</code> 배열 맨 위에 아래 형식으로 추가하면 진도율·필터·인앱 뷰어가 자동으로 갱신됩니다.
+        </p>
+        <div id="jsonTemplate" class="code-box">{
+  id: "2026-12-18-topic",
+  date: "2026-12-18",
+  system: "응급·중환자",
+  title: "주제명 (가이드라인)",
+  status: "완료",
+  note: "문항 수 · 요약 · 슬라이드 · 인포그래픽",
+  audioDuration: "약 14분 00초",
+  links: {
+    html: "./topics/example_iphone13.html",
+    audio: "./audio/example_commute_audio.mp3",
+    docs: "https://docs.google.com/document/d/DOC_ID/edit",
+    slides: "https://docs.google.com/presentation/d/SLIDE_ID/edit"
+  }
+}</div>
+        <button id="copyTemplateBtn" class="copy-btn" type="button">템플릿 복사하기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fullscreen In-App Viewer Overlay -->
+  <div id="viewerOverlay" class="viewer-overlay" aria-hidden="true">
+    <div class="viewer-bar">
+      <button id="viewerBackBtn" class="viewer-back" type="button" aria-label="허브로 돌아가기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        허브로 돌아가기
+      </button>
+      <div class="viewer-title-wrap">
+        <div id="viewerTypeBadge" class="viewer-type">HTML</div>
+        <div id="viewerTitle" class="viewer-title">미리보기</div>
+      </div>
+      <a id="viewerExternalBtn" class="viewer-ext-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="외부에서 열기" title="외부에서 열기">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+    <div id="viewerNotice" class="viewer-notice">
+      <span>로그인이 필요하거나 비공개 문서일 수 있어요. 안 보이면 우측 상단 <strong>외부에서 열기</strong>를 눌러주세요.</span>
+      <button id="viewerNoticeClose" class="viewer-notice-close" type="button" aria-label="안내 닫기">×</button>
+    </div>
+    <div class="viewer-body">
+      <div id="viewerLoader" class="viewer-loader">
+        <div class="spinner"></div>
+        <span>화면을 불러오는 중…</span>
+      </div>
+      <iframe id="viewerFrame" class="viewer-frame" title="인앱 학습 자료 뷰어" allow="fullscreen; autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+
+  <!-- In-App Audio Player Dock -->
+  <div id="audioDock" class="audio-dock" role="region" aria-label="인앱 오디오 플레이어">
+    <div class="audio-head">
+      <div class="audio-info">
+        <div class="audio-label">IN-APP AUDIO LECTURE</div>
+        <div id="audioTitle" class="audio-title">출퇴근 오디오</div>
+      </div>
+      <button id="audioCloseBtn" class="audio-close" type="button" aria-label="플레이어 닫기">×</button>
+    </div>
+    <div class="audio-seek-row">
+      <span id="audioCurrentTime" class="audio-time">00:00</span>
+      <input id="audioSeek" class="audio-seek" type="range" min="0" max="100" value="0" step="0.5" aria-label="재생 위치 조절" />
+      <span id="audioDurationTime" class="audio-time" style="text-align:right;">00:00</span>
+    </div>
+    <div class="audio-controls">
+      <div class="audio-transport">
+        <button id="audioBack10" class="audio-skip" type="button" aria-label="10초 뒤로">-10s</button>
+        <button id="audioPlayPause" class="audio-play-btn" type="button" aria-label="재생 또는 일시정지">
+          <svg id="audioPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button id="audioFwd10" class="audio-skip" type="button" aria-label="10초 앞으로">+10s</button>
+      </div>
+      <div class="speed-row" aria-label="재생 속도">
+        <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
+        <button class="speed-btn active" data-speed="1" type="button">1.0x</button>
+        <button class="speed-btn" data-speed="1.25" type="button">1.25x</button>
+        <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
+        <button class="speed-btn" data-speed="1.75" type="button">1.75x</button>
+        <button class="speed-btn" data-speed="2" type="button">2.0x</button>
+      </div>
+    </div>
+    <div id="audioError" class="audio-error"></div>
+    <audio id="hubAudio" preload="metadata"></audio>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Fixed Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="하단 내비게이션">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="home" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        홈
+      </button>
+      <button class="nav-btn" data-tab="study" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        스터디
+      </button>
+      <button class="nav-btn" data-tab="guide" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        가이드
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /**
+     * 향후 새 주제 추가 시 이 STUDY_TOPICS 배열에 객체만 이어 붙이세요.
+     * links.html / links.audio: 같은 웹 호스트 상대 경로(./topics/..., ./audio/...) 사용 시 CORS 없이 인앱 즉시 작동
+     * links.docs / links.slides: 일반 Google Docs/Slides URL을 넣으면 자동으로 /preview, /embed 인앱 URL로 변환됩니다.
+     */
+    const STUDY_TOPICS = [
+      {
+        id: "2026-12-17-pm-lymphoma",
+        date: "2026-12-17 (오후)",
+        system: "종양",
+        title: "개·고양이 림프종 (Lymphoma: UW-25·LOPP·LOPH·LGAL·VCOG-CTCAE v2)",
+        status: "완료",
+        note: "7문항 · 요약 6섹션 · 슬라이드 10장 · 인포그래픽 내장 · 마인드맵 제외",
+        audioDuration: "약 14분 48초",
+        links: {
+          html: "./topics/lymphoma_iphone13_20261217.html",
+          htmlDrive: "https://drive.google.com/file/d/1GOG8LXihuI95025n0eETwEWtOqZ2NjvK/view?usp=drivesdk",
+          audio: "./audio/lymphoma_commute_audio_20261217.mp3",
+          audioDrive: "https://drive.google.com/file/d/1ijcoqw04Lpv24HrQbvvder1qYhLKs69y/view?usp=drivesdk",
+          docs: "",
+          slides: "",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-17-fip",
+        date: "2026-12-17",
+        system: "감염",
+        title: "고양이 전염성 복막염 · FIP (ABCD·ISFM·GS-441524 최신)",
+        status: "완료",
+        note: "18문항 · 요약 6섹션 · 슬라이드 10장 · 인포그래픽 내장 · 마인드맵 제외",
+        audioDuration: "약 15분 02초",
+        links: {
+          html: "./topics/feline_fip_iphone13_20261217.html",
+          htmlDrive: "https://drive.google.com/file/d/16Fqm_t6ujihXJ5W5MCLk417vVQxxIbXL/view?usp=drivesdk",
+          audio: "./audio/feline_fip_commute_audio_20261217.mp3",
+          audioDrive: "https://drive.google.com/file/d/1lXKXgxgMSPO9XZbF0jV9claEXDV0KBcA/view?usp=drivesdk",
+          docs: "https://docs.google.com/document/d/1MFoHYEVYX9eqJy9J8xtSqJvMFTYyFU3bxROBW9qUuME/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/17mwnpzB5zWmq2ovXTZmTCqlKgfsI19ui0dK7YeOQFFM/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-16-cushing",
+        date: "2026-12-16",
+        system: "내분비",
+        title: "개 부신피질기능항진증·쿠싱 증후군 (ACVIM·ALIVE·AAHA)",
+        status: "완료",
+        note: "7문항 · 요약 6섹션 · 슬라이드 10장 · 인포그래픽 내장 · 마인드맵 제외",
+        audioDuration: "약 12분 44초",
+        links: {
+          html: "./topics/canine_cushing_iphone13_20261216.html",
+          htmlDrive: "https://drive.google.com/file/d/1HQthYP1fyOBASR0pfmf6C_SWmeUYO1hO/view?usp=drivesdk",
+          audio: "./audio/canine_cushing_commute_audio_20261216.mp3",
+          audioDrive: "https://drive.google.com/file/d/19cg3SxUPNQApdww8v-ngU9hDg5QSY1EI/view?usp=drivesdk",
+          docs: "https://docs.google.com/document/d/1KbHSwoAo3q0RkrapY9e6m-3Oo1Mb1rNAUjXjyy9ECXQ/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1C9bG8YoAJSsniZYK_Vk6oG0qfdScYXGjSorTW2OZ3Bw/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-15-iris-ckd",
+        date: "2026-12-15",
+        system: "비뇨기",
+        title: "개·고양이 만성 신장병 (IRIS CKD 2026)",
+        status: "완료",
+        note: "7문항 · 요약 6섹션 · 슬라이드 10장 · 인포그래픽 내장 · 마인드맵 제외",
+        audioDuration: "약 15분 01초",
+        links: {
+          html: "./topics/iris_ckd_iphone13_20261215.html",
+          htmlDrive: "https://drive.google.com/file/d/1KDx-VsGW0FeOoVWQ7mm77d6cHaZsTIkJ/view?usp=drivesdk",
+          audio: "./audio/iris_ckd_commute_audio_20261215.mp3",
+          audioDrive: "https://drive.google.com/file/d/1yuzc3zmluc-lreFjs6m735pTsKSzAw6N/view?usp=drivesdk",
+          docs: "https://docs.google.com/document/d/1a0euHlJjH_f6gEQZYtg6CEQXG28Q8HZMHvlGRgj22ZM/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1ziNT5w-FBTUMatuT7RNCJSSGFzBku7znFoVoJAUDNYw/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-14-pancreatitis",
+        date: "2026-12-14",
+        system: "간담도·췌장",
+        title: "고양이 췌장염 (ACVIM 2021)",
+        status: "재제작 대기",
+        note: "통합 HTML · 오디오 재제작 대기 (기존 Docs · Slides 인앱 미리보기)",
+        audioDuration: "",
+        links: {
+          html: "",
+          audio: "",
+          docs: "https://docs.google.com/document/d/1t_aQHVjAEV_crX8dMikYUMIS4yPi9tb9Da8W57PFjNM/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1r5r4C9FdjrckuAunlgLKs-kE_Cv5dZWjO4BHkUoooWw/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-13-cie-ple",
+        date: "2026-12-13",
+        system: "소화기",
+        title: "개 만성 염증성 장병증(CIE)·단백소실성 장병증(PLE) (ACVIM 2026)",
+        status: "재제작 대기",
+        note: "통합 HTML · 오디오 재제작 대기 (기존 Docs · Slides 인앱 미리보기)",
+        audioDuration: "",
+        links: {
+          html: "",
+          audio: "",
+          docs: "https://docs.google.com/document/d/1yt8tlijv11j_5Qygr6o-KqAu9_tP8ep5TS8lsQEukWg/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1jHHSXpLHVL11UAvClPvV2noiI_ANm_IfB6IFPdAJLoQ/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-12-pneumonia",
+        date: "2026-12-12",
+        system: "호흡기",
+        title: "개·고양이 세균성·흡인성 폐렴 (ISCAID)",
+        status: "재제작 대기",
+        note: "통합 HTML · 오디오 재제작 대기 (기존 Docs · Slides 인앱 미리보기)",
+        audioDuration: "",
+        links: {
+          html: "",
+          audio: "",
+          docs: "https://docs.google.com/document/d/1AHqfgkHRvkEX9eM6BkE49NcDYh6OnOWP9tnhn7yB-yE/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1f4kyYEASfzooEweAJjHfaZtEpEDRojZuQWFC3HtFi6o/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-11-cja-cm-sm",
+        date: "2026-12-11",
+        system: "신경",
+        title: "두개경추이행부 이상(CJA)·CM·SM·뇌수두증",
+        status: "재제작 대기",
+        note: "통합 HTML · 오디오 재제작 대기 (기존 Docs · Slides 인앱 미리보기)",
+        audioDuration: "",
+        links: {
+          html: "",
+          audio: "",
+          docs: "https://docs.google.com/document/d/1sm226V9U7wJxpwTP9B0RLeZTJkSCsrJrwF018_7OT2I/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1Kk82wtpcOgZQ-DHYvlBGSiU6W0DShqJDQLGWpxyT_LY/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-11-dic",
+        date: "2026-12-11",
+        system: "혈액·면역",
+        title: "개·고양이 파종성 혈관내 응고 (DIC)",
+        status: "재제작 대기",
+        note: "통합 HTML · 오디오 재제작 대기 (기존 Docs · Slides 인앱 미리보기)",
+        audioDuration: "",
+        links: {
+          html: "",
+          audio: "",
+          docs: "https://docs.google.com/document/d/11c2g0wiOHz2d4VicKkq35vph4vg5OuKy4Y-Incv_00I/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1q1lxrGjngv7SgYe4ojpzcU2ky9xe4tNoppT_e8Ws6co/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-10-mmvd",
+        date: "2026-12-10",
+        system: "순환기",
+        title: "개 점액종성 승모판 질환 (MMVD)",
+        status: "재제작 대기",
+        note: "통합 HTML · 오디오 재제작 대기 (기존 Docs · Slides 인앱 미리보기)",
+        audioDuration: "",
+        links: {
+          html: "",
+          audio: "",
+          docs: "https://docs.google.com/document/d/1hhqwW0FyJcFmZV8LeglG-1CMwF0aSIy0ZK-tbQl8ayw/edit?usp=drivesdk&ouid=101545446482404961559",
+          slides: "https://docs.google.com/presentation/d/1pLzIa0e_mvHZlbpyeBQCUD1EteXP88sco4vUqxpOnww/edit?usp=drivesdk&ouid=101545446482404961559",
+          notebooklm: ""
+        }
+      },
+      {
+        id: "2026-12-10-fcem",
+        date: "2026-12-10",
+        system: "신경",
+        title: "FCEM (섬유연골색전성 척수병증)",
+        status: "재제작 대기",
+        note: "사전 학습 완료 (NotebookLM) · 통합 HTML · 오디오 재제작 대기",
+        audioDuration: "",
+        links: {
+          html: "",
+          audio: "",
+          docs: "",
+          slides: "",
+          notebooklm: "https://notebooklm.google.com/notebook/1812fd34-5f47-4126-b818-3930a7cc2e3c"
+        }
+      }
+    ];
+
+    const state = {
+      tab: "home",
+      homeSystem: "전체",
+      homeQuery: "",
+      homeSort: "desc",
+      studySystem: "전체",
+      studyStatus: "all",
+      studyQuery: "",
+      studySort: "desc",
+      playingId: null
+    };
+
+    const SYSTEM_LIST = ["전체", ...Array.from(new Set(STUDY_TOPICS.map(t => t.system)))];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function toDocsPreviewUrl(url) {
+      const m = String(url || "").match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? `https://docs.google.com/document/d/${m[1]}/preview` : url;
+    }
+
+    function toSlidesEmbedUrl(url) {
+      const m = String(url || "").match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? `https://docs.google.com/presentation/d/${m[1]}/embed?start=false&loop=false&delayms=3000` : url;
+    }
+
+    function formatTime(secs) {
+      if (!isFinite(secs) || secs < 0) return "00:00";
+      const m = Math.floor(secs / 60);
+      const s = Math.floor(secs % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem("vet-hub-theme"); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(saved || (prefersDark ? "dark" : "light"));
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const icon = document.getElementById("themeIcon");
+      if (theme === "dark") {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    function toggleTheme() {
+      const curr = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = curr === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("vet-hub-theme", next); } catch (e) {}
+      showToast(next === "dark" ? "다크 모드로 전환했어요" : "라이트 모드로 전환했어요");
+    }
+
+    function updateSummary() {
+      const total = STUDY_TOPICS.length;
+      const ready = STUDY_TOPICS.filter(t => t.status === "완료").length;
+      const pending = total - ready;
+      const pct = total > 0 ? Math.round((ready / total) * 100) : 0;
+
+      document.getElementById("progressHeadline").textContent = `통합 자료 ${ready} / ${total} 완료`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("statReady").textContent = String(ready);
+      document.getElementById("statPending").textContent = String(pending);
+      document.getElementById("statTotal").textContent = String(total);
+
+      document.querySelector('.segment-btn[data-status="all"]').textContent = `전체 (${total})`;
+      document.querySelector('.segment-btn[data-status="완료"]').textContent = `통합 완료 (${ready})`;
+      document.querySelector('.segment-btn[data-status="재제작 대기"]').textContent = `재제작 대기 (${pending})`;
+    }
+
+    function renderChips(containerId, activeSystem, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = SYSTEM_LIST.map(sys => {
+        const cls = sys === activeSystem ? "chip active" : "chip";
+        return `<button class="${cls}" type="button" data-system="${escapeHtml(sys)}">${escapeHtml(sys)}</button>`;
+      }).join("");
+      el.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => onSelect(btn.dataset.system));
+      });
+    }
+
+    function filterTopics(system, status, query, sortDir) {
+      const q = (query || "").trim().toLowerCase();
+      const filtered = STUDY_TOPICS.filter(t => {
+        if (system !== "전체" && t.system !== system) return false;
+        if (status && status !== "all" && t.status !== status) return false;
+        if (q) {
+          const hay = `${t.date} ${t.system} ${t.title} ${t.note} ${t.status}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      return filtered.slice().sort((a, b) => {
+        const cmp = a.date.localeCompare(b.date);
+        return sortDir === "desc" ? -cmp : cmp;
+      });
+    }
+
+    function renderCardHtml(t) {
+      const isReady = t.status === "완료";
+      const statusCls = isReady ? "status-ready" : "status-pending";
+      const cardCls = isReady ? "topic-card is-ready" : "topic-card is-pending";
+      const statusDot = isReady ? "●" : "○";
+      const isPlaying = state.playingId === t.id;
+      const buttons = [];
+
+      if (t.links.html) {
+        buttons.push(`
+          <button class="link-btn btn-html" type="button" data-action="open-viewer" data-type="HTML" data-id="${escapeHtml(t.id)}" data-src="${escapeHtml(t.links.html)}" data-ext="${escapeHtml(t.links.htmlDrive || t.links.html)}" data-title="${escapeHtml(t.title)}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            통합 HTML
+          </button>
+        `);
+      }
+
+      if (t.links.audio) {
+        const label = t.audioDuration ? `오디오 (${escapeHtml(t.audioDuration.replace("약 ", ""))})` : "출퇴근 오디오";
+        buttons.push(`
+          <button class="link-btn btn-audio ${isPlaying ? "is-playing" : ""}" type="button" data-action="play-audio" data-id="${escapeHtml(t.id)}" data-src="${escapeHtml(t.links.audio)}" data-title="${escapeHtml(t.title)}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            ${isPlaying ? "재생 중…" : label}
+          </button>
+        `);
+      }
+
+      if (t.links.docs) {
+        const previewUrl = toDocsPreviewUrl(t.links.docs);
+        buttons.push(`
+          <button class="link-btn btn-docs" type="button" data-action="open-viewer" data-type="Docs" data-id="${escapeHtml(t.id)}" data-src="${escapeHtml(previewUrl)}" data-ext="${escapeHtml(t.links.docs)}" data-title="${escapeHtml(t.title)}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            요약 Docs
+          </button>
+        `);
+      }
+
+      if (t.links.slides) {
+        const embedUrl = toSlidesEmbedUrl(t.links.slides);
+        buttons.push(`
+          <button class="link-btn btn-slides" type="button" data-action="open-viewer" data-type="Slides" data-id="${escapeHtml(t.id)}" data-src="${escapeHtml(embedUrl)}" data-ext="${escapeHtml(t.links.slides)}" data-title="${escapeHtml(t.title)}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            핵심 Slides
+          </button>
+        `);
+      }
+
+      if (t.links.notebooklm) {
+        buttons.push(`
+          <a class="link-btn btn-notebook" href="${escapeHtml(t.links.notebooklm)}" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            NotebookLM 노트 열기
+          </a>
+        `);
+      }
+
+      return `
+        <article class="${cardCls}">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="date-tag">${escapeHtml(t.date)}</span>
+              <span class="sys-badge">${escapeHtml(t.system)}</span>
+            </div>
+            <span class="status-badge ${statusCls}">${statusDot} ${escapeHtml(t.status)}</span>
+          </div>
+          <h4 class="card-title">${escapeHtml(t.title)}</h4>
+          <p class="card-note">${escapeHtml(t.note)}</p>
+          <div class="link-grid">
+            ${buttons.join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    function attachCardActions(container) {
+      container.querySelectorAll('[data-action="open-viewer"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          openViewer(btn.dataset.type, btn.dataset.title, btn.dataset.src, btn.dataset.ext);
+        });
+      });
+      container.querySelectorAll('[data-action="play-audio"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          playAudio(btn.dataset.id, btn.dataset.title, btn.dataset.src);
+        });
+      });
+    }
+
+    function renderHome() {
+      renderChips("homeSystemChips", state.homeSystem, sys => {
+        state.homeSystem = sys;
+        renderHome();
+      });
+      const list = filterTopics(state.homeSystem, "all", state.homeQuery, state.homeSort);
+      document.getElementById("homeResultCount").textContent = `${list.length}건`;
+      document.getElementById("homeSortBtn").textContent = state.homeSort === "desc" ? "최신순 ↓" : "오래된순 ↑";
+      const container = document.getElementById("homeCardList");
+      container.innerHTML = list.length
+        ? list.map(renderCardHtml).join("")
+        : `<div class="empty-state">조건에 맞는 스터디 주제가 없습니다.<br/>검색어나 계통 필터를 초기화해 보세요.</div>`;
+      attachCardActions(container);
+    }
+
+    function renderStudy() {
+      renderChips("studySystemChips", state.studySystem, sys => {
+        state.studySystem = sys;
+        renderStudy();
+      });
+      const list = filterTopics(state.studySystem, state.studyStatus, state.studyQuery, state.studySort);
+      document.getElementById("studyResultCount").textContent = `${list.length}건`;
+      document.getElementById("studySortBtn").textContent = state.studySort === "desc" ? "최신순 ↓" : "오래된순 ↑";
+      const container = document.getElementById("studyCardList");
+      container.innerHTML = list.length
+        ? list.map(renderCardHtml).join("")
+        : `<div class="empty-state">해당 상태나 검색어에 맞는 주제가 없습니다.</div>`;
+      attachCardActions(container);
+    }
+
+    // In-App Viewer
+    const viewerOverlay = document.getElementById("viewerOverlay");
+    const viewerFrame = document.getElementById("viewerFrame");
+    const viewerLoader = document.getElementById("viewerLoader");
+    const viewerNotice = document.getElementById("viewerNotice");
+
+    function openViewer(type, title, src, externalUrl) {
+      document.getElementById("viewerTypeBadge").textContent = type;
+      document.getElementById("viewerTitle").textContent = title;
+      document.getElementById("viewerExternalBtn").href = externalUrl || src;
+      viewerNotice.classList.toggle("show", type === "Docs" || type === "Slides");
+      viewerLoader.classList.remove("hidden");
+      viewerOverlay.classList.add("active");
+      viewerOverlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("viewer-open");
+
+      viewerFrame.onload = () => {
+        viewerLoader.classList.add("hidden");
+      };
+      viewerFrame.src = src;
+
+      try {
+        window.history.pushState({ viewerOpen: true }, "");
+      } catch (e) {}
+
+      // Fallback hide loader after 4s in case cross-origin iframe delays onload
+      clearTimeout(window.__viewerTimer);
+      window.__viewerTimer = setTimeout(() => {
+        viewerLoader.classList.add("hidden");
+      }, 4500);
+    }
+
+    function closeViewer(fromPopState) {
+      if (!viewerOverlay.classList.contains("active")) return;
+      clearTimeout(window.__viewerTimer);
+      viewerOverlay.classList.remove("active");
+      viewerOverlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("viewer-open");
+      viewerFrame.src = "about:blank";
+      if (!fromPopState) {
+        try {
+          if (window.history.state && window.history.state.viewerOpen) {
+            window.history.back();
+          }
+        } catch (e) {}
+      }
+    }
+
+    // In-App Audio Player
+    const audioEl = document.getElementById("hubAudio");
+    const audioDock = document.getElementById("audioDock");
+    const audioPlayIcon = document.getElementById("audioPlayIcon");
+    const audioSeek = document.getElementById("audioSeek");
+    const audioCurr = document.getElementById("audioCurrentTime");
+    const audioDur = document.getElementById("audioDurationTime");
+    const audioError = document.getElementById("audioError");
+
+    function updatePlayIcon() {
+      if (audioEl.paused) {
+        audioPlayIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+      } else {
+        audioPlayIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+      }
+    }
+
+    function playAudio(id, title, src) {
+      audioError.classList.remove("show");
+      audioError.textContent = "";
+      document.getElementById("audioTitle").textContent = title;
+      audioDock.classList.add("active");
+      document.body.classList.add("audio-open");
+
+      if (state.playingId === id && audioEl.src) {
+        if (audioEl.paused) {
+          audioEl.play().catch(() => {});
+        } else {
+          audioEl.pause();
+        }
+        updatePlayIcon();
+        return;
+      }
+
+      state.playingId = id;
+      audioEl.src = src;
+      const activeSpeed = document.querySelector(".speed-btn.active");
+      audioEl.playbackRate = activeSpeed ? parseFloat(activeSpeed.dataset.speed) : 1.0;
+      audioEl.play().catch(() => {
+        audioError.textContent = "자동 재생이 차단되었어요. 가운데 재생 버튼을 한 번 눌러주세요.";
+        audioError.classList.add("show");
+      });
+      renderHome();
+      renderStudy();
+      updatePlayIcon();
+    }
+
+    function closeAudio() {
+      audioEl.pause();
+      audioEl.removeAttribute("src");
+      audioEl.load();
+      state.playingId = null;
+      audioDock.classList.remove("active");
+      document.body.classList.remove("audio-open");
+      renderHome();
+      renderStudy();
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("JSON 템플릿을 복사했어요");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("JSON 템플릿을 복사했어요");
+      } catch (e) {
+        showToast("복사에 실패했어요. 직접 선택해 복사해 주세요.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function bindEvents() {
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      const homeSearch = document.getElementById("homeSearch");
+      const homeClear = document.getElementById("homeSearchClear");
+      homeSearch.addEventListener("input", () => {
+        state.homeQuery = homeSearch.value;
+        homeClear.classList.toggle("visible", homeSearch.value.length > 0);
+        renderHome();
+      });
+      homeClear.addEventListener("click", () => {
+        homeSearch.value = "";
+        state.homeQuery = "";
+        homeClear.classList.remove("visible");
+        renderHome();
+      });
+
+      document.getElementById("homeSortBtn").addEventListener("click", () => {
+        state.homeSort = state.homeSort === "desc" ? "asc" : "desc";
+        renderHome();
+      });
+
+      const studySearch = document.getElementById("studySearch");
+      const studyClear = document.getElementById("studySearchClear");
+      studySearch.addEventListener("input", () => {
+        state.studyQuery = studySearch.value;
+        studyClear.classList.toggle("visible", studySearch.value.length > 0);
+        renderStudy();
+      });
+      studyClear.addEventListener("click", () => {
+        studySearch.value = "";
+        state.studyQuery = "";
+        studyClear.classList.remove("visible");
+        renderStudy();
+      });
+
+      document.getElementById("studySortBtn").addEventListener("click", () => {
+        state.studySort = state.studySort === "desc" ? "asc" : "desc";
+        renderStudy();
+      });
+
+      document.querySelectorAll(".segment-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.studyStatus = btn.dataset.status;
+          document.querySelectorAll(".segment-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderStudy();
+        });
+      });
+
+      document.getElementById("copyTemplateBtn").addEventListener("click", () => {
+        copyText(document.getElementById("jsonTemplate").textContent);
+      });
+
+      // Viewer events
+      document.getElementById("viewerBackBtn").addEventListener("click", () => closeViewer(false));
+      document.getElementById("viewerNoticeClose").addEventListener("click", () => viewerNotice.classList.remove("show"));
+      window.addEventListener("popstate", () => {
+        if (viewerOverlay.classList.contains("active")) {
+          closeViewer(true);
+        }
+      });
+
+      // Audio events
+      document.getElementById("audioCloseBtn").addEventListener("click", closeAudio);
+      document.getElementById("audioPlayPause").addEventListener("click", () => {
+        if (audioEl.paused) {
+          audioEl.play().catch(() => {});
+        } else {
+          audioEl.pause();
+        }
+      });
+      document.getElementById("audioBack10").addEventListener("click", () => {
+        audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 10);
+      });
+      document.getElementById("audioFwd10").addEventListener("click", () => {
+        const dur = isFinite(audioEl.duration) ? audioEl.duration : 0;
+        audioEl.currentTime = dur > 0 ? Math.min(dur, audioEl.currentTime + 10) : audioEl.currentTime + 10;
+      });
+      audioSeek.addEventListener("input", () => {
+        if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+          audioEl.currentTime = (parseFloat(audioSeek.value) / 100) * audioEl.duration;
+        }
+      });
+      audioEl.addEventListener("play", updatePlayIcon);
+      audioEl.addEventListener("pause", updatePlayIcon);
+      audioEl.addEventListener("loadedmetadata", () => {
+        audioDur.textContent = formatTime(audioEl.duration);
+      });
+      audioEl.addEventListener("timeupdate", () => {
+        audioCurr.textContent = formatTime(audioEl.currentTime);
+        if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+          audioSeek.value = String((audioEl.currentTime / audioEl.duration) * 100);
+        }
+      });
+      audioEl.addEventListener("ended", () => {
+        updatePlayIcon();
+        showToast("강의 재생이 끝났어요");
+      });
+      audioEl.addEventListener("error", () => {
+        audioError.textContent = "오디오를 불러오지 못했어요. 네트워크 연결을 확인하거나 다시 시도해 주세요.";
+        audioError.classList.add("show");
+      });
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sp = parseFloat(btn.dataset.speed);
+          audioEl.playbackRate = sp;
+          document.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
+          showToast(`재생 속도 ${btn.textContent}`);
+        });
+      });
+    }
+
+    initTheme();
+    updateSummary();
+    bindEvents();
+    renderHome();
+    renderStudy();
+  </script>
+</body>
+</html>
