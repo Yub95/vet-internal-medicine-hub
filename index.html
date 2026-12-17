@@ -268,14 +268,14 @@
     }
     .sort-select:focus { border-color: var(--primary); }
     .card-sub {
-      margin: -2px 0 6px;
+      margin: -2px 0 10px;
       font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       line-height: 1.35;
     }
     .card-opened {
-      margin: -2px 0 8px;
+      margin: -2px 0 10px;
       font-size: 11px;
       font-weight: 600;
       color: var(--primary-text);
@@ -880,7 +880,7 @@
 
       function getAudioButtonLabel(topic) {
         const dur = getTopicAudioDuration(topic);
-        return dur ? `오디오 (${dur})` : "오디오";
+        return dur ? `🎧 오디오 (${dur})` : "🎧 오디오";
       }
 
       function probeMissingAudioDurations() {
@@ -903,7 +903,7 @@
               state.audioDurations[t.id] = mmss;
               writeJsonStorage(STORAGE_KEYS.audioDurations, state.audioDurations);
               const btn = el.topicList.querySelector(`[data-action='play-audio'][data-id='${CSS.escape(t.id)}']`);
-              if (btn) btn.textContent = `오디오 (${mmss})`;
+              if (btn) btn.textContent = `🎧 오디오 (${mmss})`;
             }
             cleanup();
           };
@@ -1170,7 +1170,7 @@
           const audioLabel = getAudioButtonLabel(t);
 
           const htmlBtn = htmlAvailable
-            ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">공부하기</button>`
+            ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">✏️ 공부하기</button>`
             : (t.htmlDriveUrl
               ? `<a class="btn" href="${esc(t.htmlDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive HTML</a>`
               : `<button class="btn btn-disabled" type="button" disabled>${esc(t.pendingNote || "HTML 준비 중")}</button>`);
@@ -1178,7 +1178,7 @@
           const audioBtn = t.audioPath
             ? `<button class="btn btn-audio" type="button" data-action="play-audio" data-id="${esc(t.id)}">${esc(audioLabel)}</button>`
             : (t.audioDriveUrl
-              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive 오디오</a>`
+              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">🎧 Drive 오디오</a>`
               : "");
 
           return `
@@ -1193,7 +1193,6 @@
               <h2 class="card-title">${esc(dispTitle)}</h2>
               ${showSub ? `<p class="card-sub">${esc(origTitle)}</p>` : ""}
               ${openedLabel ? `<p class="card-opened">최근 열람: ${esc(openedLabel)}</p>` : ""}
-              ${t.references ? `<p class="card-ref">${esc(t.references)}</p>` : ""}
               <div class="card-actions">
                 ${htmlBtn}
                 ${audioBtn}
@@ -1310,7 +1309,7 @@
           state.audioDurations[tid] = mmss;
           writeJsonStorage(STORAGE_KEYS.audioDurations, state.audioDurations);
           const btn = el.topicList.querySelector(`[data-action='play-audio'][data-id='${CSS.escape(tid)}']`);
-          if (btn) btn.textContent = `오디오 (${mmss})`;
+          if (btn) btn.textContent = `🎧 오디오 (${mmss})`;
         }
       });
       el.audioElement.addEventListener("timeupdate", () => {
