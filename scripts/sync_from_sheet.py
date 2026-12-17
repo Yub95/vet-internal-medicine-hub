@@ -7,7 +7,9 @@ Google Sheets('내과 데일리 스터디 진도표') -> GitHub Pages 자동 동
 2. J열(통합 HTML Drive 링크) / K열(출퇴근 MP3 Drive 링크)에서 File ID 정규식 추출
 3. 아직 topics/ 또는 audio/에 없는 새 파일만 Google Drive에서 자동 다운로드
 4. 다운로드한 HTML 내부의 금지 문구 안전 제거
-5. topics.json을 최신 목록으로 자동 갱신 (동적 index.html이 fetch)
+5. 요약 보고서 탭 아코디언(접기/펼치기 + 모두 펼치기/모두 접기 버튼) 자동 적용
+   - 기존 topics/*.html 파일에도 실행 시 누락된 경우 자동 1회 반영 (멱등성 보장)
+6. topics.json을 최신 목록으로 자동 갱신 (동적 index.html이 fetch)
 """
 
 from __future__ import annotations
@@ -65,6 +67,223 @@ FORBIDDEN_PHRASES = [
     "Drive 원문",
 ]
 
+# 요약 보고서 아코디언 자동 주입 마커 및 스니펫
+ACCORDION_MARKER = "vet-hub-accordion-v1"
+ACCORDION_SNIPPET = f"""
+<!-- {ACCORDION_MARKER} -->
+<style data-vh-acc>
+  .vh-acc-bar {{
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 8px 0 12px;
+  }}
+  .vh-acc-btn {{
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }}
+  .vh-acc-btn:active {{ transform: scale(0.97); }}
+  .vh-acc-head {{
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }}
+  .vh-acc-chev {{
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }}
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {{
+    display: none !important;
+  }}
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {{
+    transform: rotate(-90deg);
+  }}
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {{
+    margin-bottom: 0 !important;
+  }}
+</style>
+<script data-vh-acc>
+(function () {{
+  function findReportPanel() {{
+    return (
+      document.getElementById('tab-report') ||
+      document.getElementById('tab-summary') ||
+      document.getElementById('panel-report') ||
+      document.getElementById('panel-summary') ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel')
+    );
+  }}
+
+  function insertToolbar(panel, expandAll, collapseAll) {{
+    if (panel.querySelector('.vh-acc-bar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'vh-acc-bar';
+    var bOpen = document.createElement('button');
+    bOpen.type = 'button';
+    bOpen.className = 'vh-acc-btn';
+    bOpen.textContent = '모두 펼치기';
+    bOpen.addEventListener('click', expandAll);
+    var bClose = document.createElement('button');
+    bClose.type = 'button';
+    bClose.className = 'vh-acc-btn';
+    bClose.textContent = '모두 접기';
+    bClose.addEventListener('click', collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }}
+
+  function init() {{
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 1) 이미 <details> 아코디언 구조인 경우: 기존 구조 유지 + 전체 열기/닫기 버튼만 추가
+    var detailsList = panel.querySelectorAll('details');
+    if (detailsList.length > 0) {{
+      insertToolbar(
+        panel,
+        function () {{ detailsList.forEach(function (d) {{ d.open = true; }}); }},
+        function () {{ detailsList.forEach(function (d) {{ d.open = false; }}); }}
+      );
+      return;
+    }}
+
+    // 2) 이미 자체 sec-card 아코디언(예: 림프종 toggleSec) 구조인 경우: 기존 토글 유지 + 전체 버튼만 추가
+    var nativeCards = panel.querySelectorAll('.sec-card .sec-body');
+    if (nativeCards.length > 0 && panel.querySelector('.sec-card button.sec-head')) {{
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll('.sec-card'));
+      insertToolbar(
+        panel,
+        function () {{ wrapCards.forEach(function (c) {{ c.classList.add('open'); }}); }},
+        function () {{ wrapCards.forEach(function (c) {{ c.classList.remove('open'); }}); }}
+      );
+      return;
+    }}
+
+    // 3) 펼쳐진 고정 섹션 카드들을 아코디언으로 변환 (기본: 1번 섹션만 열림)
+    var cards = Array.prototype.slice.call(
+      panel.querySelectorAll('article.card, article.sec-card, section.card, div.sec-card')
+    ).filter(function (c) {{
+      return !c.classList.contains('vh-acc-item') && c.querySelector('.sec-head, h2, h3');
+    }});
+
+    if (cards.length < 2) return;
+
+    var items = [];
+    cards.forEach(function (card, idx) {{
+      var head = card.querySelector(':scope > .sec-head') ||
+                 card.querySelector(':scope > h2') ||
+                 card.querySelector(':scope > h3') ||
+                 card.querySelector('.sec-head, h2, h3');
+      if (!head) return;
+
+      // section-kicker가 별도 직계 요소인 경우 제목 위가 아닌 body에 남지 않도록 함께 고려
+      var kicker = card.querySelector(':scope > .section-kicker');
+      var body = document.createElement('div');
+      body.className = 'vh-acc-body';
+
+      var nodesToMove = [];
+      Array.prototype.forEach.call(card.childNodes, function (node) {{
+        if (node === head || node === kicker) return;
+        nodesToMove.push(node);
+      }});
+      nodesToMove.forEach(function (n) {{ body.appendChild(n); }});
+      card.appendChild(body);
+
+      head.classList.add('vh-acc-head');
+      head.setAttribute('role', 'button');
+      head.setAttribute('tabindex', '0');
+
+      if (!head.querySelector('.vh-acc-chev')) {{
+        var chev = document.createElement('span');
+        chev.className = 'vh-acc-chev';
+        chev.setAttribute('aria-hidden', 'true');
+        chev.textContent = '▾';
+        head.appendChild(chev);
+      }}
+
+      card.classList.add('vh-acc-item');
+      var collapsed = idx !== 0; // 기본값: 1번 섹션만 펼침
+      if (collapsed) card.classList.add('vh-acc-collapsed');
+      head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+
+      function toggle() {{
+        var isCollapsed = card.classList.toggle('vh-acc-collapsed');
+        head.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      }}
+      head.addEventListener('click', toggle);
+      head.addEventListener('keydown', function (e) {{
+        if (e.key === 'Enter' || e.key === ' ') {{
+          e.preventDefault();
+          toggle();
+        }}
+      }});
+      items.push({{ card: card, head: head }});
+    }});
+
+    insertToolbar(
+      panel,
+      function () {{
+        items.forEach(function (it) {{
+          it.card.classList.remove('vh-acc-collapsed');
+          it.head.setAttribute('aria-expanded', 'true');
+        }});
+      }},
+      function () {{
+        items.forEach(function (it) {{
+          it.card.classList.add('vh-acc-collapsed');
+          it.head.setAttribute('aria-expanded', 'false');
+        }});
+      }}
+    );
+
+    // 상단 목차 칩 클릭 시 해당 섹션을 자동으로 펼쳐서 이동
+    panel.querySelectorAll('[data-jump], a[href^="#sec"]').forEach(function (chip) {{
+      chip.addEventListener('click', function () {{
+        var targetId = chip.getAttribute('data-jump') || (chip.getAttribute('href') || '').replace(/^#/, '');
+        if (!targetId) return;
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        var accItem = target.classList.contains('vh-acc-item') ? target : target.closest('.vh-acc-item');
+        if (accItem) {{
+          accItem.classList.remove('vh-acc-collapsed');
+          var h = accItem.querySelector('.vh-acc-head');
+          if (h) h.setAttribute('aria-expanded', 'true');
+        }}
+      }});
+    }});
+  }}
+
+  if (document.readyState === 'loading') {{
+    document.addEventListener('DOMContentLoaded', init);
+  }} else {{
+    init();
+  }}
+}})();
+</script>
+<!-- /{ACCORDION_MARKER} -->
+"""
+
+ACCORDION_BLOCK_RE = re.compile(
+    rf"\s*<!--\s*{re.escape(ACCORDION_MARKER)}\s*-->.*?<!--\s*/{re.escape(ACCORDION_MARKER)}\s*-->\s*",
+    re.DOTALL,
+)
+
 # Google Drive 링크에서 File ID 추출 정규식 패턴
 DRIVE_ID_PATTERNS = [
     re.compile(r"/file/d/([a-zA-Z0-9_-]{20,})"),
@@ -73,7 +292,7 @@ DRIVE_ID_PATTERNS = [
     re.compile(r"^([a-zA-Z0-9_-]{25,})$"),
 ]
 
-# 파일명 힌트 추출 (예: iris_ckd_iphone13_20261215.html / lymphoma_commute_audio_20261217.mp3)
+# 파일명 힌트 추출
 FILENAME_HTML_RE = re.compile(r"([a-zA-Z0-9][a-zA-Z0-9._-]*\.html)", re.IGNORECASE)
 FILENAME_MP3_RE = re.compile(r"([a-zA-Z0-9][a-zA-Z0-9._-]*\.mp3)", re.IGNORECASE)
 DURATION_RE = re.compile(r"(\d+\s*분\s*\d*\s*초?|\d{1,2}:\d{2})")
@@ -88,18 +307,9 @@ def extract_drive_id(text: str) -> Optional[str]:
         m = pat.search(cleaned)
         if m:
             candidate = m.group(1)
-            # 일반 영문 단어 오탐 방지 (최소 25자 권장, /file/d/ 등은 20자 이상 허용)
             if len(candidate) >= 20:
                 return candidate
     return None
-
-
-def safe_slug(text: str) -> str:
-    """파일명 안전 문자열 생성."""
-    text = text.strip().lower()
-    text = re.sub(r"[^a-z0-9가-힣._-]+", "_", text)
-    text = re.sub(r"_+", "_", text).strip("_")
-    return text or "topic"
 
 
 def extract_date_key(date_str: str) -> str:
@@ -112,7 +322,7 @@ def extract_date_key(date_str: str) -> str:
 
 
 def infer_filename(cell_text: str, ext: str, date_str: str, title: str, file_id: str) -> str:
-    """시트 셀에 명시된 파일명이 있으면 사용하고, 없으면 날짜+제목/ID 기반 파일명 생성."""
+    """시트 셀에 명시된 파일명이 있으면 사용하고, 없으면 날짜+ID 기반 파일명 생성."""
     pat = FILENAME_HTML_RE if ext == "html" else FILENAME_MP3_RE
     m = pat.search(cell_text or "")
     if m:
@@ -146,11 +356,71 @@ def fetch_csv_text(url: str) -> str:
     return text
 
 
+def sanitize_html(html_text: str) -> tuple[str, int]:
+    """HTML 내부 금지 문구 안전 제거 및 잔여 구분자 정리."""
+    removed = 0
+    out = html_text
+    for phrase in FORBIDDEN_PHRASES:
+        pattern = re.compile(re.escape(phrase), re.IGNORECASE)
+        matches = pattern.findall(out)
+        if matches:
+            removed += len(matches)
+            out = pattern.sub("", out)
+
+    if removed:
+        out = re.sub(r"\s*[·|]\s*(?=[·|<])", "", out)
+        out = re.sub(r"(?<=>)\s*[·|]\s*", "", out)
+        out = re.sub(r"[ \t]{2,}", " ", out)
+    return out, removed
+
+
+def inject_accordion(html_text: str, force_update: bool = False) -> tuple[str, bool]:
+    """요약 보고서 탭 아코디언(접기/펼치기 + 모두 펼치기/모두 접기) 스니펫 주입."""
+    if ACCORDION_MARKER in html_text:
+        if not force_update:
+            return html_text, False
+        cleaned = ACCORDION_BLOCK_RE.sub("\n", html_text)
+    else:
+        cleaned = html_text
+
+    m = re.search(r"</body>", cleaned, flags=re.IGNORECASE)
+    if m:
+        updated = cleaned[: m.start()] + ACCORDION_SNIPPET + "\n" + cleaned[m.start() :]
+    else:
+        updated = cleaned + "\n" + ACCORDION_SNIPPET
+    return updated, True
+
+
+def postprocess_existing_topics(force_update: bool = False, dry_run: bool = False) -> int:
+    """이미 내려받아진 topics/*.html에도 금지 문구 정화 + 아코디언 스크립트를 1회 자동 적용."""
+    if not TOPICS_DIR.exists():
+        return 0
+    modified_count = 0
+    for html_path in sorted(TOPICS_DIR.glob("*.html")):
+        try:
+            raw = html_path.read_text(encoding="utf-8", errors="replace")
+        except Exception as exc:
+            print(f"  [경고] 파일 읽기 실패: {html_path.name} ({exc})")
+            continue
+
+        cleaned, removed = sanitize_html(raw)
+        updated, acc_added = inject_accordion(cleaned, force_update=force_update)
+
+        if removed or acc_added:
+            modified_count += 1
+            notes = []
+            if removed:
+                notes.append(f"금지 문구 {removed}건 제거")
+            if acc_added:
+                notes.append("요약 아코디언 적용")
+            print(f"  [후처리] {html_path.name}: {', '.join(notes)}")
+            if not dry_run:
+                html_path.write_text(updated, encoding="utf-8")
+    return modified_count
+
+
 def download_drive_file(file_id: str, dest_path: Path, expected_kind: str) -> bool:
-    """
-    Google Drive 파일을 drive.usercontent.google.com에서 다운로드.
-    expected_kind: 'html' 또는 'mp3'
-    """
+    """Google Drive 파일을 drive.usercontent.google.com에서 다운로드."""
     download_url = (
         f"https://drive.usercontent.google.com/download"
         f"?id={file_id}&export=download&confirm=t"
@@ -175,15 +445,11 @@ def download_drive_file(file_id: str, dest_path: Path, expected_kind: str) -> bo
 
     head_lower = content[:600].lower()
 
-    # 비공개 로그인 페이지 / 접근 거부 감지
     if b"accounts.google.com" in head_lower or b"servicelogin" in head_lower:
-        print(
-            f"  [건너뜀] 비공개 Drive 파일(공유 설정 필요): id={file_id}"
-        )
+        print(f"  [건너뜀] 비공개 Drive 파일(공유 설정 필요): id={file_id}")
         return False
 
     if expected_kind == "mp3":
-        # MP3 요청인데 HTML 에러 페이지가 온 경우 차단
         is_html_err = (
             "text/html" in ctype
             or head_lower.lstrip().startswith(b"<!doctype html")
@@ -196,7 +462,6 @@ def download_drive_file(file_id: str, dest_path: Path, expected_kind: str) -> bo
         dest_path.write_bytes(content)
         return True
 
-    # HTML 처리: 금지 문구 제거 후 저장
     text = content.decode("utf-8", errors="replace")
     if "<title>google drive" in text[:2000].lower() and "virus scan" in text[:3000].lower():
         print(f"  [건너뜀] Drive 확인 페이지 반환됨: id={file_id}")
@@ -206,32 +471,16 @@ def download_drive_file(file_id: str, dest_path: Path, expected_kind: str) -> bo
     if removed_count:
         print(f"  [정화] 금지 문구 {removed_count}건 제거 -> {dest_path.name}")
 
+    cleaned, acc_added = inject_accordion(cleaned)
+    if acc_added:
+        print(f"  [아코디언] 요약 탭 접기/펼치기 적용 -> {dest_path.name}")
+
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     dest_path.write_text(cleaned, encoding="utf-8")
     return True
 
 
-def sanitize_html(html_text: str) -> tuple[str, int]:
-    """HTML 내부 금지 문구 안전 제거 및 잔여 구분자 정리."""
-    removed = 0
-    out = html_text
-    for phrase in FORBIDDEN_PHRASES:
-        pattern = re.compile(re.escape(phrase), re.IGNORECASE)
-        matches = pattern.findall(out)
-        if matches:
-            removed += len(matches)
-            out = pattern.sub("", out)
-
-    if removed:
-        # 문구 제거 후 남는 빈 구분자(예: "· ·", "  · ")를 가볍게 정리
-        out = re.sub(r"\s*[·|]\s*(?=[·|<])", "", out)
-        out = re.sub(r"(?<=>)\s*[·|]\s*", "", out)
-        out = re.sub(r"[ \t]{2,}", " ", out)
-    return out, removed
-
-
 def load_existing_json() -> dict[str, dict]:
-    """기존 topics.json에서 topic id 기준 메타데이터 캐시 로드."""
     if not TOPICS_JSON_PATH.exists():
         return {}
     try:
@@ -251,7 +500,7 @@ def get_col(row: list[str], idx: int) -> str:
     return row[idx].strip() if idx < len(row) else ""
 
 
-def sync(dry_run: bool = False, force: bool = False) -> int:
+def sync(dry_run: bool = False, force: bool = False, force_reprocess: bool = False) -> int:
     print(f"[동기화 시작] CSV URL: {SHEET_CSV_URL}")
     csv_text = fetch_csv_text(SHEET_CSV_URL)
     rows = parse_rows(csv_text)
@@ -297,7 +546,6 @@ def sync(dry_run: bool = False, force: bool = False) -> int:
         html_rel_path: Optional[str] = None
         audio_rel_path: Optional[str] = None
 
-        # 기존에 로컬에 있는 파일 확인 (시트에 링크가 없더라도 파일명 매칭 지원)
         local_html_path = TOPICS_DIR / html_filename
         local_audio_path = AUDIO_DIR / audio_filename
 
@@ -328,7 +576,6 @@ def sync(dry_run: bool = False, force: bool = False) -> int:
         dur_match = DURATION_RE.search(audio_cell)
         audio_duration = dur_match.group(1).strip() if dur_match else ""
 
-        # 시트 HTML 셀이 '재제작 대기'인지 확인
         html_ready = html_rel_path is not None
         audio_ready = audio_rel_path is not None
 
@@ -358,7 +605,9 @@ def sync(dry_run: bool = False, force: bool = False) -> int:
         }
         topics_out.append(topic_entry)
 
-    # 최신 날짜 순 정렬 (같은 날은 오후 먼저)
+    # 기존에 내려받아진 HTML에도 아코디언·정화 일괄 적용 (이미 적용된 파일은 스킵)
+    reprocessed = postprocess_existing_topics(force_update=force_reprocess, dry_run=dry_run)
+
     topics_out.sort(
         key=lambda x: (x["dateKey"], 1 if x["session"] == "오후" else 0, x["id"]),
         reverse=True,
@@ -378,14 +627,12 @@ def sync(dry_run: bool = False, force: bool = False) -> int:
     }
 
     if dry_run:
-        print(f"[DRY-RUN] topics.json 갱신 예정: 총 {len(topics_out)}건")
-        print(json.dumps(payload["stats"], ensure_ascii=False, indent=2))
+        print(f"[DRY-RUN] topics.json 갱신 예정: 총 {len(topics_out)}건 / 후처리 대상 {reprocessed}건")
         return 0
 
     new_json = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     prev_json = TOPICS_JSON_PATH.read_text(encoding="utf-8") if TOPICS_JSON_PATH.exists() else ""
 
-    # 타임스탬프만 달라진 경우에는 불필요한 커밋 방지
     def strip_ts(raw: str) -> str:
         try:
             d = json.loads(raw)
@@ -394,11 +641,11 @@ def sync(dry_run: bool = False, force: bool = False) -> int:
         except Exception:
             return raw
 
-    if strip_ts(new_json) != strip_ts(prev_json) or downloaded_html or downloaded_audio:
+    if strip_ts(new_json) != strip_ts(prev_json) or downloaded_html or downloaded_audio or reprocessed:
         TOPICS_JSON_PATH.write_text(new_json, encoding="utf-8")
         print(
-            f"[완료] topics.json 갱신됨 "
-            f"(HTML 신규 {downloaded_html}건, MP3 신규 {downloaded_audio}건, 총 {len(topics_out)}주제)"
+            f"[완료] HTML 신규 {downloaded_html}건, MP3 신규 {downloaded_audio}건, "
+            f"기존 HTML 후처리 {reprocessed}건, 총 {len(topics_out)}주제"
         )
     else:
         print("[완료] 변경사항 없음 (topics.json 유지)")
@@ -410,9 +657,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Google Sheets -> GitHub Pages 자동 동기화")
     parser.add_argument("--dry-run", action="store_true", help="다운로드/파일쓰기 없이 파싱 결과만 확인")
     parser.add_argument("--force", action="store_true", help="기존 로컬 파일이 있어도 다시 다운로드")
+    parser.add_argument("--force-reprocess", action="store_true", help="이미 적용된 아코디언 스니펫도 최신 버전으로 교체")
     args = parser.parse_args()
     try:
-        return sync(dry_run=args.dry_run, force=args.force)
+        return sync(dry_run=args.dry_run, force=args.force, force_reprocess=args.force_reprocess)
     except Exception as exc:
         print(f"[오류] 동기화 실패: {exc}", file=sys.stderr)
         return 1
