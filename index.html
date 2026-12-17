@@ -553,8 +553,7 @@
         <h1 class="brand-title">내과 데일리 스터디 허브</h1>
       </div>
       <div class="header-actions">
-        <button id="refreshBtn" class="icon-btn" type="button" title="목록 새로고침" aria-label="목록 새로고침">↻</button>
-        <button id="themeBtn" class="icon-btn" type="button" title="테마 전환" aria-label="테마 전환">🌙</button>
+<button id="themeBtn" class="icon-btn" type="button" title="테마 전환" aria-label="테마 전환">🌙</button>
       </div>
     </header>
     <section class="summary-card" aria-label="학습 진도 요약">
@@ -614,8 +613,7 @@
     <div class="viewer-bar">
       <button id="viewerBackBtn" class="viewer-back" type="button">← 허브로 돌아가기</button>
       <div id="viewerTitle" class="viewer-title">학습 자료</div>
-      <a id="viewerExternalBtn" class="viewer-back" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;">새 탭 ↗</a>
-    </div>
+</div>
     <iframe id="viewerFrame" class="viewer-frame" title="학습 HTML 뷰어" referrerpolicy="no-referrer"></iframe>
   </div>
   <!-- Bottom Docked Audio Player -->
@@ -740,7 +738,7 @@
         applyTheme(saved);
       }
       async function loadTopics() {
-        el.refreshBtn.disabled = true;
+        if (el.refreshBtn) el.refreshBtn.disabled = true;
         try {
           const res = await fetch("./topics.json", { cache: "no-store" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -758,7 +756,7 @@
           el.noticeBanner.textContent = "미리보기 모드입니다. GitHub Pages에 topics.json이 생성되면 실제 학습 파일이 자동으로 연결됩니다.";
           el.noticeBanner.classList.add("visible");
         } finally {
-          el.refreshBtn.disabled = false;
+          if (el.refreshBtn) el.refreshBtn.disabled = false;
           renderAll();
         }
       }
@@ -812,7 +810,7 @@
         if (!topic || !topic.htmlPath) return;
         el.viewerTitle.textContent = topic.title || "학습 자료";
         el.viewerFrame.src = topic.htmlPath;
-        el.viewerExternalBtn.href = topic.htmlPath;
+        if (el.viewerExternalBtn) el.viewerExternalBtn.href = topic.htmlPath;
         el.viewerOverlay.classList.add("open");
         document.body.classList.add("viewer-open");
       }
@@ -902,7 +900,7 @@
         const cur = document.documentElement.getAttribute("data-theme") || "light";
         applyTheme(cur === "dark" ? "light" : "dark");
       });
-      el.refreshBtn.addEventListener("click", loadTopics);
+      if (el.refreshBtn) el.refreshBtn.addEventListener("click", loadTopics);
       el.searchInput.addEventListener("input", () => {
         state.query = el.searchInput.value;
         el.clearSearchBtn.classList.toggle("visible", Boolean(state.query));
