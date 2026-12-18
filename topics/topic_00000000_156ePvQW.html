@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고양이 심근병증 (ACVIM 2020)</title>
+<style>
+  :root {
+    --navy:#0f2942; --amber:#92400e; --blue:#1d4ed8; --teal:#0f766e; --bg:#f8f6f2; --card:#ffffff;
+    --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --dog-bg:#eff6ff; --dog-tx:#1d4ed8; --dog-bd:#bfdbfe;
+    --cat-bg:#fffbeb; --cat-tx:#b45309; --cat-bd:#fde68a;
+    --com-bg:#ecfdf5; --com-tx:#047857; --com-bd:#a7f3d0;
+    --tab-h:68px; --fs-scale:1;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-size:15px; line-height:1.6; }
+  body { padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 18px); }
+  .app-header { background:linear-gradient(135deg,#451a03,#92400e); color:#fff; padding:calc(16px + env(safe-area-inset-top)) 16px 15px; position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(69,26,3,.22); }
+  .hdr-row { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .hdr-left { flex:1; min-width:0; }
+  .hdr-meta { font-size:12px; color:#fde68a; font-weight:600; margin-bottom:3px; }
+  .hdr-title { font-size:19.5px; font-weight:800; margin:0; letter-spacing:-0.02em; }
+  .hdr-sub { font-size:12px; color:#fef3c7; margin-top:3px; }
+  .fs-ctrl { display:inline-flex; align-items:center; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.32); border-radius:999px; padding:2px; gap:1px; flex-shrink:0; margin-top:2px; }
+  .fs-ctrl button { border:none; background:transparent; color:#fff; font-size:12px; font-weight:800; padding:4px 8px; border-radius:999px; cursor:pointer; line-height:1.1; white-space:nowrap; }
+  .fs-ctrl button:active { background:rgba(255,255,255,.28); }
+  .fs-ctrl button:disabled { opacity:.4; cursor:default; }
+  .fs-ctrl .fs-val { font-size:11.5px; font-weight:700; color:#fef3c7; min-width:40px; text-align:center; padding:4px 4px; }
+
+  .container { max-width:520px; margin:0 auto; padding:14px 14px 24px; }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; animation:fade .18s ease; }
+  #tab-card, #tab-summary, #tab-slides { overflow-x:hidden; }
+  @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+
+  .sp-badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; border:1px solid transparent; vertical-align:middle; margin-right:4px; }
+  .sp-dog { background:var(--dog-bg); color:var(--dog-tx); border-color:var(--dog-bd); }
+  .sp-cat { background:var(--cat-bg); color:var(--cat-tx); border-color:var(--cat-bd); }
+  .sp-common { background:var(--com-bg); color:var(--com-tx); border-color:var(--com-bd); }
+
+  /* Tab 1: Cards */
+  .fc-stats { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:13px; font-weight:700; }
+  .fc-stats span.k { color:#047857; } .fc-stats span.r { color:#b45309; }
+  .fc-card { perspective:1000px; margin-bottom:12px; }
+  .fc-inner { position:relative; transition:transform .42s; transform-style:preserve-3d; cursor:pointer; min-height:172px; }
+  .fc-card.flipped .fc-inner { transform:rotateY(180deg); }
+  .fc-face { backface-visibility:hidden; background:#fff; border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow:0 2px 10px rgba(69,26,3,.06); min-height:172px; display:flex; flex-direction:column; justify-content:space-between; }
+  .fc-back { position:absolute; inset:0; transform:rotateY(180deg); background:#fffbeb; border-color:#fcd34d; }
+  .fc-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .fc-num { font-size:12px; color:var(--muted); font-weight:700; }
+  .fc-q { font-size:calc(15.5px * var(--fs-scale)); font-weight:700; color:var(--navy); overflow-wrap:anywhere; }
+  .fc-a { font-size:calc(13.8px * var(--fs-scale)); color:var(--text); line-height:1.55; overflow-wrap:anywhere; }
+  .fc-hint { font-size:12px; color:var(--muted); text-align:right; margin-top:8px; }
+  .fc-actions { display:flex; gap:8px; margin-top:10px; }
+  .fc-btn { flex:1; border:none; border-radius:10px; padding:8px 10px; font-size:13px; font-weight:700; cursor:pointer; }
+  .fc-know { background:#d1fae5; color:#065f46; }
+  .fc-review { background:#fef3c7; color:#92400e; }
+  .fc-card.status-know .fc-front { border-left:5px solid #10b981; }
+  .fc-card.status-review .fc-front { border-left:5px solid #f59e0b; }
+
+  /* Tab 2: Summary Accordion */
+  .acc-controls { display:flex; gap:8px; margin-bottom:12px; }
+  .acc-btn { flex:1; background:#fff; border:1px solid var(--border); border-radius:10px; padding:9px; font-size:13px; font-weight:700; color:var(--navy); cursor:pointer; }
+  details.sec { background:#fff; border:1px solid var(--border); border-radius:14px; margin-bottom:10px; overflow:hidden; box-shadow:0 1px 4px rgba(15,41,66,.04); }
+  details.sec > summary { list-style:none; cursor:pointer; padding:14px 16px; font-weight:800; font-size:calc(15px * var(--fs-scale)); color:var(--navy); display:flex; justify-content:space-between; align-items:center; background:#fcfaf7; }
+  details.sec > summary::-webkit-details-marker { display:none; }
+  details.sec > summary::after { content:"▾"; font-size:14px; color:var(--muted); transition:transform .2s; flex-shrink:0; margin-left:6px; }
+  details.sec[open] > summary::after { transform:rotate(180deg); }
+  .sec-body { padding:12px 16px 16px; font-size:calc(14px * var(--fs-scale)); border-top:1px solid var(--border); overflow-wrap:anywhere; }
+  .sec-body h4 { margin:12px 0 6px; font-size:calc(13.5px * var(--fs-scale)); color:var(--amber); }
+  .sec-body ul { margin:6px 0; padding-left:18px; }
+  .sec-body li { margin-bottom:7px; }
+  .sum-table { width:100%; border-collapse:collapse; margin:8px 0; font-size:calc(13px * var(--fs-scale)); table-layout:fixed; word-break:break-word; }
+  .sum-table th,.sum-table td { border:1px solid var(--border); padding:8px; text-align:left; vertical-align:top; }
+  .sum-table th { background:#fef3c7; font-weight:700; color:#78350f; }
+  .callout { background:#fef2f2; border-left:4px solid #ef4444; padding:10px 12px; border-radius:8px; margin:8px 0; font-size:calc(13px * var(--fs-scale)); overflow-wrap:anywhere; }
+  .src-btn { display:inline-flex; align-items:center; gap:3px; margin:4px 0 0 2px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:999px; padding:2px 8px; font-size:11.5px; font-weight:700; cursor:pointer; }
+
+  /* Floating Top Arrow (textless) */
+  #toTopBtn { position:fixed; right:16px; bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px); width:42px; height:42px; border-radius:50%; border:none; background:var(--amber); color:#fff; font-size:20px; font-weight:800; box-shadow:0 4px 12px rgba(69,26,3,.28); cursor:pointer; display:none; align-items:center; justify-content:center; z-index:25; }
+  #toTopBtn.show { display:flex; }
+
+  /* Tab 3: Slides (Fixed height + internal scroll) */
+  .slide-viewport { height:440px; position:relative; overflow:hidden; border-radius:16px; background:#fff; border:1px solid var(--border); box-shadow:0 4px 14px rgba(15,41,66,.08); }
+  .slide-track { display:flex; height:100%; transition:transform .28s ease; }
+  .slide-item { flex:0 0 100%; width:100%; height:100%; }
+  .slide-card { height:100%; display:flex; flex-direction:column; padding:18px; }
+  .sl-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-shrink:0; }
+  .sl-tag { font-size:11.5px; font-weight:700; color:var(--amber); background:#fef3c7; padding:3px 9px; border-radius:999px; }
+  .sl-num { font-size:12px; color:var(--muted); font-weight:700; }
+  .sl-title { font-size:calc(18px * var(--fs-scale)); font-weight:800; color:var(--navy); margin:0 0 12px; flex-shrink:0; overflow-wrap:anywhere; }
+  .sl-body { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; font-size:calc(14px * var(--fs-scale)); padding-right:2px; overflow-wrap:anywhere; }
+  .sl-list { margin:0; padding-left:18px; } .sl-list li { margin-bottom:9px; }
+  .sl-table { width:100%; border-collapse:collapse; font-size:calc(13px * var(--fs-scale)); margin:4px 0 8px; table-layout:fixed; word-break:break-word; }
+  .sl-table th,.sl-table td { border:1px solid var(--border); padding:8px; text-align:left; }
+  .sl-table th { background:#fef3c7; color:#78350f; }
+  .sl-callout { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 12px; border-radius:8px; margin:10px 0; font-size:calc(12.5px * var(--fs-scale)); overflow-wrap:anywhere; }
+  .sl-callout.warn { background:#fef2f2; border-left-color:#ef4444; }
+  .slide-nav { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+  .slide-nav button { flex:1; padding:12px; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--navy); font-size:14px; font-weight:800; cursor:pointer; }
+  .slide-nav button:disabled { opacity:.4; }
+  #slideCounter { font-size:13px; font-weight:700; color:var(--muted); min-width:56px; text-align:center; }
+
+  /* Fixed 4-tab color emoji bar */
+  .tabbar { position:fixed; bottom:0; left:0; right:0; height:calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); background:rgba(255,255,255,.96); backdrop-filter:blur(10px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(4,1fr); z-index:30; }
+  .tab-btn { border:none; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer; position:relative; }
+  .tab-btn .emo { font-size:21px; line-height:1.2; }
+  .tab-btn.active { color:var(--amber); }
+  .tab-btn.active::before { content:""; position:absolute; top:0; width:36px; height:3px; border-radius:0 0 3px 3px; background:var(--amber); }
+
+  /* Source Popup Modal */
+  .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:flex-end; justify-content:center; z-index:50; }
+  .modal-backdrop.open { display:flex; }
+  .modal-sheet { background:#fff; width:100%; max-width:520px; border-radius:20px 20px 0 0; padding:18px 18px calc(20px + env(safe-area-inset-bottom)); max-height:78vh; overflow-y:auto; box-shadow:0 -8px 28px rgba(15,23,42,.22); }
+  .modal-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .modal-title { font-size:16px; font-weight:800; color:var(--navy); margin:0; }
+  .modal-close { border:none; background:#f1f5f9; width:32px; height:32px; border-radius:50%; font-size:16px; font-weight:700; cursor:pointer; }
+  .src-item { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:11px 12px; margin-bottom:10px; }
+  .src-name { font-size:12.5px; font-weight:800; color:var(--blue); margin-bottom:4px; }
+  .src-quote { font-size:13px; color:#334155; font-style:italic; margin:0; }
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="hdr-row">
+      <div class="hdr-left">
+        <div class="hdr-meta">2026-12-18 (오후) · 계통 1: 순환기</div>
+        <h1 class="hdr-title">고양이 심근병증 (ACVIM 2020)</h1>
+        <div class="hdr-sub">[고양이 전용] 분류 · 병기 · 치료 · ATE 관리</div>
+      </div>
+      <div class="fs-ctrl" role="group" aria-label="글자 크기 조절">
+        <button type="button" id="fsDecBtn" aria-label="글자 축소">가-</button>
+        <button type="button" id="fsResetBtn" class="fs-val" aria-label="기본 글자 크기로 초기화">100%</button>
+        <button type="button" id="fsIncBtn" aria-label="글자 확대">가+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: 카드 -->
+    <section id="tab-card" class="tab-panel active">
+      <div class="fc-stats">
+        <span>전체 7문항</span>
+        <span class="k">알고 있음: <b id="cntKnow">0</b></span>
+        <span class="r">다시 보기: <b id="cntReview">0</b></span>
+      </div>
+      
+    <div class="fc-card" data-idx="1">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용]</span><span class="fc-num">1 / 7</span></div>
+          <div class="fc-q">ACVIM 2020에서 고양이 좌심실 벽 두께(이완기 말)의 정상·경계·비대 기준은?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">1 / 7</span></div>
+          <div class="fc-a"><b>&lt; 5 mm</b>: 정상<br><b>5~6 mm</b>: 경계 구간(품종·체격·유두근 형태·임상 맥락 함께 해석)<br><b>≥ 6 mm</b>: 비대(hypertrophy) 시사</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="2">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용]</span><span class="fc-num">2 / 7</span></div>
+          <div class="fc-q">고양이 심근병증 Stage B1과 B2를 나누는 가장 핵심 기준과 추가 고위험 인자는?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">2 / 7</span></div>
+          <div class="fc-a"><b>B1</b>: 임상증상 없고 CHF/ATE 임박 위험 낮음.<br><b>B2</b>: <b>중등도~심한 좌심방(LA) 확장</b> 등 고위험 인자 동반(갤럽음, 부정맥, LA 기능 저하, 극심한 LV 비대, LV 수축기능 저하, 자발적 에코 대조음 SEC 등).</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="3">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용]</span><span class="fc-num">3 / 7</span></div>
+          <div class="fc-q">Clopidogrel의 평소 예방·유지 용량 vs 급성 ATE 직후 예외 부하용량은?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">3 / 7</span></div>
+          <div class="fc-a">평소 유지/예방: <b>18.75 mg/cat PO q24h</b> (음식과 함께).<br>급성 ATE 직후: 예외적으로 <b>4배 부하용량 75 mg/cat PO 단회</b> 투여 후 18.75 mg/cat q24h 유지. (쓴맛/침흘림 시 빈 젤라틴 캡슐 + 물)</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="4">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용]</span><span class="fc-num">4 / 7</span></div>
+          <div class="fc-q">고양이 Stage C 만성 심부전에서 Pimobendan을 고려할 때 반드시 먼저 확인해야 할 조건은?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">4 / 7</span></div>
+          <div class="fc-a">임상적으로 의미 있는 <b>좌심실 유출로 폐색(LVOTO / DLVOTO)이 없을 때만</b> 조건부로 고려합니다(0.625~1.25 mg/cat PO q12h). 유출로 폐색이 있으면 주의/회피합니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="5">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용]</span><span class="fc-num">5 / 7</span></div>
+          <div class="fc-q">Furosemide를 쓰다가 Stage D에서 Torsemide로 전환을 고려하는 기준 용량은?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">5 / 7</span></div>
+          <div class="fc-a"><b>Furosemide &gt; 6 mg/kg/day PO</b>에도 CHF가 지속될 때 <b>Torsemide 0.1~0.2 mg/kg PO q24h</b>로 전환해 효과에 따라 증량을 고려합니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="6">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용]</span><span class="fc-num">6 / 7</span></div>
+          <div class="fc-q">고양이 Furosemide 개시 후 신장 수치/전해질 재검 시점과 가정 호흡수(RRR) 목표는?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">6 / 7</span></div>
+          <div class="fc-a">Furosemide 시작 <b>3~7일 후</b> 혈청 creatinine, BUN, 전해질 측정을 권고합니다. 가정 내 안정/수면 호흡수(RRR) 목표는 <b>&lt; 30회/분</b>입니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="7">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용]</span><span class="fc-num">7 / 7</span></div>
+          <div class="fc-q">급성 동맥혈전색전증(ATE) 첫 24시간의 최우선 처치와 비교적 양호한 예후 인자는?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">7 / 7</span></div>
+          <div class="fc-a">최우선 처치는 <b>강력한 진통(mu opioid agonist: fentanyl, hydromorphone, methadone)</b>입니다. 비교적 양호한 인자는 <b>정상 체온, 1개 사지만 침범, CHF 미동반</b>입니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!-- Tab 2: 요약 -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="acc-controls">
+        <button type="button" class="acc-btn" id="expandAllBtn">모두 펼치기</button>
+        <button type="button" class="acc-btn" id="collapseAllBtn">모두 접기</button>
+      </div>
+
+      <details class="sec" open>
+        <summary>① 정의 · 병기 분류 (ACVIM 2020)</summary>
+        <div class="sec-body">
+          <p><span class="sp-badge sp-cat">고양이 전용</span>고양이에서 가장 흔한 심근병증 표현형은 비대성 심근병증(HCM)입니다. 2020 ACVIM 합의문은 임상 의사결정을 위해 병기 시스템을 사용합니다. <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Stage A includes cats that are predisposed to cardiomyopathy but have no evidence of myocardial disease. Stage B describes cats with cardiomyopathy but without clinical signs.&quot;}, {&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Stage B is further divided into stage B1: cats at low risk of imminent congestive heart failure (CHF) or arterial thromboembolism (ATE), and stage B2: cats at higher risk of imminent CHF or ATE.&quot;}, {&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Cats that have developed signs of CHF or ATE are classified as stage C, even if clinical signs resolve with treatment. Cats with signs of CHF refractory to treatment are classified as stage D.&quot;}]" aria-label="출처 보기">📎 출처 (3)</button></p>
+          <ul>
+            <li><b>Stage A</b>: 품종 소인은 있으나 심근 질환 증거 없음 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Stage A includes cats that are predisposed to cardiomyopathy but have no evidence of myocardial disease. Stage B describes cats with cardiomyopathy but without clinical signs.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>Stage B1</b>: 무증상, CHF/ATE 임박 위험이 낮음 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Stage B is further divided into stage B1: cats at low risk of imminent congestive heart failure (CHF) or arterial thromboembolism (ATE), and stage B2: cats at higher risk of imminent CHF or ATE.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>Stage B2</b>: 무증상이나 <b>중등도~심한 좌심방(LA) 확장</b> 등 고위험 인자(갤럽음, 부정맥, LA 기능 저하, 극심한 LV 비대, LV 수축기능 저하, SEC/혈전) 동반 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Stage B is further divided into stage B1: cats at low risk of imminent congestive heart failure (CHF) or arterial thromboembolism (ATE), and stage B2: cats at higher risk of imminent CHF or ATE.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>Stage C</b>: CHF 또는 ATE 병력이 있는 고양이(치료로 호전되어도 C 유지) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Cats that have developed signs of CHF or ATE are classified as stage C, even if clinical signs resolve with treatment. Cats with signs of CHF refractory to treatment are classified as stage D.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>Stage D</b>: 치료에 불응하는 난치성 CHF <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Cats that have developed signs of CHF or ATE are classified as stage C, even if clinical signs resolve with treatment. Cats with signs of CHF refractory to treatment are classified as stage D.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>② 주요 임상증상 및 개 MMVD와의 감별</summary>
+        <div class="sec-body">
+          <table class="sum-table">
+            <tr><th>구분</th><th><span class="sp-badge sp-cat">고양이 심근병증</span></th><th><span class="sp-badge sp-dog">개 MMVD (대비)</span></th></tr>
+            <tr><td>무증상 단서</td><td>심잡음 없이도 중증 비대 가능</td><td>심잡음과 병기가 비교적 잘 대응</td></tr>
+            <tr><td>B2 핵심 전략</td><td><b>Clopidogrel</b> 혈전 예방</td><td>Pimobendan 조기 투여</td></tr>
+            <tr><td>급성 합병증</td><td>폐수종, 흉수, <b>동맥혈전색전증(ATE)</b></td><td>주로 폐수종(좌심부전)</td></tr>
+          </table>
+          <p>급성 호흡곤란으로 내원 시 현장형 NT-proBNP와 cTnI는 심인성 원인과 비심인성 원인을 감별하는 데 유용합니다. <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Point-of-care NT-proBNP often can be helpful when deciding if CHF is the cause of respiratory distress (LOE high). Measuring circulating cardiac troponin-I (cTnI) concentrations can help discriminate between cardiac and noncardiac causes of respiratory distress.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></p>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>③ 진단 기준 및 초음파 알고리즘</summary>
+        <div class="sec-body">
+          <ul>
+            <li><span class="sp-badge sp-cat">고양이 전용</span><b>이완기 말 LV 벽 두께</b>: <b>&lt; 5 mm</b> 정상 / <b>5~6 mm</b> 경계(품종·체격·유두근 형태·임상 맥락 함께 해석) / <b>≥ 6 mm</b> 비대 시사 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;In most cats, an end-diastolic LV wall thickness &lt;5 mm is considered normal, and ≥6 mm is indicative of hypertrophy. It is recommended that LV wall thicknesses between 5 and 6 mm should be interpreted in the context of breed, body size, papillary muscle morphology, and overall clinical picture.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-cat">고양이 전용</span><b>LA/Ao 비율</b>: 수축기 말 vs 이완기 말 측정 시점에 따라 참고 범위가 다르므로 일관된 기준 적용 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Measurements can be made either at end-systole or end-diastole. Reference intervals will vary according to the timing within the cardiac cycle (LOE medium).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-cat">고양이 전용</span><b>자발적 에코 대조음(SEC)</b>: 혈류 정체·LA 기능 저하 지표 → LA 확장 환자에서는 좌심방이(LAA) 반드시 평가 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;The presence of spontaneous echo-contrast (SEC) is associated with decreased LA function and blood stasis, and it is recommended that the LA appendage be evaluated in cats with LA enlargement.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-cat">고양이 전용</span><b>DCM 표현형</b>: 식이 이력 조사 및 혈장 <b>타우린(Taurine)</b> 측정 권고 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;For cats with a DCM phenotype, enquiries about dietary history and measurement of plasma taurine concentrations are recommended, with supplementation and dietary change as necessary. Taurine supplementation at 250 mg PO q12h also is recommended for cats with global LV systolic dysfunction.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>④ 치료 프로토콜 (병기별 약물·예외 용량·모니터링)</summary>
+        <div class="sec-body">
+          <h4>Stage B1 (무증상 저위험)</h4>
+          <ul>
+            <li>일상적인 약물 치료 비권장. Atenolol은 5년 생존율 개선 미입증. 단, 심한 DLVOTO가 있고 투약 스트레스가 낮을 때 심박수/압력차 감소 목적 고려 가능 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Treatment of cats with subclinical cardiomyopathy is controversial because evidence is lacking... atenolol has not been shown to have any effect on the 5-year survival rate in cats with subclinical HCM. However, atenolol is expected to decrease DLVOTO gradient and heart rate.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li>ACE 억제제(ramipril, benazepril) 및 spironolactone의 무증상 진행 억제 효과 미입증 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Neither an angiotensin converting enzyme (ACE) inhibitor (ramipril) nor spironolactone had any effect on LV mass or diastolic function in cats with subclinical HCM... benazepril had no effect on time to treatment failure compared to placebo.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+          <h4>Stage B2 (무증상 고위험) &amp; 부정맥</h4>
+          <ul>
+            <li><b>혈전 예방</b>: <b>Clopidogrel 18.75 mg/cat PO q24h</b>(식사 시). 쓴맛/침흘림/구토 시 빈 젤라틴 캡슐 + 물 투약 권장. 매우 고위험 시 아스피린 또는 PO factor Xa 억제제 병용 고려 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Clopidogrel was more effective than aspirin in cats that had survived a previous ATE episode... Clopidogrel therefore is recommended in cats considered at risk of ATE (moderate to severe LA enlargement, low LA FS%, low LA appendage velocities, SEC; LOE medium).&quot;}, {&quot;name&quot;: &quot;CURATIVE_Clinical Application (2019).pdf&quot;, &quot;quote&quot;: &quot;Specifically, it is recommended that clopidogrel be used instead of aspirin in cats at risk of ATE (Guideline 2.6).&quot;}, {&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Prophylactic antithrombotic treatment with clopidogrel (18.75 mg/cat PO q24h, with food) is recommended in any cat with a history of CHF and moderate to severe LA enlargement (LOE low). Some cats react to clopidogrel with salivation and retching or vomiting, which can be minimized by administering the medication in an empty gelatin capsule, followed by water.&quot;}]" aria-label="출처 보기">📎 출처 (3)</button></li>
+            <li><b>복합 심실성 부정맥</b>: Atenolol <b>6.25 mg/cat PO q12h</b> 또는 Sotalol <b>10~20 mg/cat PO q12h</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;It is recommended that cats with complex ventricular ectopy be treated with atenolol (6.25 mg/cat q12h PO) or sotalol (10-20 mg/cat q12h PO; LOE low).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+          <h4>Stage C (급성 및 만성 CHF)</h4>
+          <ul>
+            <li><b>급성기</b>: 폐수종 시 Furosemide <b>1~2 mg/kg IV</b> 반복 볼루스/CRI. 흉수 시 <b>흉강천자</b> 시행 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Intravenous administration of furosemide, either as multiple boluses of 1 to 2 mg/kg or a constant rate infusion, is recommended for CHF and pulmonary edema in particular (LOE low). Thoracocentesis should be performed when pleural effusion is present.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>만성기</b>: Furosemide <b>0.5~2 mg/kg PO q8~12h</b> (가정 RRR <b>&lt; 30회/분</b> 목표). 개시 <b>3~7일 후</b> creatinine, BUN, 전해질 재검 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Typically, treatment consists of furosemide 0.5 to 2 mg/kg PO q8-12 h... titrated to maintain a resting or sleeping respiratory rate at home of &lt;30 breaths/min (LOE low). Measurement of serum creatinine, blood urea nitrogen, and electrolyte concentrations is recommended 3-7 days after initiating furosemide (LOE low).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>Pimobendan</b>: 임상적으로 의미 있는 <b>LVOTO가 없을 때만</b> 조건부 고려 (0.625~1.25 mg/cat PO q12h) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Pimobendan can be considered in cats without clinically relevant LVOTO (LOE low). A commonly used dosage is 0.625 to 1.25 mg per cat q12h PO.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+          <h4>Stage D (난치성 CHF)</h4>
+          <ul>
+            <li><b>Torsemide 전환</b>: Furosemide <b>&gt; 6 mg/kg/day PO</b>에도 CHF 지속 시 <b>0.1~0.2 mg/kg PO q24h</b> 시작 후 증량 고려 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Torsemide may be considered in place of furosemide in cats with persistent CHF despite high doses of furosemide (&gt;6 mg/kg/day PO), at a starting dose of 0.1 to 0.2 mg/kg PO q24h and uptitrating to effect (LOE low). Spironolactone 1 to 2 mg/kg PO q12h to q24h also can be considered... ulcerative dermatitis have been reported in Maine Coon cats treated with spironolactone at a dosage of 2 mg/kg q12h.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>Spironolactone</b>: 1~2 mg/kg PO q12~24h 고려. <b>Maine Coon</b>에서 2 mg/kg q12h 투여 시 궤양성 피부염 보고 주의 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Torsemide may be considered in place of furosemide in cats with persistent CHF despite high doses of furosemide (&gt;6 mg/kg/day PO), at a starting dose of 0.1 to 0.2 mg/kg PO q24h and uptitrating to effect (LOE low). Spironolactone 1 to 2 mg/kg PO q12h to q24h also can be considered... ulcerative dermatitis have been reported in Maine Coon cats treated with spironolactone at a dosage of 2 mg/kg q12h.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>Taurine</b>: 전반적 LV 수축기능 저하 시 <b>250 mg PO q12h</b> 보충 권고 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;For cats with a DCM phenotype, enquiries about dietary history and measurement of plasma taurine concentrations are recommended, with supplementation and dietary change as necessary. Taurine supplementation at 250 mg PO q12h also is recommended for cats with global LV systolic dysfunction.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>⑤ 급성 ATE 관리 · 예후 및 임상 포인트</summary>
+        <div class="sec-body">
+          <div class="callout">
+            <b>급성 ATE 첫 24시간 우선순위</b><br>
+            ① <b>진통 최우선</b>: mu opioid agonist (fentanyl, hydromorphone, methadone)<br>
+            ② <b>예외 부하용량</b>: Clopidogrel <b>75 mg/cat PO 단회</b> (평소 18.75 mg의 4배) → 이후 18.75 mg/cat PO q24h 유지 + LMWH(또는 PO factor Xa 억제제) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Analgesia is a priority for management of acute ATE in the first 24 hours, and treatment with a mu opioid agonist such as fentanyl, hydromorphone, or methadone is recommended (LOE low)... loading dose of 75 mg PO (LOE low) followed by 18.75 mg PO q24h (LOE high). Heparin can be replaced by a PO factor Xa inhibitor in combination with clopidogrel (LOE low).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button>
+          </div>
+          <ul>
+            <li><b>예후 및 재진</b>: 무증상 단계 대비 CHF/ATE 발생 시 중앙 생존 기간이 현저히 단축됩니다. Stage C는 약 <b>2~4개월 간격</b> 재진하되 스트레스 최소화 및 가정 RRR 기반 원격 용량 조정을 적극 활용합니다. <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Median survival times are substantially shorter in cats with HCM that develop CHF or ATE compared to those with subclinical cardiomyopathy. Cats with stage C cardiomyopathy should be reexamined at approximately 2-4 month intervals or as needed.&quot;}, {&quot;name&quot;: &quot;ACVIM_Feline Cardiomyopathy (2020).pdf&quot;, &quot;quote&quot;: &quot;Typically, treatment consists of furosemide 0.5 to 2 mg/kg PO q8-12 h... titrated to maintain a resting or sleeping respiratory rate at home of &lt;30 breaths/min (LOE low). Measurement of serum creatinine, blood urea nitrogen, and electrolyte concentrations is recommended 3-7 days after initiating furosemide (LOE low).&quot;}]" aria-label="출처 보기">📎 출처 (2)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>⑥ 참고 교과서·가이드라인 출처</summary>
+        <div class="sec-body">
+          <ul>
+            <li><b>ACVIM_Feline Cardiomyopathy (2020).pdf</b> — Luis Fuentes V, Abbott J, Chetboul V, et al. <i>ACVIM consensus statement guidelines for the classification, diagnosis, and management of cardiomyopathies in cats</i>.</li>
+            <li><b>CURATIVE_Clinical Application (2019).pdf</b> — <i>Consensus on the Rational Use of Antithrombotics in Veterinary Critical Care (CURATIVE): Clinical Application</i>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- Tab 3: 슬라이드 -->
+    <section id="tab-slides" class="tab-panel">
+      <div class="slide-viewport" id="slideViewport">
+        <div class="slide-track" id="slideTrack">
+          
+    <div class="slide-item" data-slide="0">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · 병기</span>
+          <span class="sl-num">1 / 10</span>
+        </div>
+        <h3 class="sl-title">ACVIM 2020 병기 분류</h3>
+        <div class="sl-body">
+      <table class="sl-table">
+        <tr><th>병기</th><th>정의</th></tr>
+        <tr><td><b>Stage A</b></td><td>품종 소인 있으나 심근 질환 증거 없음</td></tr>
+        <tr><td><b>Stage B1</b></td><td>무증상, CHF/ATE 임박 위험 낮음</td></tr>
+        <tr><td><b>Stage B2</b></td><td>무증상, LA 확장 등 고위험 인자 동반</td></tr>
+        <tr><td><b>Stage C</b></td><td>CHF 또는 ATE 병력(호전 후에도 C 유지)</td></tr>
+        <tr><td><b>Stage D</b></td><td>치료 불응성(난치성) CHF</td></tr>
+      </table>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="1">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · 진단</span>
+          <span class="sl-num">2 / 10</span>
+        </div>
+        <h3 class="sl-title">심초음파 핵심 기준</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>이완기 말 LV 벽 두께</b>: &lt;5 mm 정상 / 5~6 mm 경계 / <b>≥6 mm 비대</b></li>
+        <li><b>LA/Ao 측정</b>: 수축기 말 vs 이완기 말 시점에 따라 참고 범위 상이</li>
+        <li><b>자발적 에코 대조음(SEC)</b>: LA 기능 저하·혈류 정체 → 좌심방이(LAA) 반드시 평가</li>
+        <li><b>바이오마커</b>: 호흡곤란 시 현장형 NT-proBNP, cTnI가 심인성 감별에 도움</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="2">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · B1</span>
+          <span class="sl-num">3 / 10</span>
+        </div>
+        <h3 class="sl-title">Stage B1 무증상 저위험</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li>근거 부족으로 <b>일상 약물 치료 비권장</b></li>
+        <li><b>Atenolol</b>: 무증상 HCM의 5년 생존율 개선 효과 미입증</li>
+        <li><b>예외 고려</b>: 심한 DLVOTO 있고 경구 투약 스트레스가 낮을 때 심박수·압력차 감소 목적</li>
+        <li>ACE 억제제(ramipril/benazepril) · spironolactone: 진행 억제 효과 미입증</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="3">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · B2</span>
+          <span class="sl-num">4 / 10</span>
+        </div>
+        <h3 class="sl-title">Stage B2 고위험 & 혈전 예방</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>1차 선택</b>: <b>Clopidogrel</b> (아스피린보다 ATE 재발 예방 우월 — CURATIVE 동일)</li>
+        <li><b>표준 용량</b>: 18.75 mg/cat PO q24h (식사 시, 쓴맛 시 빈 젤라틴 캡슐 + 물)</li>
+        <li><b>복합 고려</b>: 매우 고위험 시 + 아스피린 또는 PO factor Xa 억제제 병용 가능</li>
+        <li><b>스트레스 최소화</b>: 합성 페로몬·진정제, 가정 내 RRR 모니터링</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="4">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · 부정맥</span>
+          <span class="sl-num">5 / 10</span>
+        </div>
+        <h3 class="sl-title">부정맥 관리</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>복합 심실성 조기수축(VPC)</b>: Atenolol <b>6.25 mg/cat PO q12h</b> 또는 Sotalol <b>10~20 mg/cat PO q12h</b></li>
+        <li><b>심방세동(AF)</b>: 대부분 진행된 심근병증에서 발생, 빈맥 내성 낮음 → Diltiazem, Atenolol, Sotalol 고려</li>
+      </ul>
+      <div class="sl-callout">모니터링과 투약 자체의 스트레스가 고양이 예후에 영향을 주므로 개별화가 필수입니다.</div>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="5">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · Stage C 급성</span>
+          <span class="sl-num">6 / 10</span>
+        </div>
+        <h3 class="sl-title">급성 비보상성 심부전</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>산소 · 스트레스 최소화</b>가 최우선</li>
+        <li><b>폐수종</b>: Furosemide <b>1~2 mg/kg IV</b> 반복 볼루스 또는 CRI</li>
+        <li><b>흉수</b>: 중등도 이상 시 <b>흉강천자(Thoracocentesis)</b> 시행</li>
+        <li><b>저심박출 징후</b>: DLVOTO가 없을 때 Pimobendan PO 고려 가능</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="6">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · Stage C 만성</span>
+          <span class="sl-num">7 / 10</span>
+        </div>
+        <h3 class="sl-title">만성 심부전 유지 관리</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>Furosemide</b>: 0.5~2 mg/kg PO q8~12h (가정 RRR <b>&lt; 30회/분</b> 목표)</li>
+        <li><b>재검 시점</b>: Furosemide 시작 <b>3~7일 후</b> creatinine, BUN, 전해질</li>
+        <li><b>Clopidogrel</b>: 18.75 mg/cat PO q24h</li>
+        <li><b>Pimobendan</b>: LVOTO 없을 때 0.625~1.25 mg/cat PO q12h 고려</li>
+        <li><b>재진 주기</b>: 약 <b>2~4개월 간격</b> (스트레스 고려 개별 조정)</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="7">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · Stage D</span>
+          <span class="sl-num">8 / 10</span>
+        </div>
+        <h3 class="sl-title">난치성 심부전 & 품종 주의</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>Torsemide 전환</b>: Furosemide <b>&gt; 6 mg/kg/day PO</b>에도 CHF 지속 시 <b>0.1~0.2 mg/kg PO q24h</b> 시작</li>
+        <li><b>Spironolactone</b>: 1~2 mg/kg PO q12~24h 고려</li>
+        <li><b>품종 주의</b>: <b>Maine Coon</b>에서 2 mg/kg q12h 투여 시 <b>궤양성 피부염</b> 보고</li>
+        <li><b>DCM/수축기능 저하</b>: 식이 확인 + 혈장 taurine 측정, <b>250 mg PO q12h</b> 보충</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="8">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">고양이 전용 · ATE</span>
+          <span class="sl-num">9 / 10</span>
+        </div>
+        <h3 class="sl-title">급성 동맥혈전색전증(ATE)</h3>
+        <div class="sl-body">
+      <div class="sl-callout warn"><b>첫 24시간 최우선</b>: 강력한 진통 (mu opioid: fentanyl, hydromorphone, methadone)</div>
+      <ul class="sl-list">
+        <li><b>예외 부하용량</b>: Clopidogrel <b>75 mg/cat PO 단회</b> → 이후 18.75 mg/cat PO q24h</li>
+        <li><b>항응고 병용</b>: 저분자량 헤파린 또는 PO factor Xa 억제제 + clopidogrel</li>
+        <li><b>양호 예후 인자</b>: 정상 체온 · 1개 사지만 침범 · CHF 미동반</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="9">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">종별 대비 복습</span>
+          <span class="sl-num">10 / 10</span>
+        </div>
+        <h3 class="sl-title">개 MMVD vs 고양이 심근병증</h3>
+        <div class="sl-body">
+      <table class="sl-table">
+        <tr><th>항목</th><th><span class="sp-badge sp-dog">개 MMVD</span></th><th><span class="sp-badge sp-cat">고양이 HCM/CM</span></th></tr>
+        <tr><td>청진</td><td>심잡음과 병기 대응</td><td>잡음 없어도 중증 가능</td></tr>
+        <tr><td>B2 1차 약물</td><td>Pimobendan 조기 시작</td><td>Clopidogrel 혈전 예방</td></tr>
+        <tr><td>Pimobendan</td><td>B2·C 표준 핵심</td><td>LVOTO 없을 때 조건부</td></tr>
+        <tr><td>혈전 예방</td><td>일반적 필수 아님</td><td>LA 확장 시 필수</td></tr>
+      </table>
+    </div>
+      </div>
+    </div>
+        </div>
+      </div>
+      <div class="slide-nav">
+        <button type="button" id="prevSlideBtn">← 이전</button>
+        <span id="slideCounter">1 / 10</span>
+        <button type="button" id="nextSlideBtn">다음 →</button>
+      </div>
+    </section>
+
+    <!-- Tab 4: 인포그래픽 -->
+    <section id="tab-infographic" class="tab-panel">
+      
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="고양이 심근병증 ACVIM 2020 핵심 요약 인포그래픽" style="width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 6px 20px rgba(15,41,66,0.12);">
+  <defs>
+    <linearGradient id="hGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="bGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bGrad)"/>
+  <rect x="0" y="0" width="720" height="148" fill="url(#hGrad)"/>
+  <text x="36" y="60" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="33" font-weight="800" fill="#ffffff">고양이 심근병증 (ACVIM 2020)</text>
+  <text x="36" y="98" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="21" font-weight="700" fill="#fde68a">[고양이 전용] 분류 · 병기 · 치료 · ATE 관리</text>
+  <text x="36" y="128" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="14" fill="#fef3c7">순환기 핵심 임상 가이드라인 요약</text>
+
+  <!-- Section 1: Staging -->
+  <rect x="28" y="172" width="664" height="270" rx="18" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+  <rect x="28" y="172" width="664" height="46" rx="18" fill="#b45309"/>
+  <rect x="28" y="200" width="664" height="18" fill="#b45309"/>
+  <text x="50" y="202" font-size="20" font-weight="800" fill="#ffffff">1. ACVIM 5단계 병기 (Stage A → D)</text>
+
+  <rect x="48" y="236" width="116" height="114" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="106" y="268" text-anchor="middle" font-size="20" font-weight="800" fill="#475569">A</text>
+  <text x="106" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">품종 소인</text>
+  <text x="106" y="314" text-anchor="middle" font-size="11" fill="#64748b">질환 증거 없음</text>
+
+  <rect x="176" y="236" width="116" height="114" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="234" y="268" text-anchor="middle" font-size="20" font-weight="800" fill="#047857">B1</text>
+  <text x="234" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">무증상·저위험</text>
+  <text x="234" y="314" text-anchor="middle" font-size="11" fill="#047857">일상 투약 비권장</text>
+
+  <rect x="304" y="236" width="116" height="114" rx="12" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="362" y="268" text-anchor="middle" font-size="20" font-weight="800" fill="#b45309">B2</text>
+  <text x="362" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">무증상·고위험</text>
+  <text x="362" y="314" text-anchor="middle" font-size="11" fill="#b45309">Clopidogrel 예방</text>
+
+  <rect x="432" y="236" width="116" height="114" rx="12" fill="#ffedd5" stroke="#fb923c"/>
+  <text x="490" y="268" text-anchor="middle" font-size="20" font-weight="800" fill="#c2410c">C</text>
+  <text x="490" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">CHF/ATE 병력</text>
+  <text x="490" y="314" text-anchor="middle" font-size="11" fill="#c2410c">Furosemide·RRR</text>
+
+  <rect x="560" y="236" width="112" height="114" rx="12" fill="#fef2f2" stroke="#f87171"/>
+  <text x="616" y="268" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c">D</text>
+  <text x="616" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">난치성 CHF</text>
+  <text x="616" y="314" text-anchor="middle" font-size="11" fill="#b91c1c">Torsemide 전환</text>
+
+  <rect x="48" y="366" width="624" height="58" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="360" y="392" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">이완기 말 LV 벽 두께:  &lt; 5 mm 정상  |  5–6 mm 경계  |  ≥ 6 mm 비대</text>
+  <text x="360" y="413" text-anchor="middle" font-size="12" fill="#78350f">SEC 관찰 시 혈류 정체 → 좌심방이(LAA) 반드시 평가 · 호흡곤란 시 NT-proBNP / cTnI 활용</text>
+
+  <!-- Section 2: Key Exceptional Doses & Species Notes -->
+  <rect x="28" y="466" width="664" height="414" rx="18" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+  <rect x="28" y="466" width="664" height="46" rx="18" fill="#0f2942"/>
+  <rect x="28" y="494" width="664" height="18" fill="#0f2942"/>
+  <text x="50" y="496" font-size="20" font-weight="800" fill="#ffffff">2. 핵심 약물 · 예외 용량 대비 포인트</text>
+
+  <rect x="48" y="532" width="302" height="152" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="68" y="564" font-size="16" font-weight="800" fill="#92400e">Clopidogrel (혈전 예방)</text>
+  <text x="68" y="594" font-size="14" fill="#1e293b">• 평소 유지: <tspan font-weight="800">18.75 mg/cat PO q24h</tspan></text>
+  <text x="68" y="624" font-size="14" fill="#b91c1c">• 급성 ATE 부하: <tspan font-weight="800">75 mg/cat PO (4배!)</tspan></text>
+  <text x="68" y="654" font-size="12" fill="#475569">쓴맛·침흘림 시 빈 젤라틴 캡슐 + 물</text>
+
+  <rect x="370" y="532" width="302" height="152" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="390" y="564" font-size="16" font-weight="800" fill="#1e40af">이뇨제 전환 (Stage C → D)</text>
+  <text x="390" y="594" font-size="14" fill="#1e293b">• 기본: <tspan font-weight="800">Furosemide 0.5–2 mg/kg</tspan></text>
+  <text x="390" y="624" font-size="14" fill="#b91c1c">• 전환 기준: <tspan font-weight="800">&gt; 6 mg/kg/day 불응 시</tspan></text>
+  <text x="390" y="654" font-size="13" fill="#0f172a">→ Torsemide 0.1–0.2 mg/kg PO q24h</text>
+
+  <rect x="48" y="704" width="624" height="156" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="68" y="736" font-size="15" font-weight="800" fill="#0f2942">조건부 사용 &amp; 품종 특이 주의</text>
+  <text x="68" y="766" font-size="14" fill="#1e293b">• <tspan font-weight="700">Pimobendan</tspan>: 0.625–1.25 mg/cat q12h — <tspan font-weight="700" fill="#b91c1c">LVOTO 없을 때만 조건부</tspan></text>
+  <text x="68" y="794" font-size="14" fill="#1e293b">• <tspan font-weight="700">Spironolactone</tspan>: Maine Coon 2 mg/kg q12h 시 <tspan font-weight="700" fill="#b91c1c">궤양성 피부염</tspan> 보고</text>
+  <text x="68" y="822" font-size="14" fill="#1e293b">• <tspan font-weight="700">DCM 표현형 / 수축기능 저하</tspan>: 식이 확인 + 혈장 Taurine → 250 mg PO q12h</text>
+
+  <!-- Section 3: Acute ATE & Home Monitoring -->
+  <rect x="28" y="904" width="664" height="330" rx="18" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+  <rect x="28" y="904" width="664" height="46" rx="18" fill="#0f766e"/>
+  <rect x="28" y="932" width="664" height="18" fill="#0f766e"/>
+  <text x="50" y="934" font-size="20" font-weight="800" fill="#ffffff">3. 급성 ATE 대응 &amp; 장기 모니터링</text>
+
+  <rect x="48" y="970" width="624" height="106" rx="14" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="68" y="1002" font-size="16" font-weight="800" fill="#991b1b">급성 동맥혈전색전증(ATE) 첫 24시간 우선순위</text>
+  <text x="68" y="1030" font-size="14" fill="#1e293b">① <tspan font-weight="700">진통 최우선</tspan>: mu opioid (fentanyl / hydromorphone / methadone)</text>
+  <text x="68" y="1056" font-size="14" fill="#1e293b">② <tspan font-weight="700">항혈전</tspan>: LMWH(또는 PO factor Xa 억제제) + Clopidogrel 75 mg 부하 → 18.75 mg 유지</text>
+
+  <rect x="48" y="1096" width="298" height="114" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="197" y="1130" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">가정 호흡수(RRR) 목표</text>
+  <text x="197" y="1168" text-anchor="middle" font-size="30" font-weight="800" fill="#115e59">&lt; 30회/분</text>
+  <text x="197" y="1192" text-anchor="middle" font-size="12" fill="#475569">Furosemide 3–7일 후 신장·전해질 재검</text>
+
+  <rect x="374" y="1096" width="298" height="114" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="523" y="1130" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">Stage C 재진 간격</text>
+  <text x="523" y="1168" text-anchor="middle" font-size="30" font-weight="800" fill="#1e40af">2–4개월</text>
+  <text x="523" y="1192" text-anchor="middle" font-size="12" fill="#475569">스트레스 최소화 · 전화 용량 조정 활용</text>
+
+  <text x="360" y="1264" text-anchor="middle" font-size="12" fill="#64748b">출처: ACVIM_Feline Cardiomyopathy (2020).pdf · CURATIVE_Clinical Application (2019).pdf</text>
+</svg>
+
+    </section>
+  </main>
+
+  <button type="button" id="toTopBtn" aria-label="맨 위로">↑</button>
+
+  <nav class="tabbar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="card" role="tab"><span class="emo">🗂️</span><span>카드</span></button>
+    <button type="button" class="tab-btn" data-tab="summary" role="tab"><span class="emo">📄</span><span>요약</span></button>
+    <button type="button" class="tab-btn" data-tab="slides" role="tab"><span class="emo">🎞️</span><span>슬라이드</span></button>
+    <button type="button" class="tab-btn" data-tab="infographic" role="tab"><span class="emo">📊</span><span>인포그래픽</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-hdr">
+        <h3 class="modal-title" id="srcModalTitle">원문 출처 발췌</h3>
+        <button type="button" class="modal-close" id="srcModalClose" aria-label="닫기">✕</button>
+      </div>
+      <div id="srcModalBody"></div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // Font Scale (4-step: 90% / 100% / 115% / 130%) + localStorage + hub postMessage sync
+  const FS_KEY = 'vet-hub-font-scale';
+  const FS_STEPS = [0.9, 1.0, 1.15, 1.3];
+  const fsDecBtn = document.getElementById('fsDecBtn');
+  const fsResetBtn = document.getElementById('fsResetBtn');
+  const fsIncBtn = document.getElementById('fsIncBtn');
+  let fsScale = 1.0;
+
+  function normalizeScale(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 1.0;
+    const r = n > 10 ? n / 100 : n;
+    let best = FS_STEPS[0], diff = Math.abs(r - best);
+    for (const s of FS_STEPS) {
+      const d = Math.abs(r - s);
+      if (d < diff) { best = s; diff = d; }
+    }
+    return best;
+  }
+  function applyScale(val, save = true) {
+    fsScale = normalizeScale(val);
+    document.documentElement.style.setProperty('--fs-scale', String(fsScale));
+    if (fsResetBtn) fsResetBtn.textContent = Math.round(fsScale * 100) + '%';
+    const idx = FS_STEPS.indexOf(fsScale);
+    if (fsDecBtn) fsDecBtn.disabled = idx <= 0;
+    if (fsIncBtn) fsIncBtn.disabled = idx >= FS_STEPS.length - 1;
+    if (save) { try { localStorage.setItem(FS_KEY, String(fsScale)); } catch (e) {} }
+  }
+  try {
+    const saved = localStorage.getItem(FS_KEY);
+    applyScale(saved !== null ? saved : 1.0, false);
+  } catch (e) { applyScale(1.0, false); }
+  fsDecBtn.addEventListener('click', () => { const i = FS_STEPS.indexOf(fsScale); if (i > 0) applyScale(FS_STEPS[i - 1], true); });
+  fsResetBtn.addEventListener('click', () => applyScale(1.0, true));
+  fsIncBtn.addEventListener('click', () => { const i = FS_STEPS.indexOf(fsScale); if (i < FS_STEPS.length - 1) applyScale(FS_STEPS[i + 1], true); });
+  window.addEventListener('message', (e) => {
+    const data = e && e.data;
+    if (data && data.type === 'vet-hub-font-scale' && data.scale !== undefined) applyScale(data.scale, true);
+  });
+
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = {
+    card: document.getElementById('tab-card'),
+    summary: document.getElementById('tab-summary'),
+    slides: document.getElementById('tab-slides'),
+    infographic: document.getElementById('tab-infographic')
+  };
+  const toTopBtn = document.getElementById('toTopBtn');
+  let activeTab = 'card';
+  function updateTopBtn() { toTopBtn.classList.toggle('show', activeTab === 'summary' && window.scrollY > 120); }
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === activeTab));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateTopBtn();
+    });
+  });
+  window.addEventListener('scroll', updateTopBtn, { passive: true });
+  toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Flashcards
+  const statuses = {};
+  function renderCounts() {
+    let k = 0, r = 0;
+    Object.values(statuses).forEach(v => { if (v === 'know') k++; else if (v === 'review') r++; });
+    document.getElementById('cntKnow').textContent = k;
+    document.getElementById('cntReview').textContent = r;
+  }
+  document.querySelectorAll('.fc-card').forEach(card => {
+    card.querySelector('.fc-inner').addEventListener('click', e => {
+      if (e.target.closest('.fc-btn')) return;
+      card.classList.toggle('flipped');
+    });
+    card.querySelectorAll('.fc-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const st = btn.dataset.status;
+        statuses[card.dataset.idx] = st;
+        card.classList.remove('status-know', 'status-review');
+        card.classList.add('status-' + st);
+        renderCounts();
+      });
+    });
+  });
+
+  // Accordion
+  const secs = document.querySelectorAll('details.sec');
+  document.getElementById('expandAllBtn').addEventListener('click', () => secs.forEach(d => d.open = true));
+  document.getElementById('collapseAllBtn').addEventListener('click', () => secs.forEach(d => d.open = false));
+
+  // Slides
+  const track = document.getElementById('slideTrack');
+  const totalSlides = 10;
+  let curSlide = 0;
+  const prevBtn = document.getElementById('prevSlideBtn');
+  const nextBtn = document.getElementById('nextSlideBtn');
+  const counter = document.getElementById('slideCounter');
+  function updateSlide() {
+    track.style.transform = `translateX(-${curSlide * 100}%)`;
+    counter.textContent = `${curSlide + 1} / ${totalSlides}`;
+    prevBtn.disabled = curSlide === 0;
+    nextBtn.disabled = curSlide === totalSlides - 1;
+  }
+  prevBtn.addEventListener('click', () => { if (curSlide > 0) { curSlide--; updateSlide(); } });
+  nextBtn.addEventListener('click', () => { if (curSlide < totalSlides - 1) { curSlide++; updateSlide(); } });
+  updateSlide();
+
+  let sx = 0, sy = 0;
+  const vp = document.getElementById('slideViewport');
+  vp.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  vp.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0 && curSlide < totalSlides - 1) { curSlide++; updateSlide(); }
+      else if (dx > 0 && curSlide > 0) { curSlide--; updateSlide(); }
+    }
+  }, { passive: true });
+
+  // Source Popup Modal
+  const modal = document.getElementById('srcModal');
+  const modalBody = document.getElementById('srcModalBody');
+  document.getElementById('srcModalClose').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.src-btn');
+    if (!btn) return;
+    e.preventDefault();
+    try {
+      const list = JSON.parse(btn.dataset.sources || '[]').slice(0, 3);
+      modalBody.innerHTML = list.map(s => `
+        <div class="src-item">
+          <div class="src-name">${s.name}</div>
+          <p class="src-quote">"${s.quote}"</p>
+        </div>`).join('');
+      modal.classList.add('open');
+    } catch (err) {}
+  });
+})();
+</script>
+
+<!-- vet-hub-ui-v7 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport .slide-item,
+  .slide-viewport .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      nav.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    if (document.getElementById("vhTopBtn")) return;
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v7 -->
+
+</body>
+</html>

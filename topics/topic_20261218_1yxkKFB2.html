@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>개·고양이 심폐소생술 (RECOVER 2024)</title>
+<style>
+  :root {
+    --navy:#0f2942; --blue:#1d4ed8; --teal:#0f766e; --bg:#f4f7fb; --card:#ffffff;
+    --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+    --dog-bg:#eff6ff; --dog-tx:#1d4ed8; --dog-bd:#bfdbfe;
+    --cat-bg:#fffbeb; --cat-tx:#b45309; --cat-bd:#fde68a;
+    --com-bg:#ecfdf5; --com-tx:#047857; --com-bd:#a7f3d0;
+    --tab-h:68px;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-size:15px; line-height:1.6; }
+  body { padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 18px); }
+  .app-header { background:linear-gradient(135deg,#0f2942,#1b4d78); color:#fff; padding:calc(16px + env(safe-area-inset-top)) 18px 16px; position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(15,41,66,.18); }
+  .hdr-meta { font-size:12px; color:#bae6fd; font-weight:600; margin-bottom:4px; }
+  .hdr-title { font-size:20px; font-weight:800; margin:0; letter-spacing:-0.02em; }
+  .hdr-sub { font-size:12px; color:#cbd5e1; margin-top:4px; }
+  .container { max-width:520px; margin:0 auto; padding:14px 14px 24px; }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; animation:fade .18s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+
+  .sp-badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; border:1px solid transparent; vertical-align:middle; margin-right:4px; }
+  .sp-dog { background:var(--dog-bg); color:var(--dog-tx); border-color:var(--dog-bd); }
+  .sp-cat { background:var(--cat-bg); color:var(--cat-tx); border-color:var(--cat-bd); }
+  .sp-common { background:var(--com-bg); color:var(--com-tx); border-color:var(--com-bd); }
+
+  /* Tab 1: Flashcards */
+  .fc-stats { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:13px; font-weight:700; }
+  .fc-stats span.k { color:#047857; } .fc-stats span.r { color:#b45309; }
+  .fc-card { perspective:1000px; margin-bottom:12px; }
+  .fc-inner { position:relative; transition:transform .42s; transform-style:preserve-3d; cursor:pointer; min-height:172px; }
+  .fc-card.flipped .fc-inner { transform:rotateY(180deg); }
+  .fc-face { backface-visibility:hidden; background:#fff; border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow:0 2px 10px rgba(15,41,66,.06); min-height:172px; display:flex; flex-direction:column; justify-content:space-between; }
+  .fc-back { position:absolute; inset:0; transform:rotateY(180deg); background:#f8fbff; border-color:#bfdbfe; }
+  .fc-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .fc-num { font-size:12px; color:var(--muted); font-weight:700; }
+  .fc-q { font-size:15.5px; font-weight:700; color:var(--navy); }
+  .fc-a { font-size:13.8px; color:var(--text); line-height:1.55; }
+  .fc-hint { font-size:12px; color:var(--muted); text-align:right; margin-top:8px; }
+  .fc-actions { display:flex; gap:8px; margin-top:10px; }
+  .fc-btn { flex:1; border:none; border-radius:10px; padding:8px 10px; font-size:13px; font-weight:700; cursor:pointer; }
+  .fc-know { background:#d1fae5; color:#065f46; }
+  .fc-review { background:#fef3c7; color:#92400e; }
+  .fc-card.status-know .fc-front { border-left:5px solid #10b981; }
+  .fc-card.status-review .fc-front { border-left:5px solid #f59e0b; }
+
+  /* Tab 2: Summary Accordion */
+  .acc-controls { display:flex; gap:8px; margin-bottom:12px; }
+  .acc-btn { flex:1; background:#fff; border:1px solid var(--border); border-radius:10px; padding:9px; font-size:13px; font-weight:700; color:var(--navy); cursor:pointer; }
+  .acc-btn:active { background:#e2e8f0; }
+  details.sec { background:#fff; border:1px solid var(--border); border-radius:14px; margin-bottom:10px; overflow:hidden; box-shadow:0 1px 4px rgba(15,41,66,.04); }
+  details.sec > summary { list-style:none; cursor:pointer; padding:14px 16px; font-weight:800; font-size:15px; color:var(--navy); display:flex; justify-content:space-between; align-items:center; background:#f8fafc; }
+  details.sec > summary::-webkit-details-marker { display:none; }
+  details.sec > summary::after { content:"▾"; font-size:14px; color:var(--muted); transition:transform .2s; }
+  details.sec[open] > summary::after { transform:rotate(180deg); }
+  .sec-body { padding:12px 16px 16px; font-size:14px; border-top:1px solid var(--border); }
+  .sec-body h4 { margin:12px 0 6px; font-size:13.5px; color:var(--teal); }
+  .sec-body ul { margin:6px 0; padding-left:18px; }
+  .sec-body li { margin-bottom:7px; }
+  .sum-table { width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+  .sum-table th,.sum-table td { border:1px solid var(--border); padding:8px; text-align:left; vertical-align:top; }
+  .sum-table th { background:#f1f5f9; font-weight:700; color:var(--navy); }
+  .callout { background:#fef2f2; border-left:4px solid #ef4444; padding:10px 12px; border-radius:8px; margin:8px 0; font-size:13px; }
+  .src-btn { display:inline-flex; align-items:center; gap:3px; margin:4px 0 0 2px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:999px; padding:2px 8px; font-size:11.5px; font-weight:700; cursor:pointer; }
+
+  /* Floating Top Arrow (textless) */
+  #toTopBtn { position:fixed; right:16px; bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px); width:42px; height:42px; border-radius:50%; border:none; background:var(--navy); color:#fff; font-size:20px; font-weight:800; box-shadow:0 4px 12px rgba(15,41,66,.28); cursor:pointer; display:none; align-items:center; justify-content:center; z-index:25; }
+  #toTopBtn.show { display:flex; }
+
+  /* Tab 3: Slides (Fixed height + internal scroll) */
+  .slide-viewport { height:440px; position:relative; overflow:hidden; border-radius:16px; background:#fff; border:1px solid var(--border); box-shadow:0 4px 14px rgba(15,41,66,.08); }
+  .slide-track { display:flex; height:100%; transition:transform .28s ease; }
+  .slide-item { flex:0 0 100%; width:100%; height:100%; padding:0; }
+  .slide-card { height:100%; display:flex; flex-direction:column; padding:18px; }
+  .sl-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-shrink:0; }
+  .sl-tag { font-size:11.5px; font-weight:700; color:var(--blue); background:#eff6ff; padding:3px 9px; border-radius:999px; }
+  .sl-num { font-size:12px; color:var(--muted); font-weight:700; }
+  .sl-title { font-size:18px; font-weight:800; color:var(--navy); margin:0 0 12px; flex-shrink:0; }
+  .sl-body { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; font-size:14px; padding-right:2px; }
+  .sl-list { margin:0; padding-left:18px; } .sl-list li { margin-bottom:9px; }
+  .sl-table { width:100%; border-collapse:collapse; font-size:13px; margin:4px 0 8px; }
+  .sl-table th,.sl-table td { border:1px solid var(--border); padding:8px; text-align:left; }
+  .sl-table th { background:#f1f5f9; color:var(--navy); }
+  .sl-note { font-size:12.5px; color:var(--muted); margin-top:10px; }
+  .sl-callout { background:#eff6ff; border-left:4px solid var(--blue); padding:10px 12px; border-radius:8px; margin:10px 0; font-size:13px; }
+  .sl-callout.warn { background:#fef2f2; border-left-color:#ef4444; }
+  .slide-nav { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+  .slide-nav button { flex:1; padding:12px; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--navy); font-size:14px; font-weight:800; cursor:pointer; }
+  .slide-nav button:disabled { opacity:.4; }
+  #slideCounter { font-size:13px; font-weight:700; color:var(--muted); min-width:56px; text-align:center; }
+
+  /* Tab Bar (4-tab color emoji) */
+  .tabbar { position:fixed; bottom:0; left:0; right:0; height:calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); background:rgba(255,255,255,.96); backdrop-filter:blur(10px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(4,1fr); z-index:30; }
+  .tab-btn { border:none; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer; }
+  .tab-btn .emo { font-size:21px; line-height:1.2; }
+  .tab-btn.active { color:var(--navy); }
+  .tab-btn.active::before { content:""; position:absolute; top:0; width:36px; height:3px; border-radius:0 0 3px 3px; background:var(--navy); }
+
+  /* Source Popup Bottom Sheet */
+  .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:flex-end; justify-content:center; z-index:50; }
+  .modal-backdrop.open { display:flex; }
+  .modal-sheet { background:#fff; width:100%; max-width:520px; border-radius:20px 20px 0 0; padding:18px 18px calc(20px + env(safe-area-inset-bottom)); max-height:78vh; overflow-y:auto; box-shadow:0 -8px 28px rgba(15,23,42,.22); }
+  .modal-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .modal-title { font-size:16px; font-weight:800; color:var(--navy); margin:0; }
+  .modal-close { border:none; background:#f1f5f9; width:32px; height:32px; border-radius:50%; font-size:16px; font-weight:700; cursor:pointer; }
+  .src-item { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:11px 12px; margin-bottom:10px; }
+  .src-name { font-size:12.5px; font-weight:800; color:var(--blue); margin-bottom:4px; }
+  .src-quote { font-size:13px; color:#334155; font-style:italic; margin:0; }
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="hdr-meta">2026-12-18 · 계통 11: 응급·중환자</div>
+    <h1 class="hdr-title">개·고양이 심폐소생술 (RECOVER 2024)</h1>
+    <div class="hdr-sub">BLS · ALS · Monitoring 종별 핵심 정리</div>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: 카드 -->
+    <section id="tab-card" class="tab-panel active">
+      <div class="fc-stats">
+        <span>전체 7문항</span>
+        <span class="k">알고 있음: <b id="cntKnow">0</b></span>
+        <span class="r">다시 보기: <b id="cntReview">0</b></span>
+      </div>
+      
+    <div class="fc-card" data-idx="1">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-common">[개·고양이 공통]</span><span class="fc-num">1 / 7</span></div>
+          <div class="fc-q">2024 RECOVER 기준 흉부 압박 속도, 깊이, 이완 원칙과 압박:이완 비율은?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-common">정답 · 해설</span><span class="fc-num">1 / 7</span></div>
+          <div class="fc-a">분당 <b>100~120회</b>, 측와위 기준 흉곽 폭의 <b>1/3~1/2 깊이</b>로 압박하며, 매 압박 사이 <b>완전한 흉벽 이완(full recoil)</b>과 <b>50:50 듀티 사이클</b>을 유지합니다. 2분 주기 교대 시 중단은 <b>10초 미만</b>입니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="2">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-dog">[개 전용]</span><span class="fc-num">2 / 7</span></div>
+          <div class="fc-q">중대형견에서 둥근 가슴(round-chested) vs 깊은 가슴(keel-chested)의 손 위치 차이는?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-dog">정답 · 해설</span><span class="fc-num">2 / 7</span></div>
+          <div class="fc-a"><b>둥근 가슴(round-chested)</b>: 흉곽의 <b>가장 넓은 부위</b> 위에서 압박(흉곽 펌프).<br><b>깊은 가슴(keel-chested)</b>: <b>심장 바로 위</b>에서 압박(직접 심장 펌프).<br><b>넓은 가슴(wide-chested)</b>: 삽관 전까지는 측와위로 가장 넓은 부위를 압박합니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="3">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[고양이 전용·소형견]</span><span class="fc-num">3 / 7</span></div>
+          <div class="fc-q">고양이와 소형견에서 RECOVER 2024가 권고하는 흉부 압박 방법 3가지는?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">3 / 7</span></div>
+          <div class="fc-a">① 측와위에서 양 엄지로 심장을 감싸 누르는 <b>양엄지법</b><br>② 한 손으로 흉골을 감싸 손가락·엄지로 누르는 방법<br>③ 측와위에서 비우세손으로 등쪽을 받치고 우세손 뒤꿈치로 심장 위를 1/3~1/2 깊이로 누르는 방법</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="4">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-common">[개·고양이 공통]</span><span class="fc-num">4 / 7</span></div>
+          <div class="fc-q">장시간 CPR이 지속되어도 고용량 에피네프린(0.1 mg/kg)을 쓰면 안 되는 이유는?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-common">정답 · 해설</span><span class="fc-num">4 / 7</span></div>
+          <div class="fc-a">2024 RECOVER는 장시간 CPR 후에도 <b>고용량 에피네프린 일상 사용을 강하게 권고하지 않습니다</b>. 일시적 ROSC는 높일 수 있으나 <b>신경학적 예후와 퇴원 생존율을 악화</b>시킬 수 있어, 표준 저용량(<b>0.01 mg/kg</b>)을 <b>3~5분 간격</b>으로 유지합니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="5">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-cat">[개·고양이 종별 반전]</span><span class="fc-num">5 / 7</span></div>
+          <div class="fc-q">첫 제세동 후에도 반응 없는 불응성 VF/PVT에서 리도카인과 아미오다론 선택은 종별로 어떻게 다른가요?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-cat">정답 · 해설</span><span class="fc-num">5 / 7</span></div>
+          <div class="fc-a"><b>[개 전용]</b> <b>리도카인(2 mg/kg IV/IO) 제안</b>; 폴리소베이트-80 함유 아미오다론 제형은 혈역학적 부작용으로 <b>강하게 금지</b>.<br><b>[고양이 전용]</b> 리도카인 <b>비권고</b>; 대신 <b>아미오다론(5 mg/kg IV) 제안</b>.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="6">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-common">[개·고양이 종별 차등]</span><span class="fc-num">6 / 7</span></div>
+          <div class="fc-q">CPR 중 정맥 수액 볼루스는 언제 주며, 개와 고양이의 용량 차이는?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-common">정답 · 해설</span><span class="fc-num">6 / 7</span></div>
+          <div class="fc-a"><b>정상 혈량 환자</b>에게는 개·고양이 모두 <b>볼루스를 강하게 금지</b>합니다. <b>저혈량이 확인·의심되는 경우에만</b> 등장성 정질액을 <b>[개 전용] 20 mL/kg</b>, <b>[고양이 전용] 10~15 mL/kg</b>로 차등 투여합니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" data-idx="7">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-top"><span class="sp-badge sp-common">[개·고양이 공통]</span><span class="fc-num">7 / 7</span></div>
+          <div class="fc-q">CPR 중 목표로 하는 ETCO₂ 최소치와, 2분 주기를 중단하고 ROSC를 의심하는 기준은?</div>
+          <div class="fc-hint">탭하여 정답 보기</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-top"><span class="sp-badge sp-common">정답 · 해설</span><span class="fc-num">7 / 7</span></div>
+          <div class="fc-a">압박 질 평가 시 최소 <b>ETCO₂ ≥ 18 mmHg</b> 유지를 목표로 합니다. 2분 주기는 <b>① ETCO₂가 ≥ 10 mmHg 이상 급상승해 ≥ 35 mmHg에 도달</b>하고 <b>② 동맥 파형 등 명확한 ROSC 증거</b>가 동반될 때만 중단합니다.</div>
+          <div class="fc-actions">
+            <button type="button" class="fc-btn fc-know" data-status="know">알고 있음</button>
+            <button type="button" class="fc-btn fc-review" data-status="review">다시 보기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!-- Tab 2: 요약 -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="acc-controls">
+        <button type="button" class="acc-btn" id="expandAllBtn">모두 펼치기</button>
+        <button type="button" class="acc-btn" id="collapseAllBtn">모두 접기</button>
+      </div>
+
+      <details class="sec" open>
+        <summary>① 정의 및 병태생리 (BLS 기본 원칙)</summary>
+        <div class="sec-body">
+          <p><span class="sp-badge sp-common">개·고양이 공통</span>심폐정지(CPA) 의심 시 부정확한 맥박 촉지(진단 지연 ≥30초 유발)로 시간을 지체하지 말고 즉시 흉부 압박을 시작합니다. 압박과 완전 이완을 통한 관상동맥·뇌 관류 유지가 핵심입니다. <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_Monitoring (2024).pdf&quot;, &quot;quote&quot;: &quot;The evidence suggests that pulse palpation in people is inaccurate even when performed by experienced rescuers, and that the diagnosis of pulselessness commonly takes ≥30 seconds.&quot;}, {&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend using a chest compression rate of 100–120/min during CPR in dogs and cats (strong recommendation, very low quality of evidence).&quot;}, {&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend allowing full chest wall recoil between chest compressions in dogs and cats undergoing CPR (strong recommendation, moderate quality of evidence). We recommend targeting a duty cycle of 50:50 for compression:noncompression during CPR in dogs and cats (strong recommendation, moderate quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (3)</button></p>
+          <ul>
+            <li><b>압박 속도</b>: 분당 <b>100~120회</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend using a chest compression rate of 100–120/min during CPR in dogs and cats (strong recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>압박 깊이</b>: 측와위 기준 흉곽 직경의 <b>1/3~1/2</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;In dogs and cats that are positioned in lateral recumbency, we recommend providing chest compressions to a depth of one-third to one-half of the lateral diameter of the chest at the compression point (strong recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>이완 및 비율</b>: 압박 사이 <b>완전한 흉벽 이완(full recoil)</b>, <b>50:50 듀티 사이클</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend allowing full chest wall recoil between chest compressions in dogs and cats undergoing CPR (strong recommendation, moderate quality of evidence). We recommend targeting a duty cycle of 50:50 for compression:noncompression during CPR in dogs and cats (strong recommendation, moderate quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>주기 및 교대</b>: 기관 삽관 환자에서 압박자 1인 주기 ≤ <b>2분</b>, 교대 중단 &lt; <b>10초</b>(피로 시 1초 이내 조기 교대) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend the cycles of chest compressions delivered by an individual rescuer not extend beyond 2 minutes in intubated dogs and cats undergoing CPR... minimizing pauses between compression cycles (&lt;10 s).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>능동 압박-감압(ACD-CPR)</b>: 개·고양이 모두 사용 비권고 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend against the use of ACD-CPR in dogs and cats (strong recommendation, expert opinion).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>② 종별·체형별 압박 기법 및 인공호흡 기준</summary>
+        <div class="sec-body">
+          <table class="sum-table">
+            <tr><th>대상</th><th>압박 위치 및 방법</th></tr>
+            <tr><td><span class="sp-badge sp-dog">개 전용</span> 중대형 둥근 가슴(Round)</td><td>흉곽의 <b>가장 넓은 부위</b> 위에서 압박 (weak rec) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest performing chest compressions with hand placement over the widest part of the thorax in medium- to large-sized, round-chested dogs (weak recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></td></tr>
+            <tr><td><span class="sp-badge sp-dog">개 전용</span> 중대형 깊은 가슴(Keel)</td><td><b>심장 바로 위</b>에서 압박 (strong rec) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend performing chest compressions with hand placement over the heart in medium- to large-sized, keel-chested dogs (strong recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></td></tr>
+            <tr><td><span class="sp-badge sp-dog">개 전용</span> 넓은 가슴(Wide)</td><td>기관 삽관 전까지 측와위에서 가장 넓은 부위 압박 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest lateral chest compressions focused over the widest part of the chest in wide-chested dogs until an endotracheal tube is placed and secured (weak recommendation, expert opinion).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></td></tr>
+            <tr><td><span class="sp-badge sp-cat">고양이·소형견</span></td><td>① 양엄지법(심장 위) ② 한손 흉골 감싸기 ③ 측와위 한손 뒤꿈치(등쪽 지지) 중 ETCO₂·혈압 반응이 좋은 기법 선택 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend that chest compressions in cats and small dogs be performed using 1 of the following 3 methods, based on a combination of compressor preference and real-time markers of perfusion (eg, ETCO2, direct blood pressure monitoring): a. circumferential 2-thumb... b. 1-handed wrapped around sternum... c. 1-handed with heel of dominant hand compressing 1/3 to 1/2 of chest width over the heart.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></td></tr>
+          </table>
+          <h4>환기(Ventilation)</h4>
+          <ul>
+            <li><span class="sp-badge sp-common">개·고양이 공통</span><b>삽관 후</b>: TV <b>10 mL/kg</b>, I-time <b>1초</b>, RR <b>10/min</b>, PIP ≤ <b>40 cmH₂O</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend administering positive pressure ventilation at a TV of 10 mL/kg and a 1-second I-time during CPR in intubated dogs and cats (strong recommendation, very low quality of evidence). We recommend against the routine use of a PIP that exceeds 40 cm H2O (strong recommendation, expert opinion).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-common">개·고양이 공통</span><b>미삽관</b>: 압박 <b>30</b> : 인공호흡 <b>2</b> (30:2) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend a C:V ratio of 30 chest compressions: 2 breaths (30:2) in nonintubated dogs and cats undergoing CPR (strong recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>③ 진단·모니터링 기준 및 ROSC 판정 알고리즘</summary>
+        <div class="sec-body">
+          <ul>
+            <li><span class="sp-badge sp-common">개·고양이 공통</span><b>ETCO₂ 지속 측정</b>: 흉부 압박 질 평가 필수, 최소 <b>≥ 18 mmHg</b> 유지 목표 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_Monitoring (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend continuous measurement of ETCO2 to guide chest compression quality during CPR in dogs and cats (strong recommendation, very low quality of evidence). We recommend optimizing CPR to maximize ETCO2 to no less than 18 mmHg in dogs and cats undergoing CPR.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-common">개·고양이 공통</span><b>ROSC 의심으로 2분 주기 중단 가능한 기준</b>: ① ETCO₂가 갑작스럽고 지속적으로 <b>≥ 10 mmHg 상승해 ≥ 35 mmHg 도달</b> + ② 동맥 파형 등 명확한 회복 증거 동반 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest interrupting a 2-minute chest compression cycle only when ROSC is suspected based on a combination of (1) a sudden and persistent increase in ETCO2 of great magnitude (eg, by ≥10 mm Hg to reach a value that is ≥35 mm Hg) and (2) evidence of an arterial waveform or other clear signs of ROSC.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-common">개·고양이 공통</span><b>전해질(Na/K)</b>: CPR 중 측정 제안, 특히 고칼륨혈증 의심 시 칼륨 최우선 조기 측정 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_Monitoring (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest measuring sodium and potassium concentrations in all dogs and cats during CPR... We recommend measuring potassium concentrations as early as possible in dogs and cats during CPR in which severe potassium abnormalities are suspected.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-common">개·고양이 공통</span><b>ROSC 후(PCA)</b>: 연속 <b>젖산(Lactate)</b> 측정으로 치료 반응 추적, <b>혈당(BG)</b> 측정 권고 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_Monitoring (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend serial measurement of lactate in the PCA period... used to guide and evaluate response to treatment in dogs and cats in the PCA period.&quot;}, {&quot;name&quot;: &quot;RECOVER_Monitoring (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend measuring BG concentration in dogs and cats after ROSC in which hypoglycemia or hyperglycemia are known or suspected (strong recommendation, expert opinion).&quot;}]" aria-label="출처 보기">📎 출처 (2)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>④ 치료 프로토콜 (약물 용량·제세동·종별 차이)</summary>
+        <div class="sec-body">
+          <ul>
+            <li><b>투여 경로</b> <span class="sp-badge sp-common">공통</span>: IV 우선, <b>2분 내</b> 실패 시 IO 전환 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend that CPR drugs be administered preferentially via an IV catheter rather than via an IO catheter (strong recommendation, very low quality of evidence). If attempts at IV access are not successful within 2 minutes, we suggest IO access.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>에피네프린</b> <span class="sp-badge sp-common">공통</span>: 비충격 리듬에서 표준 <b>0.01 mg/kg</b>을 <b>3~5분 간격</b> 투여. <b style="color:#b91c1c;">장시간 CPR 후에도 고용량(0.1 mg/kg) 비권고</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend the use of epinephrine for nonshockable rhythms during CPR in dogs and cats (strong recommendation, low quality of evidence). We suggest administering epinephrine at a standard dosing interval of 3–5 minutes (weak recommendation, very low quality of evidence).&quot;}, {&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend against the routine use of high-dose epinephrine during CPR in dogs and cats (strong recommendation, low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (2)</button></li>
+            <li><b>아트로핀</b> <span class="sp-badge sp-common">공통</span>: 비충격 리듬에서 <b>0.04 mg/kg IV/IO</b> 초기 <b>단 1회</b>만 고려, <b>반복 투여 금지</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest that atropine (0.04 mg/kg IV or IO) may be administered once during CPR for dogs and cats with nonshockable arrest rhythms... We recommend against administering repeated doses of atropine during CPR for dogs and cats with nonshockable arrest rhythms (strong recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>제세동(BiP)</b> <span class="sp-badge sp-common">공통</span>: 단상성보다 양상성(BiP) 우선. 1차 <b>2 J/kg</b> → 실패 시 <b>4 J/kg</b>. 1차 충격 전 에피네프린 금지, 실패 후 바소프레신(0.8 U/kg) 또는 에피네프린(0.01 mg/kg) 제안 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend using a BiP defibrillator over an MP defibrillator in dogs and cats with shockable rhythms... if an initial standard-BiP-dose (2 J/kg) electrical defibrillation is unsuccessful, the second and subsequent BiP shocks be delivered at a dose of 2× the initial dose (4 J/kg).&quot;}, {&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend against the use of epinephrine in shockable rhythms in dogs and cats before the first defibrillation attempt... We suggest the use of vasopressin (0.8 U/kg), or epinephrine (0.01 mg/kg) if vasopressin is not available, in shockable rhythms... beyond the first shock.&quot;}]" aria-label="출처 보기">📎 출처 (2)</button></li>
+            <li><b>에스몰롤</b> <span class="sp-badge sp-common">공통</span>: 1차 제세동 불응성 리듬 시 0.5 mg/kg IV/IO(3~5분) 후 50 μg/kg/min CRI 제안 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest administering esmolol (0.5 mg/kg IV or IO over 3–5 min followed by a CRI at 50 μg/kg/min) in dogs and cats with shockable rhythms that do not convert after the first defibrillation (weak recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+          </ul>
+          <div class="callout">
+            <b>불응성 VF/PVT 항부정맥제 종별 반전</b><br>
+            <span class="sp-badge sp-dog">개 전용</span> 리도카인 <b>2 mg/kg IV/IO 제안</b> · 폴리소베이트-80 함유 아미오다론 제형 <b>강하게 금지</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest that IV or IO lidocaine be administered to dogs (2 mg/kg) with refractory PVT or VF after the initial shock has been unsuccessful (weak recommendation, moderate quality of evidence).&quot;}, {&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend against the use of amiodarone formulations containing polysorbate-80 in dogs due to the adverse hemodynamic side effects of these formulations that have been documented (strong recommendation, moderate quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (2)</button><br>
+            <span class="sp-badge sp-cat">고양이 전용</span> 리도카인 <b>비권고</b> · 아미오다론 <b>5 mg/kg IV 제안</b> <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest that IV or IO lidocaine not be administered in cats with refractory PVT or VF after the initial shock has been unsuccessful (weak recommendation, moderate quality of evidence).&quot;}, {&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest that amiodarone be administered intravenously (5 mg/kg) during CPR for PVT or VF refractory to the first shock in cats (weak recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (2)</button>
+          </div>
+          <h4>수액 볼루스 &amp; 예외 상황 약물</h4>
+          <ul>
+            <li><b>수액 볼루스</b>: 정상 혈량 시 <b>강하게 금지</b>. 저혈량 확인·의심 시 <span class="sp-badge sp-dog">개 전용</span> <b>20 mL/kg</b> / <span class="sp-badge sp-cat">고양이 전용</span> <b>10~15 mL/kg</b> 등장성 정질액 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend against the use of intravenous fluid boluses in euvolemic dogs and cats during CPR... We recommend the use of intravenous fluid boluses in dogs (20 mL/kg isotonic crystalloid or equivalent) and cats (10–15 mL/kg isotonic crystalloid or equivalent) with known or suspected hypovolemia during CPR.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>칼슘</b> <span class="sp-badge sp-common">공통</span>: 일상 금지. 동맥 K &gt; 6.5 mmol/L 등 고칼륨혈증 시 10% 칼슘 글루코네이트 50 mg/kg 또는 염화칼슘 15 mg/kg 단회(2~5분) <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend against the routine administration of calcium in dogs and cats in CPA regardless of the arrest rhythm... single dose of 10% calcium gluconate (50 mg/kg IV or IO over 2–5 min) or 10% calcium chloride (15 mg/kg IV or IO over 2–5 min) when arterial hyperkalemia (&gt;6.5 mmol/L) is documented prior to or during CPA.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>중탄산나트륨</b> <span class="sp-badge sp-common">공통</span>: 고칼륨혈증(&gt; 7.5 mmol/L) + pH &lt; 7.2 시 1 mEq/kg IV/IO 제안 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest administration of sodium bicarbonate (1 mEq/kg IV or IO) in patients with hyperkalemia (eg., &gt;7.5 mmol/L) and pH &lt; 7.2 documented prior to or during CPA (weak recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>스테로이드 / 날록손</b>: 스테로이드는 일상 비권고(승압제 불응성 저혈압·부신피질기능저하증 의심 시 예외). 오피오이드 후 서맥/무반응(CPA 전) 시 날록손 0.04 mg/kg IV/IO <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We suggest against the routine administration of glucocorticoids during CPR (weak recommendation, very low quality of evidence). In dogs and cats with vasopressor resistant-hypotension at the time of CPA or with known or suspected hypoadrenocorticism...&quot;}, {&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend immediate administration of naloxone (0.04 mg/kg IV or IO) in dogs and cats not in CPA that are bradycardic and/or unresponsive after administration of an opioid (strong recommendation, very low quality of evidence).&quot;}]" aria-label="출처 보기">📎 출처 (2)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>⑤ 개흉 심폐소생술(OCCPR) 및 임상 포인트</summary>
+        <div class="sec-body">
+          <ul>
+            <li><span class="sp-badge sp-common">개·고양이 공통</span><b>강한 권고</b>: 흉강·심낭 내 복강장기 탈출, 다량의 액체·공기 저류, 진행 중인 흉·복부 수술 환자 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend OCCPR in dogs and cats with abdominal organs or substantial accumulations of fluid or air in the pleural or pericardial spaces... We suggest attempting OCCPR in cats and small dogs (&lt;15 kg) only if they have pleural or pericardial disease, penetrating thoracic trauma, are undergoing abdominal or thoracic surgery, or if CCCPR appears to be inadequate.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><span class="sp-badge sp-cat">고양이·소형견(&lt;15 kg)</span>: 흉막/심낭 질환, 관통성 흉부 외상, 수술 중, 또는 폐쇄형 압박이 부적절한 경우에만 제한적 시도 제안 <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend OCCPR in dogs and cats with abdominal organs or substantial accumulations of fluid or air in the pleural or pericardial spaces... We suggest attempting OCCPR in cats and small dogs (&lt;15 kg) only if they have pleural or pericardial disease, penetrating thoracic trauma, are undergoing abdominal or thoracic surgery, or if CCCPR appears to be inadequate.&quot;}]" aria-label="출처 보기">📎 출처 (1)</button></li>
+            <li><b>예후·중단 포인트</b>: 2024 RECOVER는 고품질 압박(완전 이완·ETCO₂ ≥ 18 mmHg)과 불필요한 약물·볼루스 회피(고용량 에피네프린, 반복 아트로핀, 정상 혈량 볼루스)를 통해 퇴원 생존율과 신경학적 예후를 개선하는 데 초점을 둡니다. <button type="button" class="src-btn" data-sources="[{&quot;name&quot;: &quot;RECOVER_BLS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend allowing full chest wall recoil between chest compressions in dogs and cats undergoing CPR (strong recommendation, moderate quality of evidence). We recommend targeting a duty cycle of 50:50 for compression:noncompression during CPR in dogs and cats (strong recommendation, moderate quality of evidence).&quot;}, {&quot;name&quot;: &quot;RECOVER_ALS (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend against the routine use of high-dose epinephrine during CPR in dogs and cats (strong recommendation, low quality of evidence).&quot;}, {&quot;name&quot;: &quot;RECOVER_Monitoring (2024).pdf&quot;, &quot;quote&quot;: &quot;We recommend continuous measurement of ETCO2 to guide chest compression quality during CPR in dogs and cats (strong recommendation, very low quality of evidence). We recommend optimizing CPR to maximize ETCO2 to no less than 18 mmHg in dogs and cats undergoing CPR.&quot;}]" aria-label="출처 보기">📎 출처 (3)</button></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec">
+        <summary>⑥ 참고 교과서·가이드라인 출처</summary>
+        <div class="sec-body">
+          <ul>
+            <li><b>RECOVER_BLS (2024).pdf</b> — Hopper K, Epstein SE, Burkitt-Creedon JM, et al. <i>2024 RECOVER Guidelines: Basic Life Support</i>. DOI: 10.1111/vec.13387</li>
+            <li><b>RECOVER_ALS (2024).pdf</b> — Wolf J, Buckley GJ, Rozanski EA, et al. <i>2024 RECOVER Guidelines: Advanced Life Support</i>. DOI: 10.1111/vec.13389</li>
+            <li><b>RECOVER_Monitoring (2024).pdf</b> — Brainard BM, Lane SL, Burkitt-Creedon JM, et al. <i>2024 RECOVER Guidelines: Monitoring</i>. DOI: 10.1111/vec.13390</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- Tab 3: 슬라이드 -->
+    <section id="tab-slides" class="tab-panel">
+      <div class="slide-viewport" id="slideViewport">
+        <div class="slide-track" id="slideTrack">
+          
+    <div class="slide-item" data-slide="0">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">개·고양이 공통</span>
+          <span class="sl-num">1 / 10</span>
+        </div>
+        <h3 class="sl-title">BLS 핵심 수치 요약</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>압박 속도</b>: 100~120회/분</li>
+        <li><b>압박 깊이</b>: 측와위 흉곽 폭의 1/3~1/2</li>
+        <li><b>이완 · 비율</b>: 완전한 흉벽 이완(full recoil), 50:50 듀티 사이클</li>
+        <li><b>주기 · 교대</b>: 2분 주기, 교대 중단 &lt; 10초 (피로 시 &lt; 1초 교대)</li>
+        <li><b>인공호흡(삽관 후)</b>: TV 10 mL/kg, I-time 1초, RR 10/min, PIP ≤ 40 cmH₂O</li>
+        <li><b>인공호흡(미삽관)</b>: 압박 30 : 환기 2 (30:2)</li>
+      </ul>
+      <p class="sl-note">ACD-CPR(능동 압박-감압)은 개·고양이 모두 강하게 비권고됩니다.</p>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="1">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">종별·체형별 비교</span>
+          <span class="sl-num">2 / 10</span>
+        </div>
+        <h3 class="sl-title">흉부 압박 위치 및 기법</h3>
+        <div class="sl-body">
+      <table class="sl-table">
+        <tr><th>대상</th><th>압박 위치 · 방법</th></tr>
+        <tr><td><span class="sp-badge sp-dog">개 전용</span> 둥근 가슴</td><td>흉곽 가장 넓은 부위 (흉곽 펌프)</td></tr>
+        <tr><td><span class="sp-badge sp-dog">개 전용</span> 깊은 가슴</td><td>심장 바로 위 (직접 심장 펌프)</td></tr>
+        <tr><td><span class="sp-badge sp-dog">개 전용</span> 넓은 가슴</td><td>삽관 전 측와위 가장 넓은 부위</td></tr>
+        <tr><td><span class="sp-badge sp-cat">고양이·소형견</span></td><td>양엄지법 / 한손 감싸기 / 한손 뒤꿈치</td></tr>
+      </table>
+      <p class="sl-note">고양이·소형견은 ETCO₂·동맥압 등 실시간 관류 지표에 따라 최적 기법을 선택합니다.</p>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="2">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">개·고양이 공통</span>
+          <span class="sl-num">3 / 10</span>
+        </div>
+        <h3 class="sl-title">비충격 리듬 (PEA / 무수축)</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>투여 경로</b>: IV 우선 → 2분 내 실패 시 IO 즉시 전환</li>
+        <li><b>에피네프린</b>: 표준 용량 <b>0.01 mg/kg IV/IO</b>, <b>3~5분 간격</b></li>
+        <li><b>금지</b>: 장시간 CPR 후에도 <b>고용량 에피네프린(0.1 mg/kg) 비권고</b></li>
+        <li><b>아트로핀</b>: <b>0.04 mg/kg IV/IO</b> 초기 <b>단 1회</b>만 고려, <b>반복 투여 금지</b></li>
+      </ul>
+      <div class="sl-callout">서맥(CPA 전)으로 혈역학적 불안정이 있을 때는 아트로핀 0.04 mg/kg IV/IO를 예방적으로 강하게 권고합니다.</div>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="3">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">개·고양이 공통</span>
+          <span class="sl-num">4 / 10</span>
+        </div>
+        <h3 class="sl-title">충격 가능 리듬 (VF / PVT)</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>제세동기</b>: 단상성(MP)보다 <b>양상성(BiP) 우선 권고</b></li>
+        <li><b>에너지</b>: 1차 <b>2 J/kg</b> → 실패 시 2차 이후 <b>4 J/kg (2배)</b></li>
+        <li><b>승압제 타이밍</b>: <b>1차 제세동 전 에피네프린 투여 금지</b></li>
+        <li><b>1차 실패 후</b>: 바소프레신(0.8 U/kg) 또는 에피네프린(0.01 mg/kg) 제안</li>
+        <li><b>에스몰롤</b>: 불응성 충격 가능 리듬에서 0.5 mg/kg IV/IO(3~5분) 후 50 μg/kg/min CRI 제안</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="4">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">종별 정반대 주의</span>
+          <span class="sl-num">5 / 10</span>
+        </div>
+        <h3 class="sl-title">불응성 VF/PVT 항부정맥제</h3>
+        <div class="sl-body">
+      <table class="sl-table">
+        <tr><th>약물</th><th><span class="sp-badge sp-dog">개 전용</span></th><th><span class="sp-badge sp-cat">고양이 전용</span></th></tr>
+        <tr><td><b>리도카인</b><br>(2 mg/kg IV/IO)</td><td><b>투여 제안</b></td><td><b>비권고</b></td></tr>
+        <tr><td><b>아미오다론</b><br>(5 mg/kg IV)</td><td><b>폴리소베이트-80 제형<br>강하게 금지</b></td><td><b>투여 제안</b></td></tr>
+      </table>
+      <p class="sl-note">현장에서 가장 혼동하기 쉬운 종별 반전 항목입니다.</p>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="5">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">개·고양이 종별 차등</span>
+          <span class="sl-num">6 / 10</span>
+        </div>
+        <h3 class="sl-title">CPR 중 수액 볼루스 원칙</h3>
+        <div class="sl-body">
+      <div class="sl-callout warn"><b>정상 혈량(Euvolemic)</b>: 개·고양이 공통 정맥 수액 볼루스 <b>강하게 금지</b></div>
+      <table class="sl-table">
+        <tr><th>저혈량 확인·의심 시</th><th>등장성 정질액 볼루스</th></tr>
+        <tr><td><span class="sp-badge sp-dog">개 전용</span></td><td><b>20 mL/kg</b></td></tr>
+        <tr><td><span class="sp-badge sp-cat">고양이 전용</span></td><td><b>10~15 mL/kg</b></td></tr>
+      </table>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="6">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">예외 적응증 약물</span>
+          <span class="sl-num">7 / 10</span>
+        </div>
+        <h3 class="sl-title">칼슘 · 중탄산나트륨 · 스테로이드 · 날록손</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>칼슘</b>: 일상 투여 금지. <b>고칼륨혈증(동맥 K &gt; 6.5 mmol/L 등)</b> 시 10% 칼슘 글루코네이트 50 mg/kg 또는 10% 염화칼슘 15 mg/kg 단회 투여(2~5분)</li>
+        <li><b>중탄산나트륨</b>: 고칼륨혈증(&gt; 7.5 mmol/L) + <b>pH &lt; 7.2</b> 시 1 mEq/kg IV/IO 제안</li>
+        <li><b>스테로이드</b>: 일상 비권고 (승압제 불응성 저혈압·부신피질기능저하증 의심 시 예외 고려)</li>
+        <li><b>날록손</b>: 오피오이드 후 서맥/무반응(CPA 전) 시 0.04 mg/kg IV/IO 즉시 투여</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="7">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">개·고양이 공통/차등</span>
+          <span class="sl-num">8 / 10</span>
+        </div>
+        <h3 class="sl-title">개흉 심폐소생술 (OCCPR)</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>강하게 권고 (공통)</b>: 흉강·심낭 내 복강장기 탈출, 다량의 액체·공기 저류, 진행 중인 흉·복부 수술</li>
+        <li><b>약하게 제안 (공통)</b>: 관통성 흉부 외상, 압박 부위 늑골 골절</li>
+        <li><b><span class="sp-badge sp-cat">고양이·소형견(&lt;15 kg)</span></b>: 흉막/심낭 질환, 관통상, 수술 중, 또는 CCCPR이 명백히 부적절할 때만 시도 제안</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="8">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">개·고양이 공통</span>
+          <span class="sl-num">9 / 10</span>
+        </div>
+        <h3 class="sl-title">모니터링 & ROSC 판정</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>ETCO₂ 목표</b>: 지속 측정으로 <b>≥ 18 mmHg</b> 유지</li>
+        <li><b>맥박 촉지 주의</b>: 부정확하며 진단 지연(≥30초) 유발</li>
+        <li><b>ROSC 의심 기준 (2가지 동시)</b>:
+          <br>① ETCO₂가 <b>≥ +10 mmHg 급상승 → ≥ 35 mmHg</b>
+          <br>② 동맥 파형 등 명확한 순환 회복 증거</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+    <div class="slide-item" data-slide="9">
+      <div class="slide-card">
+        <div class="sl-header">
+          <span class="sl-tag">회복기 (PCA)</span>
+          <span class="sl-num">10 / 10</span>
+        </div>
+        <h3 class="sl-title">ROSC 후 핵심 모니터링</h3>
+        <div class="sl-body">
+      <ul class="sl-list">
+        <li><b>심전도 · 혈압</b>: 재정지 고위험 환자는 연속 심전도 + 잦은 혈압 모니터링</li>
+        <li><b>젖산(Lactate)</b>: 연속 측정하여 치료 반응 평가</li>
+        <li><b>혈당(BG)</b>: 저혈당·고혈당 의심 시 필수, 가능하면 전 환자 측정</li>
+        <li><b>전해질(Na/K)</b>: CPR 중 측정 제안, 고칼륨혈증 의심 시 최우선 조기 측정</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+        </div>
+      </div>
+      <div class="slide-nav">
+        <button type="button" id="prevSlideBtn">← 이전</button>
+        <span id="slideCounter">1 / 10</span>
+        <button type="button" id="nextSlideBtn">다음 →</button>
+      </div>
+    </section>
+
+    <!-- Tab 4: 인포그래픽 -->
+    <section id="tab-infographic" class="tab-panel">
+      
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="개·고양이 심폐소생술 RECOVER 2024 핵심 요약 인포그래픽" style="width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 6px 20px rgba(15,41,66,0.12);">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#1b4d78"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="720" height="148" fill="url(#hdrGrad)"/>
+  <text x="36" y="62" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="34" font-weight="800" fill="#ffffff">개·고양이 심폐소생술</text>
+  <text x="36" y="102" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="22" font-weight="700" fill="#7dd3fc">RECOVER 2024 · BLS · ALS · Monitoring</text>
+  <text x="36" y="130" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="14" fill="#cbd5e1">응급·중환자 핵심 임상 알고리즘 및 종별 비교</text>
+
+  <!-- Section 1: BLS -->
+  <rect x="28" y="172" width="664" height="316" rx="18" fill="#ffffff" stroke="#d5e3f0" stroke-width="2"/>
+  <rect x="28" y="172" width="664" height="46" rx="18" fill="#0e7490"/>
+  <rect x="28" y="200" width="664" height="18" fill="#0e7490"/>
+  <text x="50" y="202" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="20" font-weight="800" fill="#ffffff">1. BLS 기본 소생술 (개·고양이 공통 핵심)</text>
+
+  <!-- KPI tiles -->
+  <rect x="48" y="236" width="146" height="92" rx="12" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="121" y="272" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7490">100–120</text>
+  <text x="121" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#155e75">압박 속도 (회/분)</text>
+  <text x="121" y="314" text-anchor="middle" font-size="11" fill="#475569">50:50 · 완전 이완</text>
+
+  <rect x="208" y="236" width="146" height="92" rx="12" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="281" y="272" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7490">1/3–1/2</text>
+  <text x="281" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#155e75">흉곽 압박 깊이</text>
+  <text x="281" y="314" text-anchor="middle" font-size="11" fill="#475569">측와위 직경 기준</text>
+
+  <rect x="368" y="236" width="146" height="92" rx="12" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="441" y="272" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7490">10 / min</text>
+  <text x="441" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#155e75">삽관 후 인공호흡</text>
+  <text x="441" y="314" text-anchor="middle" font-size="11" fill="#475569">TV 10 mL/kg · I-time 1s</text>
+
+  <rect x="528" y="236" width="146" height="92" rx="12" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="601" y="272" text-anchor="middle" font-size="28" font-weight="800" fill="#0e7490">30 : 2</text>
+  <text x="601" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#155e75">미삽관 압박:환기</text>
+  <text x="601" y="314" text-anchor="middle" font-size="11" fill="#475569">PIP ≤ 40 cmH₂O</text>
+
+  <!-- Thorax species boxes -->
+  <rect x="48" y="346" width="198" height="122" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="147" y="370" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">[개 전용] 둥근·넓은 가슴</text>
+  <ellipse cx="147" cy="414" rx="48" ry="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="147" cy="402" r="7" fill="#ef4444"/>
+  <text x="147" y="458" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">가장 넓은 부위 (흉곽 펌프)</text>
+
+  <rect x="261" y="346" width="198" height="122" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="360" y="370" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">[개 전용] 깊은 가슴(Keel)</text>
+  <ellipse cx="360" cy="414" rx="34" ry="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="360" cy="422" r="8" fill="#ef4444"/>
+  <text x="360" y="458" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">심장 바로 위 (심장 펌프)</text>
+
+  <rect x="474" y="346" width="198" height="122" rx="12" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="573" y="370" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">[고양이·소형견]</text>
+  <ellipse cx="573" cy="414" rx="30" ry="24" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+  <circle cx="563" cy="414" r="5" fill="#ef4444"/>
+  <circle cx="583" cy="414" r="5" fill="#ef4444"/>
+  <text x="573" y="458" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">양엄지법 / 한손 감싸기·뒤꿈치</text>
+
+  <!-- Section 2: ALS -->
+  <rect x="28" y="512" width="664" height="444" rx="18" fill="#ffffff" stroke="#d5e3f0" stroke-width="2"/>
+  <rect x="28" y="512" width="664" height="46" rx="18" fill="#1d4ed8"/>
+  <rect x="28" y="540" width="664" height="18" fill="#1d4ed8"/>
+  <text x="50" y="542" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="20" font-weight="800" fill="#ffffff">2. ALS 전문 소생술 · 종별 차이 핵심 매트릭스</text>
+
+  <!-- Dog vs Cat Split -->
+  <rect x="48" y="576" width="302" height="176" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="68" y="608" font-size="17" font-weight="800" fill="#1e40af">[개 전용]</text>
+  <text x="68" y="640" font-size="14" font-weight="700" fill="#0f172a">• 불응성 VF/PVT: 리도카인 2 mg/kg 제안</text>
+  <text x="68" y="670" font-size="14" font-weight="700" fill="#b91c1c">• 아미오다론(폴리소베이트-80 제형) 금지</text>
+  <text x="68" y="700" font-size="14" font-weight="700" fill="#0f172a">• 저혈량 수액 볼루스: 20 mL/kg</text>
+  <text x="68" y="730" font-size="13" fill="#475569">  (정상 혈량 시 볼루스 강하게 금지)</text>
+
+  <rect x="370" y="576" width="302" height="176" rx="14" fill="#fffbeb" stroke="#fbbf24" stroke-width="2"/>
+  <text x="390" y="608" font-size="17" font-weight="800" fill="#b45309">[고양이 전용]</text>
+  <text x="390" y="640" font-size="14" font-weight="700" fill="#b91c1c">• 불응성 VF/PVT: 리도카인 비권고</text>
+  <text x="390" y="670" font-size="14" font-weight="700" fill="#0f172a">• 아미오다론 5 mg/kg IV 제안</text>
+  <text x="390" y="700" font-size="14" font-weight="700" fill="#0f172a">• 저혈량 수액 볼루스: 10–15 mL/kg</text>
+  <text x="390" y="730" font-size="13" fill="#475569">  (정상 혈량 시 볼루스 강하게 금지)</text>
+
+  <!-- Common ALS rules -->
+  <rect x="48" y="772" width="624" height="162" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="68" y="802" font-size="16" font-weight="800" fill="#0f2942">[개·고양이 공통] 절대 주의 원칙</text>
+  <text x="68" y="832" font-size="14" fill="#1e293b">1. <tspan font-weight="700">경로</tspan>: IV 우선 (2분 내 실패 시 IO 즉시 전환)</text>
+  <text x="68" y="858" font-size="14" fill="#1e293b">2. <tspan font-weight="700">에피네프린</tspan>: 0.01 mg/kg (3–5분 간격) · <tspan font-weight="700" fill="#b91c1c">고용량(0.1 mg/kg) 비권고</tspan></text>
+  <text x="68" y="884" font-size="14" fill="#1e293b">3. <tspan font-weight="700">아트로핀</tspan>: 비충격 리듬 초기 0.04 mg/kg <tspan font-weight="700" fill="#b91c1c">단 1회 (반복 투여 금지)</tspan></text>
+  <text x="68" y="910" font-size="14" fill="#1e293b">4. <tspan font-weight="700">제세동(BiP)</tspan>: 1차 2 J/kg → 2차 이후 4 J/kg (1차 전 에피네프린 금지)</text>
+
+  <!-- Section 3: Monitoring & ROSC -->
+  <rect x="28" y="980" width="664" height="268" rx="18" fill="#ffffff" stroke="#d5e3f0" stroke-width="2"/>
+  <rect x="28" y="980" width="664" height="46" rx="18" fill="#0f766e"/>
+  <rect x="28" y="1008" width="664" height="18" fill="#0f766e"/>
+  <text x="50" y="1010" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="20" font-weight="800" fill="#ffffff">3. 모니터링 &amp; 자발순환 회복(ROSC) 판정</text>
+
+  <rect x="48" y="1048" width="298" height="106" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+  <text x="197" y="1084" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">CPR 중 압박 질 목표</text>
+  <text x="197" y="1120" text-anchor="middle" font-size="30" font-weight="800" fill="#115e59">ETCO₂ ≥ 18</text>
+  <text x="197" y="1142" text-anchor="middle" font-size="12" fill="#475569">mmHg 지속 측정</text>
+
+  <rect x="374" y="1048" width="298" height="106" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="523" y="1084" text-anchor="middle" font-size="15" font-weight="800" fill="#15803d">ROSC 의심 기준 (2가지 동시)</text>
+  <text x="523" y="1116" text-anchor="middle" font-size="24" font-weight="800" fill="#166534">+10 → ≥ 35 mmHg</text>
+  <text x="523" y="1142" text-anchor="middle" font-size="12" fill="#475569">+ 동맥 파형 등 명확한 회복 증거</text>
+
+  <rect x="48" y="1170" width="624" height="60" rx="12" fill="#f1f5f9"/>
+  <text x="360" y="1196" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2942">ROSC 후(PCA) 필수 추적: 연속 ECG · 잦은 혈압 · 연속 젖산(Lactate) · 혈당(BG)</text>
+  <text x="360" y="1217" text-anchor="middle" font-size="12" fill="#475569">CPR 중 Na/K 측정 제안 · 고칼륨혈증 의심 시 최우선 조기 측정 (동맥 K &gt; 6.5 mmol/L 시 칼슘 단회)</text>
+
+  <text x="360" y="1268" text-anchor="middle" font-size="12" fill="#64748b">출처: RECOVER_BLS (2024).pdf · RECOVER_ALS (2024).pdf · RECOVER_Monitoring (2024).pdf</text>
+</svg>
+
+    </section>
+  </main>
+
+  <button type="button" id="toTopBtn" aria-label="맨 위로">↑</button>
+
+  <nav class="tabbar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="card" role="tab"><span class="emo">🗂️</span><span>카드</span></button>
+    <button type="button" class="tab-btn" data-tab="summary" role="tab"><span class="emo">📄</span><span>요약</span></button>
+    <button type="button" class="tab-btn" data-tab="slides" role="tab"><span class="emo">🎞️</span><span>슬라이드</span></button>
+    <button type="button" class="tab-btn" data-tab="infographic" role="tab"><span class="emo">📊</span><span>인포그래픽</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-hdr">
+        <h3 class="modal-title" id="srcModalTitle">원문 출처 발췌</h3>
+        <button type="button" class="modal-close" id="srcModalClose" aria-label="닫기">✕</button>
+      </div>
+      <div id="srcModalBody"></div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = {
+    card: document.getElementById('tab-card'),
+    summary: document.getElementById('tab-summary'),
+    slides: document.getElementById('tab-slides'),
+    infographic: document.getElementById('tab-infographic')
+  };
+  const toTopBtn = document.getElementById('toTopBtn');
+  let activeTab = 'card';
+
+  function updateTopBtn() {
+    const show = activeTab === 'summary' && window.scrollY > 120;
+    toTopBtn.classList.toggle('show', show);
+  }
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      activeTab = t;
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === t));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateTopBtn();
+    });
+  });
+  window.addEventListener('scroll', updateTopBtn, { passive: true });
+  toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Flashcards
+  const statuses = {};
+  function renderCounts() {
+    let k = 0, r = 0;
+    Object.values(statuses).forEach(v => { if (v === 'know') k++; else if (v === 'review') r++; });
+    document.getElementById('cntKnow').textContent = k;
+    document.getElementById('cntReview').textContent = r;
+  }
+  document.querySelectorAll('.fc-card').forEach(card => {
+    const inner = card.querySelector('.fc-inner');
+    inner.addEventListener('click', e => {
+      if (e.target.closest('.fc-btn')) return;
+      card.classList.toggle('flipped');
+    });
+    card.querySelectorAll('.fc-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const st = btn.dataset.status;
+        statuses[card.dataset.idx] = st;
+        card.classList.remove('status-know', 'status-review');
+        card.classList.add('status-' + st);
+        renderCounts();
+      });
+    });
+  });
+
+  // Accordion controls
+  const secs = document.querySelectorAll('details.sec');
+  document.getElementById('expandAllBtn').addEventListener('click', () => secs.forEach(d => d.open = true));
+  document.getElementById('collapseAllBtn').addEventListener('click', () => secs.forEach(d => d.open = false));
+
+  // Slides
+  const track = document.getElementById('slideTrack');
+  const totalSlides = 10;
+  let curSlide = 0;
+  const prevBtn = document.getElementById('prevSlideBtn');
+  const nextBtn = document.getElementById('nextSlideBtn');
+  const counter = document.getElementById('slideCounter');
+  function updateSlide() {
+    track.style.transform = `translateX(-${curSlide * 100}%)`;
+    counter.textContent = `${curSlide + 1} / ${totalSlides}`;
+    prevBtn.disabled = curSlide === 0;
+    nextBtn.disabled = curSlide === totalSlides - 1;
+  }
+  prevBtn.addEventListener('click', () => { if (curSlide > 0) { curSlide--; updateSlide(); } });
+  nextBtn.addEventListener('click', () => { if (curSlide < totalSlides - 1) { curSlide++; updateSlide(); } });
+  updateSlide();
+
+  // Touch swipe for slides
+  let sx = 0, sy = 0;
+  const vp = document.getElementById('slideViewport');
+  vp.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  vp.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0 && curSlide < totalSlides - 1) { curSlide++; updateSlide(); }
+      else if (dx > 0 && curSlide > 0) { curSlide--; updateSlide(); }
+    }
+  }, { passive: true });
+
+  // Source Popup Modal
+  const modal = document.getElementById('srcModal');
+  const modalBody = document.getElementById('srcModalBody');
+  document.getElementById('srcModalClose').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.src-btn');
+    if (!btn) return;
+    e.preventDefault();
+    try {
+      const list = JSON.parse(btn.dataset.sources || '[]').slice(0, 3);
+      modalBody.innerHTML = list.map(s => `
+        <div class="src-item">
+          <div class="src-name">${s.name}</div>
+          <p class="src-quote">"${s.quote}"</p>
+        </div>`).join('');
+      modal.classList.add('open');
+    } catch (err) {}
+  });
+})();
+</script>
+
+<!-- vet-hub-ui-v7 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport .slide-item,
+  .slide-viewport .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      nav.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    if (document.getElementById("vhTopBtn")) return;
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v7 -->
+
+</body>
+</html>
