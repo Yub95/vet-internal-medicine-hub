@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GI Protectants (ACVIM 2018)</title>
+<style>
+  :root {
+    --bg: #f4f7f9;
+    --surface: #ffffff;
+    --surface-2: #edf2f6;
+    --text: #18232d;
+    --muted: #526475;
+    --border: #d6e0e9;
+    --primary: #0d6e6e;
+    --primary-light: #e4f3f3;
+    --accent: #d96b27;
+    --accent-light: #fdf0e8;
+    --danger: #b83232;
+    --danger-light: #fbeaea;
+    --dog-bg: #e7f0fb;
+    --dog-fg: #18518a;
+    --cat-bg: #f7eaf7;
+    --cat-fg: #7a297a;
+    --both-bg: #e6f4ee;
+    --both-fg: #166547;
+    --font-scale: 1;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(18, 38, 58, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  /* Header (fixed sizing regardless of --font-scale) */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .header-row {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .title-wrap { min-width: 0; }
+  .app-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-sub {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Fixed-size 4-step font scale control */
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+  .font-ctrl button {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .font-ctrl button:active { background: var(--border); }
+  .font-ctrl button:disabled { opacity: 0.35; cursor: default; }
+  .font-ctrl .scale-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 38px;
+    text-align: center;
+    user-select: none;
+  }
+
+  /* Container */
+  .main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 12px 24px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Scalable reading content */
+  .scalable {
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.62;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-right: 4px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .b-dog { background: var(--dog-bg); color: var(--dog-fg); }
+  .b-cat { background: var(--cat-bg); color: var(--cat-fg); }
+  .b-both { background: var(--both-bg); color: var(--both-fg); }
+  .b-warn { background: var(--danger-light); color: var(--danger); }
+  .b-ok { background: var(--primary-light); color: var(--primary); }
+  .b-note { background: var(--accent-light); color: var(--accent); }
+
+  /* Tab 1: Flashcards */
+  .card-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .reset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .flashcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.12s;
+  }
+  .flashcard.flipped {
+    border-color: var(--primary);
+    background: #fbffff;
+  }
+  .fc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .fc-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .fc-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .fc-q {
+    margin: 0;
+    font-size: calc(16px * var(--font-scale));
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .fc-a {
+    margin: 0;
+    font-size: calc(14.5px * var(--font-scale));
+    line-height: 1.62;
+  }
+  .fc-a ul { margin: 8px 0 0; padding-left: 18px; }
+  .fc-a li { margin-bottom: 5px; }
+  .fc-hint {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .fc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-action {
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-retry { background: var(--accent-light); color: var(--accent); border: 1px solid #f1cfb8; }
+  .btn-know { background: var(--primary); color: #fff; }
+  .fc-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .nav-sm {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-sm:disabled { opacity: 0.4; }
+  .fc-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .dot.active { background: var(--primary); transform: scale(1.2); }
+  .dot.known { background: #1e9e6d; }
+  .dot.review { background: var(--accent); }
+
+  /* Tab 2: Summary Accordion */
+  .acc-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .acc-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+  }
+  .acc-btn:active { background: var(--surface-2); }
+  details.sec {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details.sec > summary {
+    list-style: none;
+    padding: 13px 14px;
+    font-size: calc(15px * var(--font-scale));
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+  }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary::after {
+    content: "▾";
+    color: var(--primary);
+    font-size: 14px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  details.sec[open] > summary {
+    border-bottom: 1px solid var(--border);
+    background: var(--primary-light);
+    color: #0b4f4f;
+  }
+  details.sec[open] > summary::after { transform: rotate(180deg); }
+  .sec-body {
+    padding: 14px;
+  }
+  .sec-body h4 {
+    margin: 14px 0 6px;
+    font-size: calc(14px * var(--font-scale));
+    color: var(--primary);
+    font-weight: 800;
+  }
+  .sec-body h4:first-child { margin-top: 0; }
+  .sec-body p { margin: 0 0 9px; }
+  .sec-body ul { margin: 6px 0 10px; padding-left: 18px; }
+  .sec-body li { margin-bottom: 6px; }
+  .callout {
+    background: var(--surface-2);
+    border-left: 3.5px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: calc(13.8px * var(--font-scale));
+  }
+  .callout.warn {
+    background: var(--danger-light);
+    border-left-color: var(--danger);
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(12.8px * var(--font-scale));
+    min-width: 340px;
+  }
+  table.data-tbl th, table.data-tbl td {
+    border: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.data-tbl th {
+    background: var(--surface-2);
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  /* Source Popup Button */
+  .src-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid #b9d7d7;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin: 2px 0 2px 4px;
+    line-height: 1.4;
+  }
+  .src-btn:active { background: #cce8e8; }
+
+  /* Floating Scroll-to-Top button (textless ↑) */
+  #toTopBtn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.95);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 3px 12px rgba(18,38,58,0.16);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 35;
+  }
+  #toTopBtn.show { display: flex; }
+
+  /* Tab 3: Fixed-height Slides */
+  .slide-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .slide-viewport {
+    height: 430px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 15px;
+    background: #ffffff;
+  }
+  .slide-page { display: none; }
+  .slide-page.active { display: block; }
+  .slide-title {
+    margin: 0 0 10px;
+    font-size: calc(17px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .slide-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .slide-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .s-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: calc(13.8px * var(--font-scale));
+  }
+  .s-box.ok { background: var(--primary-light); border-color: #b7dada; }
+  .s-box.warn { background: var(--danger-light); border-color: #ebc2c2; }
+  .s-box strong { display: block; margin-bottom: 3px; }
+  .slide-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .slide-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .slide-btn:disabled { opacity: 0.4; }
+  .slide-counter {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    min-width: 58px;
+    text-align: center;
+  }
+
+  /* Tab 4: Infographic */
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 10px;
+  }
+  .info-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  /* Bottom Fixed 4-Tab Emoji Bar */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    border-radius: 10px;
+    padding: 6px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .tab-btn .emo { font-size: 19px; line-height: 1.1; }
+  .tab-btn.active {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  /* Modal / Bottom sheet for Sources */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(15, 25, 35, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 680px;
+    max-height: 78vh;
+    background: #fff;
+    border-radius: 18px 18px 0 0;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.18);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .modal-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--primary); }
+  .modal-close {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .src-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #f9fbfc;
+  }
+  .src-name { font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .src-quote {
+    margin: 0;
+    font-size: 12.5px;
+    color: #314252;
+    line-height: 1.5;
+    border-left: 3px solid var(--primary);
+    padding-left: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-row">
+    <div class="title-wrap">
+      <h1 class="app-title">GI Protectants (ACVIM 2018)</h1>
+      <p class="app-sub">소화기 · 개·고양이 위장관 보호제 적정 투여 합의 성명</p>
+    </div>
+    <div class="font-ctrl" aria-label="글자 크기 조절">
+      <button type="button" id="fontDecBtn" title="글자 축소">가-</button>
+      <span class="scale-label" id="fontScaleLabel">100%</span>
+      <button type="button" id="fontIncBtn" title="글자 확대">가+</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <!-- TAB 1: Flashcards -->
+  <section id="tab-cards" class="tab-panel active">
+    <div class="card-toolbar">
+      <span class="stat-pill" id="cardStats">알고 있음 0 / 7 · 다시 보기 0</span>
+      <button type="button" class="reset-btn" id="resetCardsBtn">체크 초기화</button>
+    </div>
+    <div class="flashcard scalable" id="flashcardBox" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+      <div>
+        <div class="fc-meta">
+          <span class="fc-num" id="fcNum">1 / 7</span>
+          <span id="fcBadge"></span>
+        </div>
+        <div class="fc-body" id="fcBody"></div>
+      </div>
+      <div class="fc-hint" id="fcHint">카드를 탭하면 정답과 해설이 표시됩니다</div>
+    </div>
+    <div class="fc-actions">
+      <button type="button" class="btn-action btn-retry" id="markRetryBtn">다시 보기</button>
+      <button type="button" class="btn-action btn-know" id="markKnowBtn">알고 있음</button>
+    </div>
+    <div class="fc-nav">
+      <button type="button" class="nav-sm" id="fcPrevBtn">이전</button>
+      <div class="fc-dots" id="fcDots"></div>
+      <button type="button" class="nav-sm" id="fcNextBtn">다음</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: Summary Accordion -->
+  <section id="tab-summary" class="tab-panel scalable">
+    <div class="acc-toolbar">
+      <button type="button" class="acc-btn" id="expandAllBtn">모두 펼치기</button>
+      <button type="button" class="acc-btn" id="collapseAllBtn">모두 접기</button>
+    </div>
+
+    <details class="sec" open>
+      <summary>① 정의 및 병태생리 (위산 생리와 종별 차이)</summary>
+      <div class="sec-body">
+        <p><span class="badge b-both">개·고양이 공통</span>위산은 단백질 펩신 가수분해, 식이 단백질로부터 비타민 B12 유리, 무기 철·칼슘 흡수, 세크레틴 매개 췌장 HCO<sub>3</sub><sup>−</sup> 분비 자극, 위 전정부 가스트린 억제, 세균 과증식 방지에 필수적이다.</p>
+        <h4>무선 pH 캡슐 측정 기반 종별 위 내 산도</h4>
+        <ul>
+          <li><span class="badge b-dog">개 전용</span>기저 위산 분비 속도는 사람보다 낮으나, 최대 위산 분비 반응(peak acid output)은 사람보다 훨씬 높다. 건강한 개의 위 내 pH는 85% 이상의 시간 동안 &lt;2.0이며, pH &gt;4.0 평균 유지 시간(MPT)은 <strong>4.7%</strong>(중앙 pH 1.1, 0.5–2.5 범위 90.32%)에 불과하다.
+            <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §3","quote":"Dogs have lower basal acid secretory rates but considerably higher peak gastric acid responses compared to humans... intragastric pH of healthy control dogs remained <2.0 >85% of the time, with a mean percentage time (MPT) intragastric pH > 4.0 of only 4.7%."}]'>출처</button>
+          </li>
+          <li><span class="badge b-cat">고양이 전용</span>4일간 무선 pH 캡슐로 기록한 2건의 연구에서 건강한 고양이 역시 개 및 사람(MPT pH &gt;4: 4.4%)과 유사한 강한 산성 위 내 환경을 보였다.
+            <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §3","quote":"In 2 recent studies recording intragastric pH in cats over 4 days using the same methodology, comparable results were reported. These results compare well to the MPT intragastric pH > 4 of 4.4% reported for healthy people."}]'>출처</button>
+          </li>
+          <li><span class="badge b-both">개·고양이 공통</span>사람과 달리 개와 고양이에서는 <strong>식이 섭취에 따른 위 내 pH 완충(buffering) 효과가 일관되게 관찰되지 않으며</strong>, 나타나더라도 훨씬 작다.</li>
+        </ul>
+        <div class="callout warn">
+          <strong>FDA 승인 여부:</strong> 본 합의 성명에 포함된 어떠한 위장관 보호제도 현재 개·고양이 전용으로 미국 FDA 승인을 받은 약물은 없다.
+          <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §7","quote":"We are cognizant that not a single agent listed in this article is FDA-approved for use in dogs or cats."}]'>출처</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>② 주요 임상증상 및 감별 포인트 (GUE·역류성 식도염)</summary>
+      <div class="sec-body">
+        <h4>위십이지장 궤양 및 미란 (GUE)의 종별 원인 차이</h4>
+        <ul>
+          <li><span class="badge b-dog">개 전용</span>후향적 연구 2건에서 위장관·췌장 종양, NSAIDs, 간 질환, 염증성 장병증(IBD)이 GUE와 연관되었다. 비종양성 GUE(NSAID 손상 포함)는 위 기저부·체부·유문·전정부 및 십이지장에서 발생한다.</li>
+          <li><span class="badge b-cat">고양이 전용</span>현저한 위장관 출혈은 개만큼 흔하지 않다. 위장관·췌장 종양이 흔한 원인이며, <strong>NSAID 유발 궤양은 드물다.</strong> 십이지장 궤양(DU)은 가스트리노마 같은 장외 종양에서 더 흔한 경향이 있다.
+            <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §6.1","quote":"In cats, overt GI bleeding secondary to ulcerative disease is not as common as in dogs, but GI and pancreatic neoplasia are common causes of GUE in cats. Gastrointestinal ulceration in cats induced by NSAIDs is uncommon. Duodenal ulceration tends to be more common in cats with extraintestinal neoplasia such as gastrinoma."}]'>출처</button>
+          </li>
+        </ul>
+        <h4>위장관 보호제 과잉 처방 주의 질환</h4>
+        <p><span class="badge b-both">개·고양이 공통</span>단순 구토·비미란성 위염, 췌장염, 출혈 없는 간 질환, IRIS 1–3단계 만성 신장병, 고용량 스테로이드 병용 시에는 <strong>추가 궤양 위험 요인 또는 명확한 GI 출혈 징후</strong>(흑색변, 심한 철결핍성 빈혈 등)가 없는 한 루틴 처방을 피해야 한다.</p>
+        <h4>마취 중 위식도 역류(GER)와 식도 협착</h4>
+        <p><span class="badge b-dog">개 전용</span>마취 중 GER은 개에서 양성 식도 협착의 <strong>46%–65%</strong>와 연관된다. 하부식도괄약근(LES) 이완을 유발하는 주사·흡입 마취제와 단두종의 열공 탈장이 악화 요인이다. 펩시노겐이 펩신으로 활성화되는 pH 범위는 <strong>1.5–3.5</strong>이므로 식도 pH &lt;4.0 노출이 핵심 병인이다.</p>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>③ 질환별 진단·적응증 판정 알고리즘 (근거 매트릭스)</summary>
+      <div class="sec-body">
+        <p>사람 메타분석(&gt;14,000명) 기준 치료 목표는 <strong>식도염 pH ≥4.0 (16시간 이상/일)</strong>, <strong>십이지장 궤양 pH ≥3.0 (18–20시간/일)</strong>이다. 개·고양이 임상 질환별 합의 권고는 아래와 같다.</p>
+        <div class="table-wrap">
+          <table class="data-tbl">
+            <thead>
+              <tr><th>질환 / 상황</th><th>종 구분</th><th>합의 권고 및 핵심 근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>GUE (위십이지장 궤양·미란)</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-ok">권장</span> <strong>PPI BID</strong>가 표준 치료 (H2RA·수크랄페이트·미소프로스톨보다 우월)</td></tr>
+              <tr><td><strong>마취 관련 역류성 식도염 예방</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-ok">권장</span> PPI는 역류 횟수를 줄이지 않으나 역류액 pH를 상승시켜 점막 손상 예방</td></tr>
+              <tr><td><strong>비미란성 위염 (급성/만성)</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-warn">근거 없음</span> 예방적 투여 근거 없음. 항구토제 대용 금지</td></tr>
+              <tr><td><strong>간 질환 (GI 출혈 없음)</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-warn">근거 약함</span> 문맥고혈압성 위병증은 저산증인 경우가 많음 (IHPSS 수술 주위 제외, 기전 불확실)</td></tr>
+              <tr><td><strong>SRMD (중환자 ICU)</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-warn">근거 없음</span> 출혈·NSAID 병용 없으면 루틴 금지. <em>예외: 극한 경주 썰매개·군견</em></td></tr>
+              <tr><td><strong>만성 신장병 (CKD)</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-warn">근거 없음</span> IRIS 1–3단계 예방 근거 없음 (4단계는 추가 연구 필요). 고양이 CKD는 정상과 위산·가스트린 차이 없음</td></tr>
+              <tr><td><strong>췌장염</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-warn">근거 없음</span> 동반 GUE 증거 없는 한 이득·적응증 없음</td></tr>
+              <tr><td><strong>NHPH (비-파일로리 헬리코박터)</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-warn">근거 없음</span> 위산 억제제 병용 이득·적응증 없음</td></tr>
+              <tr><td><strong>혈소판감소증(ITP) 출혈</strong></td><td><span class="badge b-both">공통</span></td><td><span class="badge b-warn">근거 부족</span> 시험관 내 응집은 pH &gt;6.8 최적이나 표준 BID 투여로 pH &gt;6 장기 유지 불가</td></tr>
+              <tr><td><strong>척수손상·IVDD 수술·고용량 스테로이드</strong></td><td><span class="badge b-dog">개</span></td><td><span class="badge b-warn">근거 없음</span> 원인은 고용량 스테로이드에 의한 방어기전·혈류 저하. 보호제 예방 효과 미입증 (고양이 자료 없음)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §6.5","quote":"There is no evidence to support the prophylactic use of gastroprotectants in dogs and cats with International Renal Interest Society (IRIS) stages 1-3 renal disease. Additional studies are warranted to determine the benefits of acid suppression in animals with IRIS stage 4 renal disease."},{"name":"ACVIM Gastrointestinal Protectants (2018) §6.10","quote":"Gastrointestinal complications associated with spinal cord disease and spinal surgery are more likely caused by the administration of high doses of glucocorticoids than other factors. In these cases, there is no convincing evidence that gastroprotectant drugs are beneficial."},{"name":"ACVIM Gastrointestinal Protectants (2018) §6.4","quote":"There is no compelling evidence that gastroprotectant therapy is beneficial or indicated in critically ill human and animal patients unless definite risk factors such as GI hemorrhage or concurrent NSAID administration are present."}]'>출처 3건</button>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>④ 약물 계열별 치료 프로토콜 · 용량 · 모니터링</summary>
+      <div class="sec-body">
+        <h4>1. Proton Pump Inhibitors (PPIs) — GUE 1차 표준 치료</h4>
+        <ul>
+          <li><span class="badge b-both">개·고양이 공통</span><strong>기전·발현:</strong> 활성화된 벽세포의 H<sup>+</sup>-K<sup>+</sup>-ATPase 비가역 차단. 1일차 억제율은 최대 효과의 ~30%, 최대 억제 도달은 <strong>2–4일</strong>. 식사 <strong>30–45분 전 또는 식사와 함께</strong> 투여. 장용정을 부수거나 조제 시 보호 효과 감소. 초기 IV 투여로 지연 시간 단축 가능.</li>
+          <li><span class="badge b-both">개·고양이 공통</span><strong>투여 빈도:</strong> GUE 치료 시 반드시 <strong>1일 2회(BID)</strong>. 1일 1회 투여는 아스피린 유발 궤양 개 연구에서 위약/시메티딘과 차이 없었음. 개별 PPI(omeprazole, pantoprazole, esomeprazole, lansoprazole) 간 임상 우월성 차이는 결정적 근거 없음.</li>
+          <li><span class="badge b-dog">개 전용</span>경주 썰매개 SRMD 예방 연구: 오메프라졸 <strong>0.85 mg/kg PO q24h</strong> &gt; 고용량 파모티딘 1.7 mg/kg PO q12h. 마취 전 역류성 식도염 예방: IV 에소메프라졸(유도 <strong>12–18시간 전 및 1–1.5시간 전</strong>).</li>
+          <li><span class="badge b-cat">고양이 전용</span>마취 전 역류성 식도염 예방: PO 오메프라졸(유도 <strong>18–24시간 전 및 4시간 전</strong>).</li>
+          <li><span class="badge b-both">개·고양이 공통</span><strong>테이퍼링:</strong> <strong>3–4주 이상(≥4주)</strong> 장기 사용 후에는 반동성 위산 과분비(RAH) 방지를 위해 매주 50% 감량(첫 주 저녁 용량 중단).</li>
+          <li><strong>부작용 종별 차이:</strong> <span class="badge b-dog">개 전용</span>설사가 가장 흔한 보고 부작용. <span class="badge b-cat">고양이 전용</span>설사 미보고; 장기 중단 후 경미한 RAH 및 일시적 분변 미생물 변화 시사(6마리 예비 연구). <span class="badge b-both">공통</span>장내 세균 불균형으로 <strong>NSAID 유발 소장 점막 손상</strong>(산 비의존적, 담즙 장간순환) 및 흡인성 폐렴 위험 증가 가능.
+            <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §4.3.3","quote":"Proton pump inhibitors should be gradually tapered after administration for ≥4 weeks to avoid rebound gastric acid hypersecretion (RAH). The dose can be decreased by 50% on a weekly basis, with cessation of evening dosing during the first week."},{"name":"ACVIM Gastrointestinal Protectants (2018) §4.3.5","quote":"Diarrhea is the most common adverse effect reported in association with PPI administration in dogs. This adverse effect has not been reported in cats."}]'>출처 2건</button>
+          </li>
+        </ul>
+
+        <h4>2. H2 Receptor Antagonists (H2RAs)</h4>
+        <ul>
+          <li><span class="badge b-both">개·고양이 공통</span><strong>내성(타키필락시스):</strong> 개는 연속 투여 13일 이내(빠르면 3일), 고양이는 매일 파모티딘 투여 시 1→13일차 MPT pH ≥3이 <strong>60% 감소</strong>.</li>
+          <li><span class="badge b-dog">개 전용</span>파모티딘(0.5 mg/kg q12h)이 라니티딘(2 mg/kg q12h)보다 우수하나, 고용량 파모티딘(1–1.3 mg/kg q12h)도 위 내 pH 상승 효과는 약함.</li>
+          <li><span class="badge b-cat">고양이 전용</span>파모티딘(0.88–1.26 mg/kg PO q12h)은 위약보다 우수하나 오메프라졸보다 열등. 라니티딘(1.5–2.3 mg/kg PO q12h)은 <strong>위약과 차이 없음</strong>.</li>
+          <li><span class="badge b-both">개·고양이 공통</span>1일 1회 무익, 1일 2회 단독요법도 PPI BID보다 열등. <strong>H2RA + PPI 병용은 이득이 없고 PPI 효과를 저해</strong>할 수 있음. 신부전 시 GFR에 따라 용량 조절 필요.
+            <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §4.2.2 Consensus","quote":"There is no evidence of benefit of administration of an H2RA with a PPI for ulcer healing, and this combination may diminish the effectiveness of the PPI."},{"name":"ACVIM Gastrointestinal Protectants (2018) §4.2.1","quote":"Daily famotidine administration resulted in a 60% decrease in MPT pH ≥ 3 in 16 healthy colony cats between days 1 and 13 of treatment."}]'>출처 2건</button>
+          </li>
+        </ul>
+
+        <h4>3. Misoprostol (합성 PGE1 유사체)</h4>
+        <ul>
+          <li><span class="badge b-dog">개 전용</span>고용량 아스피린(25–35 mg/kg q8h) 유발 위 병변 예방: <strong>3 μg/kg PO q8h–q12h</strong>(q24h는 불충분). 다른 NSAIDs 효과 미입증. 글루코코르티코이드(메틸프레드니솔론/덱사메타손) 유발 GUE 예방 효과 <strong>없음</strong>.</li>
+          <li><span class="badge b-cat">고양이 전용</span>아스피린(20 mg/cat) 유발 위 병변 감소: <strong>3 μg/kg PO q12h</strong>(십이지장 궤양은 비효과적).</li>
+          <li><span class="badge b-both">개·고양이 공통</span>부작용: 복통·설사(식이 병용 시 완화), <strong>자궁 수축·유산 위험</strong>.</li>
+        </ul>
+
+        <h4>4. Sucralfate &amp; 5. Antacids</h4>
+        <ul>
+          <li><span class="badge b-both">개·고양이 공통</span><strong>수크랄페이트:</strong> 정제는 개에서 완전히 붕해되지 않을 수 있어 <strong>현탁액(liquid suspension)</strong> 권장. PPI/H2RA 병용 이득 없음. 시프로플록사신, 테오필린, 독시사이클린, 테트라사이클린, 미노사이클린, 페니토인, 디곡신과 <strong>2시간 간격</strong> 투여(<span class="badge b-dog">개</span>엔로플록사신은 유의한 상호작용 없음).
+            <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §4.5.5","quote":"In contrast to sucralfate suspension, administration of sucralfate tablets had no effect on the absorption of doxycycline in dogs... intact tablets may not fully disintegrate and may not be as effective as a liquid suspension."},{"name":"ACVIM Gastrointestinal Protectants (2018) §4.5.5","quote":"Interestingly, no significant difference in bioavailability was documented for enrofloxacin coadministered with sucralfate in dogs."}]'>출처 2건</button>
+          </li>
+          <li><span class="badge b-both">개·고양이 공통</span><strong>제산제:</strong> 경험적 5–10 mL 하루 6회, 지속 시간 30–60분. GUE·GERD 권고 근거 부족. 진행성 신부전 개에서 알루미늄 독성 보고. 항생제는 제산제 2시간 전 투여.</li>
+        </ul>
+
+        <h4>주요 PPI 약물 상호작용 요약</h4>
+        <ul>
+          <li><strong>아졸계 항진균제:</strong> 케토코나졸, 이트라코나졸 캡슐, 포사코나졸 흡수 저하 (예외: <em>이트라코나졸 경구용액</em>, <em>플루코나졸</em>).</li>
+          <li><strong>마이코페놀레이트 모페틸 · 철분:</strong> 사람에서 흡수 감소 보고(개·고양이 미연구).</li>
+          <li><strong>클로피도그렐:</strong> 사람 FDA 병용 자제 권고(CYP2C19). <span class="badge b-dog">개 전용</span>실험견 병용 시 항혈소판 효과 감소 없었으나 활성 대사체 농도는 미측정.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>⑤ 예후 및 실전 임상 주의 포인트</summary>
+      <div class="sec-body">
+        <ul>
+          <li><span class="badge b-cat">고양이 전용</span>중등도–중증 CKD 고양이의 <strong>36%–80%</strong>는 신성 이차성 부갑상선기능항진증을 동반한다. 장기 위산 억제가 칼슘·PTH 대사 및 골밀도에 악영향을 미칠 수 있으므로 근거 없는 CKD 루틴 처방은 피해야 한다.
+            <button type="button" class="src-btn" data-sources='[{"name":"ACVIM Gastrointestinal Protectants (2018) §6.5","quote":"Approximately 36%-80% of cats with moderate to severe CKD have renal secondary hyperparathyroidism, with possible consequences of decreased bone mineral density and increased bone resorption cavities."}]'>출처</button>
+          </li>
+          <li><span class="badge b-both">개·고양이 공통</span>역류성 식도염 예방에서 PPI는 역류 빈도를 줄이지 않으므로, 개에서 역류 자체를 줄이려면 <strong>위장관 운동 촉진제(cisapride &gt; metoclopramide)</strong>를 병행 고려한다.</li>
+          <li><span class="badge b-both">개·고양이 공통</span>수크랄페이트 및 알루미늄 함유 제산제는 장기 투여 시 알루미늄 축적 위험이 있으므로 신부전 환자에서는 주의가 필요하다.</li>
+          <li><span class="badge b-both">개·고양이 공통</span>중환자(ICU)에서 출혈성 위 질환은 사망률과 연관되었으나, 예방적 위장관 보호제 투여 자체가 생존율을 개선하지는 못했다(영국 3개 ICU 후향 연구).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>⑥ 참고 교과서 · 가이드라인 출처</summary>
+      <div class="sec-body">
+        <ul>
+          <li>Marks SL, Kook PH, Papich MG, Tolbert MK, Willard MD. <strong>ACVIM consensus statement: Support for rational administration of gastrointestinal protectants to dogs and cats.</strong> <em>J Vet Intern Med.</em> 2018;32:1823–1840. DOI: 10.1111/jvim.15337. (파일: <code>ACVIM Gastrointestinal protectant (2018).pdf</code>)</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- TAB 3: Fixed-Height Slides -->
+  <section id="tab-slides" class="tab-panel scalable">
+    <div class="slide-wrap" id="slideSwipeArea">
+      <div class="slide-head">
+        <span>핵심 임상 슬라이드</span>
+        <span id="slideHeadTitle">1 / 10</span>
+      </div>
+      <div class="slide-viewport" id="slideViewport">
+        <div class="slide-page active">
+          <div class="slide-kicker">SLIDE 01 · OVERVIEW</div>
+          <h3 class="slide-title">GI Protectants (ACVIM 2018) 핵심 패러다임</h3>
+          <div class="slide-grid">
+            <div class="s-box ok"><strong>핵심 메시지</strong>개·고양이에서도 위산 억제제는 과잉 처방되고 있으며, <em>명확한 적응증</em>에만 선별적으로 사용해야 한다.</div>
+            <div class="s-box"><strong>표준 적응증</strong>GUE(위십이지장 궤양·미란) 치료, 마취 관련 역류성 식도염 예방.</div>
+            <div class="s-box warn"><strong>루틴 처방 금지</strong>비미란성 위염, 췌장염, 출혈 없는 간 질환, IRIS 1–3기 CKD, 고용량 스테로이드 예방.</div>
+            <div class="s-box"><strong>FDA 승인 현황</strong>이 합의 성명의 어떤 약물도 개·고양이 전용 FDA 승인 제품이 아니다.</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 02 · PHYSIOLOGY</div>
+          <h3 class="slide-title">정상 위산 생리: 개·고양이 vs 사람</h3>
+          <div class="slide-grid">
+            <div class="s-box"><strong><span class="badge b-dog">개 전용</span></strong>기저 산 분비는 사람보다 낮지만 최대 위산 분비 반응은 훨씬 높음. 위 내 pH &lt;2.0 유지 &gt;85%, MPT pH &gt;4.0 = <strong>4.7%</strong>.</div>
+            <div class="s-box"><strong><span class="badge b-cat">고양이 전용</span></strong>4일 무선 pH 캡슐 연구에서 개 및 사람(MPT pH &gt;4: 4.4%)과 유사한 강한 산성 환경.</div>
+            <div class="s-box warn"><strong>식이 완충 효과 차이</strong>사람과 달리 개·고양이에서는 식사 후 위 내 pH 완충 효과가 일관되지 않거나 매우 작다.</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 03 · H2RA &amp; ANTACIDS</div>
+          <h3 class="slide-title">제산제 &amp; H2RA의 한계 (타키필락시스)</h3>
+          <div class="slide-grid">
+            <div class="s-box"><strong>제산제</strong>작용 30–60분, 1일 6회 필요. 신부전 개에서 알루미늄 독성 주의. GUE·GERD 권고 근거 부족.</div>
+            <div class="s-box warn"><strong>H2RA 내성(타키필락시스)</strong>개: 13일 이내(빠르면 3일). 고양이: 파모티딘 매일 투여 시 1→13일차 MPT pH ≥3 <strong>60% 감소</strong>.</div>
+            <div class="s-box"><strong><span class="badge b-cat">고양이 전용</span>라니티딘 무익</strong>건강한 고양이에서 라니티딘(1.5–2.3 mg/kg PO q12h)은 위약과 유의한 차이 없음.</div>
+            <div class="s-box warn"><strong>병용 금지</strong>H2RA + PPI 병용은 추가 이득이 없고 PPI 효과를 저하시킬 수 있음.</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 04 · PPI PHARMACOLOGY</div>
+          <h3 class="slide-title">PPI 핵심 약동학 · 테이퍼링 규칙</h3>
+          <div class="slide-grid">
+            <div class="s-box ok"><strong>발현 시간과 식사 타이밍</strong>1일차 효과는 최대의 ~30%, 최대 억제는 <strong>2–4일</strong>. 식사 30–45분 전 또는 식사와 함께 투여.</div>
+            <div class="s-box"><strong>투여 횟수</strong>GUE 치료 시 반드시 <strong>BID(1일 2회)</strong>. PPI 간 임상 우월성 차이는 미입증.</div>
+            <div class="s-box warn"><strong>테이퍼링 (≥4주 사용 후)</strong>반동성 위산 과분비(RAH) 예방: 매주 <strong>50% 감량</strong>(첫 주 저녁 용량 중단).</div>
+            <div class="s-box"><strong>부작용 종별 차이</strong>개: 설사가 가장 흔함. 고양이: 설사 미보고(장기 중단 시 경미한 RAH/분변 미생물 변화 시사).</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 05 · MISOPROSTOL</div>
+          <h3 class="slide-title">미소프로스톨: 언제 쓰고 언제 안 쓰나?</h3>
+          <div class="slide-grid">
+            <div class="s-box ok"><strong>아스피린 유발 위 병변 예방</strong><span class="badge b-dog">개</span>3 μg/kg PO q8–12h (q24h 불충분)<br><span class="badge b-cat">고양이</span>3 μg/kg PO q12h</div>
+            <div class="s-box warn"><strong>효과 없거나 미입증</strong>십이지장 궤양(효과 낮음), 아스피린 외 다른 NSAIDs(미입증), <strong>스테로이드 유발 GUE(효과 없음)</strong>.</div>
+            <div class="s-box"><strong>주의 부작용</strong>복통·설사(식이와 병용 시 완화), 자궁 수축으로 인한 <strong>유산 위험</strong>.</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 06 · SUCRALFATE</div>
+          <h3 class="slide-title">수크랄페이트: 정제 vs 현탁액</h3>
+          <div class="slide-grid">
+            <div class="s-box warn"><strong>현탁액으로 투여!</strong>개에서 정제는 독시사이클린 흡수를 방해하지 않았으나 현탁액은 방해 → 정제가 위에서 충분히 붕해되지 않음을 시사.</div>
+            <div class="s-box"><strong>2시간 간격 필수 약물</strong>시프로플록사신, 테오필린, 테트라사이클린, 독시사이클린, 미노사이클린, 페니토인, 디곡신.</div>
+            <div class="s-box ok"><strong>엔로플록사신 예외</strong><span class="badge b-dog">개 전용</span>수크랄페이트와 병용 시 엔로플록사신 생체이용률 유의한 차이 없음.</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 07 · PPI INTERACTIONS</div>
+          <h3 class="slide-title">PPI 주요 약물 상호작용 &amp; NSAID 소장 손상</h3>
+          <div class="slide-grid">
+            <div class="s-box warn"><strong>아졸계 항진균제 (흡수 감소)</strong>케토코나졸, 이트라코나졸 캡슐, 포사코나졸. <em>예외: 이트라코나졸 용액, 플루코나졸.</em></div>
+            <div class="s-box"><strong>기타 약물</strong>마이코페놀레이트 모페틸·철분(사람에서 감소). 클로피도그렐: 사람 FDA 자제 권고 vs 실험견 항혈소판 효과 감소 없음.</div>
+            <div class="s-box warn"><strong>PPI + NSAID 주의</strong>PPI로 인한 장내 세균 불균형이 <strong>산 비의존적 NSAID 소장 점막 손상</strong> 위험을 높일 수 있음.</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 08 · INDICATIONS YES</div>
+          <h3 class="slide-title">위산 억제제가 권장되는 상황</h3>
+          <div class="slide-grid">
+            <div class="s-box ok"><strong>1. 위십이지장 궤양·미란 (GUE)</strong><span class="badge b-both">공통</span>PPI BID 표준 치료. 고양이에서 NSAID 궤양은 드물고 종양(가스트리노마 등)이 주요 원인.</div>
+            <div class="s-box ok"><strong>2. 마취 관련 역류성 식도염 예방</strong>개 식도 협착의 46–65%가 마취 중 GER 연관. 역류 횟수 대신 <strong>역류액 pH 상승</strong>(펩신 활성 pH 1.5–3.5 회피).</div>
+            <div class="s-box"><strong>마취 전 투여 타이밍</strong><span class="badge b-dog">개</span>IV 에소메프라졸 12–18h &amp; 1–1.5h 전<br><span class="badge b-cat">고양이</span>PO 오메프라졸 18–24h &amp; 4h 전</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 09 · INDICATIONS NO (PART 1)</div>
+          <h3 class="slide-title">루틴 처방이 권장되지 않는 질환 ①</h3>
+          <div class="slide-grid">
+            <div class="s-box warn"><strong>비미란성 위염</strong>예방 근거 없음. 구토 증상에 항구토제 대용으로 쓰지 말 것.</div>
+            <div class="s-box warn"><strong>만성 신장병 (IRIS 1–3단계)</strong>예방 근거 없음(4단계 추가 연구 필요). 고양이 CKD는 정상과 위산·가스트린 차이 없음. 신성 이차성 부갑상선기능항진증(36–80%) 악화 우려.</div>
+            <div class="s-box warn"><strong>췌장염 · 간 질환 (출혈 없음)</strong>췌장염: 근거 없음. 간 질환: 근거 약함.</div>
+          </div>
+        </div>
+        <div class="slide-page">
+          <div class="slide-kicker">SLIDE 10 · INDICATIONS NO (PART 2)</div>
+          <h3 class="slide-title">루틴 처방이 권장되지 않는 질환 ②</h3>
+          <div class="slide-grid">
+            <div class="s-box warn"><strong>중환자(ICU) SRMD</strong>명확한 GI 출혈·NSAID 위험 요인 없으면 루틴 처방 금지. <em>(예외: 경주 썰매개 오메프라졸 0.85 mg/kg PO q24h)</em></div>
+            <div class="s-box warn"><strong>NHPH (비-파일로리 헬리코박터)</strong>개·고양이 헬리코박터 치료에서 위산 억제 병용 근거 없음.</div>
+            <div class="s-box warn"><strong>고용량 스테로이드 · IVDD 수술</strong>점막 방어/혈류 저하가 원인. 미소프로스톨·수크랄페이트·H2RA·오메프라졸 모두 예방 근거 없음.</div>
+            <div class="s-box warn"><strong>ITP 출혈</strong>표준 BID로 pH &gt;6 장기 유지 불가, 생존율 개선 근거 부족.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-controls">
+        <button type="button" class="slide-btn" id="slidePrevBtn">◀ 이전</button>
+        <span class="slide-counter" id="slideCounter">1 / 10</span>
+        <button type="button" class="slide-btn" id="slideNextBtn">다음 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Infographic -->
+  <section id="tab-info" class="tab-panel">
+    <div class="info-card">
+      <svg viewBox="0 0 720 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GI Protectants ACVIM 2018 핵심 요약 인포그래픽">
+        <rect width="720" height="1120" fill="#f4f7f9" rx="18"/>
+        <!-- Header Banner -->
+        <rect x="20" y="20" width="680" height="106" fill="#0d6e6e" rx="14"/>
+        <text x="44" y="62" font-size="28" font-weight="800" fill="#ffffff" font-family="sans-serif">GI Protectants (ACVIM 2018)</text>
+        <text x="44" y="92" font-size="16" font-weight="600" fill="#cceeee" font-family="sans-serif">개·고양이 위장관 보호제 적정 투여 합의 성명 · 한 장 요약</text>
+        <rect x="530" y="46" width="146" height="44" rx="22" fill="#ffffff" fill-opacity="0.18"/>
+        <text x="603" y="74" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="sans-serif">FDA 승인 약물 0건</text>
+
+        <!-- Section 1: Physiology -->
+        <rect x="20" y="146" width="680" height="142" fill="#ffffff" stroke="#d6e0e9" stroke-width="1.5" rx="14"/>
+        <text x="44" y="178" font-size="17" font-weight="800" fill="#0d6e6e" font-family="sans-serif">1. 정상 위산 생리 &amp; 종별 차이</text>
+        <rect x="44" y="194" width="200" height="74" rx="10" fill="#e7f0fb"/>
+        <text x="58" y="218" font-size="13" font-weight="800" fill="#18518a" font-family="sans-serif">[개 전용]</text>
+        <text x="58" y="238" font-size="12.5" fill="#18232d" font-family="sans-serif">pH &lt;2.0 유지 &gt;85%</text>
+        <text x="58" y="256" font-size="12.5" fill="#18232d" font-family="sans-serif">MPT pH &gt;4.0 = 4.7%</text>
+
+        <rect x="260" y="194" width="200" height="74" rx="10" fill="#f7eaf7"/>
+        <text x="274" y="218" font-size="13" font-weight="800" fill="#7a297a" font-family="sans-serif">[고양이 전용]</text>
+        <text x="274" y="238" font-size="12.5" fill="#18232d" font-family="sans-serif">4일 무선 캡슐 측정</text>
+        <text x="274" y="256" font-size="12.5" fill="#18232d" font-family="sans-serif">개·사람(4.4%)과 유사</text>
+
+        <rect x="476" y="194" width="200" height="74" rx="10" fill="#e6f4ee"/>
+        <text x="490" y="218" font-size="13" font-weight="800" fill="#166547" font-family="sans-serif">[개·고양이 공통]</text>
+        <text x="490" y="238" font-size="12.5" fill="#18232d" font-family="sans-serif">식이 완충 효과 미약</text>
+        <text x="490" y="256" font-size="12.5" fill="#18232d" font-family="sans-serif">H2RA/PPI q24h 한계</text>
+
+        <!-- Section 2: 5 Drug Classes -->
+        <rect x="20" y="308" width="680" height="270" fill="#ffffff" stroke="#d6e0e9" stroke-width="1.5" rx="14"/>
+        <text x="44" y="340" font-size="17" font-weight="800" fill="#0d6e6e" font-family="sans-serif">2. 5대 위장관 보호제 핵심 비교</text>
+
+        <rect x="44" y="356" width="632" height="40" rx="8" fill="#e4f3f3"/>
+        <text x="58" y="381" font-size="13.5" font-weight="800" fill="#0b4f4f" font-family="sans-serif">PPI (1차 표준)</text>
+        <text x="192" y="381" font-size="12.5" fill="#18232d" font-family="sans-serif">BID 투여 · 최대효과 2–4일 · ≥4주 후 주 50% 감량 테이퍼링 · 개 설사 / 고양이 미보고</text>
+
+        <rect x="44" y="402" width="632" height="40" rx="8" fill="#fdf0e8"/>
+        <text x="58" y="427" font-size="13.5" font-weight="800" fill="#b34d12" font-family="sans-serif">H2RA</text>
+        <text x="192" y="427" font-size="12.5" fill="#18232d" font-family="sans-serif">타키필락시스(개 ≤13일, 고양이 60%↓) · 고양이 라니티딘≒위약 · PPI 병용 금지</text>
+
+        <rect x="44" y="448" width="632" height="40" rx="8" fill="#edf2f6"/>
+        <text x="58" y="473" font-size="13.5" font-weight="800" fill="#18232d" font-family="sans-serif">Misoprostol</text>
+        <text x="192" y="473" font-size="12.5" fill="#18232d" font-family="sans-serif">아스피린 위병변(3 μg/kg q8–12h) · 스테로이드 예방 무효 · 유산 위험 주의</text>
+
+        <rect x="44" y="494" width="632" height="40" rx="8" fill="#edf2f6"/>
+        <text x="58" y="519" font-size="13.5" font-weight="800" fill="#18232d" font-family="sans-serif">Sucralfate</text>
+        <text x="192" y="519" font-size="12.5" fill="#18232d" font-family="sans-serif">정제보다 현탁액 권장 · 시프로플록사신/독시사이클린 2시간 간격 (엔로플록사신 예외)</text>
+
+        <rect x="44" y="540" width="632" height="28" rx="8" fill="#f7f9fb"/>
+        <text x="58" y="559" font-size="12.5" font-weight="700" fill="#526475" font-family="sans-serif">제산제</text>
+        <text x="192" y="559" font-size="12" fill="#526475" font-family="sans-serif">작용 30–60분 · GUE/GERD 근거 부족 · 신부전 개 Al 독성 주의</text>
+
+        <!-- Section 3: Indication Matrix -->
+        <rect x="20" y="598" width="680" height="310" fill="#ffffff" stroke="#d6e0e9" stroke-width="1.5" rx="14"/>
+        <text x="44" y="630" font-size="17" font-weight="800" fill="#0d6e6e" font-family="sans-serif">3. 임상 적응증 매트릭스: 써야 할 때 vs 말아야 할 때</text>
+
+        <!-- Green YES Column -->
+        <rect x="44" y="646" width="308" height="240" rx="10" fill="#e6f4ee" stroke="#9ad1b9" stroke-width="1.2"/>
+        <text x="60" y="674" font-size="15" font-weight="800" fill="#166547" font-family="sans-serif">권장 / 이득 시사 (YES)</text>
+        <text x="60" y="704" font-size="13.5" font-weight="700" fill="#18232d" font-family="sans-serif">• 위십이지장 궤양·미란 (GUE)</text>
+        <text x="72" y="724" font-size="12" fill="#314252" font-family="sans-serif">개·고양이 공통 PPI BID 표준 치료</text>
+        <text x="60" y="756" font-size="13.5" font-weight="700" fill="#18232d" font-family="sans-serif">• 마취 관련 역류성 식도염 예방</text>
+        <text x="72" y="776" font-size="12" fill="#314252" font-family="sans-serif">개: IV 에소메프라졸 12–18h &amp; 1–1.5h 전</text>
+        <text x="72" y="794" font-size="12" fill="#314252" font-family="sans-serif">고양이: PO 오메프라졸 18–24h &amp; 4h 전</text>
+        <text x="60" y="826" font-size="13.5" font-weight="700" fill="#18232d" font-family="sans-serif">• 극한 퍼포먼스견 SRMD 예방</text>
+        <text x="72" y="846" font-size="12" fill="#314252" font-family="sans-serif">[개] 경주 썰매개 오메프라졸 0.85 q24h</text>
+        <text x="72" y="866" font-size="12" fill="#314252" font-family="sans-serif">역류 횟수 감소엔 cisapride 고려</text>
+
+        <!-- Red NO Column -->
+        <rect x="368" y="646" width="308" height="240" rx="10" fill="#fbeaea" stroke="#e4b5b5" stroke-width="1.2"/>
+        <text x="384" y="674" font-size="15" font-weight="800" fill="#b83232" font-family="sans-serif">루틴 처방 비권장 (NO / 근거 부족)</text>
+        <text x="384" y="704" font-size="13" font-weight="700" fill="#18232d" font-family="sans-serif">• 비미란성 위염 (항구토 대용 금지)</text>
+        <text x="384" y="732" font-size="13" font-weight="700" fill="#18232d" font-family="sans-serif">• CKD IRIS 1–3단계 (4기 연구 필요)</text>
+        <text x="396" y="750" font-size="11.5" fill="#522626" font-family="sans-serif">고양이 CKD: 36–80% 이차성 부갑상선항진</text>
+        <text x="384" y="776" font-size="13" font-weight="700" fill="#18232d" font-family="sans-serif">• 췌장염 · 출혈 없는 간 질환</text>
+        <text x="384" y="804" font-size="13" font-weight="700" fill="#18232d" font-family="sans-serif">• 일반 ICU 환자 SRMD 예방</text>
+        <text x="384" y="832" font-size="13" font-weight="700" fill="#18232d" font-family="sans-serif">• 비-파일로리 헬리코박터(NHPH)</text>
+        <text x="384" y="860" font-size="13" font-weight="700" fill="#18232d" font-family="sans-serif">• 고용량 스테로이드 · IVDD 수술 · ITP</text>
+
+        <!-- Section 4: Drug Interaction Alert -->
+        <rect x="20" y="928" width="680" height="132" fill="#ffffff" stroke="#d6e0e9" stroke-width="1.5" rx="14"/>
+        <text x="44" y="960" font-size="17" font-weight="800" fill="#d96b27" font-family="sans-serif">4. 핵심 약물 상호작용 &amp; 주의</text>
+        <rect x="44" y="974" width="308" height="68" rx="10" fill="#fdf0e8"/>
+        <text x="58" y="998" font-size="13" font-weight="800" fill="#b34d12" font-family="sans-serif">PPI 흡수 저하 주의</text>
+        <text x="58" y="1018" font-size="12" fill="#18232d" font-family="sans-serif">케토·이트라(캡슐)·포사코나졸, 철분, MMF</text>
+        <text x="58" y="1034" font-size="11.5" fill="#526475" font-family="sans-serif">예외: 이트라코나졸 용액, 플루코나졸</text>
+
+        <rect x="368" y="974" width="308" height="68" rx="10" fill="#fdf0e8"/>
+        <text x="382" y="998" font-size="13" font-weight="800" fill="#b34d12" font-family="sans-serif">PPI + NSAID 소장 손상</text>
+        <text x="382" y="1018" font-size="12" fill="#18232d" font-family="sans-serif">장내 세균 불균형(산 비의존적 기전)으로</text>
+        <text x="382" y="1034" font-size="11.5" fill="#526475" font-family="sans-serif">소장 미란·궤양·빈혈 위험 증가 가능</text>
+
+        <!-- Footer -->
+        <text x="360" y="1094" font-size="12" fill="#526475" text-anchor="middle" font-family="sans-serif">Marks SL et al., J Vet Intern Med. 2018;32:1823–1840 (DOI: 10.1111/jvim.15337)</text>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Scroll-to-Top Button (textless ↑) -->
+<button type="button" id="toTopBtn" aria-label="맨 위로 가기">↑</button>
+
+<!-- Bottom Fixed 4-Tab Emoji Bar -->
+<nav class="bottom-nav" aria-label="학습 탭 메뉴">
+  <button type="button" class="tab-btn active" data-tab="tab-cards"><span class="emo">🗂️</span><span>카드</span></button>
+  <button type="button" class="tab-btn" data-tab="tab-summary"><span class="emo">📄</span><span>요약</span></button>
+  <button type="button" class="tab-btn" data-tab="tab-slides"><span class="emo">🎞️</span><span>슬라이드</span></button>
+  <button type="button" class="tab-btn" data-tab="tab-info"><span class="emo">📊</span><span>인포그래픽</span></button>
+</nav>
+
+<!-- Source Modal -->
+<div class="modal-backdrop" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 class="modal-title" id="srcModalTitle">참고 출처 및 원문 발췌</h3>
+      <button type="button" class="modal-close" id="srcCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div id="srcModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  /* 1. 4-step font scale with localStorage + postMessage sync */
+  const SCALES = [0.9, 1, 1.15, 1.3];
+  const KEY = 'vet-hub-font-scale';
+  const label = document.getElementById('fontScaleLabel');
+  const decBtn = document.getElementById('fontDecBtn');
+  const incBtn = document.getElementById('fontIncBtn');
+
+  function nearestScale(val) {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return 1;
+    return SCALES.reduce((best, cur) => Math.abs(cur - num) < Math.abs(best - num) ? cur : best, 1);
+  }
+  let curScale = nearestScale(localStorage.getItem(KEY) || 1);
+
+  function applyScale(s, persist = true) {
+    curScale = nearestScale(s);
+    document.documentElement.style.setProperty('--font-scale', String(curScale));
+    label.textContent = Math.round(curScale * 100) + '%';
+    const idx = SCALES.indexOf(curScale);
+    decBtn.disabled = idx <= 0;
+    incBtn.disabled = idx >= SCALES.length - 1;
+    if (persist) {
+      try { localStorage.setItem(KEY, String(curScale)); } catch (e) {}
+    }
+  }
+  applyScale(curScale, false);
+
+  decBtn.addEventListener('click', () => {
+    const idx = SCALES.indexOf(curScale);
+    if (idx > 0) applyScale(SCALES[idx - 1]);
+  });
+  incBtn.addEventListener('click', () => {
+    const idx = SCALES.indexOf(curScale);
+    if (idx < SCALES.length - 1) applyScale(SCALES[idx + 1]);
+  });
+  window.addEventListener('message', (ev) => {
+    const d = ev.data;
+    if (d && d.type === 'vet-hub-font-scale' && d.scale != null) {
+      applyScale(d.scale, true);
+    }
+  });
+
+  /* 2. Tab Navigation */
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  const toTopBtn = document.getElementById('toTopBtn');
+
+  function updateTopBtn() {
+    const activeSummary = document.getElementById('tab-summary').classList.contains('active');
+    toTopBtn.classList.toggle('show', activeSummary && window.scrollY > 160);
+  }
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      tabPanels.forEach(p => p.classList.toggle('active', p.id === target));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateTopBtn();
+    });
+  });
+  window.addEventListener('scroll', updateTopBtn, { passive: true });
+  toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* 3. Flashcards (7 high-yield cards) */
+  const cards = [
+    {
+      badge: '<span class="badge b-both">개·고양이 공통</span>',
+      q: 'ACVIM 2018 합의 성명에서 개·고양이의 식이 섭취 후 위 내 pH 완충 효과는 사람과 어떻게 다른가요?',
+      a: '<ul><li>사람은 식사 후 위 내 pH가 상승하지만, <strong>개와 고양이는 식이 완충 효과가 일관되지 않으며 매우 작다.</strong></li><li>건강한 개의 위 내 pH는 &gt;85%의 시간 동안 &lt;2.0 (MPT pH &gt;4.0 = 4.7%), 고양이도 유사한 강산성 환경이다.</li></ul>'
+    },
+    {
+      badge: '<span class="badge b-both">개·고양이 공통</span>',
+      q: 'H2RA(파모티딘 등) 연속 투여 시 나타나는 내성(타키필락시스)과 PPI 병용 금기 이유는?',
+      a: '<ul><li><strong>개:</strong> 13일 이내(빠르면 3일) 효과 저하.</li><li><strong>고양이:</strong> 매일 파모티딘 투여 시 1→13일차 MPT pH ≥3이 <strong>60% 감소</strong> (라니티딘은 위약과 차이 없음).</li><li><strong>병용 금기:</strong> H2RA + PPI 병용은 추가 이득이 없고 <strong>PPI 효과를 저하시킬 수 있다</strong>(활성 펌프 필요).</li></ul>'
+    },
+    {
+      badge: '<span class="badge b-both">개·고양이 공통</span>',
+      q: 'PPI 최대 위산 억제 도달 시점, 투여 타이밍, 장기 사용(≥4주) 후 중단 방법은?',
+      a: '<ul><li><strong>발현:</strong> 1일차는 최대의 ~30%, 최대 효과 도달은 <strong>2–4일</strong>.</li><li><strong>타이밍:</strong> 식사 <strong>30–45분 전 또는 식사와 함께</strong> 투여(장용정 분쇄·조제 시 효과 저하).</li><li><strong>중단(테이퍼링):</strong> ≥4주 투여 후 RAH 방지를 위해 <strong>매주 50% 감량</strong>(첫 주 저녁 용량 중단).</li></ul>'
+    },
+    {
+      badge: '<span class="badge b-both">개·고양이 공통</span>',
+      q: '수크랄페이트는 정제와 현탁액 중 어떤 제형이 권장되며, 예외적으로 상호작용이 없었던 플루오로퀴놀론은?',
+      a: '<ul><li><strong>현탁액 권장:</strong> 개에서 정제는 독시사이클린 흡수를 방해하지 않았는데, 이는 정제가 위에서 충분히 붕해되지 않음을 시사한다.</li><li><strong>2시간 간격 필수:</strong> 시프로플록사신, 테오필린, 독시사이클린, 테트라사이클린, 미노사이클린, 페니토인, 디곡신.</li><li><strong>예외(<span class="badge b-dog">개</span>):</strong> <strong>엔로플록사신</strong>은 유의한 생체이용률 저하 없음.</li></ul>'
+    },
+    {
+      badge: '<span class="badge b-both">개·고양이 공통</span>',
+      q: 'PPI와 병용 시 흡수가 저하되는 아졸계 항진균제와 영향을 덜 받는 예외 제형 2가지는?',
+      a: '<ul><li><strong>흡수 저하:</strong> 케토코나졸, 이트라코나졸 캡슐, 포사코나졸.</li><li><strong>예외:</strong> <strong>이트라코나졸 경구용액</strong>(사이클로덱스트린 복합체), <strong>플루코나졸</strong>(수용성).</li><li>추가 주의: 사람에서 마이코페놀레이트 모페틸·철분 흡수 저하 보고.</li></ul>'
+    },
+    {
+      badge: '<span class="badge b-both">개·고양이 공통</span>',
+      q: '만성 신장병(CKD)과 비미란성 위염, 췌장염에서 위장관 보호제의 루틴 예방 처방이 권장되지 않는 이유는?',
+      a: '<ul><li><strong>CKD(IRIS 1–3기):</strong> 예방 근거 없음(4기는 추가 연구 필요). 고양이 CKD는 정상과 위산·가스트린 차이 없음.</li><li><strong>고양이 부작용 우려:</strong> 중등도–중증 CKD 고양이 36–80%에 신성 이차성 부갑상선항진증이 있어 칼슘·PTH·골밀도 악화 가능.</li><li><strong>위염·췌장염:</strong> GUE 동반 증거가 없으면 무익(항구토제 대용 금지).</li></ul>'
+    },
+    {
+      badge: '<span class="badge b-dog">개 전용</span>',
+      q: '척수손상/IVDD 수술 및 고용량 스테로이드 투여 환자에서 미소프로스톨·PPI 예방 효과가 입증되었는가?',
+      a: '<ul><li><strong>입증되지 않았다.</strong> GI 합병증은 질환·수술 자체보다 고용량 스테로이드에 의한 방어기전·점막 혈류 저하가 원인이다.</li><li>미소프로스톨은 <strong>고용량 아스피린 유발 위 병변 예방</strong>에만 근거가 있으며(개 3 μg/kg q8–12h), 스테로이드 유발 GUE 예방 근거는 없다.</li></ul>'
+    }
+  ];
+  let fcIdx = 0, flipped = false;
+  const fcState = {}; // idx -> 'known' | 'review'
+  const fcBox = document.getElementById('flashcardBox');
+  const fcBody = document.getElementById('fcBody');
+  const fcNum = document.getElementById('fcNum');
+  const fcBadge = document.getElementById('fcBadge');
+  const fcHint = document.getElementById('fcHint');
+  const fcDots = document.getElementById('fcDots');
+  const cardStats = document.getElementById('cardStats');
+
+  function renderDots() {
+    fcDots.innerHTML = '';
+    cards.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot' + (i === fcIdx ? ' active' : '') + (fcState[i] === 'known' ? ' known' : fcState[i] === 'review' ? ' review' : '');
+      d.addEventListener('click', () => { fcIdx = i; flipped = false; renderCard(); });
+      fcDots.appendChild(d);
+    });
+  }
+  function renderCard() {
+    const c = cards[fcIdx];
+    fcNum.textContent = (fcIdx + 1) + ' / ' + cards.length;
+    fcBadge.innerHTML = c.badge;
+    fcBox.classList.toggle('flipped', flipped);
+    if (!flipped) {
+      fcBody.innerHTML = '<p class="fc-q">' + c.q + '</p>';
+      fcHint.textContent = '카드를 탭하면 정답과 해설이 표시됩니다';
+    } else {
+      fcBody.innerHTML = '<div class="fc-a">' + c.a + '</div>';
+      fcHint.textContent = '다시 탭하면 질문으로 돌아갑니다';
+    }
+    const vals = Object.values(fcState);
+    cardStats.textContent = '알고 있음 ' + vals.filter(v => v === 'known').length + ' / ' + cards.length + ' · 다시 보기 ' + vals.filter(v => v === 'review').length;
+    document.getElementById('fcPrevBtn').disabled = fcIdx === 0;
+    document.getElementById('fcNextBtn').disabled = fcIdx === cards.length - 1;
+    renderDots();
+  }
+  fcBox.addEventListener('click', () => { flipped = !flipped; renderCard(); });
+  document.getElementById('markKnowBtn').addEventListener('click', () => {
+    fcState[fcIdx] = 'known';
+    if (fcIdx < cards.length - 1) { fcIdx++; flipped = false; }
+    renderCard();
+  });
+  document.getElementById('markRetryBtn').addEventListener('click', () => {
+    fcState[fcIdx] = 'review';
+    if (fcIdx < cards.length - 1) { fcIdx++; flipped = false; }
+    renderCard();
+  });
+  document.getElementById('fcPrevBtn').addEventListener('click', () => { if (fcIdx > 0) { fcIdx--; flipped = false; renderCard(); } });
+  document.getElementById('fcNextBtn').addEventListener('click', () => { if (fcIdx < cards.length - 1) { fcIdx++; flipped = false; renderCard(); } });
+  document.getElementById('resetCardsBtn').addEventListener('click', () => {
+    Object.keys(fcState).forEach(k => delete fcState[k]);
+    fcIdx = 0; flipped = false; renderCard();
+  });
+  renderCard();
+
+  /* 4. Accordion Expand/Collapse All */
+  const detailsEls = document.querySelectorAll('details.sec');
+  document.getElementById('expandAllBtn').addEventListener('click', () => detailsEls.forEach(d => d.open = true));
+  document.getElementById('collapseAllBtn').addEventListener('click', () => detailsEls.forEach(d => d.open = false));
+
+  /* 5. Source Popup Modal (max 3 sources per button) */
+  const srcModal = document.getElementById('srcModal');
+  const srcModalBody = document.getElementById('srcModalBody');
+  function closeSrcModal() { srcModal.classList.remove('open'); }
+  document.getElementById('srcCloseBtn').addEventListener('click', closeSrcModal);
+  srcModal.addEventListener('click', (e) => { if (e.target === srcModal) closeSrcModal(); });
+
+  document.querySelectorAll('.src-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      let list = [];
+      try { list = JSON.parse(btn.getAttribute('data-sources') || '[]').slice(0, 3); } catch (err) { list = []; }
+      srcModalBody.innerHTML = list.map(s =>
+        '<div class="src-item"><div class="src-name">' + s.name + '</div><p class="src-quote">“' + s.quote + '”</p></div>'
+      ).join('');
+      srcModal.classList.add('open');
+    });
+  });
+
+  /* 6. Fixed-height Slides + Swipe */
+  const slides = document.querySelectorAll('.slide-page');
+  const slideViewport = document.getElementById('slideViewport');
+  const slidePrevBtn = document.getElementById('slidePrevBtn');
+  const slideNextBtn = document.getElementById('slideNextBtn');
+  const slideCounter = document.getElementById('slideCounter');
+  const slideHeadTitle = document.getElementById('slideHeadTitle');
+  let sIdx = 0;
+
+  function renderSlide() {
+    slides.forEach((p, i) => p.classList.toggle('active', i === sIdx));
+    const txt = (sIdx + 1) + ' / ' + slides.length;
+    slideCounter.textContent = txt;
+    slideHeadTitle.textContent = txt;
+    slidePrevBtn.disabled = sIdx === 0;
+    slideNextBtn.disabled = sIdx === slides.length - 1;
+    slideViewport.scrollTop = 0;
+  }
+  slidePrevBtn.addEventListener('click', () => { if (sIdx > 0) { sIdx--; renderSlide(); } });
+  slideNextBtn.addEventListener('click', () => { if (sIdx < slides.length - 1) { sIdx++; renderSlide(); } });
+  renderSlide();
+
+  let tx = 0, ty = 0;
+  const swipeArea = document.getElementById('slideSwipeArea');
+  swipeArea.addEventListener('touchstart', (e) => {
+    tx = e.changedTouches[0].screenX;
+    ty = e.changedTouches[0].screenY;
+  }, { passive: true });
+  swipeArea.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - tx;
+    const dy = e.changedTouches[0].screenY - ty;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && sIdx < slides.length - 1) { sIdx++; renderSlide(); }
+      else if (dx > 0 && sIdx > 0) { sIdx--; renderSlide(); }
+    }
+  }, { passive: true });
+})();
+</script>
+
+<!-- vet-hub-ui-v7 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport .slide-item,
+  .slide-viewport .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      nav.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    if (document.getElementById("vhTopBtn")) return;
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v7 -->
+
+</body>
+</html>

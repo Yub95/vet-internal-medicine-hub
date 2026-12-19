@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Enteropathogenic Bacteria (ACVIM 2011) · 내과 데일리 스터디</title>
+<style>
+  :root {
+    --bg: #f4f7f9;
+    --surface: #ffffff;
+    --surface-2: #edf2f6;
+    --ink: #17212b;
+    --muted: #526273;
+    --border: #d7e0e8;
+    --accent: #0f766e;
+    --accent-soft: #e6f5f3;
+    --accent-dark: #0b5a54;
+    --dog-bg: #e8f1fb;
+    --dog-ink: #1d4ed8;
+    --cat-bg: #f7ebfc;
+    --cat-ink: #7e22ce;
+    --common-bg: #e6f5f3;
+    --common-ink: #0f766e;
+    --warn-bg: #fef3c7;
+    --warn-ink: #92400e;
+    --danger-bg: #fee2e2;
+    --danger-ink: #991b1b;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
+    --font-scale: 1;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html {
+    font-size: calc(16px * var(--font-scale));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.62;
+    padding-bottom: 84px;
+  }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 12px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(244, 247, 249, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    margin: 0 -12px 14px;
+  }
+
+  .topbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .title {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.28;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 2px 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  /* 4-step font control */
+  .font-ctrl {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  .font-ctrl button {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .font-ctrl button:active { background: var(--surface-2); }
+  .font-ctrl .font-val {
+    font-size: 0.7rem;
+    color: var(--accent-dark);
+    font-weight: 700;
+    min-width: 38px;
+    text-align: center;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .badge-common { background: var(--common-bg); color: var(--common-ink); }
+  .badge-dog { background: var(--dog-bg); color: var(--dog-ink); }
+  .badge-cat { background: var(--cat-bg); color: var(--cat-ink); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .badge-danger { background: var(--danger-bg); color: var(--danger-ink); }
+
+  /* Panels */
+  .panel { display: none; animation: fadeIn 0.18s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Tab 1: Flashcards */
+  .fc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .fc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-height: 290px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .fc-card.flipped {
+    border-color: var(--accent);
+    background: #fbfffe;
+  }
+
+  .fc-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .fc-body {
+    font-size: 1.04rem;
+    line-height: 1.62;
+    color: var(--ink);
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .fc-body.answer {
+    font-size: 0.94rem;
+    display: block;
+    align-self: stretch;
+  }
+
+  .fc-hint {
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+
+  .fc-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  /* Tab 2: Summary Accordions */
+  .summary-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .summary-toolbar .btns {
+    display: flex;
+    gap: 6px;
+  }
+  .summary-toolbar .btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+
+  details.acc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+  }
+
+  details.acc summary {
+    list-style: none;
+    padding: 13px 15px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface);
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc[open] summary {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-bottom: 1px solid var(--border);
+  }
+  details.acc summary::after {
+    content: "＋";
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  details.acc[open] summary::after { content: "－"; }
+
+  .acc-body {
+    padding: 14px 15px 16px;
+    font-size: 0.89rem;
+  }
+  .acc-body h4 {
+    margin: 12px 0 6px;
+    font-size: 0.88rem;
+    color: var(--accent-dark);
+  }
+  .acc-body h4:first-child { margin-top: 0; }
+  .acc-body p { margin: 0 0 8px; }
+  .acc-body ul { margin: 4px 0 10px; padding-left: 18px; }
+  .acc-body li { margin-bottom: 5px; }
+
+  .tbl-wrap {
+    overflow-x: auto;
+    margin: 8px 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    min-width: 340px;
+  }
+  th, td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  tr:last-child td { border-bottom: 0; }
+
+  .callout {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-left: 4px solid #d97706;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 0.82rem;
+    margin: 8px 0;
+  }
+  .callout-teal {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 0.82rem;
+    margin: 8px 0;
+  }
+
+  .src-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid #99d5cf;
+    background: #effaf9;
+    color: var(--accent-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .src-btn:active { background: #d6f0ed; }
+
+  .ref-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .ref-box strong { color: var(--ink); }
+
+  /* Floating Back-to-top (textless ↑) */
+  .top-fab {
+    position: fixed;
+    right: 14px;
+    bottom: 82px;
+    z-index: 45;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+    cursor: pointer;
+  }
+  .top-fab.show { display: flex; }
+
+  /* Tab 3: Slides (Fixed height + internal scroll) */
+  .slide-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .slide-viewport {
+    height: 410px;
+    overflow-y: auto;
+    padding: 18px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-item { display: none; }
+  .slide-item.active { display: block; }
+  .slide-item h2 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    color: var(--accent-dark);
+  }
+  .slide-item p { margin: 0 0 9px; font-size: 0.9rem; }
+  .slide-item ul { margin: 6px 0 8px; padding-left: 18px; font-size: 0.89rem; }
+  .slide-item li { margin-bottom: 6px; }
+  .slide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .mini-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+  }
+  .mini-card strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+  .slide-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+  }
+  .slide-dots {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c1ccd6;
+  }
+  .dot.active {
+    background: var(--accent);
+    width: 16px;
+    border-radius: 999px;
+  }
+
+  /* Tab 4: Infographic */
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px;
+  }
+  .info-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  /* Bottom Fixed 4-Tab Bar */
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn .ico { font-size: 1.25rem; line-height: 1.1; }
+  .tab-btn.active {
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+  }
+
+  /* Source Popup Modal / Bottom Sheet */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 680px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 18px 18px 0 0;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.18);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .modal-head h3 { margin: 0; font-size: 0.96rem; color: var(--ink); }
+  .modal-close {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--ink);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .src-entry {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .src-entry:last-child { margin-bottom: 0; }
+  .src-name {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+  }
+  .src-quote {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink);
+    line-height: 1.5;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="kicker">
+          <span>2026-12-19 · 소화기</span>
+          <span class="badge badge-common">개·고양이 공통</span>
+        </div>
+        <h1 class="title">Enteropathogenic Bacteria (ACVIM 2011)</h1>
+        <p class="subtitle">개·고양이 장병원성 세균: 진단·역학·치료·감염관리</p>
+      </div>
+      <div class="font-ctrl" role="group" aria-label="글자 크기 조절">
+        <button type="button" id="fontDec" aria-label="글자 작게">가-</button>
+        <span class="font-val" id="fontVal">100%</span>
+        <button type="button" id="fontInc" aria-label="글자 크게">가+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB 1: CARDS -->
+  <section id="panel-cards" class="panel active" aria-label="플래시카드">
+    <div class="fc-meta">
+      <span id="fcCount">1 / 7</span>
+      <span>카드를 탭해 정답 확인</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="fcProg" style="width:14.3%"></div></div>
+    <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+      <div>
+        <div class="fc-tag" id="fcTag"></div>
+        <div class="fc-body" id="fcBody"></div>
+      </div>
+      <div class="fc-hint">
+        <span id="fcSideLabel">질문</span>
+        <span>탭하여 뒤집기 ↻</span>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button type="button" class="btn" id="fcPrev">← 이전 카드</button>
+      <button type="button" class="btn btn-primary" id="fcNext">다음 카드 →</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: SUMMARY -->
+  <section id="panel-summary" class="panel" aria-label="요약 보고서">
+    <div class="summary-toolbar">
+      <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">섹션 ①~⑥ 아코디언 요약</span>
+      <div class="btns">
+        <button type="button" class="btn" id="expandAllBtn">모두 펼치기</button>
+        <button type="button" class="btn" id="collapseAllBtn">모두 접기</button>
+      </div>
+    </div>
+
+    <details class="acc" open>
+      <summary>① 핵심 원칙 · 보균과 질병의 구분 <span class="badge badge-common">공통</span></summary>
+      <div class="acc-body">
+        <p>ACVIM 2011 합의가 지목하는 개·고양이의 주요 장병원성 세균(bona fide bacterial enteropathogens)은 <strong><em>Clostridium difficile</em>, <em>Clostridium perfringens</em>, <em>Salmonella</em> spp., <em>Campylobacter jejuni</em>, 그리고 육아종성 대장염(GC) 연관 <em>Escherichia coli</em></strong> 5종입니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1196","quote":"For the purpose of this review, bona fide bacterial enteropathogens of dogs and cats include Clostridium difficile, Clostridium perfringens, Salmonella, Campylobacter jejuni, and Escherichia coli associated with granulomatous colitis (GC)."}]'>출처 1</button></p>
+        <ul>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>분변 분리 = 원인 확정이 아님</strong>: 건강한 무증상 개·고양이에서도 같은 세균이 유사한 비율로 검출되므로, 단순 배양 양성·PCR 양성만으로 인과관계를 단정할 수 없습니다.</li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>분변 배양의 낮은 진단 수율</strong>: 설사견 260마리 분변 세균 패널에서 28건(10.8%)만 양성(양성 1건당 $650 비용)이었으며, 이 중 다수도 인과관계 미확립 가능성이 있습니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1196","quote":"A fecal bacteriologic panel was evaluated in 260 dogs with diarrhea and yielded 28 (10.8%) diagnostic results ($650/positive test result)."}]'>출처 1</button></li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>대부분 자연 치유</strong>: 대부분의 장병원성 세균 설사는 자가제한적이며, 무분별한 항생제 투여는 득보다 실이 클 수 있습니다. 건강한 무증상 반려동물의 선별 검사(screening)나 보호자 감염 후 반려동물 보균 검사는 권장하지 않습니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1204","quote":"There is no indication for the testing of healthy nondiarrheic animals because all of the enteropathogens discussed previously can be found in healthy animals, and treatment of healthy animals is not indicated."}]'>출처 1</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>② <em>Clostridium difficile</em> (CDI) <span class="badge badge-common">공통</span></summary>
+      <div class="acc-body">
+        <p>그람 양성 혐기성 아포 형성 간균으로 영양형(장내 증식·독소 생성)과 아포(환경에서 수년간 생존·전파 매개) 2가지 형태로 존재합니다. 임상적으로 중요한 독소는 <strong>TcdA(Toxin A)와 TcdB(Toxin B)</strong>이며, <code>TcdA-/TcdB+</code> 균주도 개 분리주의 0~41%를 차지하므로 독소 검사 시 둘 다 검출해야 합니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1196–1197","quote":"The chosen ELISA should detect both TcdA and TcdB because TcdA-negative, TcdB-positive strains have been reported to account for 0–41% of canine isolates."}]'>출처 1</button></p>
+        <h4>종별 역학 차이</h4>
+        <ul>
+          <li><span class="badge badge-dog">개 전용</span> 일반 설사견의 10~21%에서 진단 보고. 정상견 보균율은 0~58%(어린 개·사람 병원 방문견에서 높음). 건강한 성견에 균을 투여해도 CDI 재현에 실패해 인과성은 아직 논의 중입니다.</li>
+          <li><span class="badge badge-cat">고양이 전용</span> 임상적 CDI 보고가 매우 드묾(한 가정 내 고양이 2마리 증례 보고). 일반 고양이 보균율은 0~21%, 동물병원 내 고양이는 9~38%로 높습니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1197","quote":"Colonization rates of 0–21% of cats in the general population have been reported, although colonization rates can be higher (9–38%) in cats in veterinary hospitals."}]'>출처 1</button></li>
+        </ul>
+        <h4>권장 진단 전략 (병합 검사)</h4>
+        <p><span class="badge badge-common">개·고양이 공통</span> 표준 검사는 세포독성 분석(CTA)이지만 임상에서 쓰기 어렵습니다. 따라서 <strong>TcdA/TcdB 독소 ELISA + 균 검출(배양, GDH 항원 ELISA 또는 실시간 PCR)</strong>의 병합 검사를 권장합니다. GDH 또는 PCR 단독 음성은 배제에 유리하지만, 양성은 무증상 보균 가능성 때문에 확진 불가입니다.</p>
+        <h4>치료 원칙</h4>
+        <ul>
+          <li><span class="badge badge-common">개·고양이 공통</span> 보조요법 우선, 항생제 연관 의심 시 가능하면 원인 항생제 중단.</li>
+          <li><strong>Metronidazole</strong>: 10–15 mg/kg PO q12h 5일 (경구 불가 시 15 mg/kg IV q12h 5일).</li>
+          <li><strong>Vancomycin 사용 금지</strong>: 인체 중증 CDI 핵심 치료제이므로 내성 우려와 수의학적 필요성 근거 부족으로 개·고양이에서 권장하지 않습니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1198","quote":"we do not advocate the use of vancomycin for the treatment of CDI in dogs and cats."}]'>출처 1</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>③ <em>Clostridium perfringens</em> <span class="badge badge-common">공통</span></summary>
+      <div class="acc-body">
+        <p>장내 정상 세균총의 일부로 A~E 5가지 생물형(biotype)이 있으며 개·고양이 설사와 연관된 주된 타입은 <strong>type A의 장독소(CPE, <em>cpe</em> 유전자)</strong>입니다. (단, 개에서 type C의 초급성 치명적 출혈성 장염 5례 보고 있음.)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>항목</th><th>개 <span class="badge badge-dog">개 전용</span></th><th>고양이 <span class="badge badge-cat">고양이 전용</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>정상군 분리율</td><td>&gt;80% (설사군과 유사)</td><td>43~63%</td></tr>
+              <tr><td>CPE 검출률 (정상)</td><td>5~14%</td><td>2% (1/54)</td></tr>
+              <tr><td>CPE 검출률 (설사)</td><td>30~34% (AHDS에서는 67%, 8/12)</td><td>4.1% (9/219)</td></tr>
+              <tr><td>CPE + <em>cpe</em> 동시 양성</td><td>정상 4% vs 설사 28%</td><td>자료 제한적</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>분변 내생포자(endospore) 도말 계수 비권장:</strong> 현미경 시야당 아포 ≥3개 기준은 설사 유무나 CPE 검출과 상관관계가 없다는 다수 연구가 있어 진단 도구로 신뢰하기 어렵습니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1199","quote":"several studies have reported no association between fecal endospore counts and the presence of diarrhea, or between spore counts and the detection of CPE in fecal specimens."}]'>출처 1</button>
+        </div>
+        <ul>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>진단</strong>: 골드 스탠더드는 없음. 현재 최선의 접근은 <strong>CPE ELISA + 장독소 유전자(<em>cpe</em>) PCR 병합</strong>입니다. RPLA 검사는 ELISA 대비 위양성이 많아 주의가 필요하며, 모든 균주가 가진 alpha 독소 유전자 단독 PCR은 진단 가치가 낮습니다.</li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>치료</strong>: 단순 설사는 항생제 이익 근거 없음. 발열·출혈성 장염·염증성/독성 백혈구상 등 전신 증상 시에만 항생제를 고려하며, 개 분리주의 tetracycline 내성이 높아(21%) ampicillin, metronidazole, macrolide가 주로 감수성을 보입니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1200","quote":"recent evidence has shown a high rate (21%) of in vitro resistance to tetracycline. Most isolates were susceptible to ampicillin, metronidazole, and macrolide antibiotics"}]'>출처 1</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>④ <em>Salmonella</em> spp. · <em>Campylobacter</em> spp. <span class="badge badge-common">공통</span></summary>
+      <div class="acc-body">
+        <h4><em>Salmonella</em> spp. (중요 인수공통감염병)</h4>
+        <ul>
+          <li><span class="badge badge-dog">개 전용</span> 정상견 0~3.6%, 설사견 0~3.5%, 생식 급여 시 대변 분리율 급증(생닭 급여 그레이하운드 분변 30%, 썰매견 정상 69%·설사 63%).</li>
+          <li><span class="badge badge-cat">고양이 전용</span> 설사 고양이 0~8.6%, 유기·보호소 개·고양이 0~51.4%.</li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>진단</strong>: 비선택 증균 후 PCR이 표준으로 권장되며, PCR 양성 검체는 반드시 선택 증균 배양으로 균을 분리해야 합니다. 배양 단독 의존 시 민감도 한계(≥45% 가정)로 90% 신뢰도 음성 확인에 <strong>연속 3회</strong>(99% 신뢰도는 6회) 배양이 필요합니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1201","quote":"3 consecutive negative cultures are needed to be 90% confident that the sample is truly negative and 6 cultures would be required to be 99% confident"}]'>출처 1</button></li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>치료</strong>: 단순 감염은 보조요법만 권장(항생제 비권장). 전신 질환 또는 면역저하 환자에서는 <strong>ampicillin + enrofloxacin 병합</strong>을 경험적 치료로 권고하며 배양·감수성 결과에 따라 조정합니다.</li>
+        </ul>
+
+        <h4><em>Campylobacter</em> spp. (<em>C. jejuni</em>, <em>C. upsaliensis</em>, <em>C. helveticus</em>)</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>균종</th><th>개 배양 (PCR) <span class="badge badge-dog">개</span></th><th>고양이 배양 <span class="badge badge-cat">고양이</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td><em>C. jejuni</em></td><td>0~45% (26%)</td><td>0~16%</td></tr>
+              <tr><td><em>C. upsaliensis / helveticus</em></td><td>0~53% (63% / 17%)</td><td>4.5~35%</td></tr>
+              <tr><td><em>C. coli</em></td><td>0~5% (11%)</td><td>0~1%</td></tr>
+              <tr><td>전체 <em>Campylobacter</em></td><td>0~87% (58~97%)</td><td>0~75%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><span class="badge badge-dog">개 전용</span> 12개월 미만(특히 6개월 미만) 어린 개와 밀집 사육 환경에서 <em>C. jejuni</em> 설사 연관성이 높습니다.</li>
+          <li><span class="badge badge-cat">고양이 전용</span> <em>C. helveticus</em>·<em>C. upsaliensis</em>가 주종이며, 건강한 고양이 배설 위험인자는 36개월 미만, 겨울철, 실외 활동입니다.</li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>진단</strong>: 분변 직접 그람 염색의 갈매기 날개형(CLOs) 소견만으로 확진 금지. 호열성(42°C)뿐 아니라 비호열성 균종 분리를 위해 37°C 배양과 종 구분 PCR이 필요합니다.</li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>치료</strong>: 대부분 자연 치유. 면역저하·발열·출혈성 설사 시에만 항생제 고려. Fluoroquinolone은 어린 동물의 연골 독성과 내성 증가로 피하고 <strong>macrolide 선호</strong>: erythromycin 10–15 mg/kg PO q8h 또는 azithromycin 5–10 mg/kg PO q24h (5~21일).<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1203","quote":"Erythromycin, 10–15 mg/kg PO q8h, or azithromycin, 5–10 mg/kg PO q24h, can be given for 5–21 days as treatment."}]'>출처 1</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>⑤ <em>E. coli</em> 육아종성 대장염 (GC) <span class="badge badge-dog">개 전용</span></summary>
+      <div class="acc-body">
+        <div class="callout-teal">
+          <strong>유일하게 적극적 항생제 제균이 필수인 장병원성 세균 질환:</strong> Boxer, French Bulldog, Border Collie에서 발생하는 육아종성 대장염(GC, histiocytic ulcerative colitis)은 부착·침습성 <em>E. coli</em>(AIEC)가 원인입니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1203","quote":"there is evidence for the role of AIEC strains in susceptible dog breeds such as the Boxer, French Bulldog, and the Border Collie."}]'>출처 1</button>
+        </div>
+        <ul>
+          <li><span class="badge badge-dog">개 전용</span> <strong>임상·검사 소견</strong>: 심한 대장성 설사, 체중 감소, 식욕부진, 만성 출혈에 따른 소구성 빈혈 및 저알부민혈증 흔함.</li>
+          <li><span class="badge badge-dog">개 전용</span> <strong>확진</strong>: 대장 조직 생검에서 <strong>PAS 양성 대식세포 침윤, 점막 궤양, 술잔세포 소실</strong>(특징적 병변). <strong>FISH</strong> 프로브로 대식세포 내 그람 음성 구균막대균을 확인하고, 항생제 내성 증가에 대비해 <strong>점막 생검 조직 배양·감수성 검사</strong>를 병행합니다.</li>
+          <li><span class="badge badge-dog">개 전용</span> <strong>예외적 장기 항생제 프로토콜</strong>: <strong>Enrofloxacin 10 mg/kg PO q24h, 총 8주 투여</strong>. 임상 증상이 2주 내 호전되어도 조기 중단하면 AIEC 제균 실패 및 내성이 유발되므로 반드시 8주 완주가 원칙입니다. (최근 GC 환견의 &gt;50%가 1개 이상 항생제 내성, 43%가 fluoroquinolone 내성 보유)<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1204","quote":"Enrofloxacin (or other fluoroquinolones) is the drug of choice and should be administered at 10 mg/kg PO q24h for 8 weeks. ... resistance to fluoroquinolones was observed in 43%."}]'>출처 1</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>⑥ 감염관리 · 분변 검체 채취 및 운송 <span class="badge badge-common">공통</span></summary>
+      <div class="acc-body">
+        <h4>병원 내 감염 및 인수공통 전파 차단</h4>
+        <ul>
+          <li><span class="badge badge-common">개·고양이 공통</span> 모든 원인 미상 설사 환자는 잠재적 전염성으로 간주하여 격리·개인보호구(PPE)·분변 즉시 제거·고양이 화장실 정기 소독을 시행합니다.</li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>손 위생</strong>: <em>C. difficile</em>과 <em>C. perfringens</em> 아포는 알코올 내성이므로 알코올 손 소독제보다 <strong>비누와 물로 손 씻기</strong>가 우선됩니다.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1195","quote":"Handwashing with soap and water is preferred over use of alcohol-based hand sanitizers because spores of C. difficile and C. perfringens are alcohol-resistant, but susceptible to bleach (1:10 to 1:20 dilution of regular household bleach) and accelerated hydrogen peroxide."}]'>출처 1</button></li>
+          <li><span class="badge badge-common">개·고양이 공통</span> <strong>환경 소독</strong>: 아포는 일반 소독제에 강하므로 <strong>가정용 락스(bleach) 1:10~1:20 희석액</strong> 또는 가속과산화수소(accelerated hydrogen peroxide)를 사용합니다.</li>
+        </ul>
+        <h4>분변 검체 채취·운송 프로토콜</h4>
+        <ul>
+          <li>신선한 분변 <strong>2~3g</strong>을 깨끗한 밀폐·누수 방지 용기에 채취(직장 면봉은 분변량 부족으로 비권장).</li>
+          <li><strong>2시간 이내</strong> 검사 권장. 2시간 초과 시 <strong>Cary-Blair 또는 Amies 젤</strong> 운송 배지 사용. (단, <strong>ELISA 검사용 분변은 운송 배지에 넣지 않음</strong>)</li>
+          <li>온도: <strong>4~10°C 냉장 유지</strong>, 냉동 금지.<button type="button" class="src-btn" data-sources='[{"source":"ACVIM Consensus (2011), p.1204","quote":"Approximately 2–3 g of fresh feces ... processed within 2 hours after collection. ... Transport medium such as Cary-Blair or Amies gel ... kept cool at 4–10°C, but not frozen. Fecal specimens submitted for ELISA testing should not be placed in transport media."}]'>출처 1</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="ref-box">
+      <strong>참고 문헌 (원문 기준)</strong><br>
+      Marks SL, Rankin SC, Byrne BA, Weese JS. <em>Enteropathogenic Bacteria in Dogs and Cats: Diagnosis, Epidemiology, Treatment, and Control.</em> ACVIM Consensus Statement. <em>J Vet Intern Med.</em> 2011;25:1195–1208. DOI: 10.1111/j.1939-1676.2011.00821.x.
+    </div>
+  </section>
+
+  <!-- TAB 3: SLIDES (Fixed height + internal scroll) -->
+  <section id="panel-slides" class="panel" aria-label="슬라이드">
+    <div class="slide-shell">
+      <div class="slide-head">
+        <span>핵심 정리 슬라이드 · [개·고양이 공통]</span>
+        <span id="slideCounter">1 / 10</span>
+      </div>
+      <div class="slide-viewport" id="slideViewport">
+        <div class="slide-item active">
+          <h2>1. ACVIM 2011 핵심 5대 장병원성 세균</h2>
+          <p><span class="badge badge-common">개·고양이 공통</span></p>
+          <ul>
+            <li><em>Clostridium difficile</em> (CDI)</li>
+            <li><em>Clostridium perfringens</em> (CPE / type A)</li>
+            <li><em>Salmonella</em> spp.</li>
+            <li><em>Campylobacter jejuni</em> (주요 병원성 종)</li>
+            <li><em>Escherichia coli</em> — 육아종성 대장염(GC) 연관 AIEC <span class="badge badge-dog">개 전용</span></li>
+          </ul>
+          <p style="color:var(--muted);font-size:0.82rem;">건강한 동물에서도 높은 비율로 분리되므로 '검출 = 질병 원인'으로 단정하지 않습니다.</p>
+        </div>
+
+        <div class="slide-item">
+          <h2>2. 분변 검사 오남용 경고</h2>
+          <p><span class="badge badge-common">개·고양이 공통</span></p>
+          <div class="slide-grid">
+            <div class="mini-card"><strong>10.8% (28/260)</strong>설사견 분변 세균 패널 양성률</div>
+            <div class="mini-card"><strong>$650 / 건</strong>양성 결과 1건당 비용 추정</div>
+          </div>
+          <ul style="margin-top:10px;">
+            <li>건강한 무증상 동물의 선별 검사(screening) 비권장</li>
+            <li>보호자 감염 후 반려동물의 보균 검사도 비권장</li>
+            <li>실시간 PCR 패널은 민감도가 높아 무증상 보균 위양성 주의</li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>3. Clostridium difficile (CDI)</h2>
+          <div class="slide-grid">
+            <div class="mini-card"><strong><span class="badge badge-dog">개</span></strong>설사견 10~21% / 정상 0~58%</div>
+            <div class="mini-card"><strong><span class="badge badge-cat">고양이</span></strong>일반 0~21% / 병원 내 9~38%</div>
+          </div>
+          <ul style="margin-top:10px;">
+            <li>독소 <strong>TcdA &amp; TcdB</strong> 모두 검출 (개 분리주 0~41%가 TcdA-/TcdB+)</li>
+            <li><strong>병합 진단</strong>: 독소 ELISA + 균 검출(배양/GDH/PCR)</li>
+            <li>치료: 보조요법 우선, 원인 항생제 중단. Metronidazole 10–15 mg/kg PO q12h 5일</li>
+            <li><strong>Vancomycin 사용 금지</strong> (내성 우려 및 근거 부족)</li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>4. Clostridium perfringens</h2>
+          <p>정상견 분리율 &gt;80%, 정상 고양이 43~63% — 배양 단독 진단 불가</p>
+          <ul>
+            <li><span class="badge badge-dog">개</span> CPE: 정상 5~14% / 설사 30~34% / AHDS 67%</li>
+            <li><span class="badge badge-dog">개</span> CPE + <em>cpe</em> 동시 양성: 정상 4% vs 설사 28%</li>
+            <li><span class="badge badge-cat">고양이</span> CPE: 정상 2% vs 설사 4.1%</li>
+            <li><strong>분변 아포 수(≥3/HPF) 비권장</strong>: 설사·CPE와 상관 없음</li>
+            <li>최선 진단: <strong>CPE ELISA + <em>cpe</em> PCR 병합</strong> (RPLA 위양성 주의)</li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>5. Salmonella spp. (인수공통감염병)</h2>
+          <ul>
+            <li>정상견 0~3.6%, 설사견 0~3.5%, 설사 고양이 0~8.6%, 보호소 0~51.4%</li>
+            <li>생식 급여 시 대변 배출 급증 (썰매견 정상 69% vs 설사 63%)</li>
+            <li>진단 표준: 비선택 증균 후 PCR → 양성 시 선택 증균 배양</li>
+            <li>배양 단독 음성 신뢰도: 90%에 <strong>3회</strong>, 99%에 <strong>6회</strong> 연속 배양</li>
+            <li>치료: 단순 감염은 보조요법. 전신/면역저하 시 <strong>ampicillin + enrofloxacin</strong></li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>6. Campylobacter spp.</h2>
+          <ul>
+            <li><span class="badge badge-dog">개</span> 어린 개(&lt;12개월)와 밀집 사육에서 <em>C. jejuni</em> 연관성 상승</li>
+            <li><span class="badge badge-cat">고양이</span> <em>C. helveticus</em>·<em>C. upsaliensis</em> 주종 (36개월 미만·겨울·실외)</li>
+            <li>직접 도말 갈매기 날개형(CLOs) 소견 단독 확진 금지</li>
+            <li>비호열성 균종 포함 위해 37°C 배양 및 종 구분 PCR 필요</li>
+            <li>치료 필요 시 <strong>macrolide 선호</strong> (erythromycin 또는 azithromycin 5~21일)</li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>7. E. coli 육아종성 대장염 (GC) <span class="badge badge-dog">개 전용</span></h2>
+          <p><strong>예외적으로 적극적 항생제 제균이 필수인 질환</strong></p>
+          <ul>
+            <li>호발 품종: Boxer, French Bulldog, Border Collie</li>
+            <li>원인: 부착·침습성 <em>E. coli</em> (AIEC)</li>
+            <li>특징 병변: 대장 생검 <strong>PAS 양성 대식세포 침윤</strong>, 점막 궤양, 술잔세포 소실</li>
+            <li>확진: FISH + 점막 생검 조직 배양·항생제 감수성 검사</li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>8. GC 예외적 장기 항생제 프로토콜 <span class="badge badge-dog">개 전용</span></h2>
+          <div class="mini-card" style="background:var(--accent-soft);border-color:var(--accent);">
+            <strong>Enrofloxacin 10 mg/kg PO q24h · 총 8주 완주</strong>
+            증상이 2주 내 호전되어도 조기 중단 금지 (제균 실패 및 내성 유발)
+          </div>
+          <ul style="margin-top:10px;">
+            <li>최근 GC 환견의 <strong>&gt;50%</strong>가 1개 이상 항생제 내성 보유</li>
+            <li>Fluoroquinolone 내성률 <strong>43%</strong> 보고</li>
+            <li>따라서 치료 전 생검 조직 배양·감수성 검사가 매우 중요</li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>9. 감염관리 &amp; 아포 소독 원칙</h2>
+          <p><span class="badge badge-common">개·고양이 공통</span></p>
+          <ul>
+            <li>원인 미상 설사 환자는 모두 잠재적 전염성으로 간주 (격리·PPE)</li>
+            <li><strong>손 씻기</strong>: 알코올 손 소독제 대신 <strong>비누 + 물</strong> (아포 알코올 내성)</li>
+            <li><strong>환경 소독</strong>: <strong>가정용 락스 1:10~1:20 희석액</strong> 또는 가속과산화수소</li>
+            <li>산책 구역 분리·분변 즉시 제거·화장실 정기 소독</li>
+          </ul>
+        </div>
+
+        <div class="slide-item">
+          <h2>10. 분변 검체 채취 · 운송 체크리스트</h2>
+          <p><span class="badge badge-common">개·고양이 공통</span></p>
+          <ul>
+            <li>신선한 분변 <strong>2~3g</strong> (밀폐 용기; 직장 면봉 비권장)</li>
+            <li><strong>2시간 이내</strong> 검사 원칙</li>
+            <li>지연 시 배양용: <strong>Cary-Blair / Amies 젤</strong> 운송 배지</li>
+            <li><strong>ELISA용 분변은 운송 배지에 넣지 않음</strong></li>
+            <li>보관 온도: <strong>4~10°C 냉장</strong> (냉동 금지)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-controls">
+        <button type="button" class="btn" id="slidePrev">← 이전</button>
+        <div class="slide-dots" id="slideDots"></div>
+        <button type="button" class="btn btn-primary" id="slideNext">다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INFOGRAPHIC (Inline Vector SVG) -->
+  <section id="panel-infographic" class="panel" aria-label="인포그래픽">
+    <div class="info-card">
+      <svg viewBox="0 0 780 1040" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enteropathogenic Bacteria ACVIM 2011 핵심 요약 인포그래픽">
+        <rect width="780" height="1040" rx="20" fill="#f8fbfc"/>
+        <!-- Header -->
+        <rect x="0" y="0" width="780" height="132" rx="20" fill="#0f766e"/>
+        <rect x="0" y="100" width="780" height="32" fill="#0f766e"/>
+        <text x="36" y="54" fill="#ccfbf1" font-family="sans-serif" font-size="18" font-weight="700">ACVIM CONSENSUS · 2011 · [개·고양이 공통]</text>
+        <text x="36" y="96" fill="#ffffff" font-family="sans-serif" font-size="33" font-weight="800">Enteropathogenic Bacteria</text>
+        <text x="36" y="122" fill="#e6f5f3" font-family="sans-serif" font-size="16">분변 검출 ≠ 원인 확정 · 자가제한적 설사는 보조요법 우선</text>
+
+        <!-- Section 1: 5 Pathogens Matrix -->
+        <text x="36" y="176" fill="#0b5a54" font-family="sans-serif" font-size="22" font-weight="800">1. 핵심 5대 세균 · 권장 진단 전략</text>
+
+        <!-- Card 1: C. diff -->
+        <rect x="36" y="194" width="346" height="122" rx="14" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+        <rect x="36" y="194" width="8" height="122" rx="4" fill="#0f766e"/>
+        <text x="58" y="226" fill="#17212b" font-family="sans-serif" font-size="19" font-weight="800">C. difficile (CDI)</text>
+        <text x="58" y="252" fill="#526273" font-family="sans-serif" font-size="14">개 설사 10–21% / 병원 고양이 9–38%</text>
+        <text x="58" y="276" fill="#0f766e" font-family="sans-serif" font-size="14" font-weight="700">진단: TcdA/B ELISA + 균 검출(PCR/GDH)</text>
+        <text x="58" y="300" fill="#991b1b" font-family="sans-serif" font-size="13" font-weight="700">주의: Vancomycin 사용 금지</text>
+
+        <!-- Card 2: C. perfringens -->
+        <rect x="398" y="194" width="346" height="122" rx="14" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+        <rect x="398" y="194" width="8" height="122" rx="4" fill="#0f766e"/>
+        <text x="420" y="226" fill="#17212b" font-family="sans-serif" font-size="19" font-weight="800">C. perfringens (CPE)</text>
+        <text x="420" y="252" fill="#526273" font-family="sans-serif" font-size="14">정상견 분리 &gt;80% / AHDS CPE 67%</text>
+        <text x="420" y="276" fill="#0f766e" font-family="sans-serif" font-size="14" font-weight="700">진단: CPE ELISA + cpe PCR 병합</text>
+        <text x="420" y="300" fill="#92400e" font-family="sans-serif" font-size="13" font-weight="700">주의: 아포 도말 계수(≥3/HPF) 비권장</text>
+
+        <!-- Card 3: Salmonella -->
+        <rect x="36" y="330" width="346" height="122" rx="14" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+        <rect x="36" y="330" width="8" height="122" rx="4" fill="#d97706"/>
+        <text x="58" y="362" fill="#17212b" font-family="sans-serif" font-size="19" font-weight="800">Salmonella spp.</text>
+        <text x="58" y="388" fill="#526273" font-family="sans-serif" font-size="14">주요 인수공통 · 생식 급여 시 배출 급증</text>
+        <text x="58" y="412" fill="#92400e" font-family="sans-serif" font-size="14" font-weight="700">진단: 증균 PCR → 양성 시 선택 배양</text>
+        <text x="58" y="436" fill="#526273" font-family="sans-serif" font-size="13">배양 단독: 3회(90%) / 6회(99% 신뢰도)</text>
+
+        <!-- Card 4: Campylobacter -->
+        <rect x="398" y="330" width="346" height="122" rx="14" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+        <rect x="398" y="330" width="8" height="122" rx="4" fill="#2563eb"/>
+        <text x="420" y="362" fill="#17212b" font-family="sans-serif" font-size="19" font-weight="800">Campylobacter spp.</text>
+        <text x="420" y="388" fill="#526273" font-family="sans-serif" font-size="14">어린 개 C. jejuni / 고양이 C. helveticus</text>
+        <text x="420" y="412" fill="#1d4ed8" font-family="sans-serif" font-size="14" font-weight="700">진단: 37°C 선택 배양 + 종 구분 PCR</text>
+        <text x="420" y="436" fill="#526273" font-family="sans-serif" font-size="13">치료 필요 시 Macrolide 우선</text>
+
+        <!-- Card 5: GC AIEC (Full width) -->
+        <rect x="36" y="466" width="708" height="106" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="58" y="498" fill="#1e3a8a" font-family="sans-serif" font-size="20" font-weight="800">E. coli 육아종성 대장염 (GC / AIEC)  ·  [개 전용: Boxer, French Bulldog, Border Collie]</text>
+        <text x="58" y="526" fill="#1e40af" font-family="sans-serif" font-size="15">진단: 대장 생검 PAS+ 대식세포 · FISH 확인 · 조직 배양 및 감수성 검사</text>
+        <text x="58" y="552" fill="#991b1b" font-family="sans-serif" font-size="15" font-weight="800">유일한 제균 필수 예외: Enrofloxacin 10 mg/kg PO q24h × 8주 완주 (내성 43%)</text>
+
+        <!-- Section 2: Antibiotic Stewardship -->
+        <text x="36" y="618" fill="#0b5a54" font-family="sans-serif" font-size="22" font-weight="800">2. 항생제 사용 원칙 (보조요법 vs 전신 감염)</text>
+        <rect x="36" y="636" width="346" height="130" rx="14" fill="#e6f5f3" stroke="#0f766e" stroke-width="2"/>
+        <text x="58" y="670" fill="#0b5a54" font-family="sans-serif" font-size="18" font-weight="800">단순 설사 (대부분)</text>
+        <text x="58" y="700" fill="#17212b" font-family="sans-serif" font-size="15">• 수액 · 식이 등 보조요법 우선</text>
+        <text x="58" y="726" fill="#17212b" font-family="sans-serif" font-size="15">• 항생제 일상적 투여 비권장</text>
+        <text x="58" y="752" fill="#17212b" font-family="sans-serif" font-size="15">• 무증상 동물 선별 검사 금지</text>
+
+        <rect x="398" y="636" width="346" height="130" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="420" y="670" fill="#991b1b" font-family="sans-serif" font-size="18" font-weight="800">전신 질환 · 출혈성 · 면역저하</text>
+        <text x="420" y="700" fill="#17212b" font-family="sans-serif" font-size="15">• 발열, 패혈증, 염증성 백혈구상 시</text>
+        <text x="420" y="726" fill="#17212b" font-family="sans-serif" font-size="15">• 배양·감수성 기반 항생제 선택</text>
+        <text x="420" y="752" fill="#17212b" font-family="sans-serif" font-size="15">• GC(AIEC)는 반드시 8주 완주</text>
+
+        <!-- Section 3: Infection Control & Sample Handling -->
+        <text x="36" y="814" fill="#0b5a54" font-family="sans-serif" font-size="22" font-weight="800">3. 감염관리 · 아포 소독 &amp; 분변 검체 운송</text>
+        <rect x="36" y="832" width="346" height="148" rx="14" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+        <text x="58" y="864" fill="#17212b" font-family="sans-serif" font-size="18" font-weight="800">아포 내성 차단 (C. diff / perf.)</text>
+        <text x="58" y="894" fill="#991b1b" font-family="sans-serif" font-size="15" font-weight="700">✕ 알코올 손 소독제 단독 (내성)</text>
+        <text x="58" y="922" fill="#0f766e" font-family="sans-serif" font-size="15" font-weight="700">✓ 비누 + 물로 손 씻기</text>
+        <text x="58" y="950" fill="#0f766e" font-family="sans-serif" font-size="15" font-weight="700">✓ 락스 1:10–1:20 / 가속과산화수소</text>
+
+        <rect x="398" y="832" width="346" height="148" rx="14" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+        <text x="420" y="864" fill="#17212b" font-family="sans-serif" font-size="18" font-weight="800">분변 검체 취급 기준</text>
+        <text x="420" y="894" fill="#17212b" font-family="sans-serif" font-size="15">• 신선 분변 2–3g (면봉 비권장)</text>
+        <text x="420" y="922" fill="#17212b" font-family="sans-serif" font-size="15">• 2시간 내 처리 (지연 시 Cary-Blair)</text>
+        <text x="420" y="950" fill="#92400e" font-family="sans-serif" font-size="15" font-weight="700">• 4–10°C 냉장 · 냉동 금지 · ELISA 배지✕</text>
+
+        <text x="390" y="1014" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="13">Marks SL et al. J Vet Intern Med. 2011;25:1195–1208 · DOI: 10.1111/j.1939-1676.2011.00821.x</text>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<!-- Textless Floating Back-to-top Button -->
+<button type="button" class="top-fab" id="topFab" aria-label="맨 위로">↑</button>
+
+<!-- Bottom Fixed 4-Tab Bar -->
+<nav class="tabbar" aria-label="주요 탭">
+  <div class="tabbar-inner">
+    <button type="button" class="tab-btn active" data-tab="cards">
+      <span class="ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="summary">
+      <span class="ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="slides">
+      <span class="ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="infographic">
+      <span class="ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Source Citation Modal -->
+<div class="modal-backdrop" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="srcModalTitle">원문 출처 발췌</h3>
+      <button type="button" class="modal-close" id="srcClose" aria-label="닫기">×</button>
+    </div>
+    <div id="srcList"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // 1. 4-step font scale (90/100/115/130%) + localStorage + postMessage
+  const KEY = 'vet-hub-font-scale';
+  const STEPS = [0.9, 1.0, 1.15, 1.3];
+  const fontVal = document.getElementById('fontVal');
+
+  function applyScale(val) {
+    const num = parseFloat(val);
+    let best = 1.0;
+    let minDiff = Infinity;
+    STEPS.forEach(s => {
+      const d = Math.abs(s - num);
+      if (d < minDiff) { minDiff = d; best = s; }
+    });
+    document.documentElement.style.setProperty('--font-scale', String(best));
+    fontVal.textContent = Math.round(best * 100) + '%';
+    try { localStorage.setItem(KEY, String(best)); } catch (e) {}
+    return best;
+  }
+
+  let currentScale = 1.0;
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) currentScale = applyScale(saved);
+  } catch (e) {}
+
+  document.getElementById('fontDec').addEventListener('click', () => {
+    const idx = Math.max(0, STEPS.indexOf(currentScale) - 1);
+    currentScale = applyScale(STEPS[idx]);
+  });
+  document.getElementById('fontInc').addEventListener('click', () => {
+    const idx = Math.min(STEPS.length - 1, STEPS.indexOf(currentScale) + 1);
+    currentScale = applyScale(STEPS[idx]);
+  });
+
+  window.addEventListener('message', (ev) => {
+    const d = ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'vet-hub-font-scale' || d.type === 'font-scale') {
+      if (d.scale !== undefined) currentScale = applyScale(d.scale);
+      else if (d.value !== undefined) currentScale = applyScale(d.value);
+    }
+  });
+
+  // 2. Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = {
+    cards: document.getElementById('panel-cards'),
+    summary: document.getElementById('panel-summary'),
+    slides: document.getElementById('panel-slides'),
+    infographic: document.getElementById('panel-infographic')
+  };
+  const topFab = document.getElementById('topFab');
+  let activeTab = 'cards';
+
+  function updateFab() {
+    if (activeTab === 'summary' && window.scrollY > 180) topFab.classList.add('show');
+    else topFab.classList.remove('show');
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === activeTab));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      updateFab();
+    });
+  });
+
+  window.addEventListener('scroll', updateFab, { passive: true });
+  topFab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // 3. Flashcards (7 items)
+  const cards = [
+    {
+      tag: 'Q1 · 핵심 원칙 [개·고양이 공통]',
+      q: '설사 환견·환묘 분변 배양이나 PCR에서 장병원성 세균이 검출되었을 때 바로 원인으로 확진할 수 없는 이유는?',
+      a: '<em>C. difficile</em>, <em>C. perfringens</em>, <em>Salmonella</em>, <em>Campylobacter</em>, <em>E. coli</em> 모두 <strong>건강한 무증상 동물에서도 유사한 비율로 분리</strong>되기 때문입니다. 따라서 임상 증상과 병합 검사(독소 ELISA+PCR 등) 없이 검출만으로 인과관계를 확정할 수 없습니다.'
+    },
+    {
+      tag: 'Q2 · C. difficile [개·고양이 공통]',
+      q: 'C. difficile 감염(CDI) 진단 시 TcdA/TcdB 둘 다 검출하는 독소 ELISA가 필요한 이유와 사용 금지 항생제는?',
+      a: '개 분리주의 <strong>0~41%가 TcdA 음성 / TcdB 양성</strong> 균주이기 때문입니다. 또한 <strong>vancomycin</strong>은 인체 중증 CDI 핵심 치료제이므로 내성 우려와 근거 부족으로 개·고양이에서 권장하지 않습니다.'
+    },
+    {
+      tag: 'Q3 · C. perfringens [개 전용]',
+      q: '개에서 C. perfringens 분변 내생포자(endospore) 도말 계수(≥3/HPF)가 비권장되는 이유와 최선 진단 조합은?',
+      a: '다수 연구에서 <strong>아포 수와 설사 유무·CPE 검출 간 상관관계가 없음</strong>이 밝혀졌기 때문입니다. 현재 최선의 진단 접근은 <strong>CPE ELISA + <em>cpe</em> 유전자 PCR 병합</strong>입니다.'
+    },
+    {
+      tag: 'Q4 · Salmonella [개·고양이 공통]',
+      q: 'Salmonella를 배양 단독으로 배제할 때 90% 신뢰도와 99% 신뢰도에 각각 필요한 연속 음성 배양 횟수는?',
+      a: '배양 민감도가 ≥45%라고 가정할 때 <strong>90% 신뢰도에는 연속 3회</strong>, <strong>99% 신뢰도에는 연속 6회</strong> 음성 배양이 필요합니다.'
+    },
+    {
+      tag: 'Q5 · Campylobacter [개·고양이 공통]',
+      q: 'Campylobacter 치료가 필요한 중증·면역저하 환자에서 fluoroquinolone보다 선호되는 항생제 계열은?',
+      a: '어린 동물의 연골 독성과 내성 증가 때문에 <strong>macrolide 계열</strong>(erythromycin 10–15 mg/kg PO q8h 또는 azithromycin 5–10 mg/kg PO q24h, 5~21일)이 선호됩니다.'
+    },
+    {
+      tag: 'Q6 · 육아종성 대장염(GC) [개 전용]',
+      q: '장병원성 세균 질환 중 유일하게 적극적 장기 항생제 제균이 필수인 질환과 표준 투약 기간은?',
+      a: 'Boxer·French Bulldog·Border Collie의 <strong>AIEC 연관 육아종성 대장염(GC)</strong>입니다. 증상이 2주 내 호전되어도 조기 중단하지 않고 <strong>enrofloxacin 10 mg/kg PO q24h로 총 8주 완주</strong>해야 합니다(최근 fluoroquinolone 내성 43%).'
+    },
+    {
+      tag: 'Q7 · 감염관리 · 검체 [개·고양이 공통]',
+      q: 'C. difficile과 C. perfringens 아포를 제거하기 위한 손 위생·환경 소독제와 ELISA용 분변 보관 주의사항은?',
+      a: '아포는 알코올 내성이므로 <strong>비누와 물로 손 씻기</strong>, 환경은 <strong>가정용 락스 1:10~1:20 희석액</strong> 또는 가속과산화수소를 사용합니다. <strong>ELISA 검사용 분변은 운송 배지에 넣지 않고</strong> 4~10°C 냉장(냉동 금지)합니다.'
+    }
+  ];
+
+  let fcIdx = 0;
+  let flipped = false;
+  const fcCard = document.getElementById('fcCard');
+  const fcTag = document.getElementById('fcTag');
+  const fcBody = document.getElementById('fcBody');
+  const fcCount = document.getElementById('fcCount');
+  const fcProg = document.getElementById('fcProg');
+  const fcSideLabel = document.getElementById('fcSideLabel');
+  const fcPrev = document.getElementById('fcPrev');
+  const fcNext = document.getElementById('fcNext');
+
+  function renderCard() {
+    const c = cards[fcIdx];
+    fcTag.textContent = c.tag;
+    fcBody.innerHTML = flipped ? c.a : c.q;
+    fcBody.className = flipped ? 'fc-body answer' : 'fc-body';
+    fcCard.classList.toggle('flipped', flipped);
+    fcSideLabel.textContent = flipped ? '정답' : '질문';
+    fcCount.textContent = (fcIdx + 1) + ' / ' + cards.length;
+    fcProg.style.width = ((fcIdx + 1) / cards.length * 100) + '%';
+    fcPrev.disabled = fcIdx === 0;
+    fcNext.disabled = fcIdx === cards.length - 1;
+  }
+
+  function toggleFlip() { flipped = !flipped; renderCard(); }
+  fcCard.addEventListener('click', toggleFlip);
+  fcCard.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+  });
+  fcPrev.addEventListener('click', () => { if (fcIdx > 0) { fcIdx--; flipped = false; renderCard(); } });
+  fcNext.addEventListener('click', () => { if (fcIdx < cards.length - 1) { fcIdx++; flipped = false; renderCard(); } });
+  renderCard();
+
+  // 4. Accordion Expand/Collapse All
+  const accs = document.querySelectorAll('details.acc');
+  document.getElementById('expandAllBtn').addEventListener('click', () => accs.forEach(a => a.open = true));
+  document.getElementById('collapseAllBtn').addEventListener('click', () => accs.forEach(a => a.open = false));
+
+  // 5. Slides (10 fixed-height items)
+  const slides = document.querySelectorAll('.slide-item');
+  const slideDots = document.getElementById('slideDots');
+  const slideCounter = document.getElementById('slideCounter');
+  const slideViewport = document.getElementById('slideViewport');
+  const slidePrev = document.getElementById('slidePrev');
+  const slideNext = document.getElementById('slideNext');
+  let sIdx = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    slideDots.appendChild(d);
+  });
+
+  function renderSlide() {
+    slides.forEach((el, i) => el.classList.toggle('active', i === sIdx));
+    slideDots.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === sIdx));
+    slideCounter.textContent = (sIdx + 1) + ' / ' + slides.length;
+    slidePrev.disabled = sIdx === 0;
+    slideNext.disabled = sIdx === slides.length - 1;
+    slideViewport.scrollTop = 0;
+  }
+
+  slidePrev.addEventListener('click', () => { if (sIdx > 0) { sIdx--; renderSlide(); } });
+  slideNext.addEventListener('click', () => { if (sIdx < slides.length - 1) { sIdx++; renderSlide(); } });
+  renderSlide();
+
+  // 6. Source Popup Modal (max 3 sources)
+  const srcModal = document.getElementById('srcModal');
+  const srcList = document.getElementById('srcList');
+  const srcClose = document.getElementById('srcClose');
+
+  function openSources(items) {
+    srcList.innerHTML = '';
+    items.slice(0, 3).forEach(it => {
+      const box = document.createElement('div');
+      box.className = 'src-entry';
+      const nm = document.createElement('div');
+      nm.className = 'src-name';
+      nm.textContent = it.source || '출처';
+      const q = document.createElement('p');
+      q.className = 'src-quote';
+      q.textContent = '"' + (it.quote || '') + '"';
+      box.appendChild(nm);
+      box.appendChild(q);
+      srcList.appendChild(box);
+    });
+    srcModal.classList.add('open');
+  }
+
+  document.querySelectorAll('.src-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      try {
+        const parsed = JSON.parse(btn.dataset.sources || '[]');
+        if (Array.isArray(parsed) && parsed.length) openSources(parsed);
+      } catch (err) {}
+    });
+  });
+
+  srcClose.addEventListener('click', () => srcModal.classList.remove('open'));
+  srcModal.addEventListener('click', (e) => { if (e.target === srcModal) srcModal.classList.remove('open'); });
+})();
+</script>
+
+<!-- vet-hub-ui-v7 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport .slide-item,
+  .slide-viewport .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      nav.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    if (document.getElementById("vhTopBtn")) return;
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v7 -->
+
+</body>
+</html>
