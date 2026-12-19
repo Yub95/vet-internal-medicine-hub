@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>개·고양이 VetALI / VetARDS (Havemeyer 2007) — 내과 데일리 스터디</title>
+<style>
+  :root {
+    --font-scale: 1;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --navy: #14284b;
+    --navy-light: #223f72;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --common-bg: #eef2ff;
+    --common-text: #3730a3;
+    --common-border: #c7d2fe;
+    --equine-bg: #f3f4f6;
+    --equine-text: #475569;
+    --equine-border: #cbd5e1;
+    --danger-bg: #fef2f2;
+    --danger-text: #b91c1c;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --tabbar-h: 66px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: calc(15px * var(--font-scale));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.58;
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px);
+    overflow-x: hidden;
+  }
+
+  .top-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .header-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .meta-line {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .font-controls {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .font-btn {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 30px;
+    line-height: 1.1;
+  }
+
+  .font-btn:active {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .font-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0 5px;
+    color: #f8fafc;
+    min-width: 36px;
+    text-align: center;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .top-header h1 {
+    margin: 0;
+    font-size: 1.14rem;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+  }
+
+  .species-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--common-bg);
+    color: var(--common-text);
+    border: 1px solid var(--common-border);
+    white-space: nowrap;
+  }
+
+  .species-pill.equine {
+    background: var(--equine-bg);
+    color: var(--equine-text);
+    border-color: var(--equine-border);
+  }
+
+  .species-pill.inline {
+    font-size: 0.67rem;
+    padding: 1px 6px;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 14px 14px 8px;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.18s ease-out;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tab 1: Flashcards */
+  .fc-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    font-size: 0.82rem;
+  }
+
+  .fc-counts span { font-weight: 700; }
+  .fc-counts .known { color: var(--accent); }
+  .fc-counts .review { color: #d97706; }
+
+  .fc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 280px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease;
+  }
+
+  .fc-card.flipped {
+    border-color: var(--accent);
+    background: #fbfffe;
+  }
+
+  .fc-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .fc-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--navy);
+    background: #eef2ff;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .fc-side-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .fc-body {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.55;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .fc-answer {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.58;
+  }
+
+  .fc-answer strong { color: var(--navy); }
+
+  .fc-hint {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .fc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-known {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: #99f6e4;
+  }
+
+  .btn-review {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border-color: #fcd34d;
+  }
+
+  .fc-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .fc-nav .btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.84rem;
+  }
+
+  .fc-progress-text {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 58px;
+    text-align: center;
+  }
+
+  /* Tab 2: Summary Accordion */
+  .summary-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .summary-toolbar .btn {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+  }
+
+  details.acc-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  details.acc-section > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 15px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+  }
+
+  details.acc-section > summary::-webkit-details-marker { display: none; }
+
+  details.acc-section > summary::after {
+    content: "▾";
+    font-size: 0.95rem;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+
+  details.acc-section[open] > summary::after { transform: rotate(180deg); }
+
+  details.acc-section[open] > summary {
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .acc-content {
+    padding: 14px 15px 16px;
+    font-size: 0.89rem;
+    line-height: 1.62;
+  }
+
+  .acc-content h3 {
+    margin: 14px 0 6px;
+    font-size: 0.9rem;
+    color: var(--navy-light);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .acc-content h3:first-child { margin-top: 0; }
+  .acc-content p { margin: 0 0 8px; }
+  .acc-content ul { margin: 4px 0 10px; padding-left: 18px; }
+  .acc-content li { margin-bottom: 5px; }
+
+  .callout {
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 0.84rem;
+    line-height: 1.54;
+  }
+
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left: 4px solid #f59e0b;
+    color: #78350f;
+  }
+
+  .callout.info {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    color: #134e4a;
+  }
+
+  .tbl-wrap {
+    overflow-x: auto;
+    margin: 8px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    min-width: 320px;
+  }
+
+  th, td {
+    padding: 8px 9px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  th {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .src-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 4px;
+    line-height: 1.3;
+  }
+
+  .src-btn:active { background: #e2e8f0; }
+
+  .to-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(20, 40, 75, 0.3);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 35;
+  }
+
+  .to-top-btn.show { display: flex; }
+
+  /* Tab 3: Fixed-Height Slide Viewer */
+  .slide-shell {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .slide-frame {
+    height: 400px;
+    overflow-y: auto;
+    padding: 18px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slide-card { display: none; }
+  .slide-card.active { display: block; animation: fadeIn 0.16s ease-out; }
+
+  .slide-card h2 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    color: var(--navy);
+    line-height: 1.34;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 8px;
+  }
+
+  .slide-card ul {
+    margin: 6px 0;
+    padding-left: 18px;
+    font-size: 0.87rem;
+    line-height: 1.56;
+  }
+
+  .slide-card li { margin-bottom: 6px; }
+  .slide-card table { font-size: 0.76rem; min-width: 280px; }
+
+  .slide-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .slide-controls .btn {
+    min-width: 84px;
+    padding: 9px 12px;
+    font-size: 0.84rem;
+    box-shadow: none;
+  }
+
+  .slide-dots {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: var(--navy);
+    width: 18px;
+    border-radius: 999px;
+  }
+
+  /* Tab 4: Infographic */
+  .info-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .info-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  /* Bottom Fixed 4-Tab Bar */
+  .bottom-tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 50;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .tab-btn .ico { font-size: 1.25rem; line-height: 1; }
+  .tab-btn.active { color: var(--navy); }
+  .tab-btn.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 44px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--navy);
+  }
+
+  /* Modal / Bottom Sheet */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-sheet {
+    background: #fff;
+    width: 100%;
+    max-width: 560px;
+    max-height: 76vh;
+    border-radius: 20px 20px 0 0;
+    padding: 16px 18px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-head strong { font-size: 0.96rem; color: var(--navy); }
+
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .src-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+
+  .src-item .src-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+
+  .src-item .src-quote {
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.5;
+    margin: 0;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-top-row">
+    <div class="meta-line">2026-12-19 · 호흡기 · Havemeyer Consensus 2007</div>
+    <div class="font-controls" role="group" aria-label="글자 크기 조절">
+      <button type="button" class="font-btn" id="fontDown" aria-label="글자 축소">가-</button>
+      <span class="font-label" id="fontScaleLabel">100%</span>
+      <button type="button" class="font-btn" id="fontUp" aria-label="글자 확대">가+</button>
+    </div>
+  </div>
+  <div class="title-row">
+    <h1>급성 폐손상 · 급성 호흡곤란 증후군 (VetALI / VetARDS)</h1>
+    <span class="species-pill">[개·고양이 공통]</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: FLASHCARDS -->
+  <section id="tab-cards" class="tab-panel active">
+    <div class="fc-status-bar">
+      <div class="fc-counts">알고 있음 <span class="known" id="knownCount">0</span> · 다시 보기 <span class="review" id="reviewCount">0</span></div>
+      <div style="font-size:0.74rem;color:var(--muted);">카드를 탭해 확인</div>
+    </div>
+
+    <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+      <div class="fc-card-head">
+        <span class="fc-tag" id="fcTag">Q1 · 정의</span>
+        <span class="fc-side-label" id="fcSide">질문 (앞면)</span>
+      </div>
+      <div class="fc-body" id="fcBody"></div>
+      <div class="fc-hint" id="fcHint">탭하면 정답과 해설이 표시됩니다</div>
+    </div>
+
+    <div class="fc-actions">
+      <button type="button" class="btn btn-review" id="btnReview">↺ 다시 보기</button>
+      <button type="button" class="btn btn-known" id="btnKnown">✓ 알고 있음</button>
+    </div>
+
+    <div class="fc-nav">
+      <button type="button" class="btn" id="fcPrev">이전</button>
+      <div class="fc-progress-text" id="fcProgress">1 / 7</div>
+      <button type="button" class="btn" id="fcNext">다음</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: SUMMARY REPORT -->
+  <section id="tab-summary" class="tab-panel">
+    <div class="summary-toolbar">
+      <button type="button" class="btn" id="expandAllBtn">모두 펼치기</button>
+      <button type="button" class="btn" id="collapseAllBtn">모두 접기</button>
+    </div>
+
+    <details class="acc-section" open>
+      <summary>① 정의 및 병태생리 [개·고양이 공통]</summary>
+      <div class="acc-content">
+        <h3>비심인성 폐부종과 합의 정의 배경 <span class="species-pill inline">[개·고양이 공통]</span>
+          <button type="button" class="src-btn" data-sources='[{"source":"Havemeyer Consensus (2007), p.334","quote":"ALI and ARDS are characterized by non-cardiogenic pulmonary edema, an increase in extravascular lung water due to primary pulmonary vascular endothelial injury or primary alveolar epithelial injury."},{"source":"Havemeyer Consensus (2007), p.336","quote":"All conference participants agreed there were insufficient data at this time to develop species-specific definitions but that a general definition for mammalian veterinary species could be developed."}]'>출처 2</button>
+        </h3>
+        <p><strong>VetALI/VetARDS</strong>는 일차적 폐 모세혈관 내피 손상 또는 폐포 상피 손상으로 인한 혈관외 폐수 증가, 즉 <strong>비심인성 폐부종</strong>과 급성 빈호흡·저산소혈증·폐 유순도 저하를 특징으로 하는 증후군입니다. 2007년 Dorothy Russell Havemeyer 워킹그룹은 포유류 수의 환자 공통 정의(VetALI/VetARDS)와 신생아 망아지 전용 정의(NERDS, EqNALI/EqNARDS)를 분리하여 제정했습니다.</p>
+
+        <h3>반복적 폐포 허탈·재개통(Cyclical Recruitment) 기전
+          <button type="button" class="src-btn" data-sources='[{"source":"Havemeyer Consensus (2007), p.335","quote":"This work again demonstrated the heterogeneity of distribution and severity of injury to the lung with ALI, in addition to suggesting that cyclical recruitment led to greater inflammation than did mere overdistention of alveoli."}]'>출처 1</button>
+        </h3>
+        <p>토끼 폐 세척 ALI 모델에서 무기폐 부위가 호기말 허탈과 흡기 재개통을 반복하면 단순 폐포 과팽창보다 <strong>더 큰 염증 반응</strong>을 유발해 인공호흡기 관련 폐손상(VALI)으로 이어질 수 있음이 제시되었습니다. PEEP 증가 또는 호흡수 증가로 호기말 허탈과 반복적 재개통이 감소했습니다.</p>
+      </div>
+    </details>
+
+    <details class="acc-section">
+      <summary>② 주요 임상증상 · 위험 인자 및 종별 감별</summary>
+      <div class="acc-content">
+        <h3>VetALI/VetARDS 10대 위험 인자 <span class="species-pill inline">[개·고양이 공통]</span>
+          <button type="button" class="src-btn" data-sources='[{"source":"Havemeyer Consensus (2007), Table 3, p.337","quote":"1. Inflammation 2. Infection 3. Sepsis 4. Systemic inflammatory response syndrome (SIRS) 5. Severe trauma (a. Long bone fracture, b. Head injury, c. Pulmonary contusion) 6. Multiple transfusions 7. Smoke inhalation 8. Near-drowning 9. Aspiration of stomach contents 10. Drugs and toxins."}]'>출처 1</button>
+        </h3>
+        <ul>
+          <li>염증(Inflammation) · 감염(Infection) · 패혈증(Sepsis) · 전신 염증 반응 증후군(SIRS)</li>
+          <li>중증 외상: 장골 골절, 두부 손상, 폐좌상</li>
+          <li>다회/대량 수혈(TRALI) · 연기 흡입 · 익사 직전(Near-drowning) · 위 내용물 흡인 · 약물 및 독소</li>
+          <li>개·고양이 기존 보고 사례: 개 파보바이러스 장염 연관 대장균 패혈증, 파라콰트 중독, 기흉 해소 후 재팽창성 폐부종, 마취 후 상기도 폐쇄 연관 음압성 폐부종, 내독소혈증 등</li>
+        </ul>
+
+        <h3>종별 정의 분리 주의 (개·고양이 vs 신생아 망아지) <span class="species-pill inline equine">[말 신생아 전용]</span>
+          <button type="button" class="src-btn" data-sources='[{"source":"Havemeyer Consensus (2007), p.333","quote":"Neonatal equine respiratory distress syndrome (NERDS) was defined separately due to the specific requirement for primary developmental surfactant dysfunction and lack of an inflammatory component."},{"source":"Havemeyer Consensus (2007), p.338","quote":"Diagnosis of EqNALI/EqNARDS is essentially identical to that of VetALI/VetARDS except that an age-specific progressive scale of the PaO2/FiO2 ratio abnormality is utilized to document hypoxemia (Table 4)."}]'>출처 2</button>
+        </h3>
+        <p><strong>NERDS</strong>(재태기간 &lt;290일 또는 평균 &lt;88%, 유도분만/제왕절개, 생후 24시간 내 ground glass, FIRS 없음)와 <strong>EqNALI/EqNARDS</strong>(생후 1주 이내 일령별 PaO₂/FiO₂ 컷오프 적용)는 신생아 망아지 전용 정의이므로 개·고양이와 혼합 적용하지 않습니다.</p>
+      </div>
+    </details>
+
+    <details class="acc-section">
+      <summary>③ 진단 기준 및 알고리즘 (5개 범주) [개·고양이 공통]</summary>
+      <div class="acc-content">
+        <h3>VetALI / VetARDS 진단 기준 (Table 2) <span class="species-pill inline">[개·고양이 공통]</span>
+          <button type="button" class="src-btn" data-sources='[{"source":"Havemeyer Consensus (2007), Table 2, p.337","quote":"Must meet at least one each of the first 4 criteria; 5 is a recommended but optional measure. 1. Acute onset (<72 hours) of tachypnea and labored breathing at rest 2. Known risk factors 3. Evidence of pulmonary capillary leak without increased pulmonary capillary pressure 4. Evidence of inefficient gas exchange 5. Evidence of diffuse pulmonary inflammation."}]'>출처 1</button>
+        </h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>범주</th><th>필수 여부</th><th>세부 충족 조건</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 급성 발병</strong></td><td>필수</td><td>안정 시 빈호흡 및 노력성 호흡의 급성 발병(<strong>&lt;72시간</strong>)</td></tr>
+              <tr><td><strong>2. 위험 인자</strong></td><td>필수</td><td>패혈증, SIRS, 외상, 다회 수혈, 흡인 등 알려진 위험 인자 동반</td></tr>
+              <tr><td><strong>3. 비심인성 모세혈관 누출</strong></td><td>필수</td><td>① 흉부 방사선 양측성/미만성 침윤(&gt;1개 사분면/엽) ② CT 양측성 의존 부위 음영 증가 ③ 전도 기도 내 단백성 체액 ④ 혈관외 폐수 증가 중 1개 이상 <strong>+ 좌심부전 배제</strong>(소동물: 임상·심장초음파 등)</td></tr>
+              <tr><td><strong>4. 비효율적 가스 교환</strong></td><td>필수</td><td>PEEP/CPAP 미적용·<strong>알려진 FiO₂</strong> 조건 저산소혈증:<br>• <strong>VetALI: PaO₂/FiO₂ ≤ 300 mmHg</strong><br>• <strong>VetARDS: PaO₂/FiO₂ ≤ 200 mmHg</strong><br>(또는 A–a gradient 증가, 비심장성 션트, 정상 심기능 시 사강 환기 증가)</td></tr>
+              <tr><td><strong>5. 미만성 폐 염증</strong></td><td>권장(선택)</td><td>TTW/BAL 호중구 증가증, TTW/BAL 염증 바이오마커, 또는 PET 등 분자영상</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong>측정 주의:</strong> FiO₂는 추정치가 아니라 <strong>실제 알려진 값</strong>(실내 공기 0.21, 정밀 산소 케이지, 또는 인공호흡기)이어야 하며, PEEP/CPAP 적용 전 상태에서 평가합니다.
+          <button type="button" class="src-btn" data-sources='[{"source":"Havemeyer Consensus (2007), p.337","quote":"hypoxemia without PEEP or continuous positive airway pressure and known (not estimated) FiO2 (i.e., room air, mechanical ventilation with known FiO2, or oxygen cage with known FiO2); a PaO2/FiO2 ratio <= 300 mmHg for VetALI and <= 200 mmHg for VetARDS."}]'>출처 1</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc-section">
+      <summary>④ 치료 관련 원문 확인 범위 및 한계</summary>
+      <div class="acc-content">
+        <div class="callout warn">
+          <strong>원문 범위 안내:</strong> 본 합의 문서(Wilkins et al., 2007)는 <strong>진단 정의 및 병태생리</strong> 제정을 목적으로 하며, 개·고양이 VetALI/VetARDS에 대한 <strong>표준 약물 용량이나 임상 치료 프로토콜은 제시하지 않습니다.</strong> 확인되지 않은 약물 용량은 임의로 추가하지 않았습니다.
+        </div>
+        <ul>
+          <li><strong>인공호흡 관련 기초 근거(토끼 모델):</strong> PEEP 증가 또는 호흡수 증가로 반복적 폐포 허탈·재개통(cyclical recruitment) 감소 관찰.</li>
+          <li><strong>시험적 모델 언급(돼지 LPS 모델):</strong> 흡입형 재조합 활성화 단백질 C(hrAPC)가 LPS 유도 폐손상 일부 완화 보고(개·고양이 임상 권고 아님).</li>
+          <li><strong>신생아 망아지(NERDS 전용):</strong> 일차성 계면활성제 결핍이 원인이므로 외인성 계면활성제 보충이 유익할 수 있다고 언급(성묘·성견·소동물 VetALI/VetARDS와 별개).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc-section">
+      <summary>⑤ 예후 · 조직병리 한계 및 임상 포인트</summary>
+      <div class="acc-content">
+        <h3>조직병리 해석 한계 및 임상 적용 포인트 <span class="species-pill inline">[개·고양이 공통]</span>
+          <button type="button" class="src-btn" data-sources='[{"source":"Havemeyer Consensus (2007), p.335","quote":"Two papers discussed postmortem histopathologic lesions and the finding of severe pulmonary disease rather than diffuse alveolar damage in many of the cases."},{"source":"Havemeyer Consensus (2007), p.334","quote":"The larger purpose of the veterinary specific definition is to assist the development of basic scientific and prospective clinical trials, including multicenter studies, that are valid and readily comparable."}]'>출처 2</button>
+        </h3>
+        <ul>
+          <li>사람 의학에서 ARDS/ALI는 전반적으로 예후가 불량하며(consistently dismal outcome), 수의학에서도 통일된 정의 기반의 전향적 다기관 임상시험을 통해 예후를 개선하는 것이 목표입니다.</li>
+          <li>사후 조직검사에서 임상적으로 ARDS로 의심되어도 전형적 미만성 폐포 손상(DAD) 대신 다른 중증 폐 질환이 발견되는 경우가 많았는데, 병변 분포가 불균질하고 진행·회복 단계에 따라 양상이 다르기 때문입니다.</li>
+          <li>소동물 임상에서는 좌심방 압력 상승(심인성 폐부종)을 배제하기 위해 비침습적 <strong>심장초음파</strong> 평가가 적극 권장됩니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc-section">
+      <summary>⑥ 참고 교과서 · 가이드라인 출처</summary>
+      <div class="acc-content">
+        <ul>
+          <li><strong>Dorothy Russell Havemeyer Working Group Consensus (2007):</strong> Wilkins PA, Otto CM, Baumgardner JE, et al. <em>Acute lung injury and acute respiratory distress syndromes in veterinary medicine: consensus definitions.</em> J Vet Emerg Crit Care. 2007;17(4):333–339. (DOI: 10.1111/j.1476-4431.2007.00238.x)</li>
+          <li><strong>파일명:</strong> <code>Consensus / Emergency_Acute lung injury and Acute respiratory distress (2007).pdf</code></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- TAB 3: SLIDE VIEWER (FIXED HEIGHT + INTERNAL SCROLL) -->
+  <section id="tab-slides" class="tab-panel">
+    <div class="slide-shell">
+      <div class="slide-top">
+        <span>핵심 정리 슬라이드 · [개·고양이 공통]</span>
+        <span id="slideCounter">1 / 10</span>
+      </div>
+      <div class="slide-frame" id="slideFrame">
+        <div class="slide-card active">
+          <h2>1. VetALI / VetARDS란?</h2>
+          <ul>
+            <li>폐 모세혈관 내피·폐포 상피의 일차 손상 → <strong>비심인성 폐부종</strong></li>
+            <li>2007년 Dorothy Russell Havemeyer 워킹그룹 합의 정의 제정</li>
+            <li><strong>VetALI/VetARDS:</strong> 개·고양이 등 포유류 공통 적용</li>
+            <li><strong>NERDS · EqNALI/EqNARDS:</strong> 신생아 망아지 전용 (혼용 금지)</li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>2. 사람 EACC 기준과의 차이점</h2>
+          <ul>
+            <li>사람 EACC: 급성 발병 · 양측성 침윤 · PaO₂/FiO₂ ≤300/200 · PAOP ≤18 mmHg</li>
+            <li>수의학은 PAOP 카테터 측정이 어려운 종·환경을 고려</li>
+            <li>임상·진단적 <strong>좌심부전 증거 없음</strong>(심장초음파 등)으로 대체 허용</li>
+            <li>측면 방사선 등 실용적 영상 기준 포함(&gt;1개 사분면/엽)</li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>3. 5개 진단 범주 요약 (Table 2)</h2>
+          <table>
+            <thead><tr><th>범주</th><th>구분</th><th>핵심 기준</th></tr></thead>
+            <tbody>
+              <tr><td>1. 급성 발병</td><td>필수</td><td>안정 시 빈호흡·노력성 호흡 <strong>&lt;72시간</strong></td></tr>
+              <tr><td>2. 위험 인자</td><td>필수</td><td>10대 위험 인자 중 동반</td></tr>
+              <tr><td>3. 모세혈관 누출</td><td>필수</td><td>양측/미만성 침윤 + 좌심부전 배제</td></tr>
+              <tr><td>4. 가스 교환 장애</td><td>필수</td><td>PaO₂/FiO₂ ≤300(ALI) / ≤200(ARDS)</td></tr>
+              <tr><td>5. 폐 염증 증거</td><td>선택</td><td>TTW/BAL 호중구 증가·바이오마커</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="slide-card">
+          <h2>4. 10대 위험 인자 (Table 3)</h2>
+          <ul>
+            <li>① 염증 ② 감염 ③ 패혈증 ④ SIRS</li>
+            <li>⑤ 중증 외상 (장골 골절 · 두부 손상 · 폐좌상)</li>
+            <li>⑥ 다회/대량 수혈 (TRALI) ⑦ 연기 흡입</li>
+            <li>⑧ 익사 직전 (Near-drowning) ⑨ 위 내용물 흡인 ⑩ 약물·독소</li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>5. 모세혈관 누출 확인 4가지 방법</h2>
+          <ul>
+            <li>① 흉부 방사선: <strong>&gt;1개 사분면 또는 폐엽</strong>의 양측성/미만성 침윤</li>
+            <li>② CT: 양측성 의존 부위 음영 증가 (dependent density gradient)</li>
+            <li>③ 전도 기도 내 단백성 체액 확인</li>
+            <li>④ 혈관외 폐수(ELW) 증가 (검증된 종 한정)</li>
+            <li><strong>필수 동반:</strong> 좌심방 압력 상승(심인성 폐부종) 배제</li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>6. 가스 교환 장애 판정 기준</h2>
+          <ul>
+            <li><strong>조건:</strong> PEEP / CPAP 없음 + <strong>알려진(추정 아님) FiO₂</strong></li>
+            <li>허용 환경: 실내 공기(0.21), 정밀 산소 케이지, 인공호흡기</li>
+            <li><strong>VetALI:</strong> PaO₂ / FiO₂ ≤ <strong>300 mmHg</strong></li>
+            <li><strong>VetARDS:</strong> PaO₂ / FiO₂ ≤ <strong>200 mmHg</strong></li>
+            <li>기타 근거: A–a gradient 증가, 비심장성 션트, 정상 심기능 시 사강 환기 증가</li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>7. 폐 염증 증거 (5번 권장·선택 조건)</h2>
+          <ul>
+            <li>기관세척(TTW) / 기관지폐포세척(BAL) 세포검사: <strong>호중구 증가증</strong></li>
+            <li>TTW / BAL 내 염증 바이오마커</li>
+            <li>분자영상 기법(PET) 등 향후 연구 영역</li>
+            <li>주의: 원발 호흡기 질환(폐렴 등) 자체가 염증 원인일 수 있음</li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>8. 반복적 폐포 허탈·재개통 기전</h2>
+          <ul>
+            <li>토끼 폐 세척 모델에서 인공호흡 중 <strong>cyclical recruitment</strong> 확인</li>
+            <li>단순 폐포 과팽창보다 <strong>더 큰 염증 반응</strong>을 유발해 VALI 위험 증가</li>
+            <li>PEEP 증가 또는 호흡수 증가로 허탈·재개통 현상 감소</li>
+            <li>폐 손상 분포가 불균질(heterogeneous)함을 시사</li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>9. 신생아 망아지 정의 분리 [말 전용]</h2>
+          <ul>
+            <li><strong>NERDS:</strong> 일차성 계면활성제 결핍, 재태 &lt;290일(또는 &lt;88%), 생후 24시간 내 ground glass, <strong>FIRS 없음</strong></li>
+            <li><strong>EqNALI/EqNARDS:</strong> 생후 ≤1주 망아지 대상 일령별 PaO₂/FiO₂ 컷오프(Table 4) 적용</li>
+            <li>생후 60분 정상 PaO₂ 60.9 → 7일령 90.0 mmHg로 발달적 상승</li>
+            <li><strong>개·고양이 환자에게 절대 적용 금지</strong></li>
+          </ul>
+        </div>
+        <div class="slide-card">
+          <h2>10. 임상 한계 & 확인 범위</h2>
+          <ul>
+            <li>사후 조직검사에서 DAD 대신 다양한 중증 폐 병변 확인(표본·시기 한계)</li>
+            <li>본 합의 문서는 <strong>진단 정의·병태생리</strong> 중심(소동물 표준 약물 용량 미수록)</li>
+            <li>전향적 다기관 연구 기반의 예후·치료 개선이 핵심 목적</li>
+            <li>소동물 임상: 좌심부전 배제용 <strong>심장초음파</strong> + 정확한 FiO₂ 측정 준수</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-controls">
+        <button type="button" class="btn" id="slidePrev">이전</button>
+        <div class="slide-dots" id="slideDots"></div>
+        <button type="button" class="btn" id="slideNext">다음</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: VECTOR SVG INFOGRAPHIC -->
+  <section id="tab-info" class="tab-panel">
+    <div class="info-wrap">
+      <svg viewBox="0 0 780 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VetALI 및 VetARDS 합의 정의 한눈에 보기 인포그래픽">
+        <defs>
+          <linearGradient id="hdrGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#14284b"/>
+            <stop offset="100%" stop-color="#1e3a6e"/>
+          </linearGradient>
+        </defs>
+        <rect width="780" height="1080" rx="22" fill="#f8fafc"/>
+        <rect width="780" height="126" rx="22" fill="url(#hdrGrad)"/>
+        <rect x="0" y="96" width="780" height="30" fill="#1e3a6e"/>
+        <rect x="28" y="24" width="144" height="28" rx="14" fill="#eef2ff"/>
+        <text x="100" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#3730a3">[개·고양이 공통]</text>
+        <text x="28" y="84" font-size="30" font-weight="900" fill="#ffffff">VetALI / VetARDS 합의 정의</text>
+        <text x="28" y="110" font-size="15" font-weight="600" fill="#cbd5e1">Dorothy Russell Havemeyer Working Group (2007)</text>
+
+        <!-- Block 1: 4 Required + 1 Optional -->
+        <rect x="24" y="148" width="732" height="330" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+        <text x="44" y="182" font-size="19" font-weight="800" fill="#14284b">1. 5대 진단 기준 (1–4 필수, 5 권장·선택)</text>
+
+        <rect x="44" y="200" width="336" height="74" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="62" y="228" font-size="15" font-weight="800" fill="#1e3a8a">① 급성 발병 (필수)</text>
+        <text x="62" y="254" font-size="14" fill="#334155">안정 시 빈호흡·노력성 호흡 &lt; 72시간</text>
+
+        <rect x="400" y="200" width="336" height="74" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="418" y="228" font-size="15" font-weight="800" fill="#1e3a8a">② 알려진 위험 인자 (필수)</text>
+        <text x="418" y="254" font-size="14" fill="#334155">패혈증 · SIRS · 외상 · 다회 수혈 · 흡인 등</text>
+
+        <rect x="44" y="288" width="336" height="90" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+        <text x="62" y="316" font-size="15" font-weight="800" fill="#991b1b">③ 비심인성 모세혈관 누출 (필수)</text>
+        <text x="62" y="340" font-size="13.5" fill="#7f1d1d">• 양측/미만성 침윤(&gt;1 사분면/엽)</text>
+        <text x="62" y="362" font-size="13.5" fill="#7f1d1d">• + 좌심부전 배제 (심장초음파 등)</text>
+
+        <rect x="400" y="288" width="336" height="90" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+        <text x="418" y="316" font-size="15" font-weight="800" fill="#92400e">④ 비효율적 가스 교환 (필수)</text>
+        <text x="418" y="340" font-size="13.5" font-weight="700" fill="#78350f">• VetALI: PaO₂/FiO₂ ≤ 300 mmHg</text>
+        <text x="418" y="362" font-size="13.5" font-weight="800" fill="#b91c1c">• VetARDS: PaO₂/FiO₂ ≤ 200 mmHg</text>
+
+        <rect x="44" y="392" width="692" height="66" rx="12" fill="#e6f4f1" stroke="#99f6e4"/>
+        <text x="62" y="420" font-size="15" font-weight="800" fill="#0f766e">⑤ 미만성 폐 염증 증거 (권장 · 선택 조건)</text>
+        <text x="62" y="442" font-size="13.5" fill="#134e4a">TTW/BAL 호중구 증가증 · 염증 바이오마커 · 분자영상(PET)</text>
+
+        <!-- Block 2: Risk Factors -->
+        <rect x="24" y="498" width="732" height="176" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+        <text x="44" y="532" font-size="19" font-weight="800" fill="#14284b">2. 10대 위험 인자 (Table 3)</text>
+        <rect x="44" y="550" width="692" height="104" rx="12" fill="#f1f5f9"/>
+        <text x="66" y="582" font-size="14.5" font-weight="700" fill="#1e293b">1. 염증    2. 감염    3. 패혈증    4. SIRS</text>
+        <text x="66" y="612" font-size="14.5" font-weight="700" fill="#1e293b">5. 중증 외상 (장골 골절 · 두부 손상 · 폐좌상)</text>
+        <text x="66" y="640" font-size="14.5" font-weight="700" fill="#1e293b">6. 다회 수혈    7. 연기 흡입    8. 익사 직전    9. 위 내용물 흡인    10. 약물·독소</text>
+
+        <!-- Block 3: FiO2 & Species Separation -->
+        <rect x="24" y="694" width="732" height="180" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+        <text x="44" y="728" font-size="19" font-weight="800" fill="#14284b">3. 측정 주의 &amp; 종별 기준 분리</text>
+
+        <rect x="44" y="746" width="336" height="108" rx="12" fill="#e6f4f1" stroke="#99f6e4"/>
+        <text x="62" y="774" font-size="15" font-weight="800" fill="#0f766e">PaO₂/FiO₂ 측정 조건</text>
+        <text x="62" y="800" font-size="13.5" fill="#134e4a">• PEEP / CPAP 없는 상태에서 평가</text>
+        <text x="62" y="822" font-size="13.5" fill="#134e4a">• 추정치 금지 → 알려진 FiO₂ 사용</text>
+        <text x="62" y="844" font-size="13" fill="#0f766e">(실내 공기 0.21 / 산소 케이지 / 인공호흡기)</text>
+
+        <rect x="400" y="746" width="336" height="108" rx="12" fill="#f3f4f6" stroke="#cbd5e1"/>
+        <text x="418" y="774" font-size="15" font-weight="800" fill="#475569">[말 신생아 전용] 혼합 금지</text>
+        <text x="418" y="800" font-size="13.5" fill="#334155">• NERDS: 일차 계면활성제 결핍 (비염증성)</text>
+        <text x="418" y="822" font-size="13.5" fill="#334155">• EqNALI/EqNARDS: 생후 ≤1주 일령별 기준</text>
+        <text x="418" y="844" font-size="13" fill="#64748b">→ 개·고양이 진단 시 절대 혼용 불가</text>
+
+        <!-- Block 4: Scope note -->
+        <rect x="24" y="894" width="732" height="108" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+        <text x="44" y="928" font-size="17" font-weight="800" fill="#92400e">4. 근거 문서 범위 확인</text>
+        <text x="44" y="956" font-size="14" fill="#78350f">• 본 2007 합의 문서는 진단 정의·병태생리 중심으로 소동물 표준 약물 용량을 수록하지 않음</text>
+        <text x="44" y="982" font-size="14" fill="#78350f">• 반복적 폐포 허탈·재개통(cyclical recruitment)은 단순 과팽창보다 큰 염증 유발 가능(토끼 모델)</text>
+
+        <text x="390" y="1044" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">출처: Wilkins PA, et al. J Vet Emerg Crit Care. 2007;17(4):333–339 (DOI: 10.1111/j.1476-4431.2007.00238.x)</text>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<button type="button" class="to-top-btn" id="toTopBtn" aria-label="맨 위로 이동">↑</button>
+
+<nav class="bottom-tabs" role="tablist" aria-label="학습 탭">
+  <button type="button" class="tab-btn active" data-target="tab-cards" role="tab" aria-selected="true">
+    <span class="ico">🗂️</span>
+    <span>카드</span>
+  </button>
+  <button type="button" class="tab-btn" data-target="tab-summary" role="tab" aria-selected="false">
+    <span class="ico">📄</span>
+    <span>요약</span>
+  </button>
+  <button type="button" class="tab-btn" data-target="tab-slides" role="tab" aria-selected="false">
+    <span class="ico">🎞️</span>
+    <span>슬라이드</span>
+  </button>
+  <button type="button" class="tab-btn" data-target="tab-info" role="tab" aria-selected="false">
+    <span class="ico">📊</span>
+    <span>인포그래픽</span>
+  </button>
+</nav>
+
+<div class="modal-backdrop" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <strong id="srcModalTitle">참고 출처 및 원문 발췌</strong>
+      <button type="button" class="modal-close" id="srcModalClose" aria-label="닫기">×</button>
+    </div>
+    <div id="srcModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SCALES = [0.9, 1.0, 1.15, 1.3];
+  const KEY = 'vet-hub-font-scale';
+  const label = document.getElementById('fontScaleLabel');
+
+  function applyScale(val) {
+    let num = parseFloat(val);
+    if (!SCALES.includes(num)) num = 1.0;
+    document.documentElement.style.setProperty('--font-scale', num);
+    label.textContent = Math.round(num * 100) + '%';
+    try { localStorage.setItem(KEY, String(num)); } catch (e) {}
+  }
+
+  let savedScale = 1.0;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) savedScale = parseFloat(raw);
+  } catch (e) {}
+  applyScale(savedScale);
+
+  document.getElementById('fontDown').addEventListener('click', () => {
+    const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1.0;
+    const idx = Math.max(0, SCALES.indexOf(SCALES.reduce((a, b) => Math.abs(b - cur) < Math.abs(a - cur) ? b : a)) - 1);
+    applyScale(SCALES[idx]);
+  });
+
+  document.getElementById('fontUp').addEventListener('click', () => {
+    const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1.0;
+    const idx = Math.min(SCALES.length - 1, SCALES.indexOf(SCALES.reduce((a, b) => Math.abs(b - cur) < Math.abs(a - cur) ? b : a)) + 1);
+    applyScale(SCALES[idx]);
+  });
+
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d) return;
+    if (d.type === 'vet-hub-font-scale' || d.type === 'font-scale') {
+      applyScale(d.scale ?? d.value);
+    } else if (typeof d === 'object' && d.fontScale != null) {
+      applyScale(d.fontScale);
+    }
+  });
+
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  const toTopBtn = document.getElementById('toTopBtn');
+
+  function updateToTop() {
+    const isSummary = document.getElementById('tab-summary').classList.contains('active');
+    toTopBtn.classList.toggle('show', isSummary && window.scrollY > 180);
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.target;
+      tabBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(p => p.classList.toggle('active', p.id === target));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateToTop();
+    });
+  });
+
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const cards = [
+    {
+      tag: 'Q1 · 정의 [개·고양이 공통]',
+      q: 'VetALI / VetARDS의 핵심 병태생리와 급성 발병 기준 시간은?',
+      a: '일차적 폐 모세혈관 내피·폐포 상피 손상에 따른 <strong>비심인성 폐부종</strong>(혈관외 폐수 증가)이며, 안정 시 빈호흡·노력성 호흡이 <strong>72시간 미만</strong>으로 급성 발병해야 합니다.'
+    },
+    {
+      tag: 'Q2 · 가스 교환 [개·고양이 공통]',
+      q: 'VetALI와 VetARDS를 가르는 PaO₂/FiO₂ 비율 기준값과 필수 측정 조건은?',
+      a: '<strong>VetALI ≤ 300 mmHg / VetARDS ≤ 200 mmHg</strong>. 반드시 <strong>PEEP·CPAP 미적용</strong> 및 <strong>추정치가 아닌 알려진 FiO₂</strong>(실내 공기, 산소 케이지, 인공호흡기)에서 측정해야 합니다.'
+    },
+    {
+      tag: 'Q3 · 감별 [개·고양이 공통]',
+      q: '모세혈관 누출 확인 시 심인성 폐부종을 배제하기 위해 소동물에서 강조되는 비침습 검사는?',
+      a: '좌심부전을 시사하는 임상·진단적 증거가 없음을 확인하며, 특히 <strong>심장초음파(echocardiography)</strong>를 통한 좌심 기능 평가가 권장됩니다.'
+    },
+    {
+      tag: 'Q4 · 진단 범주 [개·고양이 공통]',
+      q: 'VetALI/VetARDS 5개 진단 범주 중 권장되지만 현재 선택(optional) 조건인 항목은?',
+      a: '<strong>5번 미만성 폐 염증의 증거</strong>입니다(TTW/BAL 호중구 증가증, 염증 바이오마커, 또는 PET 등 분자영상).'
+    },
+    {
+      tag: 'Q5 · 위험 인자 [개·고양이 공통]',
+      q: 'Havemeyer 합의에서 제시한 VetALI/VetARDS 위험 인자 중 외상 외 대표적인 4가지는?',
+      a: '<strong>염증/감염/패혈증/SIRS, 다회 수혈, 연기 흡입, 익사 직전, 위 내용물 흡인, 약물·독소</strong>입니다.'
+    },
+    {
+      tag: 'Q6 · 기전 [실험 모델]',
+      q: '인공호흡 중 반복적 폐포 허탈·재개통(cyclical recruitment)이 중요한 이유와 감소 방법은?',
+      a: '단순 폐포 과팽창보다 <strong>더 큰 염증 반응</strong>을 유발해 VALI를 악화시킬 수 있으며, <strong>PEEP 증가 또는 호흡수 증가</strong>로 감소했습니다.'
+    },
+    {
+      tag: 'Q7 · 종별 구분 [말 신생아 전용]',
+      q: 'NERDS가 VetALI/VetARDS와 별도로 정의된 핵심 이유 2가지는?',
+      a: '신생아 망아지 특유의 <strong>일차성 발달적 계면활성제 결핍</strong>이 원인이며, <strong>염증 성분(FIRS)이 없다</strong>는 점 때문입니다.'
+    }
+  ];
+
+  let fcIdx = 0;
+  let flipped = false;
+  const statusMap = {};
+
+  const fcCard = document.getElementById('fcCard');
+  const fcTag = document.getElementById('fcTag');
+  const fcSide = document.getElementById('fcSide');
+  const fcBody = document.getElementById('fcBody');
+  const fcHint = document.getElementById('fcHint');
+  const fcProgress = document.getElementById('fcProgress');
+  const knownCount = document.getElementById('knownCount');
+  const reviewCount = document.getElementById('reviewCount');
+
+  function renderCard() {
+    const c = cards[fcIdx];
+    fcTag.textContent = c.tag;
+    fcProgress.textContent = (fcIdx + 1) + ' / ' + cards.length;
+    fcCard.classList.toggle('flipped', flipped);
+    if (!flipped) {
+      fcSide.textContent = '질문 (앞면)';
+      fcBody.className = 'fc-body';
+      fcBody.innerHTML = c.q;
+      fcHint.textContent = '탭하면 정답과 해설이 표시됩니다';
+    } else {
+      fcSide.textContent = '정답 · 해설 (뒷면)';
+      fcBody.className = 'fc-body fc-answer';
+      fcBody.innerHTML = c.a;
+      fcHint.textContent = '다시 탭하면 질문으로 돌아갑니다';
+    }
+    const vals = Object.values(statusMap);
+    knownCount.textContent = vals.filter(v => v === 'known').length;
+    reviewCount.textContent = vals.filter(v => v === 'review').length;
+  }
+
+  fcCard.addEventListener('click', () => { flipped = !flipped; renderCard(); });
+  document.getElementById('btnKnown').addEventListener('click', () => {
+    statusMap[fcIdx] = 'known';
+    if (fcIdx < cards.length - 1) { fcIdx++; flipped = false; }
+    renderCard();
+  });
+  document.getElementById('btnReview').addEventListener('click', () => {
+    statusMap[fcIdx] = 'review';
+    if (fcIdx < cards.length - 1) { fcIdx++; flipped = false; }
+    renderCard();
+  });
+  document.getElementById('fcPrev').addEventListener('click', () => {
+    fcIdx = (fcIdx - 1 + cards.length) % cards.length;
+    flipped = false;
+    renderCard();
+  });
+  document.getElementById('fcNext').addEventListener('click', () => {
+    fcIdx = (fcIdx + 1) % cards.length;
+    flipped = false;
+    renderCard();
+  });
+  renderCard();
+
+  const accSections = document.querySelectorAll('details.acc-section');
+  document.getElementById('expandAllBtn').addEventListener('click', () => accSections.forEach(s => s.open = true));
+  document.getElementById('collapseAllBtn').addEventListener('click', () => accSections.forEach(s => s.open = false));
+
+  const slideCards = document.querySelectorAll('.slide-card');
+  const slideCounter = document.getElementById('slideCounter');
+  const slideDots = document.getElementById('slideDots');
+  const slideFrame = document.getElementById('slideFrame');
+  let slideIdx = 0;
+
+  slideCards.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goSlide(i));
+    slideDots.appendChild(dot);
+  });
+
+  function goSlide(i) {
+    slideIdx = (i + slideCards.length) % slideCards.length;
+    slideCards.forEach((c, idx) => c.classList.toggle('active', idx === slideIdx));
+    Array.from(slideDots.children).forEach((d, idx) => d.classList.toggle('active', idx === slideIdx));
+    slideCounter.textContent = (slideIdx + 1) + ' / ' + slideCards.length;
+    slideFrame.scrollTop = 0;
+  }
+
+  document.getElementById('slidePrev').addEventListener('click', () => goSlide(slideIdx - 1));
+  document.getElementById('slideNext').addEventListener('click', () => goSlide(slideIdx + 1));
+
+  let startX = 0;
+  slideFrame.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+  slideFrame.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) goSlide(slideIdx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  const srcModal = document.getElementById('srcModal');
+  const srcModalBody = document.getElementById('srcModalBody');
+  const srcModalClose = document.getElementById('srcModalClose');
+
+  document.querySelectorAll('.src-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      let list = [];
+      try { list = JSON.parse(btn.dataset.sources || '[]').slice(0, 3); } catch (err) {}
+      srcModalBody.innerHTML = '';
+      list.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'src-item';
+        const t = document.createElement('div');
+        t.className = 'src-title';
+        t.textContent = item.source || '';
+        const q = document.createElement('p');
+        q.className = 'src-quote';
+        q.textContent = '"' + (item.quote || '') + '"';
+        div.appendChild(t);
+        div.appendChild(q);
+        srcModalBody.appendChild(div);
+      });
+      srcModal.classList.add('open');
+    });
+  });
+
+  srcModalClose.addEventListener('click', () => srcModal.classList.remove('open'));
+  srcModal.addEventListener('click', (e) => {
+    if (e.target === srcModal) srcModal.classList.remove('open');
+  });
+})();
+</script>
+
+<!-- vet-hub-ui-v7 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport .slide-item,
+  .slide-viewport .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      nav.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    if (document.getElementById("vhTopBtn")) return;
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v7 -->
+
+</body>
+</html>
