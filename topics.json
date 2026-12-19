@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2026-12-19 23:20 KST",
+  "updatedAt": "2026-12-20 08:55 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 16,
-    "completed": 16,
-    "htmlReady": 16,
-    "audioReady": 16
+    "total": 17,
+    "completed": 17,
+    "htmlReady": 17,
+    "audioReady": 17
   },
   "topics": [
+    {
+      "id": "20261220-am-18",
+      "date": "2026-12-20",
+      "dateKey": "20261220",
+      "session": "오전",
+      "system": "간담도·췌장",
+      "title": "Chronic Hepatitis (Canine)",
+      "displayTitle": "Chronic Hepatitis (Canine)",
+      "originalTitle": "Chronic Hepatitis (Canine)",
+      "status": "완료",
+      "references": "ACVIM_Chronic Hepatitis (2019).pdf (Webster et al., J Vet Intern Med 2019;33:1173-1200, DOI: 10.1111/jvim.15467)",
+      "htmlPath": "./topics/topic_20261220_1WhChK5s.html",
+      "htmlFileName": "topic_20261220_1WhChK5s.html",
+      "htmlDriveId": "1WhChK5s5NdfCCeeMsOFoVVHa5Aba_T4w",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1WhChK5s5NdfCCeeMsOFoVVHa5Aba_T4w/view",
+      "audioPath": "./audio/audio_20261220_10Xcrzhm.mp3",
+      "audioFileName": "audio_20261220_10Xcrzhm.mp3",
+      "audioDriveId": "10XcrzhmdvEIJkLUdWE8CzuOVADK7coHK",
+      "audioDriveUrl": "https://drive.google.com/file/d/10XcrzhmdvEIJkLUdWE8CzuOVADK7coHK/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261219-am-15",
       "date": "2026-12-19",
