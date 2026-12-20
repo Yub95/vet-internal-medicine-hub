@@ -55,7 +55,7 @@ IOS_META_TAGS = [
     ),
     (
         'rel="apple-touch-icon"',
-        '<link rel="apple-touch-icon" href="../apple-touch-icon.PNG">',
+        '<link rel="apple-touch-icon" href="./apple-touch-icon.png">',
     ),
 ]
 
@@ -203,15 +203,23 @@ def ensure_ios_head_tags(html_text: str) -> str:
 
     head_section = html_text[: head_close.start()]
     head_lower = head_section.lower()
+    # Rewrite legacy parent apple-touch-icon path if present
+    updated_head = re.sub(
+        r'(<link\s+[^>]*rel=["\']apple-touch-icon["\'][^>]*href=["\'])\.\./apple-touch-icon\.PNG(["\'])',
+        r'\1./apple-touch-icon.png\2',
+        head_section,
+        flags=re.IGNORECASE,
+    )
+    head_lower = updated_head.lower()
     missing = [
         tag for marker, tag in IOS_META_TAGS if marker.lower() not in head_lower
     ]
     if not missing:
-        return html_text
+        return updated_head + html_text[head_close.start() :]
 
     insertion = "\n  " + "\n  ".join(missing) + "\n"
     return (
-        html_text[: head_close.start()]
+        updated_head
         + insertion
         + html_text[head_close.start() :]
     )
