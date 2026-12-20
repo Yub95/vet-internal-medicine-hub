@@ -869,22 +869,32 @@ def inject_accordion(html_text: str, force_update: bool = False) -> tuple[str, b
 
 
 
-UI_V7_MARKER = "vet-hub-ui-v7"
+UI_V7_MARKER = "vet-hub-ui-v9"
 OLD_PATCH_PATTERNS = [
     re.compile(r"\s*<!--\s*vet-hub-accordion-v1\s*-->.*?<!--\s*/vet-hub-accordion-v1\s*-->\s*", re.S),
     re.compile(r"\s*<!--\s*vet-hub-enhancements-v2\s*-->.*?</script>\s*", re.S),
     re.compile(r"\s*<!--\s*vet-hub-ui-v7\s*-->.*?<!--\s*/vet-hub-ui-v7\s*-->\s*", re.S),
+    re.compile(r"\s*<!--\s*vet-hub-ui-v9\s*-->.*?<!--\s*/vet-hub-ui-v9\s*-->\s*", re.S),
 ]
 
 UI_V7_SNIPPET = r"""
-<!-- vet-hub-ui-v7 -->
+<!-- vet-hub-ui-v9 -->
 <style data-vh-v7>
   /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-outer {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
   .vh-tabbar-4 {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
     gap: 4px !important;
     align-items: stretch !important;
+    box-sizing: border-box !important;
   }
   .vh-tabbar-4 > button,
   .vh-tabbar-4 > .tab-btn,
@@ -1029,8 +1039,10 @@ UI_V7_SNIPPET = r"""
     padding: 18px 16px !important;
     box-sizing: border-box !important;
   }
-  .slide-viewport .slide-item,
-  .slide-viewport .slide {
+  /* 수평 캐러셀(.slide-track) 내부 슬라이드: 나란히 배치 유지 */
+  .slide-track > .slide-item,
+  .slide-track > .slide,
+  .slides-track > .slide {
     height: 100% !important;
     max-height: 100% !important;
     overflow-y: auto !important;
@@ -1040,6 +1052,24 @@ UI_V7_SNIPPET = r"""
     flex-direction: column !important;
     padding: 18px 16px !important;
     box-sizing: border-box !important;
+  }
+  /* 단일 활성(.active) 토글형 슬라이드: 비활성 슬라이드는 display:none 보존 (1페이지 고정 버그 수정) */
+  .slide-viewport > .slide-item,
+  .slide-viewport > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport > .slide-item:not(.active) {
+    display: none !important;
+  }
+  .slide-viewport > .slide-item.active {
+    display: flex !important;
+    flex-direction: column !important;
   }
   .slide-card > .slide-body,
   .slide-shell > .slide-body,
@@ -1066,6 +1096,30 @@ UI_V7_SNIPPET = r"""
     justify-content: space-between !important;
     gap: 10px !important;
     margin-top: 12px !important;
+  }
+
+  /* 4-1) <summary> 헤더 내부 em/i/strong 인라인 줄바꿈·우측 잘림 방지 */
+  .vh-sum-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    white-space: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .vh-sum-text em,
+  .vh-sum-text i,
+  .vh-sum-text strong,
+  .vh-sum-text b {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  details > summary > .badge,
+  details > summary > .vh-cite-btn {
+    flex-shrink: 0 !important;
+    margin-left: 6px !important;
   }
 
   /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
@@ -1250,7 +1304,12 @@ UI_V7_SNIPPET = r"""
     });
 
     if (kept.length === 4) {
-      nav.classList.add("vh-tabbar-4");
+      var btnParent = kept[0].parentElement || nav;
+      if (btnParent !== nav) {
+        nav.classList.add("vh-tabbar-outer");
+        nav.classList.remove("vh-tabbar-4");
+      }
+      btnParent.classList.add("vh-tabbar-4");
     }
 
     if (audioWasActive && kept.length > 0) {
@@ -1412,9 +1471,41 @@ UI_V7_SNIPPET = r"""
     }
   }
 
+  /* 2-1) <summary> 내부 텍스트/<em> 인라인 흐름 정리 (flex 분할·잘림 방지) */
+  function fixSummaryHeaders() {
+    document.querySelectorAll("details > summary").forEach(function (sum) {
+      if (sum.querySelector(".vh-sum-text")) return;
+      var nodes = Array.prototype.slice.call(sum.childNodes);
+      if (!nodes.length) return;
+      var textWrap = document.createElement("span");
+      textWrap.className = "vh-sum-text";
+      var tailNodes = [];
+      nodes.forEach(function (n) {
+        if (n.nodeType === 1 && (n.classList.contains("badge") || n.classList.contains("vh-cite-btn") || n.classList.contains("vh-acc-chev"))) {
+          tailNodes.push(n);
+        } else {
+          textWrap.appendChild(n);
+        }
+      });
+      if (!textWrap.textContent.trim()) return;
+      sum.innerHTML = "";
+      sum.appendChild(textWrap);
+      tailNodes.forEach(function (t) { sum.appendChild(t); });
+    });
+  }
+
   /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
   function initBackToTop() {
-    if (document.getElementById("vhTopBtn")) return;
+    var existingTops = Array.prototype.slice.call(
+      document.querySelectorAll('#vhTopBtn, #topFab, .top-fab, #backToTop, .back-to-top, .scroll-top, .to-top, button[aria-label*="맨 위"], button[aria-label*="위로"]')
+    );
+    if (existingTops.length > 0) {
+      // 이미 원본 HTML에 ↑ 버튼이 있으면 중복 제거 후 1개만 유지
+      for (var k = 1; k < existingTops.length; k++) {
+        existingTops[k].remove();
+      }
+      return;
+    }
     var btn = document.createElement("button");
     btn.id = "vhTopBtn";
     btn.type = "button";
@@ -1589,6 +1680,7 @@ UI_V7_SNIPPET = r"""
   function run() {
     unifyTabBar();
     initAccordion();
+    fixSummaryHeaders();
     initBackToTop();
     initCiteModal();
     attachCiteButtons();
@@ -1601,7 +1693,7 @@ UI_V7_SNIPPET = r"""
   }
 })();
 </script>
-<!-- /vet-hub-ui-v7 -->
+<!-- /vet-hub-ui-v9 -->
 """
 
 
@@ -1621,7 +1713,7 @@ def inject_ui_v7(html_text: str, force_update: bool = False) -> tuple[str, bool]
     """통합 UI v7 스니펫(4탭 하단바·아코디언·맨 위로 버튼·슬라이드 통일·출처 팝업) 주입."""
     if UI_V7_MARKER in html_text and not force_update:
         # 옛 패치가 함께 남아 있는 경우에만 정리 후 재주입
-        has_legacy = ("vet-hub-accordion-v1" in html_text) or ("vet-hub-enhancements-v2" in html_text)
+        has_legacy = ("vet-hub-accordion-v1" in html_text) or ("vet-hub-enhancements-v2" in html_text) or ("vet-hub-ui-v7" in html_text)
         if not has_legacy:
             return html_text, False
     cleaned, _ = strip_legacy_patches(html_text)
@@ -1630,6 +1722,219 @@ def inject_ui_v7(html_text: str, force_update: bool = False) -> tuple[str, bool]
         updated = cleaned[: m.start()] + UI_V7_SNIPPET + "\n" + cleaned[m.start() :]
     else:
         updated = cleaned + "\n" + UI_V7_SNIPPET
+    return updated, True
+
+
+
+FONT_SCALE_MARKER = "vet-study-font-scale-v1"
+FONT_SCALE_BLOCK_RE = re.compile(
+    rf"\s*<!--\s*vet-study-font-scale-v1\s*-->.*?<!--\s*/vet-study-font-scale-v1\s*-->\s*",
+    re.S,
+)
+FONT_SCALE_SNIPPET = r"""
+<!-- vet-study-font-scale-v1 -->
+<style data-vh-font>
+  :root { --font-scale: 1; }
+  html {
+    font-size: calc(100% * var(--font-scale, 1));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  /* 카드 · 요약 · 슬라이드 본문 비례 확대 (390px 모바일 가로 넘침 방지) */
+  body.vh-scaled .card p,
+  body.vh-scaled .card li,
+  body.vh-scaled .card td,
+  body.vh-scaled .card th,
+  body.vh-scaled .sec-card p,
+  body.vh-scaled .sec-card li,
+  body.vh-scaled .sec-card td,
+  body.vh-scaled .sec-card th,
+  body.vh-scaled .flashcard .q,
+  body.vh-scaled .flashcard .a,
+  body.vh-scaled .fc-q,
+  body.vh-scaled .fc-a,
+  body.vh-scaled .slide-body,
+  body.vh-scaled .slide-content,
+  body.vh-scaled .slide-list,
+  body.vh-scaled .slide-list li,
+  body.vh-scaled .slide-points li,
+  body.vh-scaled .slide-bullets li,
+  body.vh-scaled .bullet-list li,
+  body.vh-scaled .bullet-list p {
+    font-size: calc(14px * var(--font-scale, 1)) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+  body.vh-scaled .card h2,
+  body.vh-scaled .card h3,
+  body.vh-scaled .sec-card .sec-head {
+    font-size: calc(16px * var(--font-scale, 1)) !important;
+  }
+  body.vh-scaled .slide-title {
+    font-size: calc(17px * var(--font-scale, 1)) !important;
+  }
+
+  /* 단독 열람 시 우측 상단 컴팩트 글자 크기 조절 버튼 (버튼 크기는 고정) */
+  .vh-font-ctrl {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9992;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-font-ctrl button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    height: 26px;
+    min-width: 26px;
+    padding: 0 5px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .vh-font-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vh-font-ctrl .vh-font-val {
+    color: #0f766e;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+<script data-vh-font>
+(function () {
+  var KEY = "vet-hub-font-scale";
+  var STEPS = [0.9, 1.0, 1.15, 1.3];
+  var curScale = 1.0;
+
+  function clampStep(val) {
+    var num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 1.0;
+    var best = STEPS[1];
+    var minDiff = Infinity;
+    for (var i = 0; i < STEPS.length; i++) {
+      var d = Math.abs(STEPS[i] - num);
+      if (d < minDiff) { minDiff = d; best = STEPS[i]; }
+    }
+    return best;
+  }
+
+  function applyScale(val, save) {
+    var scale = clampStep(val);
+    curScale = scale;
+    document.documentElement.style.setProperty("--font-scale", String(scale));
+    document.documentElement.style.setProperty("font-size", Math.round(scale * 100) + "%");
+    if (document.body) {
+      if (Math.abs(scale - 1.0) > 0.01) document.body.classList.add("vh-scaled");
+      else document.body.classList.remove("vh-scaled");
+    }
+    if (save) {
+      try { localStorage.setItem(KEY, String(scale)); } catch (e) {}
+    }
+    updateStandaloneCtrl();
+  }
+
+  function stepIndex(scale) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (Math.abs(STEPS[i] - scale) < 0.01) return i;
+    }
+    return 1;
+  }
+
+  function updateStandaloneCtrl() {
+    var ctrl = document.getElementById("vhFontCtrl");
+    if (!ctrl) return;
+    var idx = stepIndex(curScale);
+    var dec = ctrl.querySelector("[data-vh-dec]");
+    var inc = ctrl.querySelector("[data-vh-inc]");
+    var rst = ctrl.querySelector("[data-vh-rst]");
+    if (dec) dec.disabled = idx === 0;
+    if (inc) inc.disabled = idx === STEPS.length - 1;
+    if (rst) rst.textContent = Math.round(curScale * 100) + "%";
+  }
+
+  function mountStandaloneCtrl() {
+    // 허브 iframe 안에서는 허브 상단 바 버튼을 사용하므로 중복 삽입하지 않음
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
+    var box = document.createElement("div");
+    box.id = "vhFontCtrl";
+    box.className = "vh-font-ctrl";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "글자 크기 조절");
+    box.innerHTML =
+      '<button type="button" data-vh-dec aria-label="글자 작게">가-</button>' +
+      '<button type="button" data-vh-rst class="vh-font-val" aria-label="보통 크기">100%</button>' +
+      '<button type="button" data-vh-inc aria-label="글자 크게">가+</button>';
+    box.querySelector("[data-vh-dec]").addEventListener("click", function () {
+      var i = Math.max(0, stepIndex(curScale) - 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-inc]").addEventListener("click", function () {
+      var i = Math.min(STEPS.length - 1, stepIndex(curScale) + 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-rst]").addEventListener("click", function () {
+      applyScale(1.0, true);
+    });
+    document.body.appendChild(box);
+    updateStandaloneCtrl();
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-font-scale" && Number.isFinite(Number(d.scale))) {
+      applyScale(Number(d.scale), true);
+    }
+  });
+
+  function init() {
+    var saved = 1.0;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) saved = Number(raw) || 1.0;
+    } catch (e) {}
+    applyScale(saved, false);
+    mountStandaloneCtrl();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-font-scale-v1 -->
+"""
+
+
+def inject_font_scale_bridge(html_text: str, force_update: bool = False) -> tuple[str, bool]:
+    """토픽 HTML에 공통 글자 크기 조절 브리지(vet-study-font-scale-v1)를 중복 없이 주입."""
+    if FONT_SCALE_MARKER in html_text and not force_update:
+        return html_text, False
+    cleaned = FONT_SCALE_BLOCK_RE.sub("\n", html_text)
+    m = re.search(r"</body>", cleaned, flags=re.I)
+    if m:
+        updated = cleaned[: m.start()] + FONT_SCALE_SNIPPET + "\n" + cleaned[m.start() :]
+    else:
+        updated = cleaned + "\n" + FONT_SCALE_SNIPPET
     return updated, True
 
 
@@ -1647,6 +1952,8 @@ def postprocess_existing_topics(force_update: bool = False, dry_run: bool = Fals
 
         cleaned, removed = sanitize_html(raw)
         updated, acc_added = inject_ui_v7(cleaned, force_update=force_update)
+        updated, font_added = inject_font_scale_bridge(updated, force_update=force_update)
+        acc_added = acc_added or font_added
 
         if removed or acc_added:
             modified_count += 1
@@ -1716,6 +2023,10 @@ def download_drive_file(file_id: str, dest_path: Path, expected_kind: str) -> bo
     cleaned, ui_added = inject_ui_v7(cleaned)
     if ui_added:
         print(f"  [UI v7] 4탭·아코디언·맨 위로 버튼·슬라이드 통일 적용 -> {dest_path.name}")
+
+    cleaned, font_added = inject_font_scale_bridge(cleaned)
+    if font_added:
+        print(f"  [글자 크기] 공통 글자 크기 브리지 적용 -> {dest_path.name}")
 
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     dest_path.write_text(cleaned, encoding="utf-8")
