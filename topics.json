@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20 08:55 KST",
+  "updatedAt": "2026-12-20 23:39 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 17,
-    "completed": 17,
-    "htmlReady": 17,
-    "audioReady": 17
+    "total": 18,
+    "completed": 18,
+    "htmlReady": 18,
+    "audioReady": 18
   },
   "topics": [
     {
@@ -304,6 +304,29 @@
       "audioFileName": "audio_20261210_1niQG4ZS.mp3",
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-19",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "비뇨기",
+      "title": "Bacterial UTI (ISCAID 2019)",
+      "displayTitle": "Bacterial UTI (ISCAID 2019)",
+      "originalTitle": "Bacterial UTI (ISCAID 2019)",
+      "status": "완료",
+      "references": "ISCAID_UTI (2019).pdf (Weese JS et al., The Veterinary Journal 247 (2019) 8-25)",
+      "htmlPath": "./topics/topic_00000000_17XAVAI2.html",
+      "htmlFileName": "topic_00000000_17XAVAI2.html",
+      "htmlDriveId": "17XAVAI21Oan0s0bxzX_rQiYouOfKjdJI",
+      "htmlDriveUrl": "https://drive.google.com/file/d/17XAVAI21Oan0s0bxzX_rQiYouOfKjdJI/view",
+      "audioPath": "./audio/audio_00000000_1Q2UvomW.mp3",
+      "audioFileName": "audio_00000000_1Q2UvomW.mp3",
+      "audioDriveId": "1Q2UvomWWS0uCdZJBd1crrV85VZKOJogp",
+      "audioDriveUrl": "https://drive.google.com/file/d/1Q2UvomWWS0uCdZJBd1crrV85VZKOJogp/view",
       "audioDuration": "",
       "ready": true,
       "pendingNote": ""
