@@ -465,8 +465,25 @@
       flex: 1;
       width: 100%;
       border: none;
-      background: #fff;
+      background: var(--bg-elevated);
     }
+    .viewer-theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      line-height: 1;
+    }
+    .viewer-theme-btn:active { transform: scale(0.94); }
 
     /* Bottom Docked Audio Player */
     .audio-dock {
@@ -666,6 +683,31 @@
     .btn {
       max-width: 100%;
     }
+    .viewer-font-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      padding: 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+    .viewer-font-ctrl .font-btn {
+      font-size: 11px;
+      height: 28px;
+      min-width: 24px;
+      padding: 0 5px;
+    }
+    .viewer-font-ctrl .font-scale-val {
+      font-size: 10.5px;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 2px;
+    }
+    .viewer-back {
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -723,9 +765,15 @@
   <!-- Fullscreen In-App HTML Viewer -->
   <div id="viewerOverlay" class="viewer-overlay" role="dialog" aria-modal="true" aria-label="주제 학습 뷰어">
     <div class="viewer-bar">
-      <button id="viewerBackBtn" class="viewer-back" type="button">← 허브로 돌아가기</button>
+      <button id="viewerBackBtn" class="viewer-back" type="button">← 허브</button>
       <div id="viewerTitle" class="viewer-title">학습 자료</div>
-</div>
+      <div class="viewer-font-ctrl" role="group" aria-label="학습 화면 글자 크기 조절">
+        <button id="viewerFontDecBtn" class="font-btn" type="button" title="글자 작게" aria-label="학습 화면 글자 작게">가-</button>
+        <button id="viewerFontResetBtn" class="font-scale-val" type="button" title="보통 크기(100%)로 복원" aria-label="학습 화면 글자 보통">100%</button>
+        <button id="viewerFontIncBtn" class="font-btn" type="button" title="글자 크게" aria-label="학습 화면 글자 크게">가+</button>
+      </div>
+      <button id="viewerThemeBtn" class="viewer-theme-btn" type="button" title="다크/라이트 테마 전환" aria-label="테마 전환">🌙</button>
+    </div>
     <div id="viewerError" class="viewer-error" role="alert">
       <p id="viewerErrorTitle" class="viewer-error-title">학습 HTML 파일이 아직 연결되지 않았습니다</p>
       <p id="viewerErrorDesc" class="viewer-error-desc">GitHub 저장소의 topics/ 폴더에 해당 HTML 파일이 업로드되지 않았습니다. 아래 오디오 버튼으로 먼저 들으실 수 있습니다.</p>
@@ -870,9 +918,13 @@
 
       const el = {
         themeBtn: document.getElementById("themeBtn"),
+        viewerThemeBtn: document.getElementById("viewerThemeBtn"),
         fontDecBtn: document.getElementById("fontDecBtn"),
         fontResetBtn: document.getElementById("fontResetBtn"),
         fontIncBtn: document.getElementById("fontIncBtn"),
+        viewerFontDecBtn: document.getElementById("viewerFontDecBtn"),
+        viewerFontResetBtn: document.getElementById("viewerFontResetBtn"),
+        viewerFontIncBtn: document.getElementById("viewerFontIncBtn"),
         refreshBtn: document.getElementById("refreshBtn"),
         syncUpdatedAt: document.getElementById("syncUpdatedAt"),
         sortSelect: document.getElementById("sortSelect"),
@@ -998,10 +1050,30 @@
         if (changed) renderList();
       }
 
+      function syncViewerTheme(theme) {
+        const frame = el.viewerFrame;
+        if (!frame) return;
+        try {
+          if (frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: "vet-hub-theme", theme }, "*");
+          }
+        } catch (_) {}
+        try {
+          const doc = frame.contentDocument;
+          if (doc && doc.documentElement) {
+            doc.documentElement.setAttribute("data-theme", theme);
+          }
+        } catch (_) {}
+      }
+
       function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        el.themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
-        try { localStorage.setItem("vet-hub-theme", theme); } catch (_) {}
+        const normalized = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", normalized);
+        const icon = normalized === "dark" ? "☀️" : "🌙";
+        if (el.themeBtn) el.themeBtn.textContent = icon;
+        if (el.viewerThemeBtn) el.viewerThemeBtn.textContent = icon;
+        try { localStorage.setItem("vet-hub-theme", normalized); } catch (_) {}
+        syncViewerTheme(normalized);
       }
 
       const FONT_SCALES = [
@@ -1012,18 +1084,60 @@
       ];
       let fontScaleIdx = 1;
 
+      function syncViewerFontScale(scale) {
+        const frame = el.viewerFrame;
+        if (!frame) return;
+        // 1) postMessage 전송 (bridge가 주입된 토픽 HTML 수신용)
+        try {
+          if (frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: "vet-hub-font-scale", scale }, "*");
+          }
+        } catch (_) {}
+        // 2) same-origin iframe 직접 CSS 변수 및 본문 스케일 반영
+        try {
+          const doc = frame.contentDocument;
+          if (doc && doc.documentElement) {
+            doc.documentElement.style.setProperty("--font-scale", String(scale));
+            doc.documentElement.style.setProperty("font-size", `${Math.round(scale * 100)}%`);
+            if (!doc.getElementById("vh-inline-font-scale")) {
+              const st = doc.createElement("style");
+              st.id = "vh-inline-font-scale";
+              st.textContent = [
+                ":root { --font-scale: " + scale + "; }",
+                "html, body { max-width: 100vw; overflow-x: hidden; }",
+                "body .card p, body .card li, body .card td, body .card th,",
+                "body .sec-card p, body .sec-card li, body .sec-card td, body .sec-card th,",
+                "body .slide-body, body .slide-content, body .slide-list, body .slide-points, body .slide-bullets {",
+                "  font-size: calc(14px * var(--font-scale, 1));",
+                "  line-height: 1.55;",
+                "}",
+                "body .vh-font-ctrl, body .vh-font-ctrl button { font-size: 11px !important; }"
+              ].join("\n");
+              (doc.head || doc.documentElement).appendChild(st);
+            }
+          }
+        } catch (_) {}
+      }
+
       function applyFontScale(idx) {
         const clamped = Math.max(0, Math.min(FONT_SCALES.length - 1, idx));
         fontScaleIdx = clamped;
         const step = FONT_SCALES[clamped];
         document.documentElement.style.setProperty("--font-scale", String(step.value));
-        if (el.fontResetBtn) {
-          el.fontResetBtn.textContent = step.pct;
-          el.fontResetBtn.title = `글자 크기: ${step.label} (${step.pct}) · 눌러서 보통으로 복원`;
-        }
-        if (el.fontDecBtn) el.fontDecBtn.disabled = clamped === 0;
-        if (el.fontIncBtn) el.fontIncBtn.disabled = clamped === FONT_SCALES.length - 1;
+        [el.fontResetBtn, el.viewerFontResetBtn].forEach(btn => {
+          if (btn) {
+            btn.textContent = step.pct;
+            btn.title = `글자 크기: ${step.label} (${step.pct}) · 눌러서 보통으로 복원`;
+          }
+        });
+        [el.fontDecBtn, el.viewerFontDecBtn].forEach(btn => {
+          if (btn) btn.disabled = clamped === 0;
+        });
+        [el.fontIncBtn, el.viewerFontIncBtn].forEach(btn => {
+          if (btn) btn.disabled = clamped === FONT_SCALES.length - 1;
+        });
         try { localStorage.setItem(STORAGE_KEYS.fontScale, String(step.value)); } catch (_) {}
+        syncViewerFontScale(step.value);
       }
 
       function initFontScale() {
@@ -1342,6 +1456,19 @@
         const cur = document.documentElement.getAttribute("data-theme") || "light";
         applyTheme(cur === "dark" ? "light" : "dark");
       });
+      if (el.viewerThemeBtn) {
+        el.viewerThemeBtn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme") || "light";
+          applyTheme(cur === "dark" ? "light" : "dark");
+        });
+      }
+      window.addEventListener("message", ev => {
+        const d = ev && ev.data;
+        if (d && d.type === "vet-hub-theme" && (d.theme === "dark" || d.theme === "light")) {
+          const cur = document.documentElement.getAttribute("data-theme") || "light";
+          if (cur !== d.theme) applyTheme(d.theme);
+        }
+      });
 
       if (el.fontDecBtn) {
         el.fontDecBtn.addEventListener("click", () => applyFontScale(fontScaleIdx - 1));
@@ -1351,6 +1478,22 @@
       }
       if (el.fontResetBtn) {
         el.fontResetBtn.addEventListener("click", () => applyFontScale(1));
+      }
+      if (el.viewerFontDecBtn) {
+        el.viewerFontDecBtn.addEventListener("click", () => applyFontScale(fontScaleIdx - 1));
+      }
+      if (el.viewerFontIncBtn) {
+        el.viewerFontIncBtn.addEventListener("click", () => applyFontScale(fontScaleIdx + 1));
+      }
+      if (el.viewerFontResetBtn) {
+        el.viewerFontResetBtn.addEventListener("click", () => applyFontScale(1));
+      }
+      if (el.viewerFrame) {
+        el.viewerFrame.addEventListener("load", () => {
+          const step = FONT_SCALES[fontScaleIdx];
+          if (step) syncViewerFontScale(step.value);
+          syncViewerTheme(document.documentElement.getAttribute("data-theme") || "light");
+        });
       }
 
       if (el.refreshBtn) el.refreshBtn.addEventListener("click", loadTopics);
