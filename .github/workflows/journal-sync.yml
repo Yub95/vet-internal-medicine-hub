@@ -1,0 +1,43 @@
+name: Sync VetJournal Hub
+
+on:
+  schedule:
+    # 07:55 KST (22:55 UTC 전날)
+    - cron: '55 22 * * *'
+    # 20:00 KST (11:00 UTC)
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journal-hub-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync latest VetJournal Hub HTML from Google Drive
+        run: python3 scripts/sync_journal_hub.py
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain journal/index.html)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add journal/index.html
+            git commit -m "chore(journal): sync latest VetJournal Hub from Drive"
+            git push
+          else
+            echo "No changes in journal/index.html"
+          fi
