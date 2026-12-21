@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21 12:18 KST",
+  "updatedAt": "2026-12-22 02:59 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 19,
-    "completed": 19,
-    "htmlReady": 19,
-    "audioReady": 19
+    "total": 20,
+    "completed": 20,
+    "htmlReady": 20,
+    "audioReady": 20
   },
   "topics": [
     {
@@ -327,6 +327,29 @@
       "audioFileName": "audio_20261210_1niQG4ZS.mp3",
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-21",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "신경",
+      "title": "Epilepsy & Seizures",
+      "displayTitle": "Epilepsy & Seizures",
+      "originalTitle": "Epilepsy & Seizures",
+      "status": "완료",
+      "references": "Ettinger 9e (247_-_Epilepsy.pdf); ACVIM_Seizure (2015).pdf; International Veterinary Epilepsy Task Force consensus proposal medical treatment of canine epilepsy in Europe.pdf (IVETF 2015); Feline Epilepsy (2017).pdf; Seizure_Feline antiepileptic drugs (2018).pdf; Seizure_Treatment in canine epilepsy (2014).pdf; Emergency Treatment of Status Epilepticus and Cluster Seizures in Dogs and Cats - WSAVA 2001 - VIN.pdf; 9 Seizures and Narcolepsy.pdf (초록 신경책); Small Animal Medical Differential Diagnosis, 4th ed. (※ Nelson & Couto 6e — 09 Nervous System and Neuromuscular Disorders.pdf, 21.4 MB >10 MB 미직접 열람)",
+      "htmlPath": "./topics/topic_00000000_1lgEtFEX.html",
+      "htmlFileName": "topic_00000000_1lgEtFEX.html",
+      "htmlDriveId": "1lgEtFEXhln6wmlbXeHQcTShv1_4MoFan",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1lgEtFEXhln6wmlbXeHQcTShv1_4MoFan/view",
+      "audioPath": "./audio/audio_00000000_1wT7IIKR.mp3",
+      "audioFileName": "audio_00000000_1wT7IIKR.mp3",
+      "audioDriveId": "1wT7IIKR0OmdrHYQtghh8S6J3bWbSVyHG",
+      "audioDriveUrl": "https://drive.google.com/file/d/1wT7IIKR0OmdrHYQtghh8S6J3bWbSVyHG/view",
       "audioDuration": "",
       "ready": true,
       "pendingNote": ""
