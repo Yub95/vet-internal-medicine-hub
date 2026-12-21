@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2026-12-21 02:12 KST",
+  "updatedAt": "2026-12-21 09:29 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 18,
-    "completed": 18,
-    "htmlReady": 18,
-    "audioReady": 18
+    "total": 19,
+    "completed": 19,
+    "htmlReady": 19,
+    "audioReady": 19
   },
   "topics": [
+    {
+      "id": "20261221-am-20",
+      "date": "2026-12-21",
+      "dateKey": "20261221",
+      "session": "오전",
+      "system": "내분비",
+      "title": "Diabetes Mellitus (ALIVE 2022)",
+      "displayTitle": "Diabetes Mellitus (ALIVE 2022)",
+      "originalTitle": "Diabetes Mellitus (ALIVE 2022)",
+      "status": "완료",
+      "references": "ALIVE_DM definition (2022).pdf (Niessen et al., The Veterinary Journal 289 (2022) 105910, DOI: 10.1016/j.tvjl.2022.105910)",
+      "htmlPath": "./topics/topic_20261221_1ML__HfT.html",
+      "htmlFileName": "topic_20261221_1ML__HfT.html",
+      "htmlDriveId": "1ML__HfTp89J_waMPlZwU7MxnXZ0B3qRQ",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1ML__HfTp89J_waMPlZwU7MxnXZ0B3qRQ/view",
+      "audioPath": "./audio/audio_20261221_1XzCCCu1.mp3",
+      "audioFileName": "audio_20261221_1XzCCCu1.mp3",
+      "audioDriveId": "1XzCCCu1LzEqzhRWy96au6G2lzuvtGe69",
+      "audioDriveUrl": "https://drive.google.com/file/d/1XzCCCu1LzEqzhRWy96au6G2lzuvtGe69/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261220-am-18",
       "date": "2026-12-20",
