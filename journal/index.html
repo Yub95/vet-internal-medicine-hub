@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VetJournal Hub v13 · 수의 내과 OA 논문 심층 비평 허브</title>
+  <title>VetJournal Hub · 수의 내과 OA 논문 심층 비평 허브</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -173,17 +173,19 @@
       scroll-margin-top: 7.5rem;
     }
 
-    /* === Dark Mode (v13) === */
+    /* === Dark Mode (v15 · Full Contrast Audit, WCAG AA+) === */
     :root {
-      --dm-bg: #0b1120;
-      --dm-surface: #111827;
-      --dm-surface-2: #1e293b;
+      --dm-bg: #0b1120;         /* Page canvas */
+      --dm-card: #162033;       /* Primary card / section / header */
+      --dm-nested: #1e293b;     /* Nested card (KPI, excerpt, inputs, table header) */
+      --dm-elev: #243247;       /* Hover / elevated accent surface */
+      --dm-inset: #111827;      /* Blockquote / deep inset */
       --dm-border: #334155;
-      --dm-border-soft: #243044;
-      --dm-text: #f1f5f9;
-      --dm-text-sub: #cbd5e1;
-      --dm-text-muted: #94a3b8;
-      --dm-accent: #2dd4bf;
+      --dm-border-soft: #263449;
+      --dm-text: #f1f5f9;       /* Primary heading & key copy (>12:1 on #162033) */
+      --dm-body: #e2e8f0;       /* Body copy (>10:1 on #1e293b) */
+      --dm-sub: #cbd5e1;        /* Secondary copy */
+      --dm-muted: #94a3b8;      /* Metadata (>5.1:1 on #1e293b) */
     }
     html[data-theme="dark"],
     html[data-theme="dark"] body {
@@ -193,110 +195,258 @@
     }
     html[data-theme="dark"] body[data-mode="mobile"] #appShell {
       background: var(--dm-bg) !important;
-      box-shadow: 0 0 0 1px #334155, 0 20px 50px rgba(0, 0, 0, 0.55) !important;
+      box-shadow: 0 0 0 1px var(--dm-border), 0 20px 50px rgba(0, 0, 0, 0.6) !important;
     }
+    html[data-theme="dark"] .brand-logo-img {
+      border-color: #475569 !important;
+      background-color: #ffffff !important;
+    }
+
+    /* Primary surfaces */
     html[data-theme="dark"] .bg-white,
     html[data-theme="dark"] header,
     html[data-theme="dark"] aside,
     html[data-theme="dark"] .paper-card {
-      background-color: var(--dm-surface) !important;
+      background-color: var(--dm-card) !important;
       border-color: var(--dm-border-soft) !important;
+      color: var(--dm-body) !important;
     }
     html[data-theme="dark"] .bg-white\/95,
     html[data-theme="dark"] .bg-white\/90,
     html[data-theme="dark"] .bg-white\/85 {
-      background-color: rgba(17, 24, 39, 0.94) !important;
+      background-color: rgba(22, 32, 51, 0.96) !important;
     }
+    html[data-theme="dark"] .bg-white\/15 {
+      background-color: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    /* Nested surfaces (KPI cards, textbook excerpt cards, filters, chips, etc.) */
     html[data-theme="dark"] .bg-slate-50,
-    html[data-theme="dark"] .bg-slate-100 {
-      background-color: var(--dm-surface-2) !important;
+    html[data-theme="dark"] .bg-slate-50\/60,
+    html[data-theme="dark"] .bg-slate-50\/80,
+    html[data-theme="dark"] .bg-slate-100,
+    html[data-theme="dark"] .focus\:bg-white:focus {
+      background-color: var(--dm-nested) !important;
       border-color: var(--dm-border) !important;
+      color: var(--dm-body) !important;
     }
     html[data-theme="dark"] .bg-slate-200 {
       background-color: #334155 !important;
+      color: #e2e8f0 !important;
     }
-    html[data-theme="dark"] .border-slate-100,
-    html[data-theme="dark"] .border-slate-200,
-    html[data-theme="dark"] .border-slate-300 {
-      border-color: var(--dm-border) !important;
+    html[data-theme="dark"] .bg-slate-900 {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
     }
-    html[data-theme="dark"] .text-slate-900,
-    html[data-theme="dark"] .text-slate-800 {
-      color: var(--dm-text) !important;
+    html[data-theme="dark"] .bg-slate-950\/92 {
+      background-color: rgba(2, 6, 23, 0.94) !important;
     }
-    html[data-theme="dark"] .text-slate-700,
-    html[data-theme="dark"] .text-slate-600 {
-      color: var(--dm-text-sub) !important;
+
+    /* Subtle tinted boxes (Amber, Teal, Rose, Emerald, Blue, Indigo, Sky, Purple, Violet) */
+    html[data-theme="dark"] .bg-amber-50 {
+      background-color: #2a2213 !important;
+      border-color: #6b5323 !important;
+      color: #fef3c7 !important;
     }
-    html[data-theme="dark"] .text-slate-500,
-    html[data-theme="dark"] .text-slate-400 {
-      color: var(--dm-text-muted) !important;
+    html[data-theme="dark"] .bg-amber-600 {
+      background-color: #d97706 !important;
+      color: #ffffff !important;
     }
-    html[data-theme="dark"] .text-teal-800,
-    html[data-theme="dark"] .text-teal-700 {
-      color: #5eead4 !important;
+    html[data-theme="dark"] .bg-teal-50,
+    html[data-theme="dark"] .bg-teal-50\/70 {
+      background-color: #102a2c !important;
+      border-color: #1f6a66 !important;
+      color: #ccfbf1 !important;
     }
-    html[data-theme="dark"] .bg-teal-50 {
-      background-color: rgba(20, 184, 166, 0.14) !important;
-      border-color: rgba(45, 212, 191, 0.35) !important;
-      color: #99f6e4 !important;
+    html[data-theme="dark"] .bg-teal-700 {
+      background-color: #0f766e !important;
+      color: #ffffff !important;
     }
-    html[data-theme="dark"] .border-teal-200,
-    html[data-theme="dark"] .border-teal-100 {
-      border-color: rgba(45, 212, 191, 0.35) !important;
+    html[data-theme="dark"] .bg-teal-400 {
+      background-color: #2dd4bf !important;
+      color: #0f172a !important;
     }
-    html[data-theme="dark"] .bg-amber-50,
-    html[data-theme="dark"] .bg-amber-50\/70 {
-      background-color: rgba(245, 158, 11, 0.12) !important;
-      border-color: rgba(251, 191, 36, 0.35) !important;
+    html[data-theme="dark"] .bg-emerald-50 {
+      background-color: #102920 !important;
+      border-color: #1e6b4f !important;
+      color: #a7f3d0 !important;
     }
-    html[data-theme="dark"] .text-amber-900,
-    html[data-theme="dark"] .text-amber-800 {
-      color: #fde68a !important;
+    html[data-theme="dark"] .bg-emerald-600 {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="dark"] .bg-rose-50,
+    html[data-theme="dark"] .bg-rose-50\/60,
+    html[data-theme="dark"] .bg-rose-50\/70 {
+      background-color: #2d1620 !important;
+      border-color: #7f2a45 !important;
+      color: #fecdd3 !important;
+    }
+    html[data-theme="dark"] .bg-rose-600 {
+      background-color: #e11d48 !important;
+      color: #ffffff !important;
     }
     html[data-theme="dark"] .bg-blue-50,
     html[data-theme="dark"] .bg-indigo-50,
     html[data-theme="dark"] .bg-sky-50 {
-      background-color: rgba(59, 130, 246, 0.14) !important;
-      border-color: rgba(96, 165, 250, 0.35) !important;
-      color: #bfdbfe !important;
+      background-color: #16243d !important;
+      border-color: #2b4a7d !important;
+      color: #dbeafe !important;
+    }
+    html[data-theme="dark"] .bg-purple-50,
+    html[data-theme="dark"] .bg-violet-50 {
+      background-color: #241b3d !important;
+      border-color: #5b3f96 !important;
+      color: #ede9fe !important;
+    }
+
+    /* Borders & dividers */
+    html[data-theme="dark"] .border-slate-100,
+    html[data-theme="dark"] .border-slate-200,
+    html[data-theme="dark"] .border-slate-300,
+    html[data-theme="dark"] .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--dm-border) !important;
+    }
+    html[data-theme="dark"] .border-amber-100,
+    html[data-theme="dark"] .border-amber-200 {
+      border-color: #6b5323 !important;
+    }
+    html[data-theme="dark"] .border-teal-100,
+    html[data-theme="dark"] .border-teal-200 {
+      border-color: #1f6a66 !important;
+    }
+    html[data-theme="dark"] .border-rose-100,
+    html[data-theme="dark"] .border-rose-200 {
+      border-color: #7f2a45 !important;
+    }
+    html[data-theme="dark"] .border-emerald-200,
+    html[data-theme="dark"] .border-emerald-300 {
+      border-color: #1e6b4f !important;
+    }
+    html[data-theme="dark"] .border-indigo-200 {
+      border-color: #37558c !important;
+    }
+
+    /* High-contrast text overrides (covering 600–950 shades) */
+    html[data-theme="dark"] .text-slate-900,
+    html[data-theme="dark"] .text-slate-800 {
+      color: var(--dm-text) !important;
+    }
+    html[data-theme="dark"] .text-slate-700 {
+      color: var(--dm-body) !important;
+    }
+    html[data-theme="dark"] .text-slate-600 {
+      color: var(--dm-sub) !important;
+    }
+    html[data-theme="dark"] .text-slate-500,
+    html[data-theme="dark"] .text-slate-400 {
+      color: var(--dm-muted) !important;
+    }
+    html[data-theme="dark"] .text-amber-800,
+    html[data-theme="dark"] .text-amber-900,
+    html[data-theme="dark"] .text-amber-950 {
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] .text-teal-700,
+    html[data-theme="dark"] .text-teal-800,
+    html[data-theme="dark"] .text-teal-900,
+    html[data-theme="dark"] .text-teal-950 {
+      color: #5eead4 !important;
+    }
+    html[data-theme="dark"] .text-emerald-700,
+    html[data-theme="dark"] .text-emerald-800 {
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] .text-rose-600,
+    html[data-theme="dark"] .text-rose-700,
+    html[data-theme="dark"] .text-rose-800 {
+      color: #fda4af !important;
     }
     html[data-theme="dark"] .text-blue-800,
     html[data-theme="dark"] .text-indigo-800,
     html[data-theme="dark"] .text-sky-800 {
       color: #93c5fd !important;
     }
-    html[data-theme="dark"] .bg-emerald-50 {
-      background-color: rgba(16, 185, 129, 0.14) !important;
-      border-color: rgba(52, 211, 153, 0.35) !important;
-      color: #6ee7b7 !important;
-    }
-    html[data-theme="dark"] .text-emerald-800,
-    html[data-theme="dark"] .text-emerald-700 {
-      color: #6ee7b7 !important;
-    }
-    html[data-theme="dark"] .bg-rose-50 {
-      background-color: rgba(244, 63, 94, 0.14) !important;
-      border-color: rgba(251, 113, 133, 0.38) !important;
-      color: #fecdd3 !important;
-    }
-    html[data-theme="dark"] .text-rose-700,
-    html[data-theme="dark"] .text-rose-800 {
-      color: #fda4af !important;
-    }
-    html[data-theme="dark"] .bg-purple-50,
-    html[data-theme="dark"] .bg-violet-50 {
-      background-color: rgba(139, 92, 246, 0.16) !important;
-      border-color: rgba(167, 139, 250, 0.38) !important;
-      color: #ddd6fe !important;
-    }
     html[data-theme="dark"] .text-purple-800,
     html[data-theme="dark"] .text-violet-800 {
       color: #c4b5fd !important;
     }
+
+    /* Nested body text inside tinted callout boxes */
+    html[data-theme="dark"] .bg-amber-50 p,
+    html[data-theme="dark"] .bg-amber-50 li {
+      color: #fef3c7 !important;
+    }
+    html[data-theme="dark"] .bg-amber-50 strong {
+      color: #fde68a !important;
+    }
+    html[data-theme="dark"] .bg-rose-50 p,
+    html[data-theme="dark"] .bg-rose-50\/60 p,
+    html[data-theme="dark"] .bg-rose-50\/70 p,
+    html[data-theme="dark"] .bg-rose-50 li {
+      color: #ffe4e6 !important;
+    }
+    html[data-theme="dark"] .bg-teal-50 p,
+    html[data-theme="dark"] .bg-teal-50\/70 p {
+      color: #ccfbf1 !important;
+    }
+
+    /* KPI cards structural override */
+    html[data-theme="dark"] .kpi-grid > div {
+      background-color: var(--dm-nested) !important;
+      border-color: var(--dm-border) !important;
+    }
+    html[data-theme="dark"] .kpi-grid > div > div:first-child {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .kpi-grid > div > div:nth-child(2) {
+      color: #5eead4 !important;
+    }
+    html[data-theme="dark"] .kpi-grid > div > div:nth-child(3) {
+      color: #94a3b8 !important;
+    }
+
+    /* Blockquotes & textbook excerpts */
+    html[data-theme="dark"] blockquote {
+      background-color: var(--dm-inset) !important;
+      border-left-color: #2dd4bf !important;
+      color: #f1f5f9 !important;
+    }
+
+    /* Hover states */
+    html[data-theme="dark"] .hover\:bg-slate-50:hover,
+    html[data-theme="dark"] .hover\:bg-slate-50\/70:hover,
+    html[data-theme="dark"] .hover\:bg-slate-100:hover,
+    html[data-theme="dark"] .hover\:bg-white:hover,
+    html[data-theme="dark"] .hover\:bg-slate-800:hover {
+      background-color: var(--dm-elev) !important;
+    }
+    html[data-theme="dark"] .hover\:bg-amber-100:hover {
+      background-color: #3d311a !important;
+    }
+    html[data-theme="dark"] .hover\:bg-teal-50:hover,
+    html[data-theme="dark"] .hover\:bg-teal-100:hover {
+      background-color: #163a3d !important;
+    }
+    html[data-theme="dark"] .hover\:bg-teal-800:hover {
+      background-color: #0d9488 !important;
+    }
+    html[data-theme="dark"] .hover\:bg-emerald-100:hover {
+      background-color: #173d2f !important;
+    }
+    html[data-theme="dark"] .hover\:bg-rose-100:hover {
+      background-color: #421f2d !important;
+    }
+    html[data-theme="dark"] .hover\:text-teal-700:hover,
+    html[data-theme="dark"] .hover\:text-teal-800:hover {
+      color: #99f6e4 !important;
+    }
+
+    /* Inputs & controls */
     html[data-theme="dark"] input,
     html[data-theme="dark"] textarea {
-      background-color: var(--dm-surface-2) !important;
+      background-color: var(--dm-nested) !important;
       color: var(--dm-text) !important;
       border-color: var(--dm-border) !important;
     }
@@ -304,59 +454,245 @@
       color: #64748b !important;
     }
     html[data-theme="dark"] .font-ctrl-ui {
-      background-color: var(--dm-surface-2) !important;
+      background-color: var(--dm-nested) !important;
       border-color: var(--dm-border) !important;
     }
     html[data-theme="dark"] .font-scale-label {
-      background-color: #0f172a !important;
+      background-color: var(--dm-inset) !important;
       border-color: var(--dm-border) !important;
       color: #5eead4 !important;
     }
-    html[data-theme="dark"] blockquote {
-      background-color: rgba(15, 23, 42, 0.72) !important;
-      border-color: rgba(45, 212, 191, 0.5) !important;
-      color: #e2e8f0 !important;
+    html[data-theme="dark"] .mode-btn.bg-white,
+    html[data-theme="dark"] .mode-btn.active {
+      background-color: #0f766e !important;
+      color: #ffffff !important;
     }
-    html[data-theme="dark"] .paper-card.is-read {
-      border-color: rgba(16, 185, 129, 0.42) !important;
-      background-color: #0f1b24 !important;
-    }
+
+    /* Read status accent */
     .paper-card.is-read {
       border-left: 4px solid #10b981 !important;
     }
+    html[data-theme="dark"] .paper-card.is-read {
+      border-color: rgba(52, 211, 153, 0.35) !important;
+      border-left: 4px solid #34d399 !important;
+      background-color: #13222b !important;
+    }
+
     .theme-toggle-btn {
       font-size: 11px !important;
       line-height: 1.2 !important;
       white-space: nowrap;
     }
     html[data-theme="dark"] .theme-toggle-btn {
-      background-color: var(--dm-surface-2) !important;
+      background-color: var(--dm-nested) !important;
       border-color: var(--dm-border) !important;
       color: #fde68a !important;
     }
-    html[data-theme="dark"] .hover\:bg-slate-100:hover,
-    html[data-theme="dark"] .hover\:bg-slate-50:hover,
-    html[data-theme="dark"] .hover\:bg-white:hover {
-      background-color: #263449 !important;
-    }
-    html[data-theme="dark"] .hover\:text-teal-700:hover {
-      color: #5eead4 !important;
-    }
+
+    /* Tables (thead, tbody zebra, hover, td) */
     html[data-theme="dark"] table,
     html[data-theme="dark"] th,
     html[data-theme="dark"] td {
       border-color: var(--dm-border) !important;
     }
+    html[data-theme="dark"] thead,
     html[data-theme="dark"] th {
-      background-color: #1e293b !important;
-      color: #f1f5f9 !important;
+      background-color: var(--dm-nested) !important;
+      color: var(--dm-text) !important;
+    }
+    html[data-theme="dark"] tbody tr:nth-child(odd) {
+      background-color: var(--dm-card) !important;
+    }
+    html[data-theme="dark"] tbody tr:nth-child(even) {
+      background-color: #1a263a !important;
+    }
+    html[data-theme="dark"] tbody tr:hover {
+      background-color: var(--dm-elev) !important;
     }
     html[data-theme="dark"] td {
-      color: #cbd5e1 !important;
+      color: var(--dm-body) !important;
     }
+
+    /* Ensure figures remain legible on dark surfaces */
     html[data-theme="dark"] .detail-gallery-img,
     html[data-theme="dark"] #detailFigureImg {
       background: #ffffff;
+    }
+
+    /* Ensure buttons on solid dark/teal backgrounds keep crisp white text */
+    html[data-theme="dark"] .text-white,
+    html[data-theme="dark"] .bg-teal-700 span,
+    html[data-theme="dark"] .bg-emerald-600 span {
+      color: #f8fafc !important;
+    }
+
+    /* === v15 Position-Fixed Detail Header & Paper Bar (iOS Safari Safe) === */
+    :root {
+      --top-header-h: 52px;
+      --detail-bar-h: 82px;
+      --fixed-top-h: 134px;
+    }
+    [id^="sec-"] {
+      scroll-margin-top: calc(var(--fixed-top-h, 134px) + 12px) !important;
+    }
+    body.in-detail-view .header-list-only {
+      display: none !important;
+    }
+    body.in-detail-view .brand-sub {
+      display: none !important;
+    }
+    body.in-detail-view #mainHeader {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 40 !important;
+      box-sizing: border-box !important;
+    }
+    body[data-mode="mobile"].in-detail-view #mainHeader {
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      max-width: 390px !important;
+      width: 100% !important;
+    }
+    body.in-detail-view #mainHeader .header-inner {
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: 0.42rem 0.75rem !important;
+      gap: 0.4rem !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+    }
+    body.in-detail-view #mainHeader .brand-title {
+      display: none;
+    }
+    @media (min-width: 640px) {
+      body[data-mode="auto"].in-detail-view #mainHeader .brand-title,
+      body[data-mode="desktop"].in-detail-view #mainHeader .brand-title {
+        display: block;
+      }
+    }
+    body[data-mode="mobile"].in-detail-view #mainHeader .brand-title {
+      display: none !important;
+    }
+    body.in-detail-view #mainHeader .font-ctrl-ui {
+      padding: 2px !important;
+      flex-shrink: 0 !important;
+    }
+    body.in-detail-view #mainHeader .font-scale-label {
+      min-width: 54px !important;
+      padding-left: 0.25rem !important;
+      padding-right: 0.25rem !important;
+    }
+    body.in-detail-view #mainHeader .theme-toggle-btn {
+      padding: 0.35rem 0.5rem !important;
+      flex-shrink: 0 !important;
+    }
+    body.in-detail-view #detailStickyBar {
+      position: fixed !important;
+      top: var(--top-header-h, 52px) !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: calc(100% - 1rem) !important;
+      max-width: 1128px !important;
+      z-index: 35 !important;
+      box-sizing: border-box !important;
+      border-radius: 0 0 1rem 1rem !important;
+      border-top: 0 !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    }
+    @media (max-width: 639px) {
+      body[data-mode="auto"].in-detail-view #detailStickyBar {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+      }
+    }
+    body[data-mode="mobile"].in-detail-view #detailStickyBar {
+      width: 100% !important;
+      max-width: 390px !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+      padding-left: 0.65rem !important;
+      padding-right: 0.65rem !important;
+    }
+    body.in-detail-view #detailStickyBar .detail-bar-row1 {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 0.4rem !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    body.in-detail-view #detailStickyBar .chip-scroll {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box !important;
+    }
+    body.in-detail-view #detailView {
+      padding-top: calc(var(--fixed-top-h, 134px) + 12px) !important;
+    }
+    html[data-theme="dark"] #detailStickyBar {
+      background-color: rgba(15, 23, 42, 0.97) !important;
+      border-color: var(--dm-border) !important;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45) !important;
+    }
+    html[data-theme="dark"] #backToListBtn {
+      background-color: #0d9488 !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="dark"] #backToListBtn:hover {
+      background-color: #14b8a6 !important;
+    }
+
+    /* === v14 Key Issue & Conclusion Box (Light & Dark) === */
+    .key-conclusion-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1px solid #ccfbf1;
+      border-left: 4px solid #0f766e;
+      border-radius: 0.875rem;
+      padding: 0.75rem 0.9rem;
+    }
+    .key-conclusion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: calc(10.5px * var(--font-scale));
+      font-weight: 800;
+      color: #0f766e;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.25rem;
+    }
+    .key-conclusion-text {
+      font-size: calc(12.5px * var(--font-scale));
+      line-height: 1.55;
+      color: #1e293b;
+      margin: 0;
+      font-weight: 500;
+    }
+    html[data-theme="dark"] .key-conclusion-box {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.20) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
+      border-color: rgba(45, 212, 191, 0.28) !important;
+      border-left-color: #2dd4bf !important;
+    }
+    html[data-theme="dark"] .key-conclusion-badge {
+      color: #5eead4 !important;
+    }
+    html[data-theme="dark"] .key-conclusion-text {
+      color: #e2e8f0 !important;
     }
   </style>
 
@@ -367,12 +703,12 @@
 <body data-mode="auto">
   <div id="appShell">
     <!-- Global Top Header -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <header id="mainHeader" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
       <div class="header-inner max-w-[1440px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" id="brandHomeBtn">
-          <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">VJ</div>
+          <img src="data:image/png;base64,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" alt="VetJournal Hub" class="brand-logo-img w-9 h-9 rounded-xl object-cover shrink-0 border border-slate-200 bg-white shadow-sm" />
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">VetJournal Hub <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-md ml-1">v13</span></h1>
+            <h1 class="brand-title text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">VetJournal Hub <span id="lastUpdatedBadge" class="last-updated-badge text-[10px] sm:text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-md ml-1 whitespace-nowrap">업데이트 12/21 02:40 KST</span></h1>
             <p class="brand-sub text-[11px] text-slate-500 truncate">수의 내과 최신 OA 논문 · 심층 비평 · 교과서 원문 대조</p>
           </div>
         </div>
@@ -385,13 +721,13 @@
           </div>
           <button type="button" class="theme-toggle-btn px-2.5 py-1.5 font-semibold rounded-xl border border-slate-200 bg-slate-100 text-slate-700 hover:bg-white hover:text-teal-700 transition inline-flex items-center gap-1" title="다크/라이트 모드 전환" aria-label="테마 전환"><span class="theme-icon">🌙</span><span class="theme-label">다크</span></button>
 
-          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="기기 모드 전환">
+          <div class="header-list-only inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="기기 모드 전환">
             <button type="button" data-view-mode="auto" class="mode-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg transition">자동</button>
             <button type="button" data-view-mode="mobile" class="mode-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg transition">모바일</button>
             <button type="button" data-view-mode="desktop" class="mode-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg transition">태블릿·PC</button>
           </div>
 
-          <button type="button" id="toggleHiddenBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          <button type="button" id="toggleHiddenBtn" class="header-list-only inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
             <span>숨긴 논문 관리</span>
             <span id="hiddenCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-slate-200 text-slate-700">0</span>
           </button>
@@ -464,30 +800,26 @@
     <!-- DEDICATED FULL-PAGE DEEP CRITICAL APPRAISAL VIEW -->
     <main id="detailView" class="hidden main-pad max-w-[1160px] mx-auto px-4 py-4 space-y-4">
       <!-- Sticky Sub-header with Back Button & Quick Jump -->
-      <div class="sticky top-[57px] z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl px-3.5 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
-        <button type="button" id="backToListBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          <span>목록으로 돌아가기</span>
-        </button>
-
-        <nav class="chip-scroll flex items-center gap-1 overflow-x-auto max-w-full" aria-label="섹션 바로가기">
-          <button type="button" data-jump="sec-background" class="jump-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 whitespace-nowrap transition">① 배경 &amp; 기존 정설</button>
-          <button type="button" data-jump="sec-design" class="jump-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">② 환자군·설계</button>
-          <button type="button" data-jump="sec-outcomes" class="jump-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">③ 핵심 결과</button>
-          <button type="button" data-jump="sec-appraisal" class="jump-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">④ 주의 포인트·한계</button>
-          <button type="button" data-jump="sec-figure" class="jump-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">⑤ Figure</button>
-        </nav>
-
-        <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <div class="font-ctrl-ui inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-0.5" role="group" aria-label="글자 크기 조절">
-            <button type="button" data-font-step="-1" class="font-dec-btn px-2 py-1 font-bold rounded-lg text-slate-700 hover:bg-white hover:text-teal-700 transition disabled:opacity-40 disabled:cursor-not-allowed" title="글자 작게" aria-label="글자 작게">가-</button>
-            <span class="font-scale-label px-1.5 py-1 font-semibold text-teal-800 bg-white rounded-md border border-slate-200 min-w-[66px] text-center select-none">보통 105%</span>
-            <button type="button" data-font-step="1" class="font-inc-btn px-2 py-1 font-bold rounded-lg text-slate-700 hover:bg-white hover:text-teal-700 transition disabled:opacity-40 disabled:cursor-not-allowed" title="글자 크게" aria-label="글자 크게">가+</button>
+      <div id="detailStickyBar" class="bg-white/95 backdrop-blur border border-slate-200 rounded-2xl px-3 py-2 shadow-sm space-y-1.5">
+        <div class="detail-bar-row1 flex items-center justify-between gap-1.5 min-w-0">
+          <button type="button" id="backToListBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            <span class="hidden sm:inline">목록으로 돌아가기</span>
+            <span class="sm:hidden">목록으로</span>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="detailReadBtn" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition inline-flex items-center gap-1 whitespace-nowrap"></button>
+            <button type="button" id="detailHideBtn" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition whitespace-nowrap"></button>
           </div>
-          <button type="button" class="theme-toggle-btn px-2.5 py-1.5 font-semibold rounded-xl border border-slate-200 bg-slate-100 text-slate-700 hover:bg-white hover:text-teal-700 transition inline-flex items-center gap-1" title="다크/라이트 모드 전환" aria-label="테마 전환"><span class="theme-icon">🌙</span><span class="theme-label">다크</span></button>
-          <button type="button" id="detailReadBtn" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition inline-flex items-center gap-1"></button>
-          <button type="button" id="detailHideBtn" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition"></button>
         </div>
+
+        <nav class="chip-scroll flex items-center gap-1 overflow-x-auto max-w-full pb-0.5" aria-label="섹션 바로가기">
+          <button type="button" data-jump="sec-background" class="jump-btn px-2 py-1 text-[11px] font-semibold rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 whitespace-nowrap transition">① 배경 &amp; 정설</button>
+          <button type="button" data-jump="sec-design" class="jump-btn px-2 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">② 환자군·설계</button>
+          <button type="button" data-jump="sec-outcomes" class="jump-btn px-2 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">③ 핵심 결과</button>
+          <button type="button" data-jump="sec-appraisal" class="jump-btn px-2 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">④ 비평·한계</button>
+          <button type="button" data-jump="sec-figure" class="jump-btn px-2 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800 whitespace-nowrap transition">⑤ Figure</button>
+        </nav>
       </div>
 
       <!-- Full-page Article Content -->
@@ -513,6 +845,17 @@
   </div>
 
   <script>
+    // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
+    const LAST_UPDATED_AT = '2026-12-21 07:15 KST';
+    (function renderLastUpdated() {
+      const el = document.getElementById('lastUpdatedBadge');
+      if (!el) return;
+      const m = LAST_UPDATED_AT.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2})(?:\s+(.+))?$/);
+      const shortTxt = m ? `${m[2]}/${m[3]} ${m[4]}${m[5] ? ' ' + m[5] : ''}` : LAST_UPDATED_AT;
+      el.textContent = '업데이트 ' + shortTxt;
+      el.title = '마지막 자료 업데이트: ' + LAST_UPDATED_AT;
+    })();
+
     const CORE_JOURNALS = ['JVIM', 'JFMS', 'JVC', 'JSAP', 'VCO'];
     const JOURNALS = ['전체', 'JVIM', 'JFMS', 'JVC', 'JSAP', 'VCO', '화제 논문(기타 저널)'];
     const SYSTEMS = [
@@ -4179,6 +4522,445 @@
           "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12952289/",
           "otherFigures": "PMC12952289 본문 Tables 1–9 + 무료 PDF(aalag026.pdf)"
         }
+      },
+      {
+        "id": "pmc13537505",
+        "journal": "JVIM",
+        "system": "비뇨기",
+        "species": "고양이",
+        "badge": "무료 OA · 신간(2026)",
+        "evidenceLevel": "단일기관 후향적 증례군 (RVC, n=21 / 전체 SUB 245두)",
+        "titleKo": "고양이 피하 요관 우회술(SUB) 장치 제거술 21두의 임상 결과 및 보호자 만족도",
+        "titleEn": "Subcutaneous ureteral bypass explantation in 21 cats (2015-2023): outcomes and owner perceptions",
+        "authors": "Sophie E Broughton, Anna Frykfors von Hekkel, Matteo Rossanese, Lynda Rutherford, Rebecca F Geddes, Jack S Lawson (RVC, UK)",
+        "pubDate": "2026-09-02",
+        "citation": "J Vet Intern Med. 2026 Sep 2;40(5):aalag197",
+        "doi": "10.1093/jvimsj/aalag197",
+        "pmcid": "PMC13537505",
+        "pmid": "42685338",
+        "license": "CC BY 4.0",
+        "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13537505/",
+        "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13537505/",
+        "cardTakeaway": "SUB 합병증이 발생한 고양이에서 SUB 제거술(explantation)은 실행 가능한 치료 선택지이며, 술후 임상적 양성 요배양(PUC) 증상이나 요관 재폐색은 소수에서만 발생했음.",
+        "kpis": [
+          {
+            "label": "제거술 대상 비율",
+            "value": "21/245두 (8.6%)",
+            "sub": "총 31개 SUB 중 29개 제거"
+          },
+          {
+            "label": "주요 제거 사유",
+            "value": "PUC 15/21 (71.4%)",
+            "sub": "SUB 폐색 8/21 · 무균성 방광염 4/21"
+          },
+          {
+            "label": "요관 재폐색률",
+            "value": "4/21두 (19.0%)",
+            "sub": "120·613·753·1,367일 시점 발생"
+          },
+          {
+            "label": "보호자 재선택 의향",
+            "value": "8/9명 (88.9%)",
+            "sub": "설문 응답 보호자 9/20명 기준"
+          }
+        ],
+        "introBackground": {
+          "context": "고양이 요관 폐색은 급성 신손상(AKI)의 17–24%를 차지하며, SUB 삽입은 표준 감압술로 널리 쓰이지만 무기질화·폐색(21.05–29.4%), 양성 요배양(PUC, 23.7–35.7%), 무균성 방광염(3.5–14%) 등 장기 합병증이 흔함.",
+          "gap": "SUB 삽입 후 약 80%에서 요관 개통성이 회복되는 것으로 알려져 있으나, 소화관 누공(GI fistula) 이외의 만성 합병증으로 SUB를 제거했을 때의 장기 예후·재폐색률·보호자 인식 자료는 부족했음.",
+          "hypothesis": "요관 개통성이 확인된 합병증 동반 SUB 고양이에서 장치 제거술은 재폐색 위험이 낮고 감염·방광염 조절에 유리한 대안이 될 것임."
+        },
+        "textbook": {
+          "connection": "Small Animal Medical Differential Diagnosis(4판)는 고양이 요관 폐색의 최다 내강 원인으로 수산칼슘(calcium oxalate) 결석을 제시하며, 후천성 요관 질환의 수술 중 의인성 손상(iatrogenic damage)과 요로감염의 상·하부 임상 양상을 구분하고 있음.",
+          "excerpts": [
+            {
+              "source": "Small_Animal_Diff_Dx_4th.pdf (p.304)",
+              "note": "고양이 요관 폐색의 최다 결석 원인 및 의인성 손상 정설",
+              "quote": "Calculi (nephroliths or nephrolith fragments that have migrated into the ureter) • Calcium oxalate (most common in cat)"
+            },
+            {
+              "source": "Small_Animal_Diff_Dx_4th.pdf (p.305)",
+              "note": "하부 요로감염의 무증상·임상 증상 및 배양 평가 정설",
+              "quote": "LOWER URINARY TRACT INFECTION: Dysuria, Pollakiuria, Urge incontinence/inappropriate urination, Asymptomatic, Pyuria, Hematuria, Bacteriuria"
+            }
+          ]
+        },
+        "populationDesign": {
+          "studyDesign": "영국 RVC Queen Mother Hospital for Animals 단일기관 후향적 증례군(2015년 10월~2023년 8월). 외부 연구비 및 이해상충 없음.",
+          "inclusionExclusion": "전체 SUB 245두 중 1개 이상의 SUB 장치를 제거한 21두(8.6%, 31개 SUB, 29개 제거술) 포함.",
+          "baselineClinical": "중성화 암컷 12두, 중성화 수컷 9두, 평균 연령 6.2±3.5세. 편측 11두·양측 10두, SUB 1.0 n=18 / 2.0 n=2 / 3.0 n=1. 초기 폐색 원인: 요로결석 16두, 의인성 2두, 세포성 물질 1두, 원인 미상 2두.",
+          "followUp": "제거 시점은 삽입 후 중앙 1.8년(0.2–4.1년). 제거 후 추적 관찰 중앙 596일(범위 3–2,310일, 초록 기준; 본문 Results는 중앙 614일, 19–2,310일로 표기)."
+        },
+        "outcomes": {
+          "metrics": [
+            {
+              "item": "제거 사유 (9두는 2개 사유 중복)",
+              "value": "PUC 15/21 · 폐색 8/21",
+              "detail": "SUB 폐색 8두(무기질화 5, 꺾임 1, 불명확 2), 무균성 방광염 4/21, 임플란트 손상/의심 2/21, 소화관 누공 총 3두(술전 1, 술중 발견 2; 모두 PUC 동반)."
+            },
+            {
+              "item": "PUC 분리균 및 항생제 내성",
+              "value": "15두에서 20주 분리",
+              "detail": "E. coli 13주, Enterococcus faecalis 4주, Pseudomonas aeruginosa 3주. Amoxicillin-clavulanate 내성(AMC-R) 6주, fluoroquinolone 내성(FQ-R) 9주."
+            },
+            {
+              "item": "요관 개통성 및 수술 범위",
+              "value": "개통 26/31 요관 (83.9%)",
+              "detail": "17두는 모든 임플란트 완전 제거, 2두는 편측 제거+요관신장절제술, 2두(양측 SUB)는 편측만 제거."
+            },
+            {
+              "item": "술후 PUC 및 요관 재폐색",
+              "value": "음전 9/15 · 재폐색 4/21",
+              "detail": "PUC 15두 중 9두 술후 배양 음성, 3두만 임상적 하부요로증상(LUTS), 4두 지속 양성. 재폐색 4두는 술후 120·613·753·1,367일에 발생(1두는 제거 당시 부분 폐색)."
+            },
+            {
+              "item": "생존 및 보호자 설문",
+              "value": "사망 7 · 생존 3 · 소실 11",
+              "detail": "사망 중앙 614일(초록; 본문 627일, 범위 405–2,200일; 신장 관련 4두 중 재폐색 2두), 추적 소실 11두(135일), 생존 3두(810–2,310일). 응답 보호자 9/20명 중 8명이 재선택 의향."
+            }
+          ],
+          "dosingHighlight": "임상 시사점: 제거 전 투시 조영 등으로 요관 개통성을 확인하고, 소화관 누공이 술중 발견될 수 있어(2/21) 보호자에게 사전 고지하는 것이 안전함."
+        },
+        "appraisal": {
+          "bullets": [
+            "후향적·비표준화 한계: 술후 영상·요배양 추적 일정이 일정하지 않았고, 11/21두가 추적 소실(LTFU)되어 실제 장기 재폐색률은 과소 추정될 수 있음.",
+            "SUB 세대 편향: 18/21두가 구형 SUB 1.0 모델이므로 최신 SUB 2.0/3.0 코호트에 결과를 그대로 일반화하기 어려움.",
+            "무증상 세균뇨(SBU) 재분류 가능성: PUC로 분류된 15두 중 5두는 현행 기준상 무증상 세균뇨(SBU)에 해당해 반드시 제거 적응증이 아니었을 수 있으며, 보호자 설문은 응답률 9/20명(선택 편향)임.",
+            "원문 수치 불일치 메모: 술후 추적 기간(초록 중앙 596일, 3–2,310일 vs 본문 614일, 19–2,310일)과 사망 중앙일(초록 614일 vs 본문 627일)이 미세하게 다르게 표기됨."
+          ]
+        },
+        "figure": {
+          "label": "원문 OA 그림 및 전문 링크",
+          "caption": "CC BY 4.0 라이선스로 PMC에서 SUB 제거술 결과 및 합병증 상세 표를 확인할 수 있음.",
+          "imgSrc": "",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13537505/",
+          "otherFigures": "PMC13537505 본문 Tables & Figures"
+        }
+      },
+      {
+        "id": "pmc13151762",
+        "journal": "화제 논문(기타 저널)",
+        "system": "순환기",
+        "species": "개",
+        "badge": "무료 OA · 화제(Vet Q)",
+        "evidenceLevel": "단일기관 후향적 코호트 (한국, n=270; 생존 분석 B2+C n=220)",
+        "titleKo": "점액종성 승모판 질환(MMVD) 개에서 ACVIM 임상 병기와 좌심방 리모델링의 예후적 상호작용",
+        "titleEn": "Prognostic interaction between clinical stage and left atrial remodeling in dogs with myxomatous mitral valve disease",
+        "authors": "Sin-Wook Park, Keon Kim, Kyung-Ho You, Woong-Bin Ro, Chang-Min Lee (전남대·제주대·더케어동물의료센터)",
+        "pubDate": "2026-05-06",
+        "citation": "Vet Q. 2026 May 6;46(1):2668790",
+        "doi": "10.1080/01652176.2026.2668790",
+        "pmcid": "PMC13151762",
+        "pmid": "42089470",
+        "license": "CC BY 4.0",
+        "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13151762/",
+        "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13151762/",
+        "cardTakeaway": "무증상 Stage B2라도 심한 좌심방 확장(LA/Ao ≥2.2)이 있으면 경증~중등도 확장의 Stage C와 생존기간이 유사함(654일 vs 810·765일, P=.804). ACVIM 병기 단독만으로 예후를 판단하기 부족하므로 LA 리모델링 정도를 함께 평가해야 함.",
+        "kpis": [
+          {
+            "label": "Stage C vs B2 위험비",
+            "value": "HR 2.297",
+            "sub": "95% CI 1.319–4.002 (P=.003)"
+          },
+          {
+            "label": "LA/Ao ≥2.2 vs <1.9",
+            "value": "HR 2.334",
+            "sub": "95% CI 1.219–4.468 (P=.011)"
+          },
+          {
+            "label": "B2 중 LA/Ao ≥2.2 MST",
+            "value": "654일",
+            "sub": "95% CI 568–740일 (vs C<2.2 P=.804)"
+          },
+          {
+            "label": "C 중 LA/Ao ≥2.2 MST",
+            "value": "360일",
+            "sub": "95% CI 175–545일 (vs B2≥2.2 P=.032)"
+          }
+        ],
+        "introBackground": {
+          "context": "ACVIM 합의 가이드라인은 심초음파 좌심방/대동맥 비율(LA/Ao) 및 좌심실 이완기말 직경(LVIDdN)을 이용해 Stage B2와 C를 분류하며, 증상(울혈성 심부전) 유무가 예후와 치료 시작의 핵심 기준임.",
+          "gap": "실제 임상에서는 무증상 B2라도 극심한 좌심방 확장을 보이는 환자가 존재하나, 동일 병기 내 또는 병기 간 LA/Ao 중증도 계층화에 따른 생존 예후의 상호작용은 명확히 규명되지 않았음.",
+          "hypothesis": "임상 병기(B2 vs C)와 좌심방 리모델링 중증도(LA/Ao)는 독립적이면서도 상호작용하여 생존기간을 결정할 것임."
+        },
+        "textbook": {
+          "connection": "ACVIM MMVD 합의 가이드라인(2019)은 무증상 Stage B2에서 좌심방 확대(심초음파 LA/Ao 또는 방사선 VLAS ≥3)와 Pimobendan 투여를 권고하며, Stage C는 심부전 임상 증상 경험 여부로 분류하나, 본 연구는 병기 외에 LA/Ao ≥2.2라는 세부 리모델링 구간이 생존 예후를 유의하게 가른다는 점을 보완함.",
+          "excerpts": [
+            {
+              "source": "ACVIM_MMVD_2019.pdf (p.6)",
+              "note": "Stage B2 좌심방 크기 평가 및 Pimobendan 권고",
+              "quote": "Pimobendan is recommended at a dosage of 0.25-0.3 mg/kg PO q12h. (Class I, LOE: strong)"
+            },
+            {
+              "source": "ACVIM_MMVD_2019.pdf (p.7)",
+              "note": "Stage C 정의: 과거 또는 현재의 심부전 임상 증상",
+              "quote": "Stage C dogs have MMVD severe enough to cause current or past clinical signs of heart failure."
+            }
+          ]
+        },
+        "populationDesign": {
+          "studyDesign": "국내 단일기관(더케어동물의료센터) 후향적 코호트(2021년 10월~2024년 12월). 농촌진흥청(RDA) 및 한국연구재단(NRF) 지원, 이해상충 없음.",
+          "inclusionExclusion": "선별 738두 중 6세 이상, 15 kg 이하, 이전 이뇨제 투여력이 없는 270두 포함: Stage B1 n=50(참고용 기술통계), Stage B2 n=128, Stage C n=92(초발 심부전).",
+          "baselineClinical": "소형견 중심 한국 코호트(말티즈 108두 최다). LA/Ao 기준 경증 <1.9, 중등도 1.9–2.2, 중증 ≥2.2로 층화.",
+          "followUp": "생존 분석 대상 n=220(B2+C): 심장사 65두(안락사 5두 포함), 비심장사 22두, 생존 47두, 추적 소실 86두."
+        },
+        "outcomes": {
+          "metrics": [
+            {
+              "item": "다변량 Cox 비례위험 모형 (n=220)",
+              "value": "C vs B2 · LA/Ao≥2.2 유의",
+              "detail": "Stage C vs B2 HR 2.297(1.319–4.002, P=.003), LA/Ao ≥2.2 vs <1.9 HR 2.334(1.219–4.468, P=.011). LA/Ao 1.9–2.2(HR 1.466, P=.298), LVIDdN(P=.578), E/E'(P=.363)는 비유의."
+            },
+            {
+              "item": "전체 및 병기별 중앙 생존기간(MST)",
+              "value": "전체 795일 (564–1,025)",
+              "detail": "Stage B2 1,500일(상한 미도달) vs Stage C 459일(305–613, P<.001)."
+            },
+            {
+              "item": "Stage B2 내 LA/Ao 층화 MST",
+              "value": "≥2.2군 654일 (568–740)",
+              "detail": "B2 <1.9군 미도달(vs ≥2.2 P=.042), B2 1.9–2.2군 1,140일(vs ≥2.2 P=.984)."
+            },
+            {
+              "item": "Stage C 내 LA/Ao 층화 MST",
+              "value": "≥2.2군 360일 (175–545)",
+              "detail": "C <1.9군 810일, C 1.9–2.2군 765일(군내 전체 P=.183)."
+            },
+            {
+              "item": "핵심 교차 비교 (병기×LA/Ao)",
+              "value": "B2≥2.2 ≈ C<2.2 (P=.804)",
+              "detail": "B2 LA/Ao ≥2.2(654일)는 C <1.9(810일)·1.9–2.2(765일)와 유의차 없음. 동일 LA/Ao ≥2.2 구간 내에서는 C(360일)가 B2(654일)보다 유의하게 짧음(P=.032)."
+            }
+          ],
+          "dosingHighlight": "임상 시사점: 무증상 B2라도 LA/Ao ≥2.2에 도달했다면 조기 심부전(C)에 준하는 고위험군으로 간주해 보호자 상담 및 모니터링 주기를 단축해야 함."
+        },
+        "appraisal": {
+          "bullets": [
+            "단일기관·품종 편중: 말티즈(108두) 등 국내 소형견 비중이 매우 높아 대형견이나 타 품종 외삽 시 주의가 필요함.",
+            "추적 소실(LTFU) 비율: 생존 분석 대상 220두 중 86두(39.1%)가 추적 소실되어 생존 추정치의 신뢰구간이 넓음.",
+            "치료 비표준화 및 기저 병기 고정: 후향적 연구로 투약 프로토콜이 완전히 통제되지 않았고, 추적 중 B2→C로 진행한 증례도 기저 병기(B2)에 고정하여 분석함."
+          ]
+        },
+        "figure": {
+          "label": "원문 OA 그림 및 전문 링크",
+          "caption": "CC BY 4.0 라이선스로 PMC에서 병기×LA/Ao 교차 Kaplan-Meier 생존 곡선 및 표를 확인할 수 있음.",
+          "imgSrc": "",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13151762/",
+          "otherFigures": "PMC13151762 본문 Figures & Tables"
+        }
+      },
+      {
+        "id": "pmc13098373",
+        "journal": "JVIM",
+        "system": "비뇨기",
+        "species": "고양이",
+        "badge": "무료 OA · 신간(2026)",
+        "evidenceLevel": "프랑스 4개 수의과대학 다기관 후향 연구 (n=287)",
+        "titleKo": "만성 신장질환(CKD) 고양이에서 무증상 세균뇨(SBU)의 임상 결과 및 생존·진행 연관성",
+        "titleEn": "Clinical outcomes and association with disease progression and survival of subclinical bacteriuria in cats with chronic kidney disease: a multicenter retrospective study",
+        "authors": "Erwan Le Corre, Nicolas Jousserand, Christelle Maurey, Emilie Krafft, Rachel Lavoué, Amandine Drut, Antoine Rostang (ENVT·ENVA·VetAgro Sup·Oniris, France)",
+        "pubDate": "2026-04-21",
+        "citation": "J Vet Intern Med. 2026 Apr 21;40(2):aalag064",
+        "doi": "10.1093/jvimsj/aalag064",
+        "pmcid": "PMC13098373",
+        "pmid": "42012812",
+        "license": "CC BY-NC 4.0",
+        "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098373/",
+        "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098373/",
+        "cardTakeaway": "CKD 고양이에서 무증상 세균뇨(SBU)는 생존율(HR 0.68, P=.16)이나 12개월 CKD 진행(P=.84)과 유의한 연관이 없었음. 항생제 치료(78%)도 장기 제균·재발 방지에 실패해 일상적 항생제 투여를 뒷받침하지 않음.",
+        "kpis": [
+          {
+            "label": "SBU 위험 인자 (암컷)",
+            "value": "OR 5.26",
+            "sub": "95% CI 3.33–8.32 (P<.001)"
+          },
+          {
+            "label": "다제내성균(MDR) 비율",
+            "value": "20% (111주)",
+            "sub": "E. coli 68% · Enterococcus 17%"
+          },
+          {
+            "label": "SBU 생존 위험비 (Cox)",
+            "value": "HR 0.68",
+            "sub": "95% CI 0.39–1.16 (P=.16, 비유의)"
+          },
+          {
+            "label": "12개월 CKD 진행률",
+            "value": "42% vs 40%",
+            "sub": "SBU 19/45 vs 대조 36/89 (P=.84)"
+          }
+        ],
+        "introBackground": {
+          "context": "만성 신장질환(CKD) 고양이에서는 농축능 저하로 무증상 세균뇨(SBU)가 흔히 발견되며, 실제 임상에서는 상행성 신우신염과 CKD 악화를 우려해 항생제를 처방하는 경우가 많음.",
+          "gap": "CKD 고양이에서 SBU가 실제로 생존율이나 12개월 CKD 진행을 악화시키는지, 그리고 항생제 치료가 장기 제균·재발 방지에 도움이 되는지 다기관 자료가 부족했음.",
+          "hypothesis": "ISCAID 가이드라인 취지에 부합하게, CKD 고양이의 SBU는 생존이나 신장병 진행에 독립적인 악영향을 주지 않을 것임."
+        },
+        "textbook": {
+          "connection": "Small Animal Medical Differential Diagnosis(4판)는 하부 요로감염의 무증상 양상과 세균성 신우신염의 전신 증상·신우 확장·신우천자 배양 양성 기준을 명확히 구분하며, 단순 방광천자 세균뇨만으로 상부 감염을 단정할 수 없음을 뒷받침함.",
+          "excerpts": [
+            {
+              "source": "Small_Animal_Diff_Dx_4th.pdf (p.296)",
+              "note": "세균성 신우신염의 전신 증상 및 영상·배양 진단 기준",
+              "quote": "Pyelonephritis, Bacterial: Fever, Renal pain, Leukocytosis, Azotemia, Cellular casts in urine sediment, Renal pelvis dilatation"
+            },
+            {
+              "source": "Small_Animal_Diff_Dx_4th.pdf (p.305)",
+              "note": "하부 요로감염과 상부 요로감염의 임상 소견 구분",
+              "quote": "LOWER URINARY TRACT INFECTION: Asymptomatic, Pyuria, Hematuria, Bacteriuria / UPPER URINARY TRACT INFECTION: Signs of systemic illness or infection, Fever"
+            }
+          ]
+        },
+        "populationDesign": {
+          "studyDesign": "프랑스 4개 수의과대학 교육병원(ENVT, ENVA, VetAgro Sup, Oniris) 다기관 후향적 연구(2015년 1월~2024년 5월). 외부 연구비 및 이해상충 없음.",
+          "inclusionExclusion": "하부요로증상(LUTS)이 없는 IRIS CKD 고양이 287두(방광천자 배양 시행): SBU군 n=109, 배양 음성 대조군 n=178.",
+          "baselineClinical": "다변량 분석상 암컷이 SBU의 강력한 위험 인자(OR 5.26, P<.001). 총 111주 분리(단일균 97%): E. coli 68%, Enterococcus spp. 17%, Staphylococcus 5%, Pseudomonas 5%. 전체 MDR 20%(Enterococcus에서 유의하게 높음, P<.001).",
+          "followUp": "추적 요배양(n=75, 1개월~3년), 12개월 CKD 진행(n=134), 생존 분석(n=63, 1,500일 이내) 평가."
+        },
+        "outcomes": {
+          "metrics": [
+            {
+              "item": "항생제 처방률 및 추적 세균뇨",
+              "value": "치료 78% · 지속/재발 69%",
+              "detail": "SBU 109두 중 85두(78%)에 항생제 처방(41% 경험적). 추적 배양 75두 중 52두(69%)에서 세균뇨 지속/재발: 미치료군 15/15(100%) vs 치료군 37/60(62%)."
+            },
+            {
+              "item": "증상성 요로감염 진행",
+              "value": "무증상 유지 37/52 (71%)",
+              "detail": "무증상 유지: 치료 29/37(78%) vs 미치료 8/15(53%). 방광염 진행 9/52(17%; 미치료 4/15, 치료 5/37), 신우신염 진행 7/52(13%; 미치료 4/15, 치료 3/37)."
+            },
+            {
+              "item": "생존 분석 (다변량 Cox, n=63)",
+              "value": "SBU 비유의 (P=.16)",
+              "detail": "SBU HR 0.68(0.39–1.16, P=.16). 유의한 사망 위험 인자는 높은 Creatinine(HR 1.02, 1.00–1.03, P=.01) 및 낮은 BCS(HR 0.80, 0.67–0.95, P=.01)."
+            },
+            {
+              "item": "12개월 CKD 진행 (n=134)",
+              "value": "SBU 42% vs 대조 40%",
+              "detail": "SBU 19/45(42%) vs 대조 36/89(40%), P=.84. SBU 내 미치료 3/9(33%) vs 치료 16/36(44%), P=.71."
+            }
+          ],
+          "dosingHighlight": "임상 시사점: 무증상 CKD 고양이의 일상적 항생제 투여는 생존·신장병 진행 이득 없이 MDR 위험만 높일 수 있으므로, 신우신염 의심 증상이 없는 한 경과 관찰을 우선 고려해야 함."
+        },
+        "appraisal": {
+          "bullets": [
+            "사망 시점 결측: 전체 287두 중 28%(81두)에서만 정확한 사망일이 확보되어 생존 분석 검정력이 제한됨.",
+            "미치료군 소표본: 추적 배양이 있는 미치료 SBU 고양이(n=15)가 적어 치료 vs 미치료 간 방광염·신우신염 진행률 비교의 통계적 강건성이 떨어짐.",
+            "진단 오분류·선택 편향: 만성 잠재성 신우신염이 SBU로 오분류되었을 가능성과, 임상의 판단으로 요배양이 시행된 선택 편향이 존재함."
+          ]
+        },
+        "figure": {
+          "label": "원문 OA 그림 및 전문 링크",
+          "caption": "CC BY-NC 4.0 라이선스로 PMC에서 생존 곡선, 항생제 내성 및 추적 배양 상세 표를 확인할 수 있음.",
+          "imgSrc": "",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098373/",
+          "otherFigures": "PMC13098373 본문 Figures & Tables"
+        }
+      },
+      {
+        "id": "pmc13051080",
+        "journal": "JFMS",
+        "system": "비뇨기",
+        "species": "고양이",
+        "badge": "무료 OA · 신간(2026)",
+        "evidenceLevel": "단일기관·단일집도의 후향 비교 연구 (n=105 / 128 요관)",
+        "titleKo": "고양이 양성 요관 폐색의 수술적 치료 105두 비교: 요관 스텐트 vs SUB vs 요관절개술",
+        "titleEn": "Benign ureteral obstruction in cats treated surgically: a retrospective review of 105 cats",
+        "authors": "Kae Shigihara, Katy Townsend, Kayoko Sugibayashi, Yuichi Miyagawa (Oregon State Univ & Nippon Vet and Life Science Univ, Japan)",
+        "pubDate": "2026-02-20",
+        "citation": "J Feline Med Surg. 2026 Feb 20;28(4):1098612X261429155",
+        "doi": "10.1177/1098612X261429155",
+        "pmcid": "PMC13051080",
+        "pmid": "41721253",
+        "license": "CC BY-NC 4.0",
+        "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13051080/",
+        "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13051080/",
+        "cardTakeaway": "고양이 양성 요관 폐색에서 요관절개술(ureterotomy)은 재수술이 필요한 주요 합병증률이 15%로 가장 낮고(스텐트 41%, SUB 23%), 장기 PCV·체중 회복이 가장 뚜렷해 적절한 증례에서 유효한 대안임.",
+        "kpis": [
+          {
+            "label": "주요 재수술 합병증(L3)",
+            "value": "절개 15% · SUB 23%",
+            "sub": "스텐트 41% (HR 2.80, P=.01)"
+          },
+          {
+            "label": "수술 시간 (평균)",
+            "value": "107.7분 / 104.5분",
+            "sub": "요관절개 / SUB vs 스텐트 181.8분"
+          },
+          {
+            "label": "10일 사망률",
+            "value": "5/105 (4.8%)",
+            "sub": "스텐트 4.2% · SUB 8.1% · 절개 2.3%"
+          },
+          {
+            "label": "24개월 체중 변화",
+            "value": "절개 +0.54 kg",
+            "sub": "스텐트 −0.57 kg (PCV +4.47%p)"
+          }
+        ],
+        "introBackground": {
+          "context": "고양이 양성 요관 폐색 치료에는 요관 스텐트, 피하 요관 우회술(SUB), 요관절개술(ureterotomy)이 활용되나, 임플란트 기반 술식은 장기 무기질화·감염·재수술 부담이 따름.",
+          "gap": "동일 집도의가 세 가지 술식(스텐트·SUB·요관절개술)을 모두 시행한 대규모 고양이 코호트에서 수술 시간, 입원 일수, 재수술 합병증(Level 3), 장기 PCV·체중 변화를 직접 비교한 연구가 드물었음.",
+          "hypothesis": "임플란트를 남기지 않는 요관절개술은 적절한 증례에서 스텐트·SUB 대비 주요 재수술 합병증이 적고 장기 회복에 유리할 수 있음."
+        },
+        "textbook": {
+          "connection": "Small Animal Medical Differential Diagnosis(4판)는 고양이 요관 폐색의 최다 원인인 수산칼슘 결석(신결석 이동)과 내강/벽내/벽외 폐색 분류를 제시하고 있으며, 본 연구는 이러한 양성 요관 폐색에 대한 3가지 수술법의 실제 합병증·생존 성적을 정량 비교함.",
+          "excerpts": [
+            {
+              "source": "Small_Animal_Diff_Dx_4th.pdf (p.304)",
+              "note": "고양이 요관 폐색의 원인 분류 및 최다 결석 성분",
+              "quote": "Ureteral obstruction • Intraluminal (blood clot, calculus) • Intramural (fibrosis, stricture, neoplasia) • Calcium oxalate (most common in cat)"
+            }
+          ]
+        },
+        "populationDesign": {
+          "studyDesign": "단일기관·단일집도의 후향 비교 연구(2012년 1월~2020년 12월, 최소 1개월~최대 24개월 추적). 외부 연구비 및 이해상충 없음.",
+          "inclusionExclusion": "양성 요관 폐색으로 수술받고 1개월 이상 추적된 고양이 105두(총 128요관): 스텐트 34, SUB 43, 요관절개술 51.",
+          "baselineClinical": "평균 연령 7.1±3.3세, 체중 3.95±1.1 kg. 기저 BUN은 요관절개군(82.0)이 SUB군(105.1)보다 유의하게 낮았음(P=.01).",
+          "followUp": "술후 단기(10일) 사망률, 재수술 필요 합병증(Level 3), 전체 사망률 및 3·12·24개월 PCV/체중 추적."
+        },
+        "outcomes": {
+          "metrics": [
+            {
+              "item": "수술 시간 및 입원 기간",
+              "value": "스텐트 181.8분 · 7.5일",
+              "detail": "수술 시간: 스텐트 181.8±71.3분 vs SUB 104.5±47.3분 vs 요관절개 107.7±37.6분(P<.0001). 입원: 스텐트 7.5±3.0일 vs SUB 5.1±2.6일(P=.004) vs 요관절개 5.3±2.7일(P=.005)."
+            },
+            {
+              "item": "주요 재수술 합병증 (Level 3)",
+              "value": "전체 25% (절개 15%)",
+              "detail": "스텐트 41%, SUB 23%, 요관절개술 15%. 스텐트군은 재수술 위험이 유의하게 높음(HR 2.80, 95% CI 1.23–6.38, P=.01)."
+            },
+            {
+              "item": "술식별 특이 합병증",
+              "value": "SUB 2.0 미란 9.3%",
+              "detail": "SUB 2.0 포트 피부 미란 4/43(9.3%, 술후 12–36개월; SUB 1.0은 0%). 요관절개술 요복강 2/44(4.5%, 48시간 이내 자연 소실); 재폐색 8두(모두 원위부 신규 결석, 협착 0건)."
+            },
+            {
+              "item": "단기 및 전체 사망률",
+              "value": "10일 4.8% (5/105)",
+              "detail": "10일 사망: 스텐트 1(4.2%), SUB 3(8.1%), 요관절개 1(2.3%)[초록은 전체 4.4%로 표기]. 전체 사망률: 스텐트 33%, SUB 30%, 요관절개 23%(P=.87); MST 스텐트 1,426일, SUB·요관절개 미도달."
+            },
+            {
+              "item": "장기 PCV 및 체중 변화",
+              "value": "절개군 PCV·BW 우세",
+              "detail": "요관절개술은 12개월(+4.23, 1.10–7.37) 및 24개월(+4.47, 0.20–8.75) PCV가 더 높았고, 24개월 체중 +0.54 kg 회복(vs 스텐트 −0.57 kg)."
+            }
+          ],
+          "dosingHighlight": "임상 시사점: 모든 양성 요관 폐색에 SUB를 일괄 선택하기보다 결석 위치·요관 상태가 적합한 고양이에서는 임플란트 없는 요관절개술이 장기 합병증과 삶의 질 측면에서 우수한 선택지임."
+        },
+        "appraisal": {
+          "bullets": [
+            "시기(era) 및 선택 편향: 무작위 배정이 아니며 시기별로 주력 술식이 이동(스텐트 2010–2015 → SUB 2016+ → 요관절개술 2017+)해 집도의 숙련도 변화가 혼재될 수 있음.",
+            "기저 중증도 차이: 요관절개군은 SUB군보다 기저 BUN이 낮아(82.0 vs 105.1, P=.01) 더 안정된 환자가 배정되었을 가능성이 있음.",
+            "누락 변수 및 수치 메모: 요검사·요배양·결석 성분 분석이 포함되지 않았고, 10일 전체 사망률은 본문 5/105(4.8%) 대비 초록에 4.4%로 표기됨."
+          ]
+        },
+        "figure": {
+          "label": "원문 OA 그림 및 전문 링크",
+          "caption": "CC BY-NC 4.0 라이선스로 PMC에서 3개 술식의 합병증, 생존 및 PCV/체중 변화 그래프를 확인할 수 있음.",
+          "imgSrc": "",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13051080/",
+          "otherFigures": "PMC13051080 본문 Figures & Tables"
+        }
       }
     ];
 
@@ -4495,13 +5277,15 @@
 
     function updateDetailHideBtn(p) {
       const isHidden = state.hiddenIds.has(p.id);
-      detailHideBtn.textContent = isHidden ? '복원하기' : '숨기기/삭제';
+      detailHideBtn.textContent = isHidden ? '복원' : '숨기기';
       detailHideBtn.className = isHidden
-        ? 'px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition'
-        : 'px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition';
+        ? 'px-2 py-1 text-[11px] font-semibold rounded-xl border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition whitespace-nowrap shrink-0'
+        : 'px-2 py-1 text-[11px] font-semibold rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition whitespace-nowrap shrink-0';
     }
 
     function openDetailPage(id) {
+      document.body.classList.add('in-detail-view');
+      if (typeof syncStickyOffsets === 'function') requestAnimationFrame(syncStickyOffsets);
       const p = PAPERS.find(x => x.id === id);
       if (!p) return;
       state.activePaperId = id;
@@ -4552,6 +5336,12 @@
                 <div class="text-[10px] text-slate-500 mt-1">${escapeHtml(k.sub)}</div>
               </div>
             `).join('')}
+          </div>
+
+          <!-- Key Issue & Conclusion (1-2 line Abstract Conclusion summary, all 33 papers) -->
+          <div class="key-conclusion-box">
+            <div class="key-conclusion-badge">핵심 쟁점 &amp; 결론</div>
+            <p class="key-conclusion-text">${escapeHtml(p.cardTakeaway || '')}</p>
           </div>
         </section>
 
@@ -4758,6 +5548,8 @@
     }
 
     function backToList() {
+      document.body.classList.remove('in-detail-view');
+      if (typeof syncStickyOffsets === 'function') requestAnimationFrame(syncStickyOffsets);
       state.activePaperId = null;
       detailView.classList.add('hidden');
       listView.classList.remove('hidden');
@@ -4802,7 +5594,11 @@
     document.querySelectorAll('.jump-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const el = document.getElementById(btn.dataset.jump);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!el) return;
+        syncStickyOffsets();
+        const fixedH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fixed-top-h')) || 134;
+        const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - fixedH - 12);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
       });
     });
 
@@ -4916,6 +5712,7 @@
     });
 
     applyFontLevel(fontLevelIdx, false);
+    if (typeof syncStickyOffsets === 'function') syncStickyOffsets();
 
 
     // === Dark Mode Toggle (v13) ===
@@ -4943,6 +5740,34 @@
     });
 
     applyTheme(state.theme, false);
+
+    // === v14 Dynamic Sticky Header Height Sync (Anti-Overlap) ===
+    function syncStickyOffsets() {
+      const hdr = document.getElementById('mainHeader');
+      const dBar = document.getElementById('detailStickyBar');
+      let h = 52;
+      let dh = 0;
+      if (hdr) {
+        h = Math.ceil(hdr.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--top-header-h', h + 'px');
+      }
+      if (dBar && !detailView.classList.contains('hidden')) {
+        dh = Math.ceil(dBar.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--detail-bar-h', dh + 'px');
+      }
+      document.documentElement.style.setProperty('--fixed-top-h', (h + dh) + 'px');
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const _ro = new ResizeObserver(() => syncStickyOffsets());
+      const _hdr = document.getElementById('mainHeader');
+      const _dBar = document.getElementById('detailStickyBar');
+      if (_hdr) _ro.observe(_hdr);
+      if (_dBar) _ro.observe(_dBar);
+    }
+    window.addEventListener('resize', syncStickyOffsets);
+    window.addEventListener('orientationchange', () => setTimeout(syncStickyOffsets, 120));
+    syncStickyOffsets();
   </script>
 </body>
 </html>
