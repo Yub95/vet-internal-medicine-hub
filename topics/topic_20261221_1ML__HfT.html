@@ -1516,7 +1516,6 @@
   renderSlide();
 })();
 </script>
-
 <!-- vet-hub-ui-v9 -->
 <style data-vh-v7>
   /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
@@ -2419,6 +2418,13 @@
     min-width: 32px;
     font-variant-numeric: tabular-nums;
   }
+  /* 허브 iframe 내부에서는 상단 허브 바의 글자 크기 컨트롤을 사용하므로 페이지 내 중복 컨트롤 숨김 */
+  body.vh-in-iframe .font-controls,
+  body.vh-in-iframe .font-ctrl,
+  body.vh-in-iframe .font-size-ctrl,
+  body.vh-in-iframe .vh-font-ctrl {
+    display: none !important;
+  }
 </style>
 <script data-vh-font>
 (function () {
@@ -2475,7 +2481,7 @@
   function mountStandaloneCtrl() {
     // 허브 iframe 안에서는 허브 상단 바 버튼을 사용하므로 중복 삽입하지 않음
     if (window.self !== window.top) return;
-    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
     var box = document.createElement("div");
     box.id = "vhFontCtrl";
     box.className = "vh-font-ctrl";
@@ -2508,6 +2514,9 @@
   });
 
   function init() {
+    if (window.self !== window.top && document.body) {
+      document.body.classList.add("vh-in-iframe");
+    }
     var saved = 1.0;
     try {
       var raw = localStorage.getItem(KEY);
@@ -2527,15 +2536,32 @@
 <!-- /vet-study-font-scale-v1 -->
 
 
-<!-- vet-study-theme-v1 -->
+<!-- vet-study-theme-v11 -->
 <style data-vh-theme>
   html[data-theme="dark"] {
     color-scheme: dark;
+    /* 공통 CSS 변수 일괄 오버라이드 (신규·구버전 테마 변수 대응) */
+    --bg: #0b1117;
+    --bg-elevated: #141c24;
+    --bg-subtle: #1e293b;
+    --surface: #162033;
+    --surface-alt: #1e293b;
+    --card: #162033;
+    --card-bg: #162033;
+    --panel: #162033;
+    --border: #2c3b4f;
+    --line: #2c3b4f;
+    --text: #f1f5f9;
+    --ink: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-soft: #94a3b8;
+    --muted: #94a3b8;
     --vh-dk-bg: #0b1117;
-    --vh-dk-surface: #141c24;
-    --vh-dk-subtle: #1c2632;
-    --vh-dk-border: #2a3747;
-    --vh-dk-text: #f3f6fb;
+    --vh-dk-surface: #162033;
+    --vh-dk-subtle: #1e293b;
+    --vh-dk-border: #2c3b4f;
+    --vh-dk-text: #f1f5f9;
     --vh-dk-muted: #a6b2c2;
     --vh-dk-accent: #2dd4bf;
     --vh-dk-accent-soft: rgba(45, 212, 191, 0.16);
@@ -2545,27 +2571,47 @@
     background: var(--vh-dk-bg) !important;
     color: var(--vh-dk-text) !important;
   }
+
+  /* 카드 · 플래시카드 앞/뒷면 · 아코디언 · 슬라이드 · 인포그래픽 · 모달 */
   html[data-theme="dark"] .card,
+  html[data-theme="dark"] .card-face,
+  html[data-theme="dark"] .card-face.front,
+  html[data-theme="dark"] .card-face.back,
+  html[data-theme="dark"] .flashcard-face,
+  html[data-theme="dark"] .fc-face,
   html[data-theme="dark"] .sec-card,
   html[data-theme="dark"] article.card,
   html[data-theme="dark"] section.card,
   html[data-theme="dark"] details.acc,
+  html[data-theme="dark"] .accordion,
   html[data-theme="dark"] .vh-acc-item,
   html[data-theme="dark"] .flashcard,
   html[data-theme="dark"] .fc-card,
   html[data-theme="dark"] .fc-front,
   html[data-theme="dark"] .fc-back,
+  html[data-theme="dark"] .slide-frame,
   html[data-theme="dark"] .slide-card,
   html[data-theme="dark"] .slide-shell,
   html[data-theme="dark"] .slide-viewport,
   html[data-theme="dark"] .slide-item,
   html[data-theme="dark"] .slide-wrap .slide,
-  html[data-theme="dark"] .vh-cite-sheet {
+  html[data-theme="dark"] .info-card,
+  html[data-theme="dark"] .modal-sheet,
+  html[data-theme="dark"] .vh-cite-sheet,
+  html[data-theme="dark"] .quiz-box {
     background: var(--vh-dk-surface) !important;
     color: var(--vh-dk-text) !important;
     border-color: var(--vh-dk-border) !important;
   }
+  html[data-theme="dark"] .card-face.back {
+    background: #132132 !important;
+    border-top-color: #2dd4bf !important;
+  }
+
+  /* 헤더 · 아코디언 헤더 · 슬라이드 상/하단 · 모달 헤더 */
   html[data-theme="dark"] details.acc summary,
+  html[data-theme="dark"] .acc-head,
+  html[data-theme="dark"] .acc-body,
   html[data-theme="dark"] .vh-acc-head,
   html[data-theme="dark"] .sec-head,
   html[data-theme="dark"] .slide-head,
@@ -2576,17 +2622,28 @@
     color: var(--vh-dk-text) !important;
     border-color: var(--vh-dk-border) !important;
   }
+  html[data-theme="dark"] .acc-body {
+    background: var(--vh-dk-surface) !important;
+  }
+
+  /* 보조 박스 · 표 · 출처 카드 · 카드 번호 배지 */
   html[data-theme="dark"] .kpi-tile,
   html[data-theme="dark"] .info-box,
   html[data-theme="dark"] .sub-box,
   html[data-theme="dark"] .callout,
   html[data-theme="dark"] .note-box,
+  html[data-theme="dark"] .card-num,
+  html[data-theme="dark"] .src-item,
   html[data-theme="dark"] .vh-cite-card,
   html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .svg-wrap,
   html[data-theme="dark"] th {
     background: var(--vh-dk-subtle) !important;
     color: var(--vh-dk-text) !important;
     border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .progress-track {
+    background: #2c3b4f !important;
   }
   html[data-theme="dark"] td,
   html[data-theme="dark"] tr,
@@ -2597,7 +2654,9 @@
   html[data-theme="dark"] h3,
   html[data-theme="dark"] h4,
   html[data-theme="dark"] strong,
-  html[data-theme="dark"] summary {
+  html[data-theme="dark"] summary,
+  html[data-theme="dark"] .card-q,
+  html[data-theme="dark"] .card-a {
     color: var(--vh-dk-text);
     border-color: var(--vh-dk-border);
   }
@@ -2605,9 +2664,28 @@
   html[data-theme="dark"] .section-kicker,
   html[data-theme="dark"] .vh-acc-chev,
   html[data-theme="dark"] .vh-cite-excerpt,
+  html[data-theme="dark"] .card-hint,
+  html[data-theme="dark"] .info-sub,
   html[data-theme="dark"] .kpi-tile .l {
     color: var(--vh-dk-muted) !important;
   }
+
+  /* 버튼 · 카드 번호 원형 버튼(.dot-btn) · 출처 버튼 */
+  html[data-theme="dark"] .dot-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .dot-btn.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #14b8a6 !important;
+  }
+  html[data-theme="dark"] .nav-btn,
+  html[data-theme="dark"] .toggle-all-btn,
+  html[data-theme="dark"] .quiz-toggle,
+  html[data-theme="dark"] .modal-close,
+  html[data-theme="dark"] .src-btn,
   html[data-theme="dark"] .vh-acc-btn,
   html[data-theme="dark"] .vh-cite-close,
   html[data-theme="dark"] .slide-controls button,
@@ -2615,9 +2693,10 @@
   html[data-theme="dark"] .btn {
     background: var(--vh-dk-subtle) !important;
     color: var(--vh-dk-text) !important;
-    border-color: var(--vh-dk-border) !important;
+    border-color: #334155 !important;
   }
-  html[data-theme="dark"] .btn-primary {
+  html[data-theme="dark"] .btn-primary,
+  html[data-theme="dark"] .nav-btn.primary {
     background: #0f766e !important;
     border-color: #14b8a6 !important;
     color: #ffffff !important;
@@ -2630,6 +2709,8 @@
   html[data-theme="dark"] .vh-cite-src {
     color: #5eead4 !important;
   }
+
+  /* 하단 4탭바 */
   html[data-theme="dark"] nav.tabbar,
   html[data-theme="dark"] nav.bottom-nav,
   html[data-theme="dark"] nav.bottom-tabs,
@@ -2650,6 +2731,19 @@
     color: #5eead4 !important;
     background: var(--vh-dk-accent-soft) !important;
   }
+
+  /* JS 밝은 배경 자동 감지 보정 대상 */
+  html[data-theme="dark"] [data-vh-dk-bg="surface"] {
+    background: #162033 !important;
+    color: #f1f5f9 !important;
+    border-color: #2c3b4f !important;
+  }
+  html[data-theme="dark"] [data-vh-dk-bg="subtle"] {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+
   /* 하드코딩된 밝은 인라인 배경색 안전 오버라이드 */
   html[data-theme="dark"] [style*="background:#fff"],
   html[data-theme="dark"] [style*="background: #fff"],
@@ -2657,6 +2751,10 @@
   html[data-theme="dark"] [style*="background: #ffffff"],
   html[data-theme="dark"] [style*="background:#f8fafc"],
   html[data-theme="dark"] [style*="background: #f8fafc"],
+  html[data-theme="dark"] [style*="background:#f8fffe"],
+  html[data-theme="dark"] [style*="background: #f8fffe"],
+  html[data-theme="dark"] [style*="background:#fcfdff"],
+  html[data-theme="dark"] [style*="background: #fcfdff"],
   html[data-theme="dark"] [style*="background:#f1f5f9"],
   html[data-theme="dark"] [style*="background: #f1f5f9"],
   html[data-theme="dark"] [style*="background:white"],
@@ -2665,13 +2763,36 @@
     color: var(--vh-dk-text) !important;
     border-color: var(--vh-dk-border) !important;
   }
+
+  /* SVG 인포그래픽 내부 흰 배경 / 진한 글자 가독성 보정 */
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#fff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#ffffff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#FFFFFF"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fafc"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f1f5f9"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fffe"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="white"] {
+    fill: #1e293b !important;
+    stroke: #334155 !important;
+  }
+  html[data-theme="dark"] .svg-wrap svg text[fill="#0f172a"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#111827"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#1e293b"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#334155"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#475569"] {
+    fill: #e2e8f0 !important;
+  }
+
+  /* 글자 크기 컨트롤 다크 톤 */
   html[data-theme="dark"] .vh-font-ctrl,
-  html[data-theme="dark"] .font-ctrl {
+  html[data-theme="dark"] .font-ctrl,
+  html[data-theme="dark"] .font-controls {
     background: rgba(20, 28, 36, 0.94) !important;
     border-color: var(--vh-dk-border) !important;
   }
   html[data-theme="dark"] .vh-font-ctrl button,
-  html[data-theme="dark"] .font-ctrl button {
+  html[data-theme="dark"] .font-ctrl button,
+  html[data-theme="dark"] .font-controls button {
     color: var(--vh-dk-text) !important;
   }
   html[data-theme="dark"] .vh-font-ctrl .vh-font-val {
@@ -2703,10 +2824,9 @@
   .vh-theme-btn:active { transform: scale(0.94); }
   html[data-theme="dark"] .vh-theme-btn {
     background: rgba(20, 28, 36, 0.94);
-    border-color: #2a3747;
-    color: #f3f6fb;
+    border-color: #2c3b4f;
+    color: #f1f5f9;
   }
-  /* 단독 font control과 겹치지 않도록 좌측 오프셋 자동 조정 */
   body.vh-has-font-ctrl .vh-theme-btn {
     right: 112px;
   }
@@ -2714,6 +2834,48 @@
 <script data-vh-theme>
 (function () {
   var THEME_KEY = "vet-hub-theme";
+
+  function parseRgb(str) {
+    if (!str) return null;
+    var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return {
+      r: Number(m[1]),
+      g: Number(m[2]),
+      b: Number(m[3]),
+      a: m[4] === undefined ? 1 : Number(m[4])
+    };
+  }
+
+  function isVeryLight(rgb) {
+    if (!rgb || rgb.a < 0.5) return false;
+    var lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    return lum >= 0.80;
+  }
+
+  function fixBrightDarkSurfaces() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (!isDark) {
+      document.querySelectorAll("[data-vh-dk-bg]").forEach(function (el) {
+        el.removeAttribute("data-vh-dk-bg");
+      });
+      return;
+    }
+    var sel = "div, section, article, aside, main, details, summary, button, table, thead, tbody, tr, th, td";
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.hasAttribute("data-vh-dk-bg")) continue;
+      if (el.closest(".vh-theme-btn, .vh-font-ctrl, .top-header, .top-fab, .vh-top-btn")) continue;
+      if (el.classList.contains("sp-badge") || el.classList.contains("badge") || el.classList.contains("meta-chip")) continue;
+      var st = window.getComputedStyle(el);
+      var bg = parseRgb(st.backgroundColor);
+      if (isVeryLight(bg)) {
+        var isSmallBtn = el.tagName === "BUTTON" || el.tagName === "TH" || el.classList.contains("dot-btn");
+        el.setAttribute("data-vh-dk-bg", isSmallBtn ? "subtle" : "surface");
+      }
+    }
+  }
 
   function getInitialTheme() {
     try {
@@ -2737,12 +2899,13 @@
     if (notifyParent && window.self !== window.top) {
       try { window.parent.postMessage({ type: "vet-hub-theme", theme: norm }, "*"); } catch (e) {}
     }
+    setTimeout(fixBrightDarkSurfaces, 40);
   }
 
   function mountStandaloneThemeBtn() {
     if (window.self !== window.top) return;
     if (document.getElementById("vhThemeBtn") || document.getElementById("themeBtn")) return;
-    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDec") || document.querySelector(".font-ctrl")) {
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl")) {
       document.body.classList.add("vh-has-font-ctrl");
     }
     var btn = document.createElement("button");
@@ -2767,12 +2930,17 @@
     }
   });
 
-  // 초기 깜빡임 방지 즉시 적용
   applyTheme(getInitialTheme(), false, false);
 
   function init() {
     applyTheme(getInitialTheme(), false, false);
     mountStandaloneThemeBtn();
+    // 탭 전환·카드 뒤집기 등으로 동적으로 생기는 밝은 배경도 안전 보정
+    document.addEventListener("click", function () {
+      if (document.documentElement.getAttribute("data-theme") === "dark") {
+        setTimeout(fixBrightDarkSurfaces, 80);
+      }
+    }, true);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
@@ -2781,7 +2949,7 @@
   }
 })();
 </script>
-<!-- /vet-study-theme-v1 -->
+<!-- /vet-study-theme-v11 -->
 
 </body>
 </html>

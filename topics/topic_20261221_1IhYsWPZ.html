@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Diabetes Mellitus</title>
+<style>
+  :root {
+    --font-scale: 1;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --accent: #1d4ed8;
+    --dog: #1d4ed8;
+    --dog-bg: #eff6ff;
+    --dog-bd: #bfdbfe;
+    --cat: #9333ea;
+    --cat-bg: #faf5ff;
+    --cat-bd: #e9d5ff;
+    --common: #0f766e;
+    --common-bg: #f0fdfa;
+    --common-bd: #99f6e4;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-bd: #fde68a;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --danger-bd: #fecaca;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --tab-h: 64px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html {
+    font-size: calc(15px * var(--font-scale));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.58;
+    padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 8px) + 18px);
+  }
+
+  .app-shell { max-width: 740px; margin: 0 auto; }
+
+  /* Sticky Top Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: #fff;
+    padding: 12px 14px;
+    box-shadow: 0 2px 10px rgba(15, 118, 110, 0.24);
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .title-wrap { min-width: 0; }
+  .meta-line {
+    font-size: 0.72rem;
+    opacity: 0.92;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+  .meta-chip {
+    background: rgba(255, 255, 255, 0.18);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  h1.doc-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  /* 4-step font scale */
+  .font-controls {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .font-btn {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .font-btn:active { background: rgba(255, 255, 255, 0.25); }
+  .font-btn:disabled { opacity: 0.4; cursor: default; }
+  .font-pct {
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 38px;
+    text-align: center;
+    padding: 0 2px;
+  }
+
+  /* Panels */
+  .tab-panel { display: none; padding: 14px 12px 12px; animation: fadeIn 0.18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Species Badges */
+  .sp-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-right: 4px;
+    line-height: 1.3;
+  }
+  .sp-dog { background: var(--dog-bg); color: var(--dog); border: 1px solid var(--dog-bd); }
+  .sp-cat { background: var(--cat-bg); color: var(--cat); border: 1px solid var(--cat-bd); }
+  .sp-common { background: var(--common-bg); color: var(--common); border: 1px solid var(--common-bd); }
+
+  /* Flashcards */
+  .card-progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    margin: 0 10px;
+    overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.22s ease; }
+
+  .flashcard-stage { perspective: 1200px; margin-bottom: 12px; }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    min-height: 330px;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .card-face.front { border-top: 4px solid var(--primary); }
+  .card-face.back { transform: rotateY(180deg); background: #f8fffe; border-top: 4px solid var(--accent); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .card-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    background: var(--surface-alt);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .card-q { font-size: 1.03rem; font-weight: 800; margin: 12px 0; line-height: 1.48; }
+  .card-a { font-size: 0.88rem; line-height: 1.62; margin: 4px 0; }
+  .card-a ul { margin: 6px 0 0; padding-left: 18px; }
+  .card-a li { margin-bottom: 5px; }
+  .card-hint { font-size: 0.74rem; color: var(--text-soft); text-align: center; padding-top: 10px; border-top: 1px dashed var(--border); margin-top: 8px; }
+
+  .nav-row { display: flex; gap: 10px; }
+  .nav-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 11px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  .nav-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-btn:disabled { opacity: 0.42; cursor: default; }
+
+  .card-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .dot-btn {
+    width: 28px; height: 28px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-muted); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .dot-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Summary Tab */
+  .summary-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .toolbar-note { font-size: 0.76rem; color: var(--text-soft); font-weight: 700; }
+  .toggle-all-btn {
+    border: 1px solid var(--primary); background: var(--surface); color: var(--primary);
+    font-size: 0.76rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  }
+
+  .accordion {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .acc-head {
+    width: 100%; text-align: left; background: var(--surface); border: none;
+    padding: 13px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; font-size: 0.93rem; font-weight: 800; color: var(--text);
+  }
+  .acc-head:active { background: var(--surface-alt); }
+  .acc-chevron { font-size: 0.84rem; color: var(--text-soft); transition: transform 0.2s ease; flex-shrink: 0; }
+  .accordion.open .acc-chevron { transform: rotate(180deg); }
+  .acc-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border); font-size: 0.86rem; }
+  .accordion.open .acc-body { display: block; }
+  .acc-body h3 { font-size: 0.87rem; font-weight: 800; margin: 12px 0 6px; color: var(--primary-dark); }
+  .acc-body p { margin: 7px 0; }
+  .acc-body ul, .acc-body ol { margin: 5px 0 8px; padding-left: 18px; }
+  .acc-body li { margin-bottom: 4px; }
+
+  .callout {
+    border-radius: 10px; padding: 10px 12px; margin: 9px 0;
+    font-size: 0.83rem; border: 1px solid var(--border); background: var(--surface-alt);
+  }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: #78350f; }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-bd); color: #7f1d1d; }
+  .callout.dog { background: var(--dog-bg); border-color: var(--dog-bd); }
+  .callout.cat { background: var(--cat-bg); border-color: var(--cat-bd); }
+  .callout.common { background: var(--common-bg); border-color: var(--common-bd); }
+
+  .tbl-wrap { overflow-x: auto; margin: 8px 0; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.77rem; min-width: 320px; }
+  th, td { padding: 6px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 800; color: var(--text); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  .src-btn {
+    display: inline-flex; align-items: center; gap: 3px;
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+    font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    cursor: pointer; margin: 2px 0 2px 4px; vertical-align: middle;
+  }
+  .src-btn:active { background: #e2e8f0; }
+
+  /* Quiz */
+  .quiz-box { border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin: 8px 0; background: #fcfdff; }
+  .quiz-q { font-weight: 700; font-size: 0.84rem; margin: 0 0 6px; }
+  .quiz-a { font-size: 0.81rem; color: var(--primary-dark); background: var(--common-bg); border-left: 3px solid var(--primary); padding: 6px 8px; border-radius: 0 6px 6px 0; margin-top: 6px; display: none; }
+  .quiz-a.show { display: block; }
+  .quiz-toggle { border: 1px solid var(--primary); background: #fff; color: var(--primary); font-size: 0.73rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
+
+  /* Slide Viewer (Fixed Frame Height + Internal Scroll) */
+  .slide-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+  .slide-frame {
+    height: 465px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow-y: auto;
+    padding: 18px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 800; color: var(--primary);
+    background: var(--primary-light); padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; align-self: flex-start;
+  }
+  .slide-title { margin: 0 0 10px; font-size: 1.08rem; font-weight: 800; line-height: 1.32; }
+  .slide-body { font-size: 0.87rem; line-height: 1.6; }
+  .slide-body ul, .slide-body ol { padding-left: 18px; margin: 6px 0; }
+  .slide-body li { margin-bottom: 5px; }
+  .slide-footer-note { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.71rem; color: var(--text-soft); }
+
+  /* Infographic */
+  .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; margin-bottom: 12px; }
+  .info-card h2 { margin: 0 0 6px; font-size: 0.95rem; font-weight: 800; }
+  .info-sub { font-size: 0.77rem; color: var(--text-soft); margin: 0 0 10px; }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  .svg-wrap svg { width: 100%; height: auto; display: block; }
+
+  /* Floating Back-to-Top (Textless Up Arrow) */
+  .top-fab {
+    position: fixed;
+    right: 14px;
+    bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 6px) + 14px);
+    width: 42px; height: 42px; border-radius: 999px; border: none;
+    background: var(--primary); color: #fff; font-size: 1.2rem; font-weight: 800;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+    cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 35;
+  }
+  .top-fab.show { display: flex; }
+
+  /* Bottom 4-Tab Bar */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: stretch; z-index: 50;
+  }
+  .tab-btn {
+    flex: 1; border: none; background: transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 0.72rem; font-weight: 700; color: var(--text-soft); cursor: pointer; padding: 4px 2px;
+  }
+  .tab-btn .emo { font-size: 1.25rem; line-height: 1.1; }
+  .tab-btn.active { color: var(--primary); position: relative; }
+  .tab-btn.active::before {
+    content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 3px;
+    border-radius: 0 0 4px 4px; background: var(--primary);
+  }
+
+  /* Source Modal */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 740px; max-height: 78vh; background: var(--surface);
+    border-radius: 18px 18px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto; box-shadow: 0 -6px 28px rgba(15, 23, 42, 0.18);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .modal-title { font-size: 0.94rem; font-weight: 800; margin: 0; }
+  .modal-close { border: none; background: var(--surface-alt); color: var(--text-muted); width: 30px; height: 30px; border-radius: 999px; font-size: 1rem; font-weight: 800; cursor: pointer; }
+  .src-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface-alt); }
+  .src-name { font-size: 0.77rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+  .src-quote { font-size: 0.79rem; color: var(--text-muted); font-style: italic; line-height: 1.5; margin: 0; word-break: break-word; }
+
+  .ref-list { font-size: 0.79rem; padding-left: 18px; margin: 6px 0; }
+  .ref-list li { margin-bottom: 5px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="header-row">
+      <div class="title-wrap">
+        <div class="meta-line">
+          <span class="meta-chip">2026-12-21</span>
+          <span class="meta-chip">내분비</span>
+          <span class="meta-chip">개·고양이 공통</span>
+          <span class="meta-chip">6종 통합</span>
+        </div>
+        <h1 class="doc-title">Diabetes Mellitus</h1>
+      </div>
+      <div class="font-controls" aria-label="글자 크기 조절">
+        <button class="font-btn" id="fontDec" type="button" aria-label="글자 축소">가-</button>
+        <span class="font-pct" id="fontPct">100%</span>
+        <button class="font-btn" id="fontInc" type="button" aria-label="글자 확대">가+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB 1: FLASHCARDS (9 cards) -->
+  <section id="tab-cards" class="tab-panel active" aria-label="플래시카드">
+    <div class="card-progress-bar">
+      <span id="cardCounter">1 / 9</span>
+      <div class="progress-track"><div class="progress-fill" id="cardProgress" style="width:11.1%"></div></div>
+      <span id="cardFlipState">앞면(질문)</span>
+    </div>
+    <div class="flashcard-stage">
+      <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="카드 뒤집기">
+        <div class="card-face front" id="cardFront"></div>
+        <div class="card-face back" id="cardBack"></div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" id="prevCard" type="button">← 이전 카드</button>
+      <button class="nav-btn primary" id="nextCard" type="button">다음 카드 →</button>
+    </div>
+    <div class="card-dots" id="cardDots"></div>
+  </section>
+
+  <!-- TAB 2: SUMMARY (①~⑥ Accordions) -->
+  <section id="tab-summary" class="tab-panel" aria-label="요약 보고서">
+    <div class="summary-toolbar">
+      <span class="toolbar-note">ALIVE·AAHA 2018/2026·iCatCare 2025·RVC·Diff Dx</span>
+      <button class="toggle-all-btn" id="toggleAllAcc" type="button">모두 펼치기</button>
+    </div>
+
+    <!-- ① -->
+    <div class="accordion open">
+      <button class="acc-head" type="button">
+        <span>① 정의 · 병태생리 · 사전 점검 3문항</span>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>
+          <span class="sp-badge sp-common">개·고양이 공통</span>
+          <strong>당뇨병(Diabetes Mellitus, DM)</strong>은 인슐린 분비 부족, 인슐린 작용 부족, 또는 이 둘의 복합으로 인한 고혈당을 특징으로 하는 다양한 병인의 이질적 질환군입니다(ALIVE 2022, 동의율 115/117).
+          <button class="src-btn" type="button" data-sources='[{"name":"ALIVE_DM definition (2022).pdf (p.3)","quote":"Diabetes mellitus (DM) is a heterogeneous group of diseases with multiple aetiologies characterized by hyperglycaemia resulting from inadequate insulin secretion, inadequate insulin action or both."},{"name":"Small Animal Medical Differential Diagnosis, 4th Ed. (p.143)","quote":"Potential Factors in Etiopathogenesis: Obesity, Pancreatitis, Immune-mediated insulitis, Concurrent hormonal disease... Islet amyloidosis."}]'>출처</button>
+        </p>
+        <h3>병인 · 병태생리 요약</h3>
+        <ul>
+          <li><span class="sp-badge sp-dog">개 전용</span> 췌장 β세포의 기능적 소실(면역매개 췌도염, 췌장염 등)이 주된 기전이므로, 임상형 당뇨병은 <strong>항상 외인성 인슐린 치료가 필요</strong>하며 관해는 매우 드뭅니다. 경구 설포닐우레아(glipizide)는 잔존 β세포가 없어 개에 사용하지 않습니다.
+            <button class="src-btn" type="button" data-sources='[{"name":"AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.4, p.7)","quote":"Treatment of clinical DM in the dog always requires exogenous insulin therapy... In contrast to cats, diabetic remission occurs only rarely... Glipizide should not be used in dogs because they do not have any functional pancreatic beta cells."}]'>출처</button>
+          </li>
+          <li><span class="sp-badge sp-cat">고양이 전용</span> 비만·인슐린 저항성·췌도 아밀로이드증(islet amyloidosis)·만성 췌장염·내분비 질환(특히 당뇨 고양이 <strong>3~5마리 중 1마리</strong>꼴로 동반되는 <strong>성장호르몬과다증/말단비대증, HST</strong>)이 복합적으로 β세포 손상과 고혈당 독성 악순환을 유발합니다.
+            <button class="src-btn" type="button" data-sources='[{"name":"iCat_DM in cats (2025).pdf (p.3, p.6)","quote":"beta cell injury and dysfunction, leading to a vicious cycle... Previously considered rare, hypersomatotropism is thought to occur in between 1 in 3 and 1 in 5 diabetic cats, and is the leading cause of clinically relevant insulin-resistant diabetes mellitus in cats."},{"name":"RVC_DM.pdf (p.2)","quote":"Offer screening for presence of acromegaly/hypersomatotropism (prevalence 1 in 4 diabetic cats; phenotype usually initially unremarkable)."}]'>출처</button>
+          </li>
+          <li><span class="sp-badge sp-common">개·고양이 공통</span> 유발 요인: 비만, 췌장염, 당뇨 유발 약물(글루코코르티코이드, 고양이 메게스트롤 아세테이트/프로게스테론 제제, 티아지드 이뇨제, β-작용제), 동반 호르몬 질환(쿠싱, 개 발정휴지기 GH 과다, 개 갑상선저하증, 고양이 갑상선항진증/말단비대증), 유전, 감염.</li>
+        </ul>
+        <h3>사전 점검 (Pre-assessment 3문항)</h3>
+        <div class="quiz-box">
+          <p class="quiz-q">Q1. 개와 고양이에 각각 1차 선택으로 권장되는 인슐린 종류와 시작 용량은?</p>
+          <button class="quiz-toggle" type="button">정답 보기</button>
+          <div class="quiz-a"><strong>개:</strong> U-40 돼지 렌테(Vetsulin) <strong>0.25 U/kg SC q12h</strong>(2018 AAHA 1차 권장). <strong>고양이:</strong> <strong>Glargine U-100</strong> 또는 <strong>PZI(ProZinc)</strong>를 <strong>1–2 U/cat SC q12h</strong>(2026 AAHA: 대부분 1 U/cat q12h) 또는 glargine U-300 0.5 U/kg q12–24h.</div>
+        </div>
+        <div class="quiz-box">
+          <p class="quiz-q">Q2. 고양이에서 경구 SGLT2 억제제(velagliflozin, bexagliflozin) 처방이 금기·부적합한 경우는?</p>
+          <button class="quiz-toggle" type="button">정답 보기</button>
+          <div class="quiz-a">탈수, 불량한 BCS, 위장관 증상(구토/설사), 임상적 췌장염, 케톤증/DKA 등 동반질환이 있어 <strong>"happy diabetic(전신 양호 당뇨 고양이)"이 아닌 경우</strong>에는 사용하지 않습니다. 투여 후 <strong>처음 2주</strong>가 eDKA 호발 시기입니다.</div>
+        </div>
+        <div class="quiz-box">
+          <p class="quiz-q">Q3. 고양이에서 백내장 vs 말초신경병증(plantigrade stance) 중 훨씬 흔한 합병증은?</p>
+          <button class="quiz-toggle" type="button">정답 보기</button>
+          <div class="quiz-a"><strong>고양이:</strong> 말초신경병증(비절지성 보행·점프 저하)과 간지질증이 흔함. <strong>개:</strong> <strong>백내장(cataracts)</strong> 및 전포도막염(anterior uveitis)이 흔하고 말초신경병증은 드뭄.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② -->
+    <div class="accordion">
+      <button class="acc-head" type="button">
+        <span>② 임상증상 · 합병증 · 진단 기준 · 감별진단</span>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <h3>종별 ALIVE 2022 진단 기준 비교</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>구분</th><th><span class="sp-badge sp-dog">개 전용</span> (105/110)</th><th><span class="sp-badge sp-cat">고양이 전용</span> (109/110)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>고혈당 기준 1</strong></td><td>임의 혈당 <strong>≥ 11.1 mmol/L (200 mg/dL)</strong> + 전형적 증상/위기</td><td>임의 혈당 <strong>≥ 15.0 mmol/L (270 mg/dL)</strong> + 전형적 증상/위기 <strong>AND ≥1개</strong> (당화단백↑ / 스트레스 ≥2일 후 가정 자연배뇨 &gt;1회 요당)</td></tr>
+              <tr><td><strong>경계 기준 2</strong></td><td>공복 혈당 <strong>&gt; 7.0 ~ ≤ 11.1 mmol/L (126~200 mg/dL)</strong> + &gt;24h 지속 공복 고혈당 또는 당화단백↑</td><td>임의 혈당 <strong>&gt; 7.0 ~ ≤ 15.0 mmol/L (126~270 mg/dL)</strong> + 위 3요건(증상/위기 · 당화단백↑ · 가정 요당) 중 <strong>≥2개</strong></td></tr>
+              <tr><td><strong>핵심 주의</strong></td><td>공복 = 물 허용, 사료 최소 8시간 금식(안전 시)</td><td>어느 수치든 <strong>스트레스성 고혈당</strong> 가능! 경계군은 주기적 재평가</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="src-btn" type="button" data-sources='[{"name":"ALIVE_DM definition (2022).pdf (p.3)","quote":"In a canine patient with a random (fasted or unfasted) blood glucose (BG) >= 11.1 mmol/L (>=200 mg/dL) with classic clinical signs... In a feline patient with a random (fasted or unfasted) BG>= 15 mmol/L (270 mg/dL) with classic clinical signs... AND at least one of: increased glycated proteins; glucosuria on more than one occasion on a naturally voided sample acquired in a home environment at least 2 days after any stressful events."}]'>출처</button>
+
+        <h3>임상증상 · 검사실 이상 · 합병증 (Diff Dx 4th Ed. p.143–144)</h3>
+        <ul>
+          <li><strong>전형적 증상:</strong> 다음(PU), 다뇨(PD), 다식(PP), 체중감소. 초기 무증상(Subclinical DM)은 임상증상 없이 건진에서 발견되며, 당뇨 전단계(Prediabetes)는 검증된 수의 당부하검사 부족으로 임상 적용이 제한됩니다.</li>
+          <li><strong>일반 혈액·소변 소견:</strong> 고혈당, 경도 ALP/ALT 상승, 고콜레스테롤/고중성지방혈증, 요당(USG 보통 &gt;1.025), 가변적 케톤뇨·세균뇨·단백뇨.</li>
+          <li><strong>주요 합병증:</strong>
+            <ul>
+              <li><span class="sp-badge sp-dog">개</span> <strong>백내장(cataracts)</strong>, 전포도막염(anterior uveitis), 세균성 감염(특히 UTI), DKA, 췌장염. 드물게 말초신경병증·사구체병증·망막병증.</li>
+              <li><span class="sp-badge sp-cat">고양이</span> <strong>말초신경병증(plantigrade stance, 점프 저하)</strong>, <strong>간지질증(hepatic lipidosis)</strong>, UTI, 췌장염, DKA, <strong>말단비대증(HST)</strong> 동반(초기 외형 변화가 뚜렷하지 않을 수 있어 IGF-1 선별 고려).</li>
+            </ul>
+          </li>
+          <li><strong>고혈당 감별진단 (Diff Dx p.148):</strong> 스트레스성(고양이), 쿠싱 증후군, 약물(스테로이드·프로게스토겐·메게스트롤·티아지드), 포도당 수액/정맥영양, 단당류·프로필렌글리콜 함유 식후 효과, 췌장 외분비 종양/췌장염, 신부전, 말단비대증(고양이), 갈색세포종(개), 발정휴지기(암캐), 두부외상.
+            <button class="src-btn" type="button" data-sources='[{"name":"Small Animal Medical Differential Diagnosis, 4th Ed. (p.144)","quote":"Potential Complications - COMMON: Iatrogenic hypoglycemia, PU/PD, Weight loss, Cataracts (dog), Anterior uveitis, Bacterial infections (especially UTI), Ketoacidosis, Pancreatitis, Peripheral neuropathy (cat), Hepatic lipidosis."},{"name":"Small Animal Medical Differential Diagnosis, 4th Ed. (p.148)","quote":"Hyperglycemia Differential Diagnosis: Diabetes mellitus, Stress (physiologic in cat), Hyperadrenocorticism, Drug therapy... Dextrose-containing fluids... Acromegaly (cat), Pheochromocytoma (dog), Diestrus (bitch)."}]'>출처</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ③ -->
+    <div class="accordion">
+      <button class="acc-head" type="button">
+        <span>③ 인슐린 종류 · 시작 용량 · 적정 프로토콜</span>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>인슐린 (농도)</th><th>종별 시작 용량</th><th>Nadir / 지속시간</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Porcine Lente</strong><br>Vetsulin (U-40)</td><td><span class="sp-badge sp-dog">개</span> <strong>0.25–0.5 U/kg q12h</strong><br><span class="sp-badge sp-cat">고</span> 0.25–0.5 U/kg q12h (최대 3 U/cat)</td><td>개: 1–10h / 10–24h<br>고: 2–8h / 8–14h</td><td><strong>2018 AAHA 개 1차 선택(0.25 U/kg q12h)</strong>. 투여 전 진탕 필요.</td></tr>
+              <tr><td><strong>Glargine</strong><br>Lantus (U-100)<br>Toujeo (U-300)</td><td><span class="sp-badge sp-cat">고</span> <strong>1–2 U/cat q12h</strong> (2026 AAHA: 대부분 1 U/cat q12h; BG&gt;360 시 0.5 U/kg)<br>U-300: <strong>0.5 U/kg q12–24h</strong><br><span class="sp-badge sp-dog">개</span> 0.3 U/kg q12h</td><td>고: 12–14h / 12–24h<br>개: 6–10h / 12–20h</td><td><strong>고양이 1차 선택</strong>. 개에서 비교적 평탄한 곡선 가능.</td></tr>
+              <tr><td><strong>PZI (ProZinc)</strong><br>(U-40)</td><td><span class="sp-badge sp-cat">고</span> <strong>1–2 U/cat q12h</strong> (대부분 1 U/cat q12h)<br><span class="sp-badge sp-dog">개</span> 0.25–0.5 U/kg q12h 또는 0.5–1 U/kg q24h</td><td>고: 5–7h / 8–24h<br>개: 8–12h</td><td><strong>고양이 1차 선택</strong>(U-40로 미세 용량 조절 용이). 개 FDA q24h 승인.</td></tr>
+              <tr><td><strong>Detemir</strong><br>Levemir (U-100)</td><td><span class="sp-badge sp-cat">고</span> 0.25–0.5 U/kg q12h<br><span class="sp-badge sp-dog">개</span> <strong>0.10 U/kg q12h</strong></td><td>고: 12–14h / 12–24h</td><td>개에서 <strong>매우 강력(potent)</strong>하므로 저용량 시작 주의!</td></tr>
+              <tr><td><strong>NPH</strong><br>Humulin/Novolin (U-100)</td><td><span class="sp-badge sp-dog">개</span> 0.25–0.5 U/kg q12h<br><span class="sp-badge sp-cat">고</span> 비권장(지속시간 짧음)</td><td>개: 0.5–8.5h / 4–10h</td><td>개에서 식후 고혈당 시 70/30 혼합 고려 가능.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="src-btn" type="button" data-sources='[{"name":"AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.5, Table 1)","quote":"Vetsulin... Dogs 0.25–0.5 U/kg q 12 hr... Glargine... Cats 0.5 U/kg q 12 hr if BG > 360 mg/dL and 0.25 U/kg q 12 hr if BG < 360 mg/dL. Dogs 0.3 U/kg q 12 hr... Detemir... Dogs 0.10 U/kg q 12 hr. Very potent in dogs."},{"name":"AAHA_Diabetes Management for Cats (2026).pdf","quote":"For glargine U-100 or PZI, start most cats on 1 unit/cat every 12 hr. Basal insulin glargine U-300 is dosed at a starting dose of 0.5 units/kg every 12–24 hr."},{"name":"RVC_DM.pdf (p.3)","quote":"Insulin types with a lower concentration (veterinary licensed options: 40 units/ml, versus human insulin types: 100 units/ml) enable more accurate administration of typical cat dosages."}]'>출처</button>
+        <h3>첫날 안전 원칙 &amp; 용량 조절</h3>
+        <ul>
+          <li><strong>투여 1일차:</strong> 혈당이 아무리 높아도 <strong>첫날은 절대 증량하지 않습니다</strong>. 당일 모니터링 목적은 오직 저혈당 감시이며, BG <strong>&lt;150 mg/dL</strong> 시 개는 <strong>10–50% 감량</strong>, 고양이는 <strong>0.5 U 감량</strong>(2018 AAHA 본문 p.4는 50% 감량 언급) 후 다음 날 재평가합니다.</li>
+          <li><strong>유지·적정 중 최저치(Nadir) &lt;80 mg/dL:</strong> 저혈당 임상증상이 없다면 개 <strong>10–25% 감량</strong>, 증상 동반 시 개 <strong>50% 감량</strong>. 고양이는 <strong>0.5–1 U 감량</strong>. (용량 변경 후 <strong>7–14일</strong>마다 재평가)</li>
+          <li><strong>보조 경구약/인크레틴(2018 AAHA):</strong> Acarbose(α-글루코시다제 억제제)는 식후 고혈당 완화 보조(설사 주의), GLP-1 유사체(고양이 exenatide ER, 개 liraglutide)는 연구적 보조 옵션.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ④ -->
+    <div class="accordion">
+      <button class="acc-head" type="button">
+        <span>④ 경구 SGLT2 억제제 · DKA / eDKA 응급 프로토콜</span>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <h3><span class="sp-badge sp-cat">고양이 전용</span> 경구 SGLT2 억제제 (iCatCare 2025 · AAHA 2026)</h3>
+        <div class="callout cat">
+          <strong>적응증 및 용량:</strong> 신장 포도당 재흡수를 억제해 임상시험에서 약 <strong>80–90%</strong> 유효율을 보이며, 단독 투여 시 임상적 저혈당 위험이 거의 없습니다.
+          <ul style="margin:5px 0 0;">
+            <li><strong>Velagliflozin:</strong> <strong>1 mg/kg PO q24h</strong></li>
+            <li><strong>Bexagliflozin:</strong> <strong>15 mg/cat PO q24h</strong></li>
+          </ul>
+          <button class="src-btn" type="button" data-sources='[{"name":"iCat_DM in cats (2025).pdf (p.16–17)","quote":"Field studies have demonstrated that velagliflozin and bexagliflozin are effective in treating feline DM in around 80–90% of cases... Velagliflozin 1 mg/kg q24h PO; Bexagliflozin 15 mg/cat q24h PO."},{"name":"iCat_DM in cats (2025).pdf (p.18)","quote":"monitoring by the caregiver and veterinary team is important, particularly in the first 2 weeks when adverse events and most cases of eDKA are likely to occur..."}]'>출처</button>
+        </div>
+        <ul>
+          <li><strong>처방 전 필수 선별("Happy diabetic"):</strong> 탈수, 불량한 BCS, 구토·설사 등 위장관 증상, 임상적 췌장염, 케톤증/DKA 등 eDKA 유발 요인이 없는 건강해 보이는 고양이만 대상입니다.</li>
+          <li><strong>모니터링(특히 처음 2주!):</strong> 1·2·4주차 내원(체중/BCS/임상증상/BG ± 프럭토사민/케톤 확인). 경미한 무증상 케톤뇨(trace)는 무조건 중단은 아니나, <strong>식욕부진·기력저하·구토/설사("unhappy")</strong>가 나타나면 즉시 <strong>혈중/요중 케톤과 pH</strong>를 측정해 <strong>정상혈당 케톤산증(eDKA)</strong>을 배제하고 SGLT2i를 <strong>중단 → 인슐린 전환</strong>합니다.</li>
+        </ul>
+        <h3><span class="sp-badge sp-common">개·고양이 공통</span> DKA / eDKA 진단 및 급성기 인슐린 프로토콜</h3>
+        <div class="callout danger">
+          <strong>ALIVE DKA 3요소 (112/112):</strong> ① ALIVE DM 진단(eDKA는 정상혈당 가능!) ② 케톤혈증(BHB↑) 및/또는 케톤뇨(nitroprusside 양성) ③ 대사성 산증(<strong>pH &lt; 7.35</strong> &amp; 중탄산염 감소).
+          <br><strong>Diff Dx 주요 이상(p.142):</strong> 아세톤 구취, 느리고 깊은 호흡(Kussmaul), 탈수, 복통(동반 췌장염), 고삼투압(hyperosmolality), 저나트륨·저칼륨·저인·저마그네슘혈증, UTI.
+        </div>
+        <ul>
+          <li><strong>iCatCare 2025 급성기 인슐린 프로토콜 (고양이):</strong>
+            <ul>
+              <li><strong>IM 프로토콜:</strong> Regular(속효성) 인슐린 <strong>0.1–0.2 U/kg IM q1–2h</strong>. 혈당 <strong>&lt; 13.9 mmol/L (&lt; 250 mg/dL)</strong> 시 수액에 <strong>2.5–5% 덱스트로스</strong> 추가.</li>
+              <li><strong>Glargine U-100 프로토콜:</strong> 2 U/cat SC q12h + 필요시 0.5–1 U/cat IM(최소 4시간 간격 최대 3회).</li>
+              <li><strong>CRI 프로토콜:</strong> BG에 따라 1–2시간마다 속도 조절(정맥 수액 교정과 병행).</li>
+              <li><strong>모니터링:</strong> 혈액 pH(8시간마다), 혈당(첫 24시간 매시간 → 이후 2–3시간마다), 케톤(혈중 BHB 등). 항구토제(maropitant/ondansetron) 및 조기 장관영양(고단백·중등 지방, 4–6회 소량).</li>
+            </ul>
+            <button class="src-btn" type="button" data-sources='[{"name":"iCat_DM in cats (2025).pdf (p.26–27)","quote":"IM protocol: Soluble/regular insulin at 0.1–0.2 U/kg IM q1–2h. When blood glucose is <13.9 mmol/l (<250 mg/dl), add 2.5–5% dextrose... Protocol with insulin glargine U100: 2 U/cat glargine SC q12h followed by up to three doses of 0.5–1 U/cat glargine IM at a minimum of 4-h intervals."},{"name":"Small Animal Medical Differential Diagnosis, 4th Ed. (p.142)","quote":"Diabetic Ketoacidosis Clinicopathologic Findings: Hyperglycemia, Metabolic acidosis... Hyponatremia, Hypochloremia, Hypokalemia, Hypophosphatemia, Hypomagnesemia... Hyperosmolality, Glycosuria, Ketonuria."}]'>출처</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ⑤ -->
+    <div class="accordion">
+      <button class="acc-head" type="button">
+        <span>⑤ 식이 · 모니터링(BGC · 프럭토사민 · CGM) · 관해</span>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <h3>종별 식이 관리 원칙</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>항목</th><th><span class="sp-badge sp-dog">개 전용</span></th><th><span class="sp-badge sp-cat">고양이 전용</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>핵심 식단</strong></td><td>가용성/불용성 <strong>고섬유질 식이</strong> 또는 균형 유지식(식후 고혈당 완화). 체중감량 목표 주 <strong>1–2%</strong>.</td><td><strong>저탄수화물·고단백 습식(캔)</strong>: RVC 기준 탄수화물 <strong>≤12–15% ME</strong> (일부 &lt;7%), 단백질 ≥40–45% ME. 고섬유 식이는 보통 비권장. 감량 목표 주 <strong>0.5–2%</strong>.</td></tr>
+              <tr><td><strong>급여 방식</strong></td><td>인슐린 투여와 동시, <strong>일정한 시간·동일한 양 1일 2회</strong> 급여.</td><td>정량 급여 선호(자율급식 습관 시 자동급식기로 소량 분할). 동반질환(CKD·췌장염 등) 시 식단 조정.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="src-btn" type="button" data-sources='[{"name":"AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.7–8)","quote":"A weight loss goal in obese cats is 0.5–2% reduction per wk and in dogs is 1–2% reduction per wk... Canned foods are preferred over dry foods... For dogs, diets that contain increased quantities of soluble and insoluble fiber..."},{"name":"RVC_DM.pdf (p.4)","quote":"Current recommendations are ≤12–15% of metabolisable energy (ME) carbohydrate, with protein content ≥40–45% ME (low carbohydrate, high protein diet), though others quote <7% of ME."}]'>출처</button>
+
+        <h3>모니터링 도구 &amp; 함정 (임상증상이 모든 수치보다 우선!)</h3>
+        <ul>
+          <li><strong>치료 목표(ALIVE 2022):</strong> ① 좋은 QoL ② 임상증상 해소 ③ 저혈당·DKA 회피 ④ BCS 정상화. <strong>특정 혈당 목표 자체가 목적이 아닙니다.</strong> (2026 AAHA: 고양이 대부분 <strong>1회 4 U 미만 q12h</strong>로 조절됨)</li>
+          <li><strong>혈당 곡선(BGC):</strong> 이상적 nadir는 <strong>80–150 mg/dL</strong>(AAHA 2018). 고양이에서 <strong>병원 내 BGC는 스트레스 때문에 비권장(2026 AAHA)</strong>하며 가정 BGC 또는 CGM을 선호. 혈당계는 동물 전용 보정(AlphaTrak 2 등) 권장.</li>
+          <li><strong>연속혈당측정기(CGM, FreeStyle Libre):</strong> <strong>15분마다 간질액 포도당 기록, 최대 15일</strong> 사용 가능(2026 AAHA). 저혈당 구간은 수의 전용 보정 혈당계(PBGM)로 반드시 재확인!</li>
+          <li><strong>프럭토사민(Fructosamine):</strong> 최근 1–2주(RVC: 1–3주) 평균 반영, 스트레스 무영향. 단, <strong>저알부민혈증·갑상선항진증</strong> 시 낮게 나올 수 있고 신뢰도 한계가 있어 <strong>단일 수치보다 추세</strong>를 동일 분석법으로 추적.</li>
+          <li><strong>Somogyi 현상 / 음성 요당 경고:</strong> BG &lt;60 mg/dL(저혈당 기준 <strong>&lt;3.3 mmol/L</strong>) 또는 급격한 하강 시 반조절 호르몬(코르티솔·에피네프린·글루카곤)에 의한 반동 고혈당 발생 가능(단 항상 나타나진 않음). <strong>정상 참고치 지표나 음성 요당은 관해 또는 인슐린 과다/저혈당 위험</strong>을 시사!</li>
+          <li><strong>당뇨 관해(Remission, ALIVE 2022):</strong> 외인성 인슐린 중단 후 <strong>4주 경과</strong> 시 ALIVE DM 증거 없음.</li>
+        </ul>
+        <button class="src-btn" type="button" data-sources='[{"name":"AAHA_Diabetes Management for Cats (2026).pdf","quote":"In-clinic blood glucose curves are not recommended. Most cats will be regulated on less than 4 units of insulin twice daily... FreeStyle Libre (FSL) is a CGM system that reports an average interstitial glucose concentration every 15 min for up to 15 days."},{"name":"AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.9–11)","quote":"The ideal nadir is a BG of 80–150 mg/dL... The Somogyi or overswing phenomenon... Fructosamine... reflects glycemic control over the previous 1–2 wk... below the reference range is highly suggestive of chronic hypoglycemia."}]'>출처</button>
+      </div>
+    </div>
+
+    <!-- ⑥ -->
+    <div class="accordion">
+      <button class="acc-head" type="button">
+        <span>⑥ 인슐린 저항성 · ALIVE 임상 점수(0–12) · 전체 출처(6종)</span>
+        <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <h3>인슐린 저항성 정의 &amp; 원인 교차 검증</h3>
+        <p><strong>ALIVE 2022 정의(110/112):</strong> 외인성 인슐린 용량이 아닌 <strong>표적 세포에서의 인슐린 작용에 대한 방해</strong>로 정의합니다. 고용량 인슐린 요구 시 아래 인슐린 요법 문제와 동반질환을 함께 점검합니다(Diff Dx p.144–145):</p>
+        <ul>
+          <li><strong>인슐린/투여 요인:</strong> 잘못된 투여·희석·불활성 인슐린, 부적절 용량, Somogyi 효과, 흡수 장애, 항인슐린 항체 과다.</li>
+          <li><strong>동반질환 요인:</strong> 비만, 당뇨 유발 약물, 쿠싱, 갑상선저하증(개)/항진증(고양이), UTI·치주/구강 감염, 만성 췌장염, 발정휴지기(암캐), <strong>말단비대증(고양이)</strong>, 신/간/심부전, 글루카곤종, 갈색세포종, EPI, 고지혈증, 종양.</li>
+        </ul>
+
+        <h3>ALIVE Diabetic Clinical Score (0–12점, Table 3)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>항목</th><th>0점</th><th>1점</th><th>2점</th><th>3점</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>체중감소</strong></td><td>없음/증가</td><td>&lt;5%</td><td>5–10%</td><td>&gt;10%</td></tr>
+              <tr><td><strong>PU/PD</strong></td><td>정상</td><td>경도</td><td>중등도(물그릇↑)</td><td>중증(상시 물그릇)</td></tr>
+              <tr><td><strong>식욕</strong></td><td>정상/감소*</td><td>경도 다식</td><td>중등도 다식</td><td>중증 다식</td></tr>
+              <tr><td><strong>태도/활동</strong></td><td>정상</td><td>경도↓</td><td>중등도↓</td><td>중증↓(계속 누움)**</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;">* 식욕 감소 시 DKA/동반질환 배제 · ** 아픈 당뇨 환자 3점 시 DKA 우선 고려. 목표: 저혈당 위험 없이 가능한 최저 점수.</p>
+
+        <h3>실제 참고한 전체 교과서 · 가이드라인 출처 (6종)</h3>
+        <ol class="ref-list">
+          <li><strong>ALIVE_DM definition (2022).pdf</strong> — Niessen et al., <em>The Veterinary Journal</em> 289 (2022) 105910 (DOI: 10.1016/j.tvjl.2022.105910)</li>
+          <li><strong>AAHA_Diabete mellitus DM (2022).pdf</strong> — Behrend et al., <em>2018 AAHA Diabetes Management Guidelines for Dogs and Cats</em></li>
+          <li><strong>AAHA_Diabetes Management for Cats (2026).pdf</strong> — Bugbee et al., <em>2026 AAHA Diabetes Management Guidelines for Cats</em> (JAAHA 2026;62:65–93, DOI: 10.5326/JAAHA-MS-7572)</li>
+          <li><strong>iCat_DM in cats (2025).pdf</strong> — <em>2025 iCatCare consensus guidelines on the diagnosis and management of diabetes mellitus in cats</em> (JFMS 2025;27:1–37)</li>
+          <li><strong>RVC_DM.pdf</strong> — Hazuchova et al., <em>Guide to feline diabetes (RVC Diabetic Remission Clinic)</em></li>
+          <li><strong>Small Animal Medical Differential Diagnosis A Book of Lists, 4th Edition (VetBooks.ir).pdf</strong> — Section III Endocrinologic &amp; Metabolic Disorders (DKA p.142, DM p.143–145, Hyperglycemia p.148)</li>
+        </ol>
+      </div>
+    </div>
+  
+<div style="margin:14px 0;padding:14px 16px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;">
+  <div style="font-weight:700;font-size:1.02em;color:#0f172a;margin-bottom:8px;">📚 핵심 교과서 교차 검증 (Nelson &amp; Couto · Ettinger · Feldman &amp; Nelson · Critical Care)</div>
+  <ul style="margin:0;padding-left:18px;line-height:1.65;color:#1e293b;">
+    <li><strong>Nelson &amp; Couto Ch. 49 (06 Endocrine Disorders.pdf):</strong> VMDB 개 당뇨(n=6,078) 고위험 품종 OR — Australian Terrier <strong>9.39</strong>, Standard Schnauzer <strong>5.85</strong>, Miniature Schnauzer <strong>5.10</strong>, Bichon Frise <strong>3.03</strong>, Spitz <strong>2.90</strong>, Miniature Poodle <strong>2.49</strong>, Samoyed <strong>2.42</strong> (저위험: German Shepherd <strong>0.18</strong>, Collie/Sheltie <strong>0.21</strong>, Golden Retriever <strong>0.28</strong>, Labrador <strong>0.45</strong>). 전혈 분리 지연 시 혈당 <strong>~7 mg/dL/h</strong> 하강(30분 내 분리, 냉장 혈청/혈장 48시간 신뢰). 사람용 휴대용 혈당계는 대부분 실제보다 낮게 측정되며(위양성 저혈당 주의), AlphaTRAK은 높거나 낮게 편차 가능.</li>
+    <li><strong>Ettinger Ch. 291 (Diabetes Mellitus in Dogs):</strong> 개 당뇨는 MHC class II(<strong>DLA</strong>) 유전 소인 연관. 치료 목표는 정상 혈당이 아닌 <strong>BG 80–250 mg/dL (4.4–13.9 mmol/L)</strong> 유지(저혈당 방지). 다수 환자에서 진단 후 12개월 내 백내장 실명 발생.</li>
+    <li><strong>Ettinger Ch. 292 (Diabetes Mellitus in Cats, Gilor &amp; Fleeman):</strong> 고양이 당뇨 유병률 <strong>0.5–2%</strong>. ALIVE 2022 진단 기준(Box 292.1) 전면 채택. <strong>DKA 생존 고양이도 이후 당뇨 관해 도달 가능.</strong></li>
+    <li><strong>Ettinger Ch. 290 (DKA &amp; HHS):</strong> 저칼륨혈증 우려 시 초기 인슐린 용량 <strong>25–50% 감량</strong>. IM Regular 프로토콜: 0.1–0.2 U/kg IM loading → 0.1 U/kg IM q1–2h(BG ~250 mg/dL에서 2.5–5% dextrose 추가, 목표 <strong>150–300 mg/dL</strong>). 개 IM/SQ Lispro 프로토콜: 0.25 U/kg IM 시작, 1시간 내 BG 10% 이상 하강 실패 시 매시간 반복(하강 시 q3h), BG 250 도달 시 0.125 U/kg + 2.5% dextrose.</li>
+    <li><strong>Ettinger Ch. 224 (DM &amp; Corticosteroid-Responsive Disease, Davison):</strong> 당뇨 환자 스테로이드 병용 시 확정 진단 후 <strong>최소 유효 용량·최단 기간</strong> 사용, <strong>장기 지속형(depot) 제제 금지</strong>, 단기 작용/국소 제제 우선.</li>
+    <li><strong>Feldman &amp; Nelson (Endo Ch. 6·7·8):</strong> 개(Ch. 6, R.W. Nelson)는 췌도 β세포 손실 중심, 고양이(Ch. 7, C.E. Reusch)는 제2형 유사·비만 위험 인자 중심, DKA(Ch. 8, R.W. Nelson) 집중치료 발전으로 인의 사망률 5% 미만 감소.</li>
+    <li><strong>Critical Care (PART 07 Endocrine Disorders.pdf):</strong> 니트로프루시드 소변 케톤 스틱은 acetoacetate/acetone만 반응하며 주요 케톤체인 <strong>β-hydroxybutyrate(BHB) 미검출</strong>(3% H₂O₂ 추가도 개선 안 됨). 칼륨 최대 주입 속도 <strong>Kmax = 0.5 mEq/kg/hr</strong>(초기 K⁺ 미상 시 <strong>0.1–0.25 mEq/kg/hr</strong>로 시작). 치료 24시간 내 <strong>저인산혈증</strong> 빈발.</li>
+  </ul>
+  <div style="margin-top:8px;font-size:0.86em;color:#475569;">
+    <strong>추가 참고 교과서 챕터 (총 15종 교차 검증):</strong> 06 Endocrine Disorders.pdf (Nelson &amp; Couto Ch. 49) · 291_-Diabetes_Mellitus_in_Dogs.pdf · 292_-Diabetes_Mellitus_in_Cats.pdf · 290_-Diabetic_Ketoacidosis_and_the_Hyperosmolar_Hyperglycemic_State.pdf · 224_-Comorbidities_Diabetes_Mellitus_and_Corticosteroid-Responsive_Disease.pdf · Chapter_6_-_Canine_Diabetes_Mellitus.pdf · Chapter_7_-_Feline_Diabetes_Mellitus.pdf · Chapter_8_-_Diabetic_Ketoacidosis.pdf · PART 07 Endocrine Disorders.pdf · ALIVE_DM definition (2022).pdf · AAHA_Diabete mellitus DM (2022).pdf · AAHA_Diabetes Management for Cats (2026).pdf · iCat_DM in cats (2025).pdf · RVC_DM.pdf · Small Animal Medical Differential Diagnosis A Book of Lists, 4th Edition (VetBooks.ir).pdf
+  </div>
+</div>
+
+</section>
+
+  <!-- TAB 3: SLIDES (12 Fixed-Height Slides) -->
+  <section id="tab-slides" class="tab-panel" aria-label="슬라이드 뷰어">
+    <div class="slide-meta">
+      <span id="slideCounter">슬라이드 1 / 12</span>
+      <span id="slideBadge">개·고양이 공통</span>
+    </div>
+    <div class="slide-frame" id="slideFrame"></div>
+    <div class="nav-row">
+      <button class="nav-btn" id="prevSlide" type="button">← 이전</button>
+      <button class="nav-btn primary" id="nextSlide" type="button">다음 →</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: INFOGRAPHIC (Inline Vector SVG) -->
+  <section id="tab-infographic" class="tab-panel" aria-label="인포그래픽">
+    <div class="info-card">
+      <h2>혈당 컷오프 · 저혈당 · 이상적 Nadir 한눈에 비교</h2>
+      <p class="info-sub">ALIVE 2022 + AAHA 2018 통합 스케일 · 단위: mmol/L (mg/dL)</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="개와 고양이 혈당 진단 및 치료 목표 비교">
+          <rect x="0" y="0" width="640" height="285" rx="12" fill="#f8fafc"/>
+          <line x1="40" y1="228" x2="600" y2="228" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Ideal nadir 80-150 mg/dL = 4.4 - 8.3 mmol/L -> x = 40 + v*(560/18) -->
+          <rect x="177" y="48" width="121" height="175" fill="#bbf7d0" opacity="0.45"/>
+          <text x="237" y="42" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#15803d" text-anchor="middle">이상적 Nadir (80–150 mg/dL)</text>
+
+          <g font-family="sans-serif" font-size="10.5" fill="#334155" text-anchor="middle" font-weight="700">
+            <text x="40" y="248">0</text>
+            <line x1="143" y1="28" x2="143" y2="233" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="143" y="248" fill="#b91c1c">3.3</text><text x="143" y="263" font-size="9.5" fill="#b91c1c">(60)</text>
+            <line x1="258" y1="28" x2="258" y2="233" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="258" y="248" fill="#b45309">7.0</text><text x="258" y="263" font-size="9.5" fill="#b45309">(126)</text>
+            <line x1="385" y1="28" x2="385" y2="233" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="385" y="248" fill="#1d4ed8">11.1</text><text x="385" y="263" font-size="9.5" fill="#1d4ed8">(200)</text>
+            <line x1="507" y1="28" x2="507" y2="233" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="507" y="248" fill="#9333ea">15.0</text><text x="507" y="263" font-size="9.5" fill="#9333ea">(270 mg/dL)</text>
+          </g>
+
+          <rect x="44" y="18" width="94" height="22" rx="6" fill="#fee2e2"/>
+          <text x="91" y="33" font-family="sans-serif" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="middle">저혈당 &lt;3.3</text>
+
+          <text x="44" y="76" font-family="sans-serif" font-size="12.5" font-weight="800" fill="#1d4ed8">[개 전용] Canine DM</text>
+          <rect x="40" y="84" width="103" height="36" rx="4" fill="#fca5a5"/>
+          <rect x="258" y="84" width="127" height="36" fill="#bfdbfe"/>
+          <rect x="385" y="84" width="215" height="36" rx="4" fill="#1d4ed8"/>
+          <g font-family="sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">
+            <text x="321" y="100" fill="#1e3a8a">공복 &gt;7~≤11.1</text><text x="321" y="113" fill="#1e3a8a">&gt;24h 지속/당화단백↑</text>
+            <text x="492" y="100" fill="#ffffff">임의 ≥11.1 mmol/L</text><text x="492" y="113" fill="#dbeafe">+ 증상 또는 위기</text>
+          </g>
+
+          <text x="44" y="152" font-family="sans-serif" font-size="12.5" font-weight="800" fill="#9333ea">[고양이 전용] Feline DM (스트레스 고혈당 주의)</text>
+          <rect x="40" y="160" width="103" height="36" rx="4" fill="#fca5a5"/>
+          <rect x="258" y="160" width="249" height="36" fill="#e9d5ff"/>
+          <rect x="507" y="160" width="93" height="36" rx="4" fill="#9333ea"/>
+          <g font-family="sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">
+            <text x="382" y="176" fill="#581c87">임의 &gt;7~≤15.0 mmol/L</text><text x="382" y="189" fill="#581c87">증상·당화단백↑·가정요당 ≥2개</text>
+            <text x="553" y="176" fill="#ffffff">≥15.0</text><text x="553" y="189" fill="#f3e8ff">증상 + ≥1개</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>종별 1차 치료 · SGLT2i · DKA/eDKA · 모니터링 요약</h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="종별 당뇨 치료 및 DKA 요약 인포그래픽">
+          <rect x="0" y="0" width="640" height="315" rx="12" fill="#f8fafc"/>
+
+          <rect x="16" y="16" width="296" height="136" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="30" y="38" font-family="sans-serif" font-size="12.5" font-weight="800" fill="#1e40af">[개 전용] 치료 · 합병증</text>
+          <g font-family="sans-serif" font-size="10.8" fill="#1e3a8a">
+            <text x="30" y="60" font-weight="700">• 1차 인슐린: Vetsulin 0.25 U/kg q12h</text>
+            <text x="30" y="79">• 대안: PZI / Glargine 0.3 / Detemir 0.10</text>
+            <text x="30" y="98">• 식이: 고섬유질, 1일 2회 정량(감량 1–2%/주)</text>
+            <text x="30" y="117">• 흔한 합병증: 백내장 · 전포도막염 · UTI</text>
+            <text x="30" y="136" font-weight="700">• Glipizide 금기 · 관해 매우 드묾</text>
+          </g>
+
+          <rect x="328" y="16" width="296" height="136" rx="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+          <text x="342" y="38" font-family="sans-serif" font-size="12.5" font-weight="800" fill="#6b21a8">[고양이 전용] 치료 · 합병증</text>
+          <g font-family="sans-serif" font-size="10.8" fill="#581c87">
+            <text x="342" y="60" font-weight="700">• 1차 인슐린: Glargine / PZI 1–2 U/cat q12h</text>
+            <text x="342" y="79">• 경구 SGLT2i: Vela 1 mg/kg · Bexa 15 mg/cat</text>
+            <text x="342" y="98">• 식이: 저탄수 습식(≤12–15% ME), 고단백</text>
+            <text x="342" y="117">• 합병증: 말초신경병증 · 간지질증 · HST(1/3~5)</text>
+            <text x="342" y="136" font-weight="700">• 관해 가능(4주 무인슐린) · 병원 BGC 비권장</text>
+          </g>
+
+          <rect x="16" y="166" width="296" height="132" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <text x="30" y="188" font-family="sans-serif" font-size="12.5" font-weight="800" fill="#b91c1c">DKA / eDKA 핵심 [공통]</text>
+          <g font-family="sans-serif" font-size="10.8" fill="#7f1d1d">
+            <text x="30" y="210" font-weight="700">• 3요소: DM + BHB↑/케톤 + pH &lt; 7.35</text>
+            <text x="30" y="229">• eDKA: SGLT2i 첫 2주 주의(정상혈당 가능!)</text>
+            <text x="30" y="248">• 고양이 IM: Regular 0.1–0.2 U/kg q1–2h</text>
+            <text x="30" y="267">• BG &lt;250 mg/dL → 2.5–5% 덱스트로스 추가</text>
+            <text x="30" y="286">• 아픈 SGLT2i 환자 → 즉시 중단·케톤/pH 확인</text>
+          </g>
+
+          <rect x="328" y="166" width="296" height="132" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+          <text x="342" y="188" font-family="sans-serif" font-size="12.5" font-weight="800" fill="#0f766e">모니터링 · ALIVE 0–12점</text>
+          <g font-family="sans-serif" font-size="10.8" fill="#134e4a">
+            <text x="342" y="210" font-weight="700">• 임상증상이 수치보다 우선!</text>
+            <text x="342" y="229">• CGM(FreeStyle Libre): 15분 간격·최대 15일</text>
+            <text x="342" y="248">• 저혈당(BG &lt;80 mg/dL) 시 감량·PBGM 재확인</text>
+            <text x="342" y="267">• 음성 요당 → 관해 vs 과다투여 감별</text>
+            <text x="342" y="286" font-weight="700">• Score: 체중·PU/PD·식욕·태도 (각 0–3점)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button class="top-fab" id="topFab" type="button" aria-label="맨 위로">↑</button>
+
+<nav class="bottom-nav" aria-label="주요 탭">
+  <button class="tab-btn active" type="button" data-tab="tab-cards"><span class="emo">🗂️</span><span>카드</span></button>
+  <button class="tab-btn" type="button" data-tab="tab-summary"><span class="emo">📄</span><span>요약</span></button>
+  <button class="tab-btn" type="button" data-tab="tab-slides"><span class="emo">🎞️</span><span>슬라이드</span></button>
+  <button class="tab-btn" type="button" data-tab="tab-infographic"><span class="emo">📊</span><span>인포그래픽</span></button>
+</nav>
+
+<div class="modal-backdrop" id="srcModal" role="dialog" aria-modal="true" aria-label="출처 원문 발췌">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 class="modal-title">출처 및 원문 발췌</h3>
+      <button class="modal-close" id="closeSrcModal" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="srcModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // 4-step font scaling (90 / 100 / 115 / 130%) + postMessage
+  const SCALES = [0.9, 1.0, 1.15, 1.3];
+  const STORAGE_KEY = 'vet-hub-font-scale';
+  let scaleIdx = 1;
+
+  function applyScale(val) {
+    let best = 1, minDiff = Infinity;
+    SCALES.forEach((s, i) => { const d = Math.abs(s - Number(val)); if (d < minDiff) { minDiff = d; best = i; } });
+    scaleIdx = best;
+    const chosen = SCALES[scaleIdx];
+    document.documentElement.style.setProperty('--font-scale', String(chosen));
+    document.getElementById('fontPct').textContent = Math.round(chosen * 100) + '%';
+    document.getElementById('fontDec').disabled = scaleIdx === 0;
+    document.getElementById('fontInc').disabled = scaleIdx === SCALES.length - 1;
+    try { localStorage.setItem(STORAGE_KEY, String(chosen)); } catch (e) {}
+  }
+  try { const s = localStorage.getItem(STORAGE_KEY); applyScale(s ? parseFloat(s) : 1.0); } catch (e) { applyScale(1.0); }
+  document.getElementById('fontDec').addEventListener('click', () => { if (scaleIdx > 0) applyScale(SCALES[scaleIdx - 1]); });
+  document.getElementById('fontInc').addEventListener('click', () => { if (scaleIdx < SCALES.length - 1) applyScale(SCALES[scaleIdx + 1]); });
+  window.addEventListener('message', (ev) => {
+    const d = ev.data; if (!d) return;
+    if (d.type === 'vet-hub-font-scale' && d.scale != null) applyScale(d.scale);
+    else if (d.fontScale != null) applyScale(d.fontScale);
+  });
+
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    updateFab();
+  }));
+
+  // Floating back-to-top
+  const topFab = document.getElementById('topFab');
+  function updateFab() {
+    topFab.classList.toggle('show', document.getElementById('tab-summary').classList.contains('active') && window.scrollY > 180);
+  }
+  window.addEventListener('scroll', updateFab, { passive: true });
+  topFab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Accordions
+  const accordions = Array.from(document.querySelectorAll('.accordion'));
+  const toggleAllBtn = document.getElementById('toggleAllAcc');
+  function syncToggleLabel() { toggleAllBtn.textContent = accordions.every(a => a.classList.contains('open')) ? '모두 접기' : '모두 펼치기'; }
+  accordions.forEach(acc => acc.querySelector('.acc-head').addEventListener('click', () => { acc.classList.toggle('open'); syncToggleLabel(); }));
+  toggleAllBtn.addEventListener('click', () => { const allOpen = accordions.every(a => a.classList.contains('open')); accordions.forEach(a => a.classList.toggle('open', !allOpen)); syncToggleLabel(); });
+  syncToggleLabel();
+
+  // Quiz
+  document.querySelectorAll('.quiz-toggle').forEach(btn => btn.addEventListener('click', () => {
+    const open = btn.nextElementSibling.classList.toggle('show');
+    btn.textContent = open ? '정답 숨기기' : '정답 보기';
+  }));
+
+  // Source Modal
+  const srcModal = document.getElementById('srcModal');
+  const srcModalBody = document.getElementById('srcModalBody');
+  document.querySelectorAll('.src-btn').forEach(btn => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    let items = [];
+    try { items = JSON.parse(btn.dataset.sources || '[]'); } catch (err) {}
+    srcModalBody.innerHTML = items.slice(0, 3).map(it => `<div class="src-item"><div class="src-name">${it.name || '출처'}</div><p class="src-quote">"${it.quote || ''}"</p></div>`).join('');
+    srcModal.classList.add('open');
+  }));
+  document.getElementById('closeSrcModal').addEventListener('click', () => srcModal.classList.remove('open'));
+  srcModal.addEventListener('click', (e) => { if (e.target === srcModal) srcModal.classList.remove('open'); });
+
+  // 9 Flashcards
+  const CARDS = [
+    { badge: 'sp-dog', sp: '개 전용', q: '개 ALIVE DM 진단 기준과 2018 AAHA 1차 선택 인슐린/시작 용량은?', a: `<ul><li><strong>진단:</strong> 임의 BG ≥11.1 mmol/L(200 mg/dL) + 증상/위기, 또는 공복 BG &gt;7~≤11.1 + &gt;24h 지속/당화단백↑</li><li><strong>1차 인슐린:</strong> U-40 Vetsulin(돼지 렌테) <strong>0.25 U/kg SC q12h</strong></li><li>관해 매우 드묾, glipizide 사용 금기</li></ul>` },
+    { badge: 'sp-cat', sp: '고양이 전용', q: '고양이에서 스트레스성 고혈당을 배제하는 ALIVE 진단 기준은?', a: `<ul><li><strong>≥15 mmol/L(270 mg/dL):</strong> 전형적 증상/위기 + ≥1개 (당화단백↑ / 스트레스 ≥2일 후 가정 자연배뇨 &gt;1회 요당)</li><li><strong>&gt;7~≤15 mmol/L:</strong> 위 3요건 중 ≥2개 충족</li><li>경계군은 주기적 재평가</li></ul>` },
+    { badge: 'sp-cat', sp: '고양이 전용', q: '고양이 1차 인슐린 2종(2026 AAHA/2018 AAHA)과 U-300 용량은?', a: `<ul><li><strong>Glargine U-100</strong> 또는 <strong>PZI(ProZinc):</strong> 1–2 U/cat SC q12h (2026 AAHA: 대부분 <strong>1 U/cat q12h</strong>)</li><li><strong>Glargine U-300:</strong> <strong>0.5 U/kg q12–24h</strong></li><li>NPH는 지속시간이 짧아 고양이에서 비권장</li></ul>` },
+    { badge: 'sp-cat', sp: '고양이 전용', q: '고양이 경구 SGLT2 억제제 2종의 용량과 처방 전 핵심 선별 조건은?', a: `<ul><li><strong>Velagliflozin:</strong> 1 mg/kg PO q24h / <strong>Bexagliflozin:</strong> 15 mg/cat PO q24h</li><li>유효율 약 80–90%, 단독 투여 시 임상적 저혈당 거의 없음</li><li>탈수·췌장염·위장관 증상·케톤증 없는 <strong>"happy diabetic"</strong>만 대상</li></ul>` },
+    { badge: 'sp-common', sp: '개·고양이 공통', q: 'DKA 3요소와 SGLT2i 투여 고양이 eDKA(정상혈당 케톤산증) 주의점은?', a: `<ul><li><strong>3요소:</strong> DM + 케톤혈증(BHB↑)/케톤뇨 + <strong>pH &lt;7.35</strong> &amp; HCO₃⁻ 감소</li><li><strong>eDKA:</strong> SGLT2i 투여 후 <strong>처음 2주</strong> 호발, 혈당이 정상이어도 발생 가능!</li><li>아픈 고양이("unhappy")는 즉시 SGLT2i 중단·케톤/pH 검사</li></ul>` },
+    { badge: 'sp-common', sp: '개·고양이 공통', q: '개 vs 고양이의 대표적 당뇨 합병증 차이는?', a: `<ul><li><strong>개:</strong> <strong>백내장(cataracts)</strong>, 전포도막염, UTI 흔함 (말초신경병증 드묾)</li><li><strong>고양이:</strong> <strong>말초신경병증(plantigrade stance)</strong>, <strong>간지질증</strong>, UTI 흔함, <strong>말단비대증(HST)</strong> 3~5마리 중 1마리 동반</li></ul>` },
+    { badge: 'sp-common', sp: '개·고양이 공통', q: '개 vs 고양이 식이 원칙의 차이는?', a: `<ul><li><strong>개:</strong> 가용/불용성 <strong>고섬유질 식이</strong> + 인슐린과 동시 정량 1일 2회 (감량 목표 1–2%/주)</li><li><strong>고양이:</strong> <strong>저탄수(≤12–15% ME)·고단백(≥40–45% ME) 습식(캔)</strong>, 고섬유 비권장 (감량 목표 0.5–2%/주)</li></ul>` },
+    { badge: 'sp-common', sp: '개·고양이 공통', q: '이상적 BGC Nadir, 저혈당 기준, FreeStyle Libre CGM 특징은?', a: `<ul><li><strong>이상적 Nadir:</strong> 80–150 mg/dL (BG &lt;80 mg/dL 시 감량)</li><li><strong>저혈당(ALIVE):</strong> &lt;3.3 mmol/L (60 mg/dL)</li><li><strong>CGM(FreeStyle Libre):</strong> 15분마다 최대 15일 기록. 저혈당 수치는 동물 전용 PBGM으로 재확인!</li></ul>` },
+    { badge: 'sp-common', sp: '개·고양이 공통', q: '당뇨 관해 기준, 음성 요당 역설, 인슐린 저항성 정의는?', a: `<ul><li><strong>관해(ALIVE):</strong> 인슐린 중단 후 <strong>4주 경과</strong> 시 DM 증거 없음</li><li><strong>음성 요당/정상 참고치:</strong> 관해 vs <strong>인슐린 과다/저혈당 위험</strong> 감별!</li><li><strong>인슐린 저항성:</strong> 용량이 아닌 <strong>표적 세포 인슐린 작용 방해</strong></li></ul>` }
+  ];
+
+  let cIdx = 0, flipped = false;
+  const flashcard = document.getElementById('flashcard'), cardFront = document.getElementById('cardFront'), cardBack = document.getElementById('cardBack');
+  const cardCounter = document.getElementById('cardCounter'), cardProgress = document.getElementById('cardProgress'), cardFlipState = document.getElementById('cardFlipState');
+  const prevCard = document.getElementById('prevCard'), nextCard = document.getElementById('nextCard'), cardDots = document.getElementById('cardDots');
+
+  CARDS.forEach((_, i) => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'dot-btn' + (i === 0 ? ' active' : ''); d.textContent = String(i + 1);
+    d.addEventListener('click', () => { cIdx = i; flipped = false; renderCard(); });
+    cardDots.appendChild(d);
+  });
+  function renderCard() {
+    const c = CARDS[cIdx];
+    flashcard.classList.toggle('flipped', flipped);
+    cardFront.innerHTML = `<div class="card-top"><span class="sp-badge ${c.badge}">${c.sp}</span><span class="card-num">Q${cIdx+1}</span></div><div class="card-q">${c.q}</div><div class="card-hint">탭하여 정답 확인 ↻</div>`;
+    cardBack.innerHTML = `<div class="card-top"><span class="sp-badge ${c.badge}">${c.sp}</span><span class="card-num">A${cIdx+1}</span></div><div class="card-a">${c.a}</div><div class="card-hint">탭하여 문제로 돌아가기 ↻</div>`;
+    cardCounter.textContent = `${cIdx+1} / ${CARDS.length}`;
+    cardProgress.style.width = ((cIdx+1)/CARDS.length*100)+'%';
+    cardFlipState.textContent = flipped ? '뒷면(정답)' : '앞면(질문)';
+    prevCard.disabled = cIdx === 0; nextCard.disabled = cIdx === CARDS.length - 1;
+    Array.from(cardDots.children).forEach((el, i) => el.classList.toggle('active', i === cIdx));
+  }
+  flashcard.addEventListener('click', () => { flipped = !flipped; flashcard.classList.toggle('flipped', flipped); cardFlipState.textContent = flipped ? '뒷면(정답)' : '앞면(질문)'; });
+  prevCard.addEventListener('click', () => { if (cIdx > 0) { cIdx--; flipped = false; renderCard(); } });
+  nextCard.addEventListener('click', () => { if (cIdx < CARDS.length - 1) { cIdx++; flipped = false; renderCard(); } });
+  renderCard();
+
+  // 12 Slides
+  const SLIDES = [
+    { tag: '개·고양이 공통', title: '1. Diabetes Mellitus 통합 개요 (6종 교차)', body: `<ul><li>ALIVE 2022 합의 정의 + 2018 AAHA(개·고양이) + 2026 AAHA(고양이) + iCatCare 2025 + RVC + Small Animal Diff Dx 4판</li><li>병태생리·진단·합병증·인슐린/SGLT2i·DKA/eDKA·식이·모니터링·저항성을 종별로 분리 정리</li></ul>`, foot: '교과서 폴더 6종 원문 종합' },
+    { tag: '개·고양이 공통', title: '2. 병태생리 및 유발 요인', body: `<ul><li><strong>개:</strong> β세포 기능 소실(면역매개·췌장염 등) → 평생 인슐린 필수, 관해 매우 드묾</li><li><strong>고양이:</strong> 비만·인슐린 저항성·췌도 아밀로이드증·만성 췌장염·<strong>HST/말단비대증(1/3~5)</strong></li><li>공통 유발: 스테로이드, 메게스트롤(고양이), 티아지드, 쿠싱, 발정휴지기</li></ul>`, foot: 'iCatCare 2025 · RVC · Diff Dx 4판' },
+    { tag: '개 전용', title: '3. 개 진단 기준 · 합병증', body: `<ul><li>임의 BG <strong>≥11.1 mmol/L(200 mg/dL)</strong> + 전형적 증상/위기</li><li>공복 BG &gt;7~≤11.1 → &gt;24h 지속 공복 고혈당 또는 당화단백↑</li><li><strong>흔한 합병증:</strong> 백내장, 전포도막염, UTI, DKA, 췌장염</li></ul>`, foot: 'ALIVE 2022 · Diff Dx p.144' },
+    { tag: '고양이 전용', title: '4. 고양이 진단 기준 · 합병증', body: `<ul><li><strong>어느 수치든 스트레스 고혈당 가능!</strong></li><li>≥15 mmol/L(270 mg/dL): 증상 + 당화단백↑ 또는 가정 요당(&gt;1회, 스트레스 ≥2일 후)</li><li><strong>흔한 합병증:</strong> 말초신경병증(plantigrade), 간지질증, UTI, HST</li></ul>`, foot: 'ALIVE 2022 · iCatCare 2025 · RVC' },
+    { tag: '개 전용', title: '5. 개 인슐린 종류 및 시작 용량', body: `<ul><li><strong>1차 선택(2018 AAHA):</strong> Vetsulin(U-40) <strong>0.25–0.5 U/kg q12h</strong></li><li><strong>PZI(ProZinc):</strong> 0.25–0.5 U/kg q12h (또는 0.5–1 U/kg q24h FDA)</li><li><strong>Glargine:</strong> 0.3 U/kg q12h · <strong>NPH:</strong> 0.25–0.5 U/kg q12h</li><li><strong>Detemir:</strong> <strong>0.10 U/kg q12h</strong> (개에서 매우 강력 주의!)</li></ul>`, foot: 'AAHA 2018 Table 1' },
+    { tag: '고양이 전용', title: '6. 고양이 인슐린 종류 및 시작 용량', body: `<ul><li><strong>1차 선택:</strong> Glargine U-100 또는 PZI(ProZinc) <strong>1–2 U/cat q12h</strong> (2026 AAHA: 대부분 1 U/cat q12h)</li><li><strong>Glargine U-300:</strong> <strong>0.5 U/kg q12–24h</strong></li><li><strong>Detemir:</strong> 0.25–0.5 U/kg q12h · NPH 비권장(지속 짧음)</li></ul>`, foot: 'AAHA 2018 · AAHA 2026 · RVC' },
+    { tag: '고양이 전용', title: '7. 경구 SGLT2 억제제 (2025–2026 최신)', body: `<ul><li><strong>Velagliflozin:</strong> 1 mg/kg PO q24h · <strong>Bexagliflozin:</strong> 15 mg/cat PO q24h</li><li>유효율 약 80–90%, 단독 투여 시 임상적 저혈당 거의 없음</li><li>반드시 탈수·췌장염·위장관 증상·케톤증 없는 <strong>"happy diabetic"</strong>만 선별!</li></ul>`, foot: 'iCatCare 2025 · AAHA 2026' },
+    { tag: '개·고양이 공통', title: '8. DKA & eDKA 응급 프로토콜', body: `<ul><li><strong>3요소:</strong> DM + BHB↑/케톤뇨 + <strong>pH &lt;7.35</strong> &amp; HCO₃⁻ 감소</li><li><strong>eDKA:</strong> SGLT2i 첫 2주 호발(정상혈당 가능!), 아픈 경우 즉시 중단</li><li><strong>고양이 급성 인슐린:</strong> Regular 0.1–0.2 U/kg IM q1–2h (BG &lt;250 시 2.5–5% 덱스트로스 추가)</li></ul>`, foot: 'ALIVE 2022 · iCatCare 2025 · Diff Dx p.142' },
+    { tag: '개·고양이 공통', title: '9. 식이 관리 (개 vs 고양이)', body: `<ul><li><strong>개:</strong> 고섬유질 식이(식후 고혈당 완화), 1일 2회 정량, 감량 1–2%/주</li><li><strong>고양이:</strong> 저탄수화물(<strong>≤12–15% ME</strong>)·고단백(≥40–45% ME) 습식(캔), 감량 0.5–2%/주</li></ul>`, foot: 'AAHA 2018 · RVC' },
+    { tag: '개·고양이 공통', title: '10. 모니터링 · CGM · Somogyi', body: `<ul><li><strong>임상증상이 모든 수치보다 우선!</strong></li><li>이상적 Nadir 80–150 mg/dL · BG &lt;80 시 감량 · 병원 내 고양이 BGC 비권장(2026 AAHA)</li><li><strong>FreeStyle Libre CGM:</strong> 15분 간격·최대 15일 (저혈당은 PBGM 재확인)</li><li>Somogyi: &lt;60 mg/dL 후 반동 고혈당 가능</li></ul>`, foot: 'AAHA 2018 · AAHA 2026' },
+    { tag: '개·고양이 공통', title: '11. 당뇨 관해 & 음성 요당의 역설', body: `<ul><li><strong>관해(ALIVE):</strong> 외인성 인슐린 중단 후 <strong>4주 경과</strong> 시 DM 증거 없음</li><li>정상 참고치 지표·음성 요당 = 관해 또는 <strong>인슐린 과다/저혈당 위험</strong>!</li><li>저혈당 정의: <strong>&lt;3.3 mmol/L (60 mg/dL)</strong></li></ul>`, foot: 'ALIVE 2022 · AAHA 2018' },
+    { tag: '개·고양이 공통', title: '12. 인슐린 저항성 & ALIVE Clinical Score', body: `<ul><li>용량이 아닌 <strong>표적 세포 작용 방해</strong>로 정의 (투여 오류 + 동반질환 동시 평가)</li><li><strong>Score (0–12점):</strong> 체중 · PU/PD · 식욕 · 태도 각 0–3점</li><li>식욕 감소·태도 3점 시 <strong>DKA 배제/고려</strong> 필수!</li></ul>`, foot: 'ALIVE 2022 Table 3 · Diff Dx p.144–145' }
+  ];
+
+  let sIdx = 0;
+  const slideFrame = document.getElementById('slideFrame'), slideCounter = document.getElementById('slideCounter'), slideBadge = document.getElementById('slideBadge');
+  const prevSlide = document.getElementById('prevSlide'), nextSlide = document.getElementById('nextSlide');
+  function renderSlide() {
+    const s = SLIDES[sIdx];
+    slideCounter.textContent = `슬라이드 ${sIdx+1} / ${SLIDES.length}`;
+    slideBadge.textContent = s.tag;
+    slideFrame.innerHTML = `<span class="slide-tag">${s.tag}</span><h2 class="slide-title">${s.title}</h2><div class="slide-body">${s.body}</div><div class="slide-footer-note">${s.foot}</div>`;
+    slideFrame.scrollTop = 0;
+    prevSlide.disabled = sIdx === 0; nextSlide.disabled = sIdx === SLIDES.length - 1;
+  }
+  prevSlide.addEventListener('click', () => { if (sIdx > 0) { sIdx--; renderSlide(); } });
+  nextSlide.addEventListener('click', () => { if (sIdx < SLIDES.length - 1) { sIdx++; renderSlide(); } });
+  renderSlide();
+})();
+</script>
+<!-- vet-hub-ui-v9 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-outer {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 수평 캐러셀(.slide-track) 내부 슬라이드: 나란히 배치 유지 */
+  .slide-track > .slide-item,
+  .slide-track > .slide,
+  .slides-track > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 단일 활성(.active) 토글형 슬라이드: 비활성 슬라이드는 display:none 보존 (1페이지 고정 버그 수정) */
+  .slide-viewport > .slide-item,
+  .slide-viewport > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport > .slide-item:not(.active) {
+    display: none !important;
+  }
+  .slide-viewport > .slide-item.active {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 4-1) <summary> 헤더 내부 em/i/strong 인라인 줄바꿈·우측 잘림 방지 */
+  .vh-sum-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    white-space: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .vh-sum-text em,
+  .vh-sum-text i,
+  .vh-sum-text strong,
+  .vh-sum-text b {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  details > summary > .badge,
+  details > summary > .vh-cite-btn {
+    flex-shrink: 0 !important;
+    margin-left: 6px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      var btnParent = kept[0].parentElement || nav;
+      if (btnParent !== nav) {
+        nav.classList.add("vh-tabbar-outer");
+        nav.classList.remove("vh-tabbar-4");
+      }
+      btnParent.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 2-1) <summary> 내부 텍스트/<em> 인라인 흐름 정리 (flex 분할·잘림 방지) */
+  function fixSummaryHeaders() {
+    document.querySelectorAll("details > summary").forEach(function (sum) {
+      if (sum.querySelector(".vh-sum-text")) return;
+      var nodes = Array.prototype.slice.call(sum.childNodes);
+      if (!nodes.length) return;
+      var textWrap = document.createElement("span");
+      textWrap.className = "vh-sum-text";
+      var tailNodes = [];
+      nodes.forEach(function (n) {
+        if (n.nodeType === 1 && (n.classList.contains("badge") || n.classList.contains("vh-cite-btn") || n.classList.contains("vh-acc-chev"))) {
+          tailNodes.push(n);
+        } else {
+          textWrap.appendChild(n);
+        }
+      });
+      if (!textWrap.textContent.trim()) return;
+      sum.innerHTML = "";
+      sum.appendChild(textWrap);
+      tailNodes.forEach(function (t) { sum.appendChild(t); });
+    });
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    var existingTops = Array.prototype.slice.call(
+      document.querySelectorAll('#vhTopBtn, #topFab, .top-fab, #backToTop, .back-to-top, .scroll-top, .to-top, button[aria-label*="맨 위"], button[aria-label*="위로"]')
+    );
+    if (existingTops.length > 0) {
+      // 이미 원본 HTML에 ↑ 버튼이 있으면 중복 제거 후 1개만 유지
+      for (var k = 1; k < existingTops.length; k++) {
+        existingTops[k].remove();
+      }
+      return;
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    fixSummaryHeaders();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v9 -->
+
+
+<!-- vet-study-font-scale-v1 -->
+<style data-vh-font>
+  :root { --font-scale: 1; }
+  html {
+    font-size: calc(100% * var(--font-scale, 1));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  /* 카드 · 요약 · 슬라이드 본문 비례 확대 (390px 모바일 가로 넘침 방지) */
+  body.vh-scaled .card p,
+  body.vh-scaled .card li,
+  body.vh-scaled .card td,
+  body.vh-scaled .card th,
+  body.vh-scaled .sec-card p,
+  body.vh-scaled .sec-card li,
+  body.vh-scaled .sec-card td,
+  body.vh-scaled .sec-card th,
+  body.vh-scaled .flashcard .q,
+  body.vh-scaled .flashcard .a,
+  body.vh-scaled .fc-q,
+  body.vh-scaled .fc-a,
+  body.vh-scaled .slide-body,
+  body.vh-scaled .slide-content,
+  body.vh-scaled .slide-list,
+  body.vh-scaled .slide-list li,
+  body.vh-scaled .slide-points li,
+  body.vh-scaled .slide-bullets li,
+  body.vh-scaled .bullet-list li,
+  body.vh-scaled .bullet-list p {
+    font-size: calc(14px * var(--font-scale, 1)) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+  body.vh-scaled .card h2,
+  body.vh-scaled .card h3,
+  body.vh-scaled .sec-card .sec-head {
+    font-size: calc(16px * var(--font-scale, 1)) !important;
+  }
+  body.vh-scaled .slide-title {
+    font-size: calc(17px * var(--font-scale, 1)) !important;
+  }
+
+  /* 단독 열람 시 우측 상단 컴팩트 글자 크기 조절 버튼 (버튼 크기는 고정) */
+  .vh-font-ctrl {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9992;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-font-ctrl button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    height: 26px;
+    min-width: 26px;
+    padding: 0 5px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .vh-font-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vh-font-ctrl .vh-font-val {
+    color: #0f766e;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 허브 iframe 내부에서는 상단 허브 바의 글자 크기 컨트롤을 사용하므로 페이지 내 중복 컨트롤 숨김 */
+  body.vh-in-iframe .font-controls,
+  body.vh-in-iframe .font-ctrl,
+  body.vh-in-iframe .font-size-ctrl,
+  body.vh-in-iframe .vh-font-ctrl {
+    display: none !important;
+  }
+</style>
+<script data-vh-font>
+(function () {
+  var KEY = "vet-hub-font-scale";
+  var STEPS = [0.9, 1.0, 1.15, 1.3];
+  var curScale = 1.0;
+
+  function clampStep(val) {
+    var num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 1.0;
+    var best = STEPS[1];
+    var minDiff = Infinity;
+    for (var i = 0; i < STEPS.length; i++) {
+      var d = Math.abs(STEPS[i] - num);
+      if (d < minDiff) { minDiff = d; best = STEPS[i]; }
+    }
+    return best;
+  }
+
+  function applyScale(val, save) {
+    var scale = clampStep(val);
+    curScale = scale;
+    document.documentElement.style.setProperty("--font-scale", String(scale));
+    document.documentElement.style.setProperty("font-size", Math.round(scale * 100) + "%");
+    if (document.body) {
+      if (Math.abs(scale - 1.0) > 0.01) document.body.classList.add("vh-scaled");
+      else document.body.classList.remove("vh-scaled");
+    }
+    if (save) {
+      try { localStorage.setItem(KEY, String(scale)); } catch (e) {}
+    }
+    updateStandaloneCtrl();
+  }
+
+  function stepIndex(scale) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (Math.abs(STEPS[i] - scale) < 0.01) return i;
+    }
+    return 1;
+  }
+
+  function updateStandaloneCtrl() {
+    var ctrl = document.getElementById("vhFontCtrl");
+    if (!ctrl) return;
+    var idx = stepIndex(curScale);
+    var dec = ctrl.querySelector("[data-vh-dec]");
+    var inc = ctrl.querySelector("[data-vh-inc]");
+    var rst = ctrl.querySelector("[data-vh-rst]");
+    if (dec) dec.disabled = idx === 0;
+    if (inc) inc.disabled = idx === STEPS.length - 1;
+    if (rst) rst.textContent = Math.round(curScale * 100) + "%";
+  }
+
+  function mountStandaloneCtrl() {
+    // 허브 iframe 안에서는 허브 상단 바 버튼을 사용하므로 중복 삽입하지 않음
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
+    var box = document.createElement("div");
+    box.id = "vhFontCtrl";
+    box.className = "vh-font-ctrl";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "글자 크기 조절");
+    box.innerHTML =
+      '<button type="button" data-vh-dec aria-label="글자 작게">가-</button>' +
+      '<button type="button" data-vh-rst class="vh-font-val" aria-label="보통 크기">100%</button>' +
+      '<button type="button" data-vh-inc aria-label="글자 크게">가+</button>';
+    box.querySelector("[data-vh-dec]").addEventListener("click", function () {
+      var i = Math.max(0, stepIndex(curScale) - 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-inc]").addEventListener("click", function () {
+      var i = Math.min(STEPS.length - 1, stepIndex(curScale) + 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-rst]").addEventListener("click", function () {
+      applyScale(1.0, true);
+    });
+    document.body.appendChild(box);
+    updateStandaloneCtrl();
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-font-scale" && Number.isFinite(Number(d.scale))) {
+      applyScale(Number(d.scale), true);
+    }
+  });
+
+  function init() {
+    if (window.self !== window.top && document.body) {
+      document.body.classList.add("vh-in-iframe");
+    }
+    var saved = 1.0;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) saved = Number(raw) || 1.0;
+    } catch (e) {}
+    applyScale(saved, false);
+    mountStandaloneCtrl();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-font-scale-v1 -->
+
+
+<!-- vet-study-theme-v11 -->
+<style data-vh-theme>
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    /* 공통 CSS 변수 일괄 오버라이드 (신규·구버전 테마 변수 대응) */
+    --bg: #0b1117;
+    --bg-elevated: #141c24;
+    --bg-subtle: #1e293b;
+    --surface: #162033;
+    --surface-alt: #1e293b;
+    --card: #162033;
+    --card-bg: #162033;
+    --panel: #162033;
+    --border: #2c3b4f;
+    --line: #2c3b4f;
+    --text: #f1f5f9;
+    --ink: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-soft: #94a3b8;
+    --muted: #94a3b8;
+    --vh-dk-bg: #0b1117;
+    --vh-dk-surface: #162033;
+    --vh-dk-subtle: #1e293b;
+    --vh-dk-border: #2c3b4f;
+    --vh-dk-text: #f1f5f9;
+    --vh-dk-muted: #a6b2c2;
+    --vh-dk-accent: #2dd4bf;
+    --vh-dk-accent-soft: rgba(45, 212, 191, 0.16);
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: var(--vh-dk-bg) !important;
+    color: var(--vh-dk-text) !important;
+  }
+
+  /* 카드 · 플래시카드 앞/뒷면 · 아코디언 · 슬라이드 · 인포그래픽 · 모달 */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .card-face,
+  html[data-theme="dark"] .card-face.front,
+  html[data-theme="dark"] .card-face.back,
+  html[data-theme="dark"] .flashcard-face,
+  html[data-theme="dark"] .fc-face,
+  html[data-theme="dark"] .sec-card,
+  html[data-theme="dark"] article.card,
+  html[data-theme="dark"] section.card,
+  html[data-theme="dark"] details.acc,
+  html[data-theme="dark"] .accordion,
+  html[data-theme="dark"] .vh-acc-item,
+  html[data-theme="dark"] .flashcard,
+  html[data-theme="dark"] .fc-card,
+  html[data-theme="dark"] .fc-front,
+  html[data-theme="dark"] .fc-back,
+  html[data-theme="dark"] .slide-frame,
+  html[data-theme="dark"] .slide-card,
+  html[data-theme="dark"] .slide-shell,
+  html[data-theme="dark"] .slide-viewport,
+  html[data-theme="dark"] .slide-item,
+  html[data-theme="dark"] .slide-wrap .slide,
+  html[data-theme="dark"] .info-card,
+  html[data-theme="dark"] .modal-sheet,
+  html[data-theme="dark"] .vh-cite-sheet,
+  html[data-theme="dark"] .quiz-box {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .card-face.back {
+    background: #132132 !important;
+    border-top-color: #2dd4bf !important;
+  }
+
+  /* 헤더 · 아코디언 헤더 · 슬라이드 상/하단 · 모달 헤더 */
+  html[data-theme="dark"] details.acc summary,
+  html[data-theme="dark"] .acc-head,
+  html[data-theme="dark"] .acc-body,
+  html[data-theme="dark"] .vh-acc-head,
+  html[data-theme="dark"] .sec-head,
+  html[data-theme="dark"] .slide-head,
+  html[data-theme="dark"] .slide-foot,
+  html[data-theme="dark"] .slide-top,
+  html[data-theme="dark"] .vh-cite-sheet-head {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .acc-body {
+    background: var(--vh-dk-surface) !important;
+  }
+
+  /* 보조 박스 · 표 · 출처 카드 · 카드 번호 배지 */
+  html[data-theme="dark"] .kpi-tile,
+  html[data-theme="dark"] .info-box,
+  html[data-theme="dark"] .sub-box,
+  html[data-theme="dark"] .callout,
+  html[data-theme="dark"] .note-box,
+  html[data-theme="dark"] .card-num,
+  html[data-theme="dark"] .src-item,
+  html[data-theme="dark"] .vh-cite-card,
+  html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .svg-wrap,
+  html[data-theme="dark"] th {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .progress-track {
+    background: #2c3b4f !important;
+  }
+  html[data-theme="dark"] td,
+  html[data-theme="dark"] tr,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] li,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] strong,
+  html[data-theme="dark"] summary,
+  html[data-theme="dark"] .card-q,
+  html[data-theme="dark"] .card-a {
+    color: var(--vh-dk-text);
+    border-color: var(--vh-dk-border);
+  }
+  html[data-theme="dark"] .header-sub,
+  html[data-theme="dark"] .section-kicker,
+  html[data-theme="dark"] .vh-acc-chev,
+  html[data-theme="dark"] .vh-cite-excerpt,
+  html[data-theme="dark"] .card-hint,
+  html[data-theme="dark"] .info-sub,
+  html[data-theme="dark"] .kpi-tile .l {
+    color: var(--vh-dk-muted) !important;
+  }
+
+  /* 버튼 · 카드 번호 원형 버튼(.dot-btn) · 출처 버튼 */
+  html[data-theme="dark"] .dot-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .dot-btn.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #14b8a6 !important;
+  }
+  html[data-theme="dark"] .nav-btn,
+  html[data-theme="dark"] .toggle-all-btn,
+  html[data-theme="dark"] .quiz-toggle,
+  html[data-theme="dark"] .modal-close,
+  html[data-theme="dark"] .src-btn,
+  html[data-theme="dark"] .vh-acc-btn,
+  html[data-theme="dark"] .vh-cite-close,
+  html[data-theme="dark"] .slide-controls button,
+  html[data-theme="dark"] .slide-ctrl button,
+  html[data-theme="dark"] .btn {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .btn-primary,
+  html[data-theme="dark"] .nav-btn.primary {
+    background: #0f766e !important;
+    border-color: #14b8a6 !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .vh-cite-btn {
+    background: var(--vh-dk-accent-soft) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    color: #5eead4 !important;
+  }
+  html[data-theme="dark"] .vh-cite-src {
+    color: #5eead4 !important;
+  }
+
+  /* 하단 4탭바 */
+  html[data-theme="dark"] nav.tabbar,
+  html[data-theme="dark"] nav.bottom-nav,
+  html[data-theme="dark"] nav.bottom-tabs,
+  html[data-theme="dark"] nav.tab-bar {
+    background: rgba(20, 28, 36, 0.96) !important;
+    border-top-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button,
+  html[data-theme="dark"] nav.bottom-nav button,
+  html[data-theme="dark"] nav.bottom-tabs button,
+  html[data-theme="dark"] nav.tab-bar button {
+    color: var(--vh-dk-muted) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button.active,
+  html[data-theme="dark"] nav.bottom-nav button.active,
+  html[data-theme="dark"] nav.bottom-tabs button.active,
+  html[data-theme="dark"] nav.tab-bar button.active {
+    color: #5eead4 !important;
+    background: var(--vh-dk-accent-soft) !important;
+  }
+
+  /* JS 밝은 배경 자동 감지 보정 대상 */
+  html[data-theme="dark"] [data-vh-dk-bg="surface"] {
+    background: #162033 !important;
+    color: #f1f5f9 !important;
+    border-color: #2c3b4f !important;
+  }
+  html[data-theme="dark"] [data-vh-dk-bg="subtle"] {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+
+  /* 하드코딩된 밝은 인라인 배경색 안전 오버라이드 */
+  html[data-theme="dark"] [style*="background:#fff"],
+  html[data-theme="dark"] [style*="background: #fff"],
+  html[data-theme="dark"] [style*="background:#ffffff"],
+  html[data-theme="dark"] [style*="background: #ffffff"],
+  html[data-theme="dark"] [style*="background:#f8fafc"],
+  html[data-theme="dark"] [style*="background: #f8fafc"],
+  html[data-theme="dark"] [style*="background:#f8fffe"],
+  html[data-theme="dark"] [style*="background: #f8fffe"],
+  html[data-theme="dark"] [style*="background:#fcfdff"],
+  html[data-theme="dark"] [style*="background: #fcfdff"],
+  html[data-theme="dark"] [style*="background:#f1f5f9"],
+  html[data-theme="dark"] [style*="background: #f1f5f9"],
+  html[data-theme="dark"] [style*="background:white"],
+  html[data-theme="dark"] [style*="background: white"] {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+
+  /* SVG 인포그래픽 내부 흰 배경 / 진한 글자 가독성 보정 */
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#fff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#ffffff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#FFFFFF"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fafc"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f1f5f9"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fffe"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="white"] {
+    fill: #1e293b !important;
+    stroke: #334155 !important;
+  }
+  html[data-theme="dark"] .svg-wrap svg text[fill="#0f172a"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#111827"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#1e293b"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#334155"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#475569"] {
+    fill: #e2e8f0 !important;
+  }
+
+  /* 글자 크기 컨트롤 다크 톤 */
+  html[data-theme="dark"] .vh-font-ctrl,
+  html[data-theme="dark"] .font-ctrl,
+  html[data-theme="dark"] .font-controls {
+    background: rgba(20, 28, 36, 0.94) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl button,
+  html[data-theme="dark"] .font-ctrl button,
+  html[data-theme="dark"] .font-controls button {
+    color: var(--vh-dk-text) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl .vh-font-val {
+    color: #5eead4 !important;
+  }
+
+  /* 단독 열람 시 컴팩트 다크 모드 토글 버튼 */
+  .vh-theme-btn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9993;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .vh-theme-btn:active { transform: scale(0.94); }
+  html[data-theme="dark"] .vh-theme-btn {
+    background: rgba(20, 28, 36, 0.94);
+    border-color: #2c3b4f;
+    color: #f1f5f9;
+  }
+  body.vh-has-font-ctrl .vh-theme-btn {
+    right: 112px;
+  }
+</style>
+<script data-vh-theme>
+(function () {
+  var THEME_KEY = "vet-hub-theme";
+
+  function parseRgb(str) {
+    if (!str) return null;
+    var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return {
+      r: Number(m[1]),
+      g: Number(m[2]),
+      b: Number(m[3]),
+      a: m[4] === undefined ? 1 : Number(m[4])
+    };
+  }
+
+  function isVeryLight(rgb) {
+    if (!rgb || rgb.a < 0.5) return false;
+    var lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    return lum >= 0.80;
+  }
+
+  function fixBrightDarkSurfaces() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (!isDark) {
+      document.querySelectorAll("[data-vh-dk-bg]").forEach(function (el) {
+        el.removeAttribute("data-vh-dk-bg");
+      });
+      return;
+    }
+    var sel = "div, section, article, aside, main, details, summary, button, table, thead, tbody, tr, th, td";
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.hasAttribute("data-vh-dk-bg")) continue;
+      if (el.closest(".vh-theme-btn, .vh-font-ctrl, .top-header, .top-fab, .vh-top-btn")) continue;
+      if (el.classList.contains("sp-badge") || el.classList.contains("badge") || el.classList.contains("meta-chip")) continue;
+      var st = window.getComputedStyle(el);
+      var bg = parseRgb(st.backgroundColor);
+      if (isVeryLight(bg)) {
+        var isSmallBtn = el.tagName === "BUTTON" || el.tagName === "TH" || el.classList.contains("dot-btn");
+        el.setAttribute("data-vh-dk-bg", isSmallBtn ? "subtle" : "surface");
+      }
+    }
+  }
+
+  function getInitialTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function applyTheme(theme, save, notifyParent) {
+    var norm = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", norm);
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, norm); } catch (e) {}
+    }
+    var btn = document.getElementById("vhThemeBtn");
+    if (btn) btn.textContent = norm === "dark" ? "☀️" : "🌙";
+    if (notifyParent && window.self !== window.top) {
+      try { window.parent.postMessage({ type: "vet-hub-theme", theme: norm }, "*"); } catch (e) {}
+    }
+    setTimeout(fixBrightDarkSurfaces, 40);
+  }
+
+  function mountStandaloneThemeBtn() {
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhThemeBtn") || document.getElementById("themeBtn")) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl")) {
+      document.body.classList.add("vh-has-font-ctrl");
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhThemeBtn";
+    btn.type = "button";
+    btn.className = "vh-theme-btn";
+    btn.setAttribute("aria-label", "다크/라이트 테마 전환");
+    btn.title = "다크/라이트 테마 전환";
+    var cur = document.documentElement.getAttribute("data-theme") || "light";
+    btn.textContent = cur === "dark" ? "☀️" : "🌙";
+    btn.addEventListener("click", function () {
+      var next = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark";
+      applyTheme(next, true, true);
+    });
+    document.body.appendChild(btn);
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-theme" && (d.theme === "dark" || d.theme === "light")) {
+      applyTheme(d.theme, true, false);
+    }
+  });
+
+  applyTheme(getInitialTheme(), false, false);
+
+  function init() {
+    applyTheme(getInitialTheme(), false, false);
+    mountStandaloneThemeBtn();
+    // 탭 전환·카드 뒤집기 등으로 동적으로 생기는 밝은 배경도 안전 보정
+    document.addEventListener("click", function () {
+      if (document.documentElement.getAttribute("data-theme") === "dark") {
+        setTimeout(fixBrightDarkSurfaces, 80);
+      }
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-theme-v11 -->
+
+</body>
+</html>
