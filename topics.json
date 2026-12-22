@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22 11:44 KST",
+  "updatedAt": "2026-12-23 00:57 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 22,
-    "completed": 22,
-    "htmlReady": 22,
-    "audioReady": 22
+    "total": 23,
+    "completed": 23,
+    "htmlReady": 23,
+    "audioReady": 23
   },
   "topics": [
     {
@@ -373,6 +373,29 @@
       "audioFileName": "audio_20261210_1niQG4ZS.mp3",
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-24",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "감염",
+      "title": "Heartworm Disease",
+      "displayTitle": "Heartworm Disease",
+      "originalTitle": "Heartworm Disease",
+      "status": "완료",
+      "references": "Nelson & Couto 6e (14 Infectious Diseases.pdf); Ettinger 9e (237_-Heartworm_Disease_in_Dogs_and_Cats.pdf); AHS_Canine_Heartworm Guidelines (2024).pdf; AHS_Feline HW (2020).pdf; 노랑 심장책-40. Heartworm Disease.00057.pdf; 10. heartworm-kr.pdf (IDEXX Korea); Treating the Final Stage of Heartworm Disease_ Caval Syndrome - ACVIM 2012 - VIN.pdf; Anesthesia for the Dog with Heartworm Disease - Veterinary Anesthesia Update - VIN.pdf",
+      "htmlPath": "./topics/topic_00000000_1Rqtu753.html",
+      "htmlFileName": "topic_00000000_1Rqtu753.html",
+      "htmlDriveId": "1Rqtu7533namCwb4OeggzKZBKJ3mNR6Qu",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1Rqtu7533namCwb4OeggzKZBKJ3mNR6Qu/view",
+      "audioPath": "./audio/audio_00000000_1uJ60sBT.mp3",
+      "audioFileName": "audio_00000000_1uJ60sBT.mp3",
+      "audioDriveId": "1uJ60sBT5FnAyylL1qeC3ugwxF4C7I3v2",
+      "audioDriveUrl": "https://drive.google.com/file/d/1uJ60sBT5FnAyylL1qeC3ugwxF4C7I3v2/view",
       "audioDuration": "",
       "ready": true,
       "pendingNote": ""
