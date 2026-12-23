@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-23 10:28 KST",
+  "updatedAt": "2026-12-24 00:52 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 24,
-    "completed": 24,
-    "htmlReady": 24,
-    "audioReady": 24
+    "total": 25,
+    "completed": 25,
+    "htmlReady": 25,
+    "audioReady": 25
   },
   "topics": [
     {
@@ -20,10 +20,10 @@
       "originalTitle": "Mast Cell Tumor (MCT)",
       "status": "완료",
       "references": "Nelson & Couto 6e (12 Oncology.pdf, Ch. 81); Ettinger 9e (327_-Mast_Cell_Disease.pdf, 320_-Molecular_Targeted_Therapy.pdf); Withrow & MacEwen 6e (21 - Mast Cell Tumors.pdf); OPWG Consensus (Thamm et al., Vet Comp Oncol 2019); Stefanello et al. (JVIM 2024;38:1675-1685); Annoni et al. (Vet Comp Oncol 2023, PRILI); VINcyclopedia Canine & Feline MCT (2024); Côté Clinical Veterinary Advisor Dog & Cat [>10MB 미열람 고지: BVAVA Oncology.pdf (22.97MB), 6_Lymphoma MCT (2025 10).pdf (29.39MB), Withrow & MacEwen 6e 전체본 (29.26MB, Ch. 21 분할본으로 보완), Therapeutic Strategies in Veterinary Oncology.pdf (14.31MB), Small Animal Oncology VCNA 2024 (67.21MB)]",
-      "htmlPath": "./topics/topic_20261223_1drjWEYl.html",
-      "htmlFileName": "topic_20261223_1drjWEYl.html",
-      "htmlDriveId": "1drjWEYlv32krh3BDFAQFLbZoIvS6K405",
-      "htmlDriveUrl": "https://drive.google.com/file/d/1drjWEYlv32krh3BDFAQFLbZoIvS6K405/view",
+      "htmlPath": "./topics/topic_20261223_1tOlD0En.html",
+      "htmlFileName": "topic_20261223_1tOlD0En.html",
+      "htmlDriveId": "1tOlD0Enu_ZSC6phpMzqv9vWPE_7ZD2cG",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1tOlD0Enu_ZSC6phpMzqv9vWPE_7ZD2cG/view",
       "audioPath": "./audio/audio_20261223_1I3X8vbQ.mp3",
       "audioFileName": "audio_20261223_1I3X8vbQ.mp3",
       "audioDriveId": "1I3X8vbQnG4glJi5GE71AICqQfhHlwDk0",
@@ -396,6 +396,29 @@
       "audioFileName": "audio_20261210_1niQG4ZS.mp3",
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-26",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "응급·중환자",
+      "title": "Sepsis & Septic Shock",
+      "displayTitle": "Sepsis & Septic Shock",
+      "originalTitle": "Sepsis & Septic Shock",
+      "status": "완료",
+      "references": "Nelson 14 Infectious Diseases.pdf; Ettinger 9e Ch 128 (128_-_Sepsis_and_the_Systemic_Inflammatory_Response_Syndrome.pdf); Ettinger 9e Ch 121 (121_-_Circulatory_Shock_Identification_and_Management.pdf); Deriving a Consensus Definition for Sepsis in Small Animals (2025).pdf; Clinical Applications of Recent Developments in Sepsis (2025).pdf; Sepsis_Fluid therapy.pdf; AAHA_Fluid (2024).pdf; PART 18 Pharmacology.pdf; PART 19 Antimicrobial Therapy.pdf; NETs, Cell-Free DNA and Biomarker-Guided Therapy in Sepsis - ACVIM 2017 - VIN.pdf",
+      "htmlPath": "./topics/topic_00000000_1EaeDLU1.html",
+      "htmlFileName": "topic_00000000_1EaeDLU1.html",
+      "htmlDriveId": "1EaeDLU12dFbJsWgndPKtKnnVZ18TtrI6",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1EaeDLU12dFbJsWgndPKtKnnVZ18TtrI6/view",
+      "audioPath": "./audio/audio_00000000_1lcM744k.mp3",
+      "audioFileName": "audio_00000000_1lcM744k.mp3",
+      "audioDriveId": "1lcM744kTTtB7mbiiSw5gCsoYkQenOVWT",
+      "audioDriveUrl": "https://drive.google.com/file/d/1lcM744kTTtB7mbiiSw5gCsoYkQenOVWT/view",
       "audioDuration": "",
       "ready": true,
       "pendingNote": ""
