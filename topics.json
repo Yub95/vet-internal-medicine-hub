@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2026-12-23 00:57 KST",
+  "updatedAt": "2026-12-23 10:28 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 23,
-    "completed": 23,
-    "htmlReady": 23,
-    "audioReady": 23
+    "total": 24,
+    "completed": 24,
+    "htmlReady": 24,
+    "audioReady": 24
   },
   "topics": [
+    {
+      "id": "20261223-am-25",
+      "date": "2026-12-23",
+      "dateKey": "20261223",
+      "session": "오전",
+      "system": "종양",
+      "title": "Mast Cell Tumor (MCT)",
+      "displayTitle": "Mast Cell Tumor (MCT)",
+      "originalTitle": "Mast Cell Tumor (MCT)",
+      "status": "완료",
+      "references": "Nelson & Couto 6e (12 Oncology.pdf, Ch. 81); Ettinger 9e (327_-Mast_Cell_Disease.pdf, 320_-Molecular_Targeted_Therapy.pdf); Withrow & MacEwen 6e (21 - Mast Cell Tumors.pdf); OPWG Consensus (Thamm et al., Vet Comp Oncol 2019); Stefanello et al. (JVIM 2024;38:1675-1685); Annoni et al. (Vet Comp Oncol 2023, PRILI); VINcyclopedia Canine & Feline MCT (2024); Côté Clinical Veterinary Advisor Dog & Cat [>10MB 미열람 고지: BVAVA Oncology.pdf (22.97MB), 6_Lymphoma MCT (2025 10).pdf (29.39MB), Withrow & MacEwen 6e 전체본 (29.26MB, Ch. 21 분할본으로 보완), Therapeutic Strategies in Veterinary Oncology.pdf (14.31MB), Small Animal Oncology VCNA 2024 (67.21MB)]",
+      "htmlPath": "./topics/topic_20261223_1drjWEYl.html",
+      "htmlFileName": "topic_20261223_1drjWEYl.html",
+      "htmlDriveId": "1drjWEYlv32krh3BDFAQFLbZoIvS6K405",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1drjWEYlv32krh3BDFAQFLbZoIvS6K405/view",
+      "audioPath": "./audio/audio_20261223_1I3X8vbQ.mp3",
+      "audioFileName": "audio_20261223_1I3X8vbQ.mp3",
+      "audioDriveId": "1I3X8vbQnG4glJi5GE71AICqQfhHlwDk0",
+      "audioDriveUrl": "https://drive.google.com/file/d/1I3X8vbQnG4glJi5GE71AICqQfhHlwDk0/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261222-am-23",
       "date": "2026-12-22",
