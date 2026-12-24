@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Asthma &amp; Chronic Bronchitis (Feline) — 내과 데일리 스터디</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f0f3f9;
+  --text: #161b26;
+  --muted: #5b6475;
+  --border: #dfe4ee;
+  --primary: #0f766e;
+  --primary-soft: #e6f7f5;
+  --accent: #2563eb;
+  --dog: #1d4ed8;
+  --dog-bg: #dbeafe;
+  --cat: #7c3aed;
+  --cat-bg: #ede9fe;
+  --both: #0f766e;
+  --both-bg: #ccfbf1;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --font-scale: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f131a;
+    --surface: #181e29;
+    --surface-alt: #202736;
+    --text: #eef1f6;
+    --muted: #9aa4b5;
+    --border: #2c3547;
+    --primary: #2dd4bf;
+    --primary-soft: #123330;
+    --accent: #60a5fa;
+    --dog: #93c5fd;
+    --dog-bg: #1e2d4d;
+    --cat: #c4b5fd;
+    --cat-bg: #2e204f;
+    --both: #5eead4;
+    --both-bg: #133834;
+    --warn: #fcd34d;
+    --warn-bg: #3b2d12;
+    --ok: #86efac;
+    --ok-bg: #143622;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+[data-theme="dark"] {
+  --bg: #0f131a;
+  --surface: #181e29;
+  --surface-alt: #202736;
+  --text: #eef1f6;
+  --muted: #9aa4b5;
+  --border: #2c3547;
+  --primary: #2dd4bf;
+  --primary-soft: #123330;
+  --accent: #60a5fa;
+  --dog: #93c5fd;
+  --dog-bg: #1e2d4d;
+  --cat: #c4b5fd;
+  --cat-bg: #2e204f;
+  --both: #5eead4;
+  --both-bg: #133834;
+  --warn: #fcd34d;
+  --warn-bg: #3b2d12;
+  --ok: #86efac;
+  --ok-bg: #143622;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+[data-theme="light"] {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f0f3f9;
+  --text: #161b26;
+  --muted: #5b6475;
+  --border: #dfe4ee;
+  --primary: #0f766e;
+  --primary-soft: #e6f7f5;
+  --accent: #2563eb;
+  --dog: #1d4ed8;
+  --dog-bg: #dbeafe;
+  --cat: #7c3aed;
+  --cat-bg: #ede9fe;
+  --both: #0f766e;
+  --both-bg: #ccfbf1;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(15px * var(--font-scale)); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand { min-width: 0; }
+.brand-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+.brand-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.font-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.font-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.font-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.container { max-width: 440px; margin: 0 auto; padding: 12px 12px 24px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.b-dog { background: var(--dog-bg); color: var(--dog); }
+.b-cat { background: var(--cat-bg); color: var(--cat); }
+.b-both { background: var(--both-bg); color: var(--both); }
+.b-warn { background: var(--warn-bg); color: var(--warn); }
+.b-ok { background: var(--ok-bg); color: var(--ok); }
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 4px 0 6px; font-size: 1.15rem; line-height: 1.3; }
+.hero p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.kpi { background: var(--surface-alt); border-radius: 10px; padding: 8px; text-align: center; }
+.kpi .val { font-size: 0.92rem; font-weight: 800; color: var(--primary); }
+.kpi .lbl { font-size: 0.68rem; color: var(--muted); }
+
+.fc-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+.fc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  min-height: 250px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 12px;
+}
+.fc-card.flipped { background: var(--primary-soft); border-color: var(--primary); }
+.fc-q-label { font-size: 0.72rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+.fc-text { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.fc-card.flipped .fc-text { font-size: 0.9rem; font-weight: 500; }
+.fc-hint { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 12px; }
+.fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.btn-warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+.fc-nav { display: flex; justify-content: space-between; gap: 8px; }
+.fc-nav .btn { flex: 1; padding: 8px; font-size: 0.82rem; }
+.progress-bar { height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+.progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease; }
+
+.acc-toolbar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 8px; }
+.acc-toolbar button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+details.acc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details.acc summary {
+  list-style: none;
+  padding: 13px 14px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+details.acc summary::-webkit-details-marker { display: none; }
+details.acc summary::after { content: "＋"; color: var(--muted); font-weight: 700; }
+details.acc[open] summary::after { content: "－"; color: var(--primary); }
+details.acc[open] summary { border-bottom: 1px solid var(--border); }
+.acc-body { padding: 12px 14px; font-size: 0.87rem; }
+.acc-body h3 { margin: 10px 0 5px; font-size: 0.88rem; color: var(--primary); }
+.acc-body h3:first-child { margin-top: 0; }
+.acc-body ul { margin: 4px 0 8px; padding-left: 18px; }
+.acc-body li { margin-bottom: 5px; }
+.tbl-wrap { overflow-x: auto; margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+th, td { border: 1px solid var(--border); padding: 6px 7px; text-align: left; vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 700; }
+.callout {
+  background: var(--warn-bg);
+  color: var(--text);
+  border-left: 4px solid var(--warn);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 0.82rem;
+  margin: 8px 0;
+}
+.src-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.slide-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  height: 390px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.slide-head {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface-alt);
+}
+.slide-num { font-size: 0.74rem; font-weight: 800; color: var(--primary); }
+.slide-scroll { padding: 14px; overflow-y: auto; flex: 1; font-size: 0.88rem; }
+.slide-scroll h2 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.3; }
+.slide-scroll ul { margin: 6px 0; padding-left: 18px; }
+.slide-scroll li { margin-bottom: 6px; }
+.slide-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.slide-dots { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; }
+.dot.active { background: var(--primary); width: 18px; border-radius: 999px; }
+
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; box-shadow: var(--shadow); }
+.info-card svg { width: 100%; height: auto; display: block; }
+
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab-btn {
+  border: none; background: transparent; color: var(--muted);
+  padding: 8px 4px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.7rem; font-weight: 700; cursor: pointer;
+}
+.tab-btn .ico { font-size: 1.25rem; line-height: 1.1; }
+.tab-btn.active { color: var(--primary); }
+
+.to-top {
+  position: fixed; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 45;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow); font-size: 1.05rem; font-weight: 800; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+}
+.to-top.show { display: flex; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 90;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: 100%; max-width: 360px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 14px 16px; box-shadow: var(--shadow);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.modal-title { font-size: 0.9rem; font-weight: 800; }
+.modal-close { border: none; background: transparent; color: var(--muted); font-size: 1.15rem; cursor: pointer; }
+.src-item { background: var(--surface-alt); border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; font-size: 0.8rem; }
+.src-item strong { display: block; color: var(--primary); margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-kicker">2026-12-24 (오후) · 호흡기</div>
+    <div class="brand-title">Asthma &amp; Chronic Bronchitis (Feline)</div>
+  </div>
+  <div class="font-controls" aria-label="글자 크기 조절">
+    <button class="font-btn" id="fontDec" type="button">가-</button>
+    <span class="font-label" id="fontPct">100%</span>
+    <button class="font-btn" id="fontInc" type="button">가+</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div><span class="badge b-cat">고양이 전용</span><span class="badge b-dog">개 감별 대비</span></div>
+    <h1>Asthma &amp; Chronic Bronchitis (Feline)</h1>
+    <p>고양이 하부기도 질환(FLAD)의 Th2 알레르기성 천식 vs 만성 기관지염 감별, BAL 세포학, 흡입(pMDI+스페이서) 및 응급 치료 프로토콜.</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="val">1–5%</div><div class="lbl">고양이 유병률</div></div>
+      <div class="kpi"><div class="val">≥17%</div><div class="lbl">천식 BAL 호산구</div></div>
+      <div class="kpi"><div class="val">7–10일</div><div class="lbl">Fluticasone 발현</div></div>
+    </div>
+  </section>
+
+  <!-- TAB 1: Flashcards -->
+  <section class="tab-panel active" id="tab-cards">
+    <div class="fc-meta">
+      <span id="fcCount">카드 1 / 8</span>
+      <span id="fcScore">알고 있음 0 · 다시 보기 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="fcProgress"></div></div>
+    <div class="fc-card" id="fcCard" role="button" tabindex="0">
+      <div>
+        <div class="fc-q-label" id="fcLabel">QUESTION</div>
+        <div id="fcSpecies"></div>
+        <div class="fc-text" id="fcText"></div>
+      </div>
+      <div class="fc-hint" id="fcHint">탭하여 정답 확인</div>
+    </div>
+    <div class="fc-actions">
+      <button class="btn btn-warn" id="btnReview" type="button">다시 보기</button>
+      <button class="btn btn-ok" id="btnKnown" type="button">알고 있음</button>
+    </div>
+    <div class="fc-nav">
+      <button class="btn" id="fcPrev" type="button">← 이전</button>
+      <button class="btn" id="fcNext" type="button">다음 →</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: Summary Accordion -->
+  <section class="tab-panel" id="tab-summary">
+    <div class="acc-toolbar">
+      <button id="expandAll" type="button">모두 펼치기</button>
+      <button id="collapseAll" type="button">모두 접기</button>
+    </div>
+
+    <details class="acc" open>
+      <summary>① 정의 · 병태생리 (천식 vs 만성 기관지염) <button class="src-btn" type="button" data-sources="[{&quot;title&quot;: &quot;Ettinger 9e Ch 215 (Large Airway Diseases)&quot;, &quot;detail&quot;: &quot;FLAD·만성기관지염(CB) 개념, 대형 기도 질환 및 개 기관허탈 대비&quot;}, {&quot;title&quot;: &quot;Ettinger 9e Ch 216 (Small Airway Diseases)&quot;, &quot;detail&quot;: &quot;소기도(<2 mm) 세기관지 질환 3분류(1차성·대형기도 확장·간질성 폐질환 동반)&quot;}, {&quot;title&quot;: &quot;Vet Clin Small Anim 2019 (Feline Asthma_Trzil)&quot;, &quot;detail&quot;: &quot;유병률 1–5%, BAL 호산구 ≥17% vs 호중구, 말초 호산구증 17–46%, Cyproheptadine 한계&quot;}]">출처</button></summary>
+      <div class="acc-body">
+        <ul>
+          <li><span class="badge b-cat">고양이 전용</span> <strong>Feline Asthma</strong>: 고양이의 약 <strong>1–5%</strong>에서 발생(중앙 내원 연령 4–5세). 흡입 항원(aeroallergen)에 의한 <strong>Th2 면역 반응</strong>이 핵심이며, (1) 기도 염증, (2) 기도 과민반응(AHR), (3) <strong>부분적으로 가역적인 기류 제한(기관지연축)</strong>이 3대 특징.</li>
+          <li><span class="badge b-cat">고양이 전용</span> <strong>Chronic Bronchitis (CB)</strong>: 이전 감염·자극물 손상으로 <strong>비가역적 기도 리모델링</strong>(섬유화·평활근 비후·점액 과다)이 발생해 자발적 기관지연축 없이 고정된 기류 제한을 보임.</li>
+          <li><strong>소기도 질환 분류 (Ettinger 216)</strong>: 직경 &lt;2 mm(연골 없음) 세기관지 질환은 ① 1차성 세기관지 질환, ② 대형 기도 질환의 확장, ③ 간질성 폐질환(ILD)의 일부로 구분.</li>
+          <li><span class="badge b-dog">개 전용</span> <strong>개 만성/알레르기성 기관지염 대비</strong>: 개는 2개월 이상 기침으로 정의되는 CCB가 대표적이며, 고양이나 사람 천식과 달리 <strong>자연발생 급성 기관지연축(spontaneous bronchospasm)은 매우 드묾</strong>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>② 임상증상 · 감별진단 (개·고양이 대비) <button class="src-btn" type="button" data-sources="[{&quot;title&quot;: &quot;Nelson Ch 21 노트 (Feline Asthma, Bronchitis.md)&quot;, &quot;detail&quot;: &quot;가역/비가역 기도 폐색, 응급 Dexamethasone·Terbutaline·Albuterol, 단계별 치료&quot;}, {&quot;title&quot;: &quot;Nelson Ch 21 노트 (Canine Chronic Bronchitis.md)&quot;, &quot;detail&quot;: &quot;개 CB(2개월↑ 기침, 6MWT <400m, 자연발생 연축 드묾, 진해제 Hydrocodone)&quot;}, {&quot;title&quot;: &quot;VINcyclopedia (Bronchitis, Allergic - Canine)&quot;, &quot;detail&quot;: &quot;개 알레르기성 기관지염(급성 연축·우중엽 무기폐 드묾, 비생산성 기침 주증상)&quot;}]">출처</button></summary>
+      <div class="acc-body">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>항목</th><th><span class="badge b-cat">고양이</span> 천식</th><th><span class="badge b-cat">고양이</span> 만성기관지염</th><th><span class="badge b-dog">개</span> 알레르기/만성기관지염</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>주요 증상</td><td>발작적 호흡곤란·기침·구토 유사 행동</td><td>대부분 매일 기침(말기 전 호흡곤란 드묾)</td><td>비생산성 만성 기침(거위 울음 대비)</td></tr>
+              <tr><td>급성 기관지확장제 반응</td><td><strong>빠르고 뚜렷함</strong>(가역성)</td><td>최소(고정된 협착)</td><td>제한적(자연연축 드묾)</td></tr>
+              <tr><td>흉부 방사선</td><td>기관지 패턴 · 과팽창(air-trapping) · <strong>우중엽 무기폐</strong></td><td>기관지 패턴 · 과팽창 비교적 적음</td><td>기관지 패턴 · 우중엽 무기폐 드묾</td></tr>
+              <tr><td>BAL 세포학</td><td><strong>호산구 ≥17%</strong> (혼합 가능)</td><td><strong>비퇴행성 호중구</strong> 우세</td><td>호산구(알레르기) / 호중구(CCB)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>필수 배제 질환 (고양이)</h3>
+        <ul>
+          <li>폐기생충(<em>Aelurostrongylus abstrusus</em>, <em>Capillaria aerophila</em>, <em>Paragonimus kellicotti</em>) — <strong>Baermann 분변검사</strong> 필수(간헐적 배출로 음성이라도 완전 배제 불가).</li>
+          <li>심장사상충(HARD 포함), 세균성/마이코플라즈마 기관지염, 톡소플라즈마, 폐종양(암종), 흡인성 폐렴.</li>
+          <li><strong>보호자 환경 문진</strong>: 향 있는 모래, 흡연·벽난로 연기, 방향제·디퓨저, 카펫 청소, 리모델링, 계절성.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>③ 진단 기준 · 검사 해석 알고리즘 <button class="src-btn" type="button" data-sources="[{&quot;title&quot;: &quot;Vet Clin Small Anim 2019 (Feline Asthma_Trzil)&quot;, &quot;detail&quot;: &quot;유병률 1–5%, BAL 호산구 ≥17% vs 호중구, 말초 호산구증 17–46%, Cyproheptadine 한계&quot;}, {&quot;title&quot;: &quot;Nelson Ch 21 노트 (Feline Asthma, Bronchitis.md)&quot;, &quot;detail&quot;: &quot;가역/비가역 기도 폐색, 응급 Dexamethasone·Terbutaline·Albuterol, 단계별 치료&quot;}, {&quot;title&quot;: &quot;Nelson Ch 21 노트 (Canine Chronic Bronchitis.md)&quot;, &quot;detail&quot;: &quot;개 CB(2개월↑ 기침, 6MWT <400m, 자연발생 연축 드묾, 진해제 Hydrocodone)&quot;}]">출처</button></summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>혈액검사(CBC)</strong>: 고양이 천식의 <strong>17–46%</strong>에서 말초 호산구증가증이 나타나지만, 기도 호산구 염증 정도와 상관관계가 없어 진단 특이도·민감도가 낮음.</li>
+          <li><strong>흉부 방사선</strong>: 도넛/트램라인 음영의 기관지 패턴, 횡격막 후방 변위(과팽창), <strong>우중엽 무기폐(atelectasis)</strong>가 특징적이나 정상처럼 보일 수도 있음.</li>
+          <li><strong>BAL / TTW 세포학 &amp; 배양</strong>: 기생충·세균·마이코플라즈마 배제에 필수. 천식은 <strong>호산구 ≥17%</strong>가 대표적 기준이나, 만성화 시 손상으로 호중구가 섞이는 혼합 염증이 흔함.</li>
+          <li><span class="badge b-dog">개 전용</span> <strong>6분 보행검사(6MWT)</strong>: 개 만성 기관지염에서 <strong>400 m 이하</strong> 보행 시 유의한 폐기능 저하를 시사하며 치료 반응 추적에 유용(Nelson Ch 21 노트).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>④ 치료 프로토콜 (응급 · 경구 · 흡입 MDI) <button class="src-btn" type="button" data-sources="[{&quot;title&quot;: &quot;JFMS 2023 (Asthma_MDI (2023).pdf)&quot;, &quot;detail&quot;: &quot;Barchilon & Reinero, pMDI+VHC(스페이서), Fluticasone/Albuterol/Levalbuterol 용량&quot;}, {&quot;title&quot;: &quot;Nelson Ch 21 노트 (Feline Asthma, Bronchitis.md)&quot;, &quot;detail&quot;: &quot;가역/비가역 기도 폐색, 응급 Dexamethasone·Terbutaline·Albuterol, 단계별 치료&quot;}, {&quot;title&quot;: &quot;Vet Clin Small Anim 2019 (Feline Asthma_Trzil)&quot;, &quot;detail&quot;: &quot;유병률 1–5%, BAL 호산구 ≥17% vs 호중구, 말초 호산구증 17–46%, Cyproheptadine 한계&quot;}]">출처</button></summary>
+      <div class="acc-body">
+        <h3>1) 급성 발작(Status Asthmaticus) 응급 안정화 <span class="badge b-cat">고양이 전용</span></h3>
+        <ul>
+          <li>시원하고 조용한 산소 공급 환경(최소 스트레스).</li>
+          <li><strong>Terbutaline</strong>: <strong>0.01 mg/kg SC</strong> (1회 반복 가능) 또는 <strong>Albuterol(salbutamol) MDI 90 μg 1–2회 분사 q15min (3–4회)</strong>.</li>
+          <li><strong>Dexamethasone</strong>: <strong>0.1–0.5 mg/kg IV</strong> (라인 없으면 SC/IM 가능). 심한 경우 Nelson 프로토콜은 0.5–1 mg/kg IV 제시.</li>
+        </ul>
+        <h3>2) 만성 유지 — 흡입 치료(pMDI + VHC/안면마스크) (JFMS 2023)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>약물 (계열)</th><th>용량 · 횟수</th><th>핵심 주의사항</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fluticasone</strong> (흡입 스테로이드)</td><td><strong>220 μg q12h</strong> 시작 → 110 → 44 μg 감량</td><td>발현까지 <strong>7–10일↑</strong> 소요. 급성 발작엔 부적합!</td></tr>
+              <tr><td><strong>Albuterol</strong> (SABA)</td><td>90 μg 1–2 puffs q15m(응급) / PRN</td><td>이상적으로 <strong>주 2–3회 이하</strong>만 구조용 사용</td></tr>
+              <tr><td><strong>Levalbuterol</strong> (R-SABA)</td><td>45 μg 2 puffs q6h</td><td>매일(주 2–3회↑) 필요할 때 albuterol 대체</td></tr>
+              <tr><td><strong>Salmeterol</strong> (LABA)</td><td>50 μg q12h</td><td>단독 판매 없음(Fluticasone 복합제)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>3) 경구 스테로이드 · 기관지확장제 · 보조 치료</h3>
+        <ul>
+          <li><span class="badge b-cat">고양이 전용</span> <strong>Prednisolone</strong>: 0.5–1 mg/kg PO q12h (또는 1–2 mg/kg/d)로 시작해 1주 내 미개선 시 증량, 호전 시 최소 유효 용량(이상적 ≤0.5 mg/kg SID/EOD)으로 감량 후 MDI 전환.</li>
+          <li><strong>기관지확장제 (Nelson)</strong>: Theophylline 서방/즉방(고양이 4 mg/kg PO q12h, 개 9 mg/kg PO q8h; <strong>혈중 농도 10–20 μg/mL</strong> 목표), Aminophylline(고양이 5 mg/kg q12h, 개 11 mg/kg q8h).</li>
+          <li><strong>Mycoplasma 경험적 시도</strong>: Doxycycline 5 mg/kg q12h 또는 10 mg/kg q24h (14일) — 고양이 투여 후 <strong>충분한 음수</strong> 필수(식도 협착 예방).</li>
+          <li><strong>Cyproheptadine</strong>: 고양이에서 8 mg PO q12h 고용량에서도 기도 호산구 감소 효과 없음(Trzil 2019).</li>
+          <li><span class="badge b-dog">개 전용</span> <strong>진해제 &amp; 대안</strong>: 개 CCB는 염증 조절 후 Hydrocodone 0.2–0.3 mg/kg q6–12h 등 사용. (※ Fluoroquinolone 병용 시 theophylline 농도 상승 주의.) 난치성 개 알레르기 기관지염에서 zafirlukast 증례 보고(Vet Med 2018).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>⑤ 합병증 · 예후 · 장기 관리 포인트 <button class="src-btn" type="button" data-sources="[{&quot;title&quot;: &quot;Nelson Ch 21 노트 (Feline Asthma, Bronchitis.md)&quot;, &quot;detail&quot;: &quot;가역/비가역 기도 폐색, 응급 Dexamethasone·Terbutaline·Albuterol, 단계별 치료&quot;}, {&quot;title&quot;: &quot;Vet Clin Small Anim 2019 (Feline Asthma_Trzil)&quot;, &quot;detail&quot;: &quot;유병률 1–5%, BAL 호산구 ≥17% vs 호중구, 말초 호산구증 17–46%, Cyproheptadine 한계&quot;}, {&quot;title&quot;: &quot;JFMS 2023 (Asthma_MDI (2023).pdf)&quot;, &quot;detail&quot;: &quot;Barchilon & Reinero, pMDI+VHC(스페이서), Fluticasone/Albuterol/Levalbuterol 용량&quot;}]">출처</button></summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>금기/주의 동반질환</strong>: 당뇨병(DM), 만성 신장병(CKD), 울혈성 심부전(CHF) 고양이에서는 전신 스테로이드가 부적합하거나 악화 요인이 될 수 있어 <strong>흡입 스테로이드(pMDI)</strong> 전환이 유리함.</li>
+          <li><strong>흡입 치료 순응도</strong>: 스페이서(valved holding chamber, AeroKat 등)와 얼굴 밀착 마스크 적응 훈련이 치료 성패를 좌우하며, 이론적으로 국소 기회감염(헤르페스 재활성화·피부염) 가능성 있음.</li>
+          <li><strong>예후</strong>: 완치는 어렵고 대부분 평생 관리가 필요함. 특발성 기관지염의 예후는 양호한 편이나, 염증이 지속되면 비가역적 섬유화·폐기종으로 진행할 수 있으며 <strong>급성 천식 발작(status asthmaticus) 시 급사</strong> 위험이 있음.</li>
+          <li><strong>치료 실패 시 재점검</strong>: ① 보호자 투약 순응도, ② 기생충/심장사상충/<em>Mycoplasma</em> 누락 여부, ③ 환경 알레르겐 지속 노출, ④ 합병증(이차 감염·무기폐 등) 발생 여부 확인.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>⑥ 참고 문헌 · 출처 투명성 <button class="src-btn" type="button" data-sources="[{&quot;title&quot;: &quot;Ettinger 9e Ch 215 (Large Airway Diseases)&quot;, &quot;detail&quot;: &quot;FLAD·만성기관지염(CB) 개념, 대형 기도 질환 및 개 기관허탈 대비&quot;}, {&quot;title&quot;: &quot;JFMS 2023 (Asthma_MDI (2023).pdf)&quot;, &quot;detail&quot;: &quot;Barchilon & Reinero, pMDI+VHC(스페이서), Fluticasone/Albuterol/Levalbuterol 용량&quot;}, {&quot;title&quot;: &quot;Nelson Ch 21 노트 (Feline Asthma, Bronchitis.md)&quot;, &quot;detail&quot;: &quot;가역/비가역 기도 폐색, 응급 Dexamethasone·Terbutaline·Albuterol, 단계별 치료&quot;}]">핵심</button></summary>
+      <div class="acc-body">
+        <h3>직접 열람·인용 파일 (총 8종)</h3>
+        <ul>
+          <li><strong>Ettinger 9e</strong>: <code>215_-Large_Airway_Diseases.pdf</code> (Ch 215)</li>
+          <li><strong>Ettinger 9e</strong>: <code>216_-Small_Airway_Diseases.pdf</code> (Ch 216)</li>
+          <li><strong>Nelson &amp; Couto Ch 21 노트</strong>: <code>Feline Asthma, Bronchitis.md</code></li>
+          <li><strong>Nelson &amp; Couto Ch 21 노트 (개 대비)</strong>: <code>Canine Chronic Bronchitis (CCB).md</code></li>
+          <li><code>Asthma_MDI (2023).pdf</code> (Barchilon &amp; Reinero, JFMS 2023;25:1–11)</li>
+          <li><code>Feline Asthma_Trzil (2019).pdf</code> (Vet Clin Small Anim 2019)</li>
+          <li><code>Bronchitis, Allergic - VINcyclopedia of Diseases - VIN.pdf</code></li>
+          <li><code>Allergic Bronchitis_Zafirlukast (2018).pdf</code> (Vet Med 2018;63:181–186)</li>
+        </ul>
+        <div class="callout">
+          <strong>대용량 미열람 안내(10 MB 초과)</strong>: <code>02 Respiratory System Disorders.pdf</code> (Nelson &amp; Couto 6e, 16.28 MB), <code>PART 02 Respiratory Disorders.pdf</code> (Critical Care 3e, 11.71 MB), <code>VIN rounds_Airway Aspirations_Tracheal washing and Bronchoalveolar Lavage.pdf</code> (35.37 MB)는 10 MB 초과로 직접 열람하지 않고 분할 챕터·Ch 21 요약 노트·리뷰 논문으로 교차 검증함.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- TAB 3: Slides -->
+  <section class="tab-panel" id="tab-slides">
+    <div class="slide-box">
+      <div class="slide-head">
+        <span class="slide-num" id="slideNum">SLIDE 1 / 10</span>
+        <span id="slideBadge"></span>
+      </div>
+      <div class="slide-scroll" id="slideBody"></div>
+    </div>
+    <div class="slide-ctrl">
+      <button class="btn" id="slidePrev" type="button">← 이전</button>
+      <div class="slide-dots" id="slideDots"></div>
+      <button class="btn" id="slideNext" type="button">다음 →</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: Infographic -->
+  <section class="tab-panel" id="tab-info">
+    <div class="info-card">
+      <svg viewBox="0 0 360 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Feline Asthma and Chronic Bronchitis 핵심 인포그래픽">
+        <defs>
+          <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f766e"/>
+            <stop offset="100%" stop-color="#4c1d95"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="360" height="690" rx="18" fill="var(--surface-alt)"/>
+        <rect x="12" y="12" width="336" height="72" rx="14" fill="url(#hdr)"/>
+        <text x="180" y="42" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">ASTHMA &amp; CHRONIC BRONCHITIS</text>
+        <text x="180" y="64" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="600">고양이 하부기도 질환(FLAD) 감별 · 흡입 치료 맵</text>
+
+        <!-- Box 1: Compare -->
+        <rect x="16" y="100" width="328" height="122" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <rect x="26" y="110" width="78" height="20" rx="10" fill="#7c3aed"/>
+        <text x="65" y="124" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">1. 핵심 감별</text>
+        <text x="114" y="125" fill="var(--text)" font-size="11.5" font-weight="800">천식 vs 만성기관지염 vs 개 CCB</text>
+        <text x="28" y="149" fill="var(--cat)" font-size="10.5" font-weight="700">[고양이 천식] Th2 알레르기 · 가역성 연축 · BAL 호산구 ≥17%</text>
+        <text x="28" y="168" fill="var(--text)" font-size="10.5">• [고양이 CB] 비가역 리모델링 · BAL 비퇴행성 호중구</text>
+        <text x="28" y="187" fill="var(--dog)" font-size="10.5" font-weight="700">[개 CCB/알레르기] 2개월↑ 기침 · 자연발생 연축 드묾</text>
+        <text x="28" y="206" fill="var(--muted)" font-size="9.8">※ 고양이 말초 호산구증(17–46%)은 기도 염증과 무관!</text>
+
+        <path d="M180 222 L180 238" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="175,235 185,235 180,242" fill="#0f766e"/>
+
+        <!-- Box 2: Diagnostics -->
+        <rect x="16" y="244" width="328" height="94" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <rect x="26" y="254" width="78" height="20" rx="10" fill="#2563eb"/>
+        <text x="65" y="268" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">2. 필수 검사</text>
+        <text x="114" y="269" fill="var(--text)" font-size="11.5" font-weight="800">영상 · 배제진단 · BAL/TTW</text>
+        <text x="28" y="292" fill="var(--text)" font-size="10.5">• XR: 도넛/트램라인 기관지 패턴 · 과팽창 · 우중엽 무기폐</text>
+        <text x="28" y="310" fill="var(--text)" font-size="10.5">• Baermann 분변(폐기생충) · 심장사상충 · BAL 배양(세균/Myco)</text>
+        <text x="28" y="328" fill="var(--muted)" font-size="9.8">※ [개] 6분 보행검사(6MWT) ≤400 m → 유의한 폐기능 저하</text>
+
+        <path d="M180 338 L180 354" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="175,351 185,351 180,358" fill="#2563eb"/>
+
+        <!-- Box 3: Emergency -->
+        <rect x="16" y="360" width="328" height="98" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <rect x="26" y="370" width="90" height="20" rx="10" fill="#c83e3b"/>
+        <text x="71" y="384" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">3. 급성 발작</text>
+        <text x="126" y="385" fill="var(--text)" font-size="11.5" font-weight="800">Status Asthmaticus 안정화</text>
+        <text x="28" y="408" fill="var(--text)" font-size="10.5">• 시원·저스트레스 산소 공급 + 기관지확장제</text>
+        <text x="28" y="426" fill="var(--text)" font-size="10.5">• Terbutaline 0.01 mg/kg SC (1회 반복 가능)</text>
+        <text x="28" y="444" fill="var(--text)" font-size="10.5">• Albuterol MDI 90 μg 1–2회 q15m + Dexamethasone IV</text>
+
+        <path d="M180 458 L180 474" stroke="#c83e3b" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="175,471 185,471 180,478" fill="#c83e3b"/>
+
+        <!-- Box 4: Chronic MDI -->
+        <rect x="16" y="480" width="328" height="114" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <rect x="26" y="490" width="90" height="20" rx="10" fill="#0f766e"/>
+        <text x="71" y="504" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">4. 장기 흡입</text>
+        <text x="126" y="505" fill="var(--text)" font-size="11.5" font-weight="800">pMDI + VHC/스페이서 (JFMS 2023)</text>
+        <text x="28" y="528" fill="var(--text)" font-size="10.5">• Fluticasone: 220 μg q12h → 110 → 44 μg 감량 (발현 7–10일)</text>
+        <text x="28" y="546" fill="var(--text)" font-size="10.5">• Albuterol 구조용: 주 2–3회 이하 권장</text>
+        <text x="28" y="564" fill="var(--text)" font-size="10.5">• 매일 필요 시 Levalbuterol 45 μg 2 puffs q6h로 전환</text>
+        <text x="28" y="582" fill="var(--muted)" font-size="9.8">※ DM·CKD·CHF 동반 고양이 → 전신 스테로이드보다 MDI 유리</text>
+
+        <path d="M180 594 L180 610" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="175,607 185,607 180,614" fill="#0f766e"/>
+
+        <!-- Box 5: Failure checklist -->
+        <rect x="16" y="616" width="328" height="60" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="28" y="638" fill="var(--warn)" font-size="11" font-weight="800">5. 치료 실패 체크: 순응도 · 환경 · 기생충 · Mycoplasma</text>
+        <text x="28" y="658" fill="var(--muted)" font-size="10">Doxycycline 투여 후 충분한 음수 필수 · Cyproheptadine 단독 무효</text>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+<nav class="bottom-bar" aria-label="하단 탭">
+  <button class="tab-btn active" data-tab="tab-cards" type="button"><span class="ico">🗂️</span><span>카드</span></button>
+  <button class="tab-btn" data-tab="tab-summary" type="button"><span class="ico">📄</span><span>요약</span></button>
+  <button class="tab-btn" data-tab="tab-slides" type="button"><span class="ico">🎞️</span><span>슬라이드</span></button>
+  <button class="tab-btn" data-tab="tab-info" type="button"><span class="ico">📊</span><span>인포그래픽</span></button>
+</nav>
+
+<div class="modal-backdrop" id="srcModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">참고 출처</div>
+      <button class="modal-close" id="srcClose" type="button">✕</button>
+    </div>
+    <div id="srcList"></div>
+  </div>
+</div>
+
+<script>
+const SCALES = [0.9, 1.0, 1.15, 1.3];
+let scaleIdx = 1;
+const FONT_KEY = 'vet-hub-font-scale';
+
+function applyScale(val) {
+  const num = parseFloat(val);
+  let best = 1;
+  SCALES.forEach((s, i) => { if (Math.abs(s - num) < Math.abs(SCALES[best] - num)) best = i; });
+  scaleIdx = best;
+  document.documentElement.style.setProperty('--font-scale', SCALES[scaleIdx]);
+  document.getElementById('fontPct').textContent = Math.round(SCALES[scaleIdx] * 100) + '%';
+  try { localStorage.setItem(FONT_KEY, String(SCALES[scaleIdx])); } catch(e) {}
+}
+try { const s = localStorage.getItem(FONT_KEY); if (s) applyScale(s); } catch(e) {}
+
+function applyTheme(t) {
+  if (t === 'dark' || t === 'light') {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('vet-hub-theme', t); } catch(e) {}
+  }
+}
+try { const th = localStorage.getItem('vet-hub-theme'); if (th) applyTheme(th); } catch(e) {}
+
+document.getElementById('fontDec').onclick = () => { if (scaleIdx > 0) applyScale(SCALES[scaleIdx - 1]); };
+document.getElementById('fontInc').onclick = () => { if (scaleIdx < SCALES.length - 1) applyScale(SCALES[scaleIdx + 1]); };
+window.addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.type === 'vet-hub-font-scale' && d.scale) applyScale(d.scale);
+  if (d.type === 'vet-hub-theme' && d.theme) applyTheme(d.theme);
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+document.getElementById('expandAll').onclick = () => document.querySelectorAll('details.acc').forEach(d => d.open = true);
+document.getElementById('collapseAll').onclick = () => document.querySelectorAll('details.acc').forEach(d => d.open = false);
+
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => { toTop.classList.toggle('show', window.scrollY > 260); });
+toTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+const srcModal = document.getElementById('srcModal');
+const srcList = document.getElementById('srcList');
+document.querySelectorAll('.src-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    let arr = [];
+    try { arr = JSON.parse(btn.getAttribute('data-sources')); } catch(err) {}
+    srcList.innerHTML = arr.slice(0, 3).map(item =>
+      `<div class="src-item"><strong>${item.title}</strong><span>${item.detail}</span></div>`
+    ).join('');
+    srcModal.classList.add('open');
+  });
+});
+document.getElementById('srcClose').onclick = () => srcModal.classList.remove('open');
+srcModal.addEventListener('click', (e) => { if (e.target === srcModal) srcModal.classList.remove('open'); });
+
+const CARDS = [
+  { sp: 'cat', q: '고양이 천식(Asthma) vs 만성 기관지염(CB)의 BAL 세포학 핵심 차이는?', a: '천식은 호산구 ≥17% 우세가 특징이며, 만성 기관지염은 비퇴행성 호중구 우세입니다. (단, 만성 천식에서는 혼합 염증이 흔함)' },
+  { sp: 'cat', q: '고양이 천식의 3대 병태생리적 특징(hallmarks)은?', a: '① 기도 염증(Th2), ② 기도 과민반응(AHR), ③ 최소 부분적으로 가역적인 기류 제한(기관지연축)입니다.' },
+  { sp: 'cat', q: 'Fluticasone MDI가 급성 천식 발작(status asthmaticus)에 부적합한 이유는?', a: '흡입 스테로이드는 항염 효과가 나타나기까지 7–10일 이상 소요되기 때문입니다. 급성 발작에는 산소 + Terbutaline/Albuterol + Dexamethasone IV가 필요합니다.' },
+  { sp: 'cat', q: 'Albuterol 구조용 흡입기를 주 2–3회 이상 자주 써야 할 때 권장되는 대안은?', a: 'Levalbuterol (45 μg 2 puffs q6h)입니다. S-이성질체 없이 빈번한 구조용 투여가 필요한 고양이에 유리합니다 (JFMS 2023).' },
+  { sp: 'cat', q: '고양이 천식에서 말초 호산구증가증과 흉부 방사선의 진단 한계는?', a: '말초 호산구증(17–46%)은 기도 호산구 염증 정도와 무관합니다. 흉부 방사선도 정상으로 보일 수 있어 BAL과 기생충 배제가 필수입니다.' },
+  { sp: 'dog', q: '개 만성 기관지염(CCB)과 고양이 천식의 기관지연축 차이는?', a: '개 CCB는 자연발생 급성 기관지연축과 우중엽 무기폐가 드물어 기관지확장제 효과가 제한적입니다. (고양이 천식은 가역적 연축이 뚜렷함)' },
+  { sp: 'cat', q: '고양이 Mycoplasma 경험적 치료 시 Doxycycline 투여 후 꼭 지켜야 할 주의사항은?', a: '식도 협착(esophageal stricture) 예방을 위해 투약 직후 충분한 물을 급여해야 합니다. (5 mg/kg q12h 또는 10 mg/kg q24h, 14일)' },
+  { sp: 'cat', q: '고양이에서 고용량(8 mg PO q12h) Cyproheptadine은 기도 호산구를 줄일 수 있나?', a: '아니요. Trzil(2019)에 따르면 고용량에서도 기도 호산구 감소에 효과가 없었으며 단독요법으로 권장되지 않습니다.' }
+];
+
+let fcIdx = 0, flipped = false;
+const status = new Array(CARDS.length).fill(null);
+
+function renderCard() {
+  const c = CARDS[fcIdx];
+  document.getElementById('fcCard').classList.toggle('flipped', flipped);
+  document.getElementById('fcLabel').textContent = flipped ? 'ANSWER' : 'QUESTION';
+  document.getElementById('fcSpecies').innerHTML = c.sp === 'cat'
+    ? '<span class="badge b-cat">고양이 전용</span>'
+    : '<span class="badge b-dog">개 전용</span>';
+  document.getElementById('fcText').innerHTML = (flipped ? c.a : c.q).replace(/\n/g, '<br>');
+  document.getElementById('fcHint').textContent = flipped ? '탭하여 질문으로' : '탭하여 정답 확인';
+  document.getElementById('fcCount').textContent = `카드 ${fcIdx + 1} / ${CARDS.length}`;
+  const k = status.filter(s => s === 'k').length;
+  const r = status.filter(s => s === 'r').length;
+  document.getElementById('fcScore').textContent = `알고 있음 ${k} · 다시 보기 ${r}`;
+  document.getElementById('fcProgress').style.width = ((k / CARDS.length) * 100) + '%';
+}
+document.getElementById('fcCard').onclick = () => { flipped = !flipped; renderCard(); };
+document.getElementById('fcPrev').onclick = () => { fcIdx = (fcIdx - 1 + CARDS.length) % CARDS.length; flipped = false; renderCard(); };
+document.getElementById('fcNext').onclick = () => { fcIdx = (fcIdx + 1) % CARDS.length; flipped = false; renderCard(); };
+document.getElementById('btnKnown').onclick = () => { status[fcIdx] = 'k'; fcIdx = (fcIdx + 1) % CARDS.length; flipped = false; renderCard(); };
+document.getElementById('btnReview').onclick = () => { status[fcIdx] = 'r'; fcIdx = (fcIdx + 1) % CARDS.length; flipped = false; renderCard(); };
+renderCard();
+
+const SLIDES = [
+  { b: 'b-cat', bl: '고양이 전용', t: '1. FLAD 개요 &amp; 유병률', html: '<ul><li>고양이 천식 유병률: <strong>1–5%</strong> (중앙 4–5세)</li><li>Th2 알레르기성 기도 염증 + AHR + 가역적 기관지연축</li><li>방치 시 비가역적 기도 리모델링·섬유화로 진행</li></ul>' },
+  { b: 'b-cat', bl: '고양이 전용', t: '2. 천식 vs 만성기관지염(CB)', html: '<ul><li><strong>천식</strong>: 발작적 호흡곤란, 기관지확장제 반응 뚜렷, 호산구 <strong>≥17%</strong></li><li><strong>CB</strong>: 매일 기침, 고정된 협착(확장제 반응 최소), <strong>비퇴행성 호중구</strong></li><li>만성 천식은 혼합 염증이 흔함</li></ul>' },
+  { b: 'b-dog', bl: '개 감별', t: '3. 개 만성/알레르기성 기관지염', html: '<ul><li>2개월 이상 지속 기침, 배제 진단 필수</li><li>자연발생 급성 기관지연축·우중엽 무기폐 <strong>드묾</strong></li><li>6MWT <strong>≤400 m</strong> → 유의한 폐기능 저하 시사</li></ul>' },
+  { b: 'b-cat', bl: '고양이 전용', t: '4. 소기도(&lt;2 mm) 분류 (Ettinger 216)', html: '<ul><li>① 1차성 세기관지 질환</li><li>② 대형 기도 질환에서 확장된 이차성</li><li>③ 간질성 폐질환(ILD)의 일부</li><li>일반 방사선보다 CT가 병변 파악에 유리</li></ul>' },
+  { b: 'b-cat', bl: '고양이 전용', t: '5. 필수 배제진단 &amp; 문진', html: '<ul><li>폐기생충(<em>Aelurostrongylus</em>): <strong>Baermann 분변검사</strong></li><li>심장사상충, <em>Mycoplasma</em>, 세균, 톡소플라즈마, 폐종양</li><li>모래 변경·흡연·방향제·디퓨저·리모델링 노출 확인</li></ul>' },
+  { b: 'b-cat', bl: '고양이 전용', t: '6. 영상 &amp; 혈액검사 함정', html: '<ul><li>CBC 말초 호산구증가증 <strong>17–46%</strong> — 기도 염증과 상관 무관</li><li>XR: 도넛/트램라인 기관지 패턴 · 과팽창 · <strong>우중엽 무기폐</strong></li><li>정상 방사선이어도 천식 배제 불가</li></ul>' },
+  { b: 'b-cat', bl: '고양이 전용', t: '7. 급성 발작(Status Asthmaticus)', html: '<ul><li>시원·조용한 산소 공급 환경</li><li><strong>Terbutaline 0.01 mg/kg SC</strong> (1회 반복 가능)</li><li><strong>Albuterol MDI 90 μg 1–2회 q15m</strong> (3–4회)</li><li><strong>Dexamethasone 0.1–0.5 mg/kg IV</strong> (SC/IM 가능)</li></ul>' },
+  { b: 'b-cat', bl: '고양이 전용', t: '8. 흡입 치료(pMDI+VHC, JFMS 2023)', html: '<ul><li><strong>Fluticasone</strong>: 220 → 110 → 44 μg q12h (발현 <strong>7–10일↑</strong>)</li><li><strong>Albuterol</strong>: 구조용 주 2–3회 이하 권장</li><li>매일 필요 시 <strong>Levalbuterol 45 μg 2 puffs q6h</strong></li><li>DM·CKD·CHF 동반 시 전신 스테로이드보다 유리</li></ul>' },
+  { b: 'b-both', bl: '종별 대비', t: '9. 경구 약물 &amp; 주의사항', html: '<ul><li>[고양이] PDS 0.5–1 mg/kg PO q12h → 최소 용량 감량</li><li>Theophylline 농도 목표: <strong>10–20 μg/mL</strong> (FQ 병용 시 상승 주의)</li><li>Doxycycline(<em>Mycoplasma</em>) 후 충분한 음수 필수</li><li>[개] Hydrocodone 0.2–0.3 mg/kg q6–12h 등 진해제</li></ul>' },
+  { b: 'b-cat', bl: '고양이 전용', t: '10. 예후 &amp; 치료 실패 점검', html: '<ul><li>완치보다 평생 염증 조절이 목표 (급성 발작 급사 주의)</li><li>미반응 시: ① 투약 순응도 ② 기생충/<em>Mycoplasma</em> ③ 환경 알레르겐 ④ 합병증 재평가</li><li>Cyproheptadine 8 mg q12h 단독: 호산구 감소 무효</li></ul>' }
+];
+
+let slIdx = 0;
+const dotsWrap = document.getElementById('slideDots');
+SLIDES.forEach((_, i) => {
+  const d = document.createElement('span');
+  d.className = 'dot';
+  d.onclick = () => { slIdx = i; renderSlide(); };
+  dotsWrap.appendChild(d);
+});
+function renderSlide() {
+  const s = SLIDES[slIdx];
+  document.getElementById('slideNum').textContent = `SLIDE ${slIdx + 1} / ${SLIDES.length}`;
+  document.getElementById('slideBadge').innerHTML = `<span class="badge ${s.b}">${s.bl}</span>`;
+  document.getElementById('slideBody').innerHTML = `<h2>${s.t}</h2>${s.html}`;
+  document.getElementById('slideBody').scrollTop = 0;
+  document.querySelectorAll('#slideDots .dot').forEach((d, i) => d.classList.toggle('active', i === slIdx));
+}
+document.getElementById('slidePrev').onclick = () => { slIdx = (slIdx - 1 + SLIDES.length) % SLIDES.length; renderSlide(); };
+document.getElementById('slideNext').onclick = () => { slIdx = (slIdx + 1) % SLIDES.length; renderSlide(); };
+renderSlide();
+</script>
+
+<!-- vet-hub-ui-v9 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-outer {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 수평 캐러셀(.slide-track) 내부 슬라이드: 나란히 배치 유지 */
+  .slide-track > .slide-item,
+  .slide-track > .slide,
+  .slides-track > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 단일 활성(.active) 토글형 슬라이드: 비활성 슬라이드는 display:none 보존 (1페이지 고정 버그 수정) */
+  .slide-viewport > .slide-item,
+  .slide-viewport > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport > .slide-item:not(.active) {
+    display: none !important;
+  }
+  .slide-viewport > .slide-item.active {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 4-1) <summary> 헤더 내부 em/i/strong 인라인 줄바꿈·우측 잘림 방지 */
+  .vh-sum-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    white-space: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .vh-sum-text em,
+  .vh-sum-text i,
+  .vh-sum-text strong,
+  .vh-sum-text b {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  details > summary > .badge,
+  details > summary > .vh-cite-btn {
+    flex-shrink: 0 !important;
+    margin-left: 6px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      var btnParent = kept[0].parentElement || nav;
+      if (btnParent !== nav) {
+        nav.classList.add("vh-tabbar-outer");
+        nav.classList.remove("vh-tabbar-4");
+      }
+      btnParent.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 2-1) <summary> 내부 텍스트/<em> 인라인 흐름 정리 (flex 분할·잘림 방지) */
+  function fixSummaryHeaders() {
+    document.querySelectorAll("details > summary").forEach(function (sum) {
+      if (sum.querySelector(".vh-sum-text")) return;
+      var nodes = Array.prototype.slice.call(sum.childNodes);
+      if (!nodes.length) return;
+      var textWrap = document.createElement("span");
+      textWrap.className = "vh-sum-text";
+      var tailNodes = [];
+      nodes.forEach(function (n) {
+        if (n.nodeType === 1 && (n.classList.contains("badge") || n.classList.contains("vh-cite-btn") || n.classList.contains("vh-acc-chev"))) {
+          tailNodes.push(n);
+        } else {
+          textWrap.appendChild(n);
+        }
+      });
+      if (!textWrap.textContent.trim()) return;
+      sum.innerHTML = "";
+      sum.appendChild(textWrap);
+      tailNodes.forEach(function (t) { sum.appendChild(t); });
+    });
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    var existingTops = Array.prototype.slice.call(
+      document.querySelectorAll('#vhTopBtn, #topFab, .top-fab, #backToTop, .back-to-top, .scroll-top, .to-top, button[aria-label*="맨 위"], button[aria-label*="위로"]')
+    );
+    if (existingTops.length > 0) {
+      // 이미 원본 HTML에 ↑ 버튼이 있으면 중복 제거 후 1개만 유지
+      for (var k = 1; k < existingTops.length; k++) {
+        existingTops[k].remove();
+      }
+      return;
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    fixSummaryHeaders();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v9 -->
+
+
+<!-- vet-study-font-scale-v1 -->
+<style data-vh-font>
+  :root { --font-scale: 1; }
+  html {
+    font-size: calc(100% * var(--font-scale, 1));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  /* 카드 · 요약 · 슬라이드 본문 비례 확대 (390px 모바일 가로 넘침 방지) */
+  body.vh-scaled .card p,
+  body.vh-scaled .card li,
+  body.vh-scaled .card td,
+  body.vh-scaled .card th,
+  body.vh-scaled .sec-card p,
+  body.vh-scaled .sec-card li,
+  body.vh-scaled .sec-card td,
+  body.vh-scaled .sec-card th,
+  body.vh-scaled .flashcard .q,
+  body.vh-scaled .flashcard .a,
+  body.vh-scaled .fc-q,
+  body.vh-scaled .fc-a,
+  body.vh-scaled .slide-body,
+  body.vh-scaled .slide-content,
+  body.vh-scaled .slide-list,
+  body.vh-scaled .slide-list li,
+  body.vh-scaled .slide-points li,
+  body.vh-scaled .slide-bullets li,
+  body.vh-scaled .bullet-list li,
+  body.vh-scaled .bullet-list p {
+    font-size: calc(14px * var(--font-scale, 1)) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+  body.vh-scaled .card h2,
+  body.vh-scaled .card h3,
+  body.vh-scaled .sec-card .sec-head {
+    font-size: calc(16px * var(--font-scale, 1)) !important;
+  }
+  body.vh-scaled .slide-title {
+    font-size: calc(17px * var(--font-scale, 1)) !important;
+  }
+
+  /* 단독 열람 시 우측 상단 컴팩트 글자 크기 조절 버튼 (버튼 크기는 고정) */
+  .vh-font-ctrl {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9992;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-font-ctrl button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    height: 26px;
+    min-width: 26px;
+    padding: 0 5px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .vh-font-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vh-font-ctrl .vh-font-val {
+    color: #0f766e;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 허브 iframe 내부에서는 상단 허브 바의 글자 크기 컨트롤을 사용하므로 페이지 내 중복 컨트롤 숨김 */
+  body.vh-in-iframe .font-controls,
+  body.vh-in-iframe .font-ctrl,
+  body.vh-in-iframe .font-size-ctrl,
+  body.vh-in-iframe .vh-font-ctrl {
+    display: none !important;
+  }
+</style>
+<script data-vh-font>
+(function () {
+  var KEY = "vet-hub-font-scale";
+  var STEPS = [0.9, 1.0, 1.15, 1.3];
+  var curScale = 1.0;
+
+  function clampStep(val) {
+    var num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 1.0;
+    var best = STEPS[1];
+    var minDiff = Infinity;
+    for (var i = 0; i < STEPS.length; i++) {
+      var d = Math.abs(STEPS[i] - num);
+      if (d < minDiff) { minDiff = d; best = STEPS[i]; }
+    }
+    return best;
+  }
+
+  function applyScale(val, save) {
+    var scale = clampStep(val);
+    curScale = scale;
+    document.documentElement.style.setProperty("--font-scale", String(scale));
+    document.documentElement.style.setProperty("font-size", Math.round(scale * 100) + "%");
+    if (document.body) {
+      if (Math.abs(scale - 1.0) > 0.01) document.body.classList.add("vh-scaled");
+      else document.body.classList.remove("vh-scaled");
+    }
+    if (save) {
+      try { localStorage.setItem(KEY, String(scale)); } catch (e) {}
+    }
+    updateStandaloneCtrl();
+  }
+
+  function stepIndex(scale) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (Math.abs(STEPS[i] - scale) < 0.01) return i;
+    }
+    return 1;
+  }
+
+  function updateStandaloneCtrl() {
+    var ctrl = document.getElementById("vhFontCtrl");
+    if (!ctrl) return;
+    var idx = stepIndex(curScale);
+    var dec = ctrl.querySelector("[data-vh-dec]");
+    var inc = ctrl.querySelector("[data-vh-inc]");
+    var rst = ctrl.querySelector("[data-vh-rst]");
+    if (dec) dec.disabled = idx === 0;
+    if (inc) inc.disabled = idx === STEPS.length - 1;
+    if (rst) rst.textContent = Math.round(curScale * 100) + "%";
+  }
+
+  function mountStandaloneCtrl() {
+    // 허브 iframe 안에서는 허브 상단 바 버튼을 사용하므로 중복 삽입하지 않음
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
+    var box = document.createElement("div");
+    box.id = "vhFontCtrl";
+    box.className = "vh-font-ctrl";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "글자 크기 조절");
+    box.innerHTML =
+      '<button type="button" data-vh-dec aria-label="글자 작게">가-</button>' +
+      '<button type="button" data-vh-rst class="vh-font-val" aria-label="보통 크기">100%</button>' +
+      '<button type="button" data-vh-inc aria-label="글자 크게">가+</button>';
+    box.querySelector("[data-vh-dec]").addEventListener("click", function () {
+      var i = Math.max(0, stepIndex(curScale) - 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-inc]").addEventListener("click", function () {
+      var i = Math.min(STEPS.length - 1, stepIndex(curScale) + 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-rst]").addEventListener("click", function () {
+      applyScale(1.0, true);
+    });
+    document.body.appendChild(box);
+    updateStandaloneCtrl();
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-font-scale" && Number.isFinite(Number(d.scale))) {
+      applyScale(Number(d.scale), true);
+    }
+  });
+
+  function init() {
+    if (window.self !== window.top && document.body) {
+      document.body.classList.add("vh-in-iframe");
+    }
+    var saved = 1.0;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) saved = Number(raw) || 1.0;
+    } catch (e) {}
+    applyScale(saved, false);
+    mountStandaloneCtrl();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-font-scale-v1 -->
+
+
+<!-- vet-study-theme-v11 -->
+<style data-vh-theme>
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    /* 공통 CSS 변수 일괄 오버라이드 (신규·구버전 테마 변수 대응) */
+    --bg: #0b1117;
+    --bg-elevated: #141c24;
+    --bg-subtle: #1e293b;
+    --surface: #162033;
+    --surface-alt: #1e293b;
+    --card: #162033;
+    --card-bg: #162033;
+    --panel: #162033;
+    --border: #2c3b4f;
+    --line: #2c3b4f;
+    --text: #f1f5f9;
+    --ink: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-soft: #94a3b8;
+    --muted: #94a3b8;
+    --vh-dk-bg: #0b1117;
+    --vh-dk-surface: #162033;
+    --vh-dk-subtle: #1e293b;
+    --vh-dk-border: #2c3b4f;
+    --vh-dk-text: #f1f5f9;
+    --vh-dk-muted: #a6b2c2;
+    --vh-dk-accent: #2dd4bf;
+    --vh-dk-accent-soft: rgba(45, 212, 191, 0.16);
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: var(--vh-dk-bg) !important;
+    color: var(--vh-dk-text) !important;
+  }
+
+  /* 카드 · 플래시카드 앞/뒷면 · 아코디언 · 슬라이드 · 인포그래픽 · 모달 */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .card-face,
+  html[data-theme="dark"] .card-face.front,
+  html[data-theme="dark"] .card-face.back,
+  html[data-theme="dark"] .flashcard-face,
+  html[data-theme="dark"] .fc-face,
+  html[data-theme="dark"] .sec-card,
+  html[data-theme="dark"] article.card,
+  html[data-theme="dark"] section.card,
+  html[data-theme="dark"] details.acc,
+  html[data-theme="dark"] .accordion,
+  html[data-theme="dark"] .vh-acc-item,
+  html[data-theme="dark"] .flashcard,
+  html[data-theme="dark"] .fc-card,
+  html[data-theme="dark"] .fc-front,
+  html[data-theme="dark"] .fc-back,
+  html[data-theme="dark"] .slide-frame,
+  html[data-theme="dark"] .slide-card,
+  html[data-theme="dark"] .slide-shell,
+  html[data-theme="dark"] .slide-viewport,
+  html[data-theme="dark"] .slide-item,
+  html[data-theme="dark"] .slide-wrap .slide,
+  html[data-theme="dark"] .info-card,
+  html[data-theme="dark"] .modal-sheet,
+  html[data-theme="dark"] .vh-cite-sheet,
+  html[data-theme="dark"] .quiz-box {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .card-face.back {
+    background: #132132 !important;
+    border-top-color: #2dd4bf !important;
+  }
+
+  /* 헤더 · 아코디언 헤더 · 슬라이드 상/하단 · 모달 헤더 */
+  html[data-theme="dark"] details.acc summary,
+  html[data-theme="dark"] .acc-head,
+  html[data-theme="dark"] .acc-body,
+  html[data-theme="dark"] .vh-acc-head,
+  html[data-theme="dark"] .sec-head,
+  html[data-theme="dark"] .slide-head,
+  html[data-theme="dark"] .slide-foot,
+  html[data-theme="dark"] .slide-top,
+  html[data-theme="dark"] .vh-cite-sheet-head {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .acc-body {
+    background: var(--vh-dk-surface) !important;
+  }
+
+  /* 보조 박스 · 표 · 출처 카드 · 카드 번호 배지 */
+  html[data-theme="dark"] .kpi-tile,
+  html[data-theme="dark"] .info-box,
+  html[data-theme="dark"] .sub-box,
+  html[data-theme="dark"] .callout,
+  html[data-theme="dark"] .note-box,
+  html[data-theme="dark"] .card-num,
+  html[data-theme="dark"] .src-item,
+  html[data-theme="dark"] .vh-cite-card,
+  html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .svg-wrap,
+  html[data-theme="dark"] th {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .progress-track {
+    background: #2c3b4f !important;
+  }
+  html[data-theme="dark"] td,
+  html[data-theme="dark"] tr,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] li,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] strong,
+  html[data-theme="dark"] summary,
+  html[data-theme="dark"] .card-q,
+  html[data-theme="dark"] .card-a {
+    color: var(--vh-dk-text);
+    border-color: var(--vh-dk-border);
+  }
+  html[data-theme="dark"] .header-sub,
+  html[data-theme="dark"] .section-kicker,
+  html[data-theme="dark"] .vh-acc-chev,
+  html[data-theme="dark"] .vh-cite-excerpt,
+  html[data-theme="dark"] .card-hint,
+  html[data-theme="dark"] .info-sub,
+  html[data-theme="dark"] .kpi-tile .l {
+    color: var(--vh-dk-muted) !important;
+  }
+
+  /* 버튼 · 카드 번호 원형 버튼(.dot-btn) · 출처 버튼 */
+  html[data-theme="dark"] .dot-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .dot-btn.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #14b8a6 !important;
+  }
+  html[data-theme="dark"] .nav-btn,
+  html[data-theme="dark"] .toggle-all-btn,
+  html[data-theme="dark"] .quiz-toggle,
+  html[data-theme="dark"] .modal-close,
+  html[data-theme="dark"] .src-btn,
+  html[data-theme="dark"] .vh-acc-btn,
+  html[data-theme="dark"] .vh-cite-close,
+  html[data-theme="dark"] .slide-controls button,
+  html[data-theme="dark"] .slide-ctrl button,
+  html[data-theme="dark"] .btn {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .btn-primary,
+  html[data-theme="dark"] .nav-btn.primary {
+    background: #0f766e !important;
+    border-color: #14b8a6 !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .vh-cite-btn {
+    background: var(--vh-dk-accent-soft) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    color: #5eead4 !important;
+  }
+  html[data-theme="dark"] .vh-cite-src {
+    color: #5eead4 !important;
+  }
+
+  /* 하단 4탭바 */
+  html[data-theme="dark"] nav.tabbar,
+  html[data-theme="dark"] nav.bottom-nav,
+  html[data-theme="dark"] nav.bottom-tabs,
+  html[data-theme="dark"] nav.tab-bar {
+    background: rgba(20, 28, 36, 0.96) !important;
+    border-top-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button,
+  html[data-theme="dark"] nav.bottom-nav button,
+  html[data-theme="dark"] nav.bottom-tabs button,
+  html[data-theme="dark"] nav.tab-bar button {
+    color: var(--vh-dk-muted) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button.active,
+  html[data-theme="dark"] nav.bottom-nav button.active,
+  html[data-theme="dark"] nav.bottom-tabs button.active,
+  html[data-theme="dark"] nav.tab-bar button.active {
+    color: #5eead4 !important;
+    background: var(--vh-dk-accent-soft) !important;
+  }
+
+  /* JS 밝은 배경 자동 감지 보정 대상 */
+  html[data-theme="dark"] [data-vh-dk-bg="surface"] {
+    background: #162033 !important;
+    color: #f1f5f9 !important;
+    border-color: #2c3b4f !important;
+  }
+  html[data-theme="dark"] [data-vh-dk-bg="subtle"] {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+
+  /* 하드코딩된 밝은 인라인 배경색 안전 오버라이드 */
+  html[data-theme="dark"] [style*="background:#fff"],
+  html[data-theme="dark"] [style*="background: #fff"],
+  html[data-theme="dark"] [style*="background:#ffffff"],
+  html[data-theme="dark"] [style*="background: #ffffff"],
+  html[data-theme="dark"] [style*="background:#f8fafc"],
+  html[data-theme="dark"] [style*="background: #f8fafc"],
+  html[data-theme="dark"] [style*="background:#f8fffe"],
+  html[data-theme="dark"] [style*="background: #f8fffe"],
+  html[data-theme="dark"] [style*="background:#fcfdff"],
+  html[data-theme="dark"] [style*="background: #fcfdff"],
+  html[data-theme="dark"] [style*="background:#f1f5f9"],
+  html[data-theme="dark"] [style*="background: #f1f5f9"],
+  html[data-theme="dark"] [style*="background:white"],
+  html[data-theme="dark"] [style*="background: white"] {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+
+  /* SVG 인포그래픽 내부 흰 배경 / 진한 글자 가독성 보정 */
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#fff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#ffffff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#FFFFFF"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fafc"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f1f5f9"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fffe"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="white"] {
+    fill: #1e293b !important;
+    stroke: #334155 !important;
+  }
+  html[data-theme="dark"] .svg-wrap svg text[fill="#0f172a"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#111827"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#1e293b"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#334155"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#475569"] {
+    fill: #e2e8f0 !important;
+  }
+
+  /* 글자 크기 컨트롤 다크 톤 */
+  html[data-theme="dark"] .vh-font-ctrl,
+  html[data-theme="dark"] .font-ctrl,
+  html[data-theme="dark"] .font-controls {
+    background: rgba(20, 28, 36, 0.94) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl button,
+  html[data-theme="dark"] .font-ctrl button,
+  html[data-theme="dark"] .font-controls button {
+    color: var(--vh-dk-text) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl .vh-font-val {
+    color: #5eead4 !important;
+  }
+
+  /* 단독 열람 시 컴팩트 다크 모드 토글 버튼 */
+  .vh-theme-btn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9993;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .vh-theme-btn:active { transform: scale(0.94); }
+  html[data-theme="dark"] .vh-theme-btn {
+    background: rgba(20, 28, 36, 0.94);
+    border-color: #2c3b4f;
+    color: #f1f5f9;
+  }
+  body.vh-has-font-ctrl .vh-theme-btn {
+    right: 112px;
+  }
+</style>
+<script data-vh-theme>
+(function () {
+  var THEME_KEY = "vet-hub-theme";
+
+  function parseRgb(str) {
+    if (!str) return null;
+    var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return {
+      r: Number(m[1]),
+      g: Number(m[2]),
+      b: Number(m[3]),
+      a: m[4] === undefined ? 1 : Number(m[4])
+    };
+  }
+
+  function isVeryLight(rgb) {
+    if (!rgb || rgb.a < 0.5) return false;
+    var lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    return lum >= 0.80;
+  }
+
+  function fixBrightDarkSurfaces() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (!isDark) {
+      document.querySelectorAll("[data-vh-dk-bg]").forEach(function (el) {
+        el.removeAttribute("data-vh-dk-bg");
+      });
+      return;
+    }
+    var sel = "div, section, article, aside, main, details, summary, button, table, thead, tbody, tr, th, td";
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.hasAttribute("data-vh-dk-bg")) continue;
+      if (el.closest(".vh-theme-btn, .vh-font-ctrl, .top-header, .top-fab, .vh-top-btn")) continue;
+      if (el.classList.contains("sp-badge") || el.classList.contains("badge") || el.classList.contains("meta-chip")) continue;
+      var st = window.getComputedStyle(el);
+      var bg = parseRgb(st.backgroundColor);
+      if (isVeryLight(bg)) {
+        var isSmallBtn = el.tagName === "BUTTON" || el.tagName === "TH" || el.classList.contains("dot-btn");
+        el.setAttribute("data-vh-dk-bg", isSmallBtn ? "subtle" : "surface");
+      }
+    }
+  }
+
+  function getInitialTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function applyTheme(theme, save, notifyParent) {
+    var norm = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", norm);
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, norm); } catch (e) {}
+    }
+    var btn = document.getElementById("vhThemeBtn");
+    if (btn) btn.textContent = norm === "dark" ? "☀️" : "🌙";
+    if (notifyParent && window.self !== window.top) {
+      try { window.parent.postMessage({ type: "vet-hub-theme", theme: norm }, "*"); } catch (e) {}
+    }
+    setTimeout(fixBrightDarkSurfaces, 40);
+  }
+
+  function mountStandaloneThemeBtn() {
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhThemeBtn") || document.getElementById("themeBtn")) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl")) {
+      document.body.classList.add("vh-has-font-ctrl");
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhThemeBtn";
+    btn.type = "button";
+    btn.className = "vh-theme-btn";
+    btn.setAttribute("aria-label", "다크/라이트 테마 전환");
+    btn.title = "다크/라이트 테마 전환";
+    var cur = document.documentElement.getAttribute("data-theme") || "light";
+    btn.textContent = cur === "dark" ? "☀️" : "🌙";
+    btn.addEventListener("click", function () {
+      var next = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark";
+      applyTheme(next, true, true);
+    });
+    document.body.appendChild(btn);
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-theme" && (d.theme === "dark" || d.theme === "light")) {
+      applyTheme(d.theme, true, false);
+    }
+  });
+
+  applyTheme(getInitialTheme(), false, false);
+
+  function init() {
+    applyTheme(getInitialTheme(), false, false);
+    mountStandaloneThemeBtn();
+    // 탭 전환·카드 뒤집기 등으로 동적으로 생기는 밝은 배경도 안전 보정
+    document.addEventListener("click", function () {
+      if (document.documentElement.getAttribute("data-theme") === "dark") {
+        setTimeout(fixBrightDarkSurfaces, 80);
+      }
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-theme-v11 -->
+
+</body>
+</html>
