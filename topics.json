@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25 10:27 KST",
+  "updatedAt": "2026-12-26 00:49 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 28,
-    "completed": 28,
-    "htmlReady": 28,
-    "audioReady": 28
+    "total": 29,
+    "completed": 29,
+    "htmlReady": 29,
+    "audioReady": 29
   },
   "topics": [
     {
@@ -397,6 +397,29 @@
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
       "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-30",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "비뇨기",
+      "title": "Acute Kidney Injury (AKI)",
+      "displayTitle": "Acute Kidney Injury (AKI)",
+      "originalTitle": "Acute Kidney Injury (AKI)",
+      "status": "완료",
+      "references": "05 Urinary Tract Disorders.pdf (Nelson & Couto 6e, Ch 41); 300_-Acute_Kidney_Injury.pdf (Ettinger 9e, Ch 300); 135_-_Renal_Toxicoses.pdf (Ettinger 9e, Ch 135); 102_-_Peritoneal_Dialysis.pdf (Ettinger 9e, Ch 102); 103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf (Ettinger 9e, Ch 103); IRIS_Diagnosis and Treatment of AKI (2024).pdf; IRIS_IHD (2024).pdf; IRIS_CRRT (2026).pdf (※ 10 MB 초과 미열람: IRIS_AKI grading (2016).pdf 30.16 MB, 35 Urinary Tract Disorders.pdf 18.95 MB, Acute_Kidney_Injury.pdf 67.93 MB)",
+      "htmlPath": "./topics/topic_00000000_1Af_ytSP.html",
+      "htmlFileName": "topic_00000000_1Af_ytSP.html",
+      "htmlDriveId": "1Af_ytSP2qDhK6M6q_jFsA-ROZpx2VnjC",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1Af_ytSP2qDhK6M6q_jFsA-ROZpx2VnjC/view",
+      "audioPath": "./audio/audio_00000000_1OAGlFgo.mp3",
+      "audioFileName": "audio_00000000_1OAGlFgo.mp3",
+      "audioDriveId": "1OAGlFgoUawOCRzLTbYE6-0QB0RK_5s3A",
+      "audioDriveUrl": "https://drive.google.com/file/d/1OAGlFgoUawOCRzLTbYE6-0QB0RK_5s3A/view",
+      "audioDuration": "05:45",
       "ready": true,
       "pendingNote": ""
     },
