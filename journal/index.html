@@ -846,7 +846,7 @@
 
   <script>
     // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
-    const LAST_UPDATED_AT = '2026-12-25 07:56 KST';
+    const LAST_UPDATED_AT = '2026-12-25 19:58 KST';
     (function renderLastUpdated() {
       const el = document.getElementById('lastUpdatedBadge');
       if (!el) return;
@@ -7189,6 +7189,312 @@
                   "imgSrc": "",
                   "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12883385/",
                   "otherFigures": "PMC12883385 Tables 1–2"
+            }
+      },
+      {
+            "id": "jvim_aalag027_shsa_metastatic_site_2026",
+            "journal": "JVIM",
+            "system": "종양",
+            "species": "개 (Canine)",
+            "badge": "JVIM Original Article 2026",
+            "evidenceLevel": "다기관 후향적 코호트 연구 (n=66 · 3개 기관, 2014–2024)",
+            "titleKo": "개 비장 혈관육종(SHSA)에서 전이 부위별 빈도·분포와 예후적 영향 (66두)",
+            "titleEn": "Frequency, distribution, and prognostic impact of metastatic site in dogs with splenic hemangiosarcoma",
+            "authors": "Paola Valenti, Barbara Bacci, Chiara Catalucci, Elisabetta Treggiari, Marco Luigi Bianchi, Giulia Capra, Giancarlo Avallone",
+            "pubDate": "2026-02-17",
+            "citation": "J Vet Intern Med. 2026 Feb 17;40(1):aalag027",
+            "doi": "10.1093/jvimsj/aalag027",
+            "pmcid": "PMC12910614",
+            "pmid": "41742582",
+            "license": "Open Access (CC BY 4.0 · Oxford / JVIM)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12910614/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12910614/",
+            "cardTakeaway": "개 비장 혈관육종 66두에서 간 전이(진단 시 28%, 사망 시 68%)는 유의하게 짧은 생존(TSS 60 vs 162일, P=.0004)과 연관된 반면, 근육(270일)·폐(222일) 전이는 상대적으로 양호했음. Stage III에서 안트라사이클린(AC) 항암이 메트로노믹(MC)보다 우월함(255 vs 65일, P=.02).",
+            "kpis": [
+                  {
+                        "label": "전체 TSS / 병기별",
+                        "value": "중앙 132일",
+                        "sub": "Stage I 173일 · II 162일 · III 65일 (P=.02)"
+                  },
+                  {
+                        "label": "간 전이 유무 (진단 시)",
+                        "value": "60일 vs 162일",
+                        "sub": "진단 시 28%(19/66) · P=.0004"
+                  },
+                  {
+                        "label": "근육 / 폐 전이 (Stage III 내)",
+                        "value": "270일 / 222일",
+                        "sub": "비근육 60일(P=.0001) · 비폐 60일(P=.121)"
+                  },
+                  {
+                        "label": "Stage III 항암 비교 (AC vs MC)",
+                        "value": "255일 vs 65일",
+                        "sub": "P=.02 · 수술 단독 vs 보조항암 60 vs 173일 (P<.001)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 종양학 교과서(교과서 분할/Withraw Ch.34)는 현행 WHO 병기체계에서 모든 원격 전이를 동일한 Stage III로 묶고, Stage III에서도 DOX+deracoxib(MST 149일)나 VAC(MST 195일) 등이 Stage I/II와 유사할 수 있음을 언급함. 본 연구는 이 'Stage III 내부의 이질성'을 해부해 간 전이가 치명적 복강출혈(사망의 66%)로 직결되며 가장 나쁜 예후를 보이는 반면, 근육·폐 전이는 훨씬 긴 생존을 보임을 입증함.",
+                  "excerpts": [
+                        {
+                              "source": "34 - Miscellaneous Tumors.pdf (교과서 분할/Withraw · Ch.34, PDF p.6)",
+                              "note": "Stage III 개 비장 혈관육종 기존 항암 성적 정설",
+                              "quote": "One study evaluating the combination of DOX and deracoxib reported an MST of 149 days for dogs with stage III splenic HSA, which was similar to the MST of 150 days for dogs of all stages combined.107 Dogs with advanced stage HSA treated with a DAV protocol had a response rate of 47% and median time to progression of 101 days.104 Similarly, dogs with stage III HSA treated with a VAC protocol had an MST (195 days) that was similar to that of dogs receiving the same treatment for stage I/II disease (MST 189 days).133"
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "비장 혈관육종(SHSA)은 개 전체 악성종양의 5–7%를 차지하는 공격적 혈관내피종양으로, 진단 시 원격 전이율이 높고 Stage II/III의 1년 생존율은 보통 20% 미만임.",
+                  "gap": "현행 WHO 3단계 병기(Table 1)는 전이 위치나 개수와 무관하게 원격 전이가 있으면 모두 Stage III로 일괄 분류하며, 진단 시 전이 부위별 예후 차이를 비교한 연구가 부족했음.",
+                  "hypothesis": "SHSA에서 간 전이 등 내장 전이와 근육·폐 전이는 출혈 위험과 생물학적 거동이 달라 서로 다른 생존 예후를 보일 것이라 가정하고 3개 기관 10년 데이터를 분석함."
+            },
+            "populationDesign": {
+                  "studyDesign": "이탈리아 3개 종양 리퍼럴 기관 다기관 후향적 코호트 연구(2014–2024년). 연구비 지원 없음, 이해충돌 없음. Kaplan-Meier/log-rank 및 Cox 비례위험모형(단변량 유의 변수 다변량 투입, R v4.1.2)으로 종양특이 생존기간(TSS) 분석.",
+                  "inclusionExclusion": "비장절제술 시행 및 조직학적으로 SHSA가 확진되고 추적 데이터가 완비된 66두 포함. 진단 시 병기 평가: 3-view 흉부 X-ray + 복부초음파 32두(48%), 전신 조영 CT 34두(52%).",
+                  "baselineClinical": "중앙 연령 10세(범위 6–14세), 중앙 체중 28.2 kg(3.5–45 kg). 믹스견 22(33%), Labrador 8(12%), GSD 7(10%), Boxer 6(9%). 미중성화 수컷 26(39%), 중성화 암컷 25(38%). 빈혈 42/66(63%), 혈소판감소증 10/66(15%), DIC 3/41(7%). 병기: Stage I 3두(5%), II 35두(53%), III 28두(42%).",
+                  "followUp": "보조치료: 수술 단독 15(23%), AC 단독 19(29%), AC+MC 병합 8(12%), MC 단독 24(36%). 사망 시/재병기 시점: 종양 관련 사망 54/66(82%, 이 중 혈복강 44두·66%), 비종양 사망 6(9%), 생존 6(9%). 전이 조직확진 9두(14%), 나머지는 영상 추정."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "전이 부위 분포 (진단 시 → 사망/재병기 누적)",
+                              "value": "간 28%→68% · 복막 12%→23% · 폐 9%→12%",
+                              "detail": "근육 5두(8%→8%), 림프절 2두(3%→2%), 신장 2두(3%→3%), 심장 0→2두(3%). Stage III 중 동시 2개 전이 6두(간+복막 4), 3개 전이 4두."
+                        },
+                        {
+                              "label": "병기 및 치료법별 TSS (단변량)",
+                              "value": "I 173일 · II 162일 · III 65일 (P=.02)",
+                              "detail": "II vs III Bonferroni P=.03. 수술 단독 60일 vs 수술+항암 173일(P<.001). 전체 코호트에서 AC 133 vs AC+MC 170.5 vs MC 195일(P=.05)이나, Stage III 내에서는 AC 255일 vs MC 65일(P=.02)로 유의한 우위."
+                        },
+                        {
+                              "label": "전이 부위별 TSS (단변량)",
+                              "value": "간 전이 60 vs 162일 (P=.0004)",
+                              "detail": "Stage III 내 근육 전이(n=5) 270 vs 60일(P=.0001), 폐 전이(n=6) 222 vs 60일(P=.121, 비유의). 사망 시점 간 전이군 TSS 90일(CI 64–138) vs 타 부위 미도달(P<.001)."
+                        },
+                        {
+                              "label": "다변량 Cox 비례위험모형 (Table 3)",
+                              "value": "수술+항암 HR 0.174 (CI 0.083–0.364, P=.000003)",
+                              "detail": "Stage II HR 1.857(P=.55), Stage III HR 2.235(P=.46), 진단 시 간 전이 HR 1.932(CI 0.795–4.698, P=.15). ⚠️ 원문 Table 3 표기 오타: 수술+항암 HR 칸에 '174'로 누락된 소수점(본문 명시값 0.174)."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: Stage III 비장 혈관육종이라고 일률적으로 완화 치료나 메트로노믹(MC)만 선택하기보다, 전이 위치(간 vs 근육·폐)를 세분화하고 간 전이/Stage III에서는 안트라사이클린(AC) 기반 항암(doxorubicin 30 mg/m² q3w 등)을 적극 고려할 근거를 제시함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: WHO Stage III 내부의 전이 부위별 예후 이질성(간 60일 vs 근육 270일·폐 222일)과 Stage III에서의 AC 우위(255 vs 65일)를 정량 제시하여 임상 상담의 정밀도를 높임.",
+                        "핵심 한계(표기 오기 주석): 원문 Table 3에 수술+항암 다변량 HR이 '174'로 잘못 인쇄되어 있으나 본문 및 95% CI(0.08326–0.3636)상 정확한 값은 **0.174**임. 또한 사망 시 누적 전이 표(Table 2)에 림프절이 진단 시 2두→사망 시 1두로 감소 기재된 불일치가 있음.",
+                        "방법론적 한계: 전이 조직확진이 14%(9두)뿐이며 48%는 X-ray+US로만 병기 평가되어 근육 전이(CT 주로 발견)가 과소검출됐을 수 있음. 또한 근육/폐 전이군 표본(5–6두)이 작고 간 전이는 다변량 보정 시 통계적 유의성을 상실(P=.15)."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (간 전이 KM) · Figure 2 (근육 전이 KM) · Figure 3 (폐 전이 KM)",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 간 전이(60 vs 162일, P=.0004), 근육 전이(270 vs 60일, P=.0001), 폐 전이(222.5 vs 60일, P=.12) Kaplan-Meier 생존 곡선을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12910614/",
+                  "otherFigures": "PMC12910614 본문 Figures 1–3 & Tables 1–3"
+            }
+      },
+      {
+            "id": "jvim_aalaf081_mct_ect_2026",
+            "journal": "JVIM",
+            "system": "종양",
+            "species": "개 (Canine)",
+            "badge": "JVIM Original Article 2026",
+            "evidenceLevel": "단일 기관 후향적 코호트 연구 (n=29두 / 39개 종양 · 2018–2024)",
+            "titleKo": "개 저등급 및 고등급 피부 비만세포종(MCT) 단독 전기화학요법(ECT) 치료 성적 (29두/39개)",
+            "titleEn": "Outcome of dogs with low- and high-grade mast cell tumors treated with electrochemotherapy",
+            "authors": "Javier Ojeda, Maria Laura Caixeta, Marcelo Mieres, Paulina Sandoval, Alexander Ortloff",
+            "pubDate": "2026-02-06",
+            "citation": "J Vet Intern Med. 2026 Feb 6;40(1):aalaf081",
+            "doi": "10.1093/jvimsj/aalaf081",
+            "pmcid": "PMC12879188",
+            "pmid": "41742563",
+            "license": "Open Access (CC BY-NC 4.0 · Oxford / JVIM)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12879188/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12879188/",
+            "cardTakeaway": "비전이성 개 피부 비만세포종(39개)에서 단독 전기화학요법(ECT) 완전관해(CR)율은 저등급 100%(27/27, ST 1198일) vs 고등급 45%(5/12, ST 210일)였음. 저등급에서는 수술과 견줄 국소 치료이며, 고등급은 수술 불가 소규모 병변에 제한적임.",
+            "kpis": [
+                  {
+                        "label": "전체 완전관해(CR)율",
+                        "value": "79% (23/29두)",
+                        "sub": "CI 63.5–90.7% · 종양 기준 33/39(84%) 표기 차이"
+                  },
+                  {
+                        "label": "저등급(LG) 성적 (n=27)",
+                        "value": "CR 100% · ST 1198일",
+                        "sub": "DFI 중앙 1080일 · 평균 부피 3.2 cm³ · 평균 1.1회"
+                  },
+                  {
+                        "label": "고등급(HG) 성적 (n=12)",
+                        "value": "CR 45% · ST 210일",
+                        "sub": "진행(PD) 55% · 평균 부피 8.2 cm³ · 평균 1.6회"
+                  },
+                  {
+                        "label": "ECT 표준 프로토콜",
+                        "value": "Bleomycin 15 IU/m² IV",
+                        "sub": "8분 후 800–1200 V/cm, 100 μs 8회 · 마진 2–3 cm"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 종양학 교과서(교과서 분할/Withraw Ch.21)는 전기화학요법(ECT)을 불완전 절제 부위 등의 대안적 국소 치료 중 하나로 소개하며, 고등급 MCT에서 c-kit 변이(25–30%)와 높은 국소 재발·전이 위험을 강조함. 본 연구는 수술 병행 없이 **ECT 단독**으로 2-tier Kiupel 저등급과 고등급을 직접 비교해 등급별 완전관해(100% vs 45%) 및 생존 기간(1198 vs 210일) 격차를 제시함.",
+                  "excerpts": [
+                        {
+                              "source": "21 - Mast Cell Tumors.pdf (교과서 분할/Withraw · Ch.21, PDF p.9)",
+                              "note": "불완전 절제 MCT 등에 대한 대안 국소 치료법 중 하나로 ECT 언급",
+                              "quote": "intralesional brachytherapy,167 photodynamic therapy,168,169 intralesional corticosteroids,170,171 cryotherapy, and electrochemotherapy.172–175"
+                        },
+                        {
+                              "source": "21 - Mast Cell Tumors.pdf (교과서 분할/Withraw · Ch.21, PDF p.2)",
+                              "note": "중등도·고등급 MCT의 c-kit 변이 및 재발·전이·불량 예후 정설",
+                              "quote": "In dogs, the c-kit mutations appear to be associated with 25% to 30% of intermediate- and high-grade MCTs, and evidence suggests that they are linked to increased risk of local recurrence, metastasis, and a worse prognosis."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "비만세포종(MCT)은 개 피부 종양의 16–20%를 차지하는 가장 흔한 악성종양으로, 저등급은 1 cm 마진 수술로 잘 조절되나 고등급은 ≥3 cm 광범위 절제와 전신 보조치료가 권장됨.",
+                  "gap": "방사선치료는 비용·장비 접근성·반복 마취 한계가 있으며, ECT는 주로 저등급이나 수술 후 보조치료 위주로 보고되어 **비전이성 단독 ECT**의 등급별(저등급 vs 고등급) 장기 성적 자료가 부족했음.",
+                  "hypothesis": "표준화된 bleomycin 기반 단독 ECT가 비전이성 피부 MCT에서 유의미한 국소 반응을 보이며, 반응률과 생존기간이 조직학적 등급에 따라 크게 다를 것이라 가설 설정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "칠레 Universidad Austral de Chile(UACh) 수의병원 단일 기관 후향적 코호트 연구(2018년 11월–2024년 3월). 연구비 지원 없음, 이해충돌 없음. 최소 추적기간 6개월(180일) 이상.",
+                  "inclusionExclusion": "선별 97두 중 조직학 미확진, 국소 림프절 전이, 이전 항암/수술 보조 ECT/신보조 항암, 생검 전 7일 미만 스테로이드 휴약 기간 미준수 제외 → 최종 **29두 / 39개 비전이성 피부 MCT** 포함(Kiupel 저등급 27개, 고등급 12개).",
+                  "baselineClinical": "평균 연령 8.2세(2.1–13.4세), 평균 체중 18.3 kg(3.2–55 kg). 암컷 15(52%, 중성화 12), 수컷 14(48%, 중성화 2). 믹스 10(34%), Boxer 6, Fox Terrier 4, Pitbull 2. 위치: 사지 12(31%), 두부 10(26%), 흉부 5(13%), 가슴 4(10.2%), 유선 8%, 음낭주위/외음부주위 각 5%. 평균 종양 부피 4.8 cm³(0.13–20.8 cm³; 저등급 3.2 vs 고등급 8.2 cm³).",
+                  "followUp": "마취 20분 전 dexamethasone 0.5 mg/kg + ranitidine 2 mg/kg IV 전처치 → bleomycin 15 IU/m² IV → 8분 후 원심성 전기천공(800–1200 V/cm, 100 μs, 5 Hz, 8펄스, 측면 2–3 cm 마진). 시술 후 meloxicam 5일간. 평가: 7·14·21·30·60일 후 2개월 간격(추적 범위 30–1600일)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "완전관해(CR) 및 진행(PD)율",
+                              "value": "저등급 CR 100% · 고등급 CR 45% (PD 55%)",
+                              "detail": "초록: 전체 CR 79%, LG 27/27(100%, CI 87.2–100), HG 5/12(45%, CI 18.1–75.4). 평균 시술 횟수 LG 1.1회 vs HG 1.6회."
+                        },
+                        {
+                              "label": "생존기간 (ST, Kaplan-Meier)",
+                              "value": "저등급 1198일 vs 고등급 210일 (P=.001)",
+                              "detail": "저등급 범위 188–1920일, 고등급 범위 45–765일."
+                        },
+                        {
+                              "label": "무병기간 (DFI, 초록 vs 본문 불일치 주의)",
+                              "value": "저등급 1080일 · 고등급 45일(본문/Fig 1) / 455일(초록)",
+                              "detail": "⚠️ 원문 내 치명적 편집 오기: 초록은 고등급 DFI를 '455 days (range 45-865 days)'로 기재했으나 본문 Results·Figure 1 캡션·Discussion은 일관되게 **45일**로 보고함."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 두부·사지 등 수술 마진 확보가 까다로운 저등급 피부 MCT에서는 bleomycin IV 기반 단독 ECT가 수술에 견주는 효과적 국소 대안이 될 수 있음. 단, 고등급에서는 진행률(55%)이 높으므로 단독 치료는 수술 불가 소규모 병변에 국한하고 전신 항암/TKI 병행을 고려해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 표준화된 bleomycin(15 IU/m²) 단독 ECT 프로토콜과 2-tier Kiupel 등급별 장기 결과(최대 1,600일 추적)를 제시함.",
+                        "핵심 한계(원문 내 다수 수치 불일치 ⚠️): 초록의 고등급 DFI '455일' vs 본문·Fig 1·Discussion의 '45일' 불일치, Table 1의 '28 (LG) + 5 (HG) = 33 tumors' vs 본문 'LG 27개 / HG 12개(총 39개)' 및 HG 환자 수(11 vs 12) 불일치가 존재하므로 수치 인용 시 극도의 주의가 필요함.",
+                        "방법론적 한계: 단일 병리학자 판독, 피부 vs 피하 MCT 미구분, Ki-67·c-kit 분자표지자 미평가, 림프절 지도작성(SLN mapping) 미시행, 소표본(29두)."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (DFI KM 곡선) · Figure 2 (ST KM 곡선)",
+                  "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 저등급 vs 고등급 MCT의 무병기간(DFI, Figure 1) 및 생존기간(ST, Figure 2: 1198 vs 210일, P<.001) Kaplan-Meier 곡선을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12879188/",
+                  "otherFigures": "PMC12879188 본문 Figures 1–2 & Table 1"
+            }
+      },
+      {
+            "id": "jfms_or_1446703_dm_reversible_chf_cats_2026",
+            "journal": "JFMS",
+            "system": "순환기",
+            "species": "고양이 (Feline)",
+            "badge": "JFMS Open Reports 2026",
+            "evidenceLevel": "증례군 보고 (n=2 · 국내 본동물메디컬센터·전북대, 2026)",
+            "titleKo": "조절 불량 당뇨병 고양이 2두에서 발생한 가역적 울혈성 심부전(CHF) 및 심근 비후",
+            "titleEn": "Reversible congestive heart failure associated with diabetes mellitus in two cats",
+            "authors": "Jaechun Cho, Seung-woo Cho, Yongsun Kim, Eun-gee Lee, Mihyun Choi, Min-suk Kim, Chul Park",
+            "pubDate": "2026-04-18",
+            "citation": "JFMS Open Rep. 2026 Apr 18;12(1):20551169261446703",
+            "doi": "10.1177/20551169261446703",
+            "pmcid": "PMC13213086",
+            "pmid": "42211181",
+            "license": "Open Access (CC BY-NC 4.0 · SAGE / JFMS Open Reports)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13213086/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13213086/",
+            "cardTakeaway": "미치료 당뇨병 고양이 2두에서 좌심실 벽 비후·좌심방 확장·폐부종(및 흉수)을 동반한 급성 CHF가 발생했으나, CHF 안정화 및 인슐린 혈당 조절 후 수주 내 심초음파·NT-proBNP가 정상화됐음. 1두는 인슐린 임의 중단 후 재발했다가 재조절 후 다시 회복됨.",
+            "kpis": [
+                  {
+                        "label": "대상 증례 (국내 연구)",
+                        "value": "고양이 2두 (DM 미치료)",
+                        "sub": "8세 BSH(FS) · 12세 KSH(MN) · 케톤뇨 없음"
+                  },
+                  {
+                        "label": "초기 심장 지표 (Case 1 / 2)",
+                        "value": "IVSd 7.3 / 8.5 mm",
+                        "sub": "LA:Ao 2.19 / 1.8 · NT-proBNP >1500 / 1367 pmol/L"
+                  },
+                  {
+                        "label": "혈당 조절 후 회복 (13–17일)",
+                        "value": "IVSd 5.5 / 5.8 mm",
+                        "sub": "LA:Ao 1.42 / 1.5 · NT-proBNP 모두 <50 pmol/L 정상화"
+                  },
+                  {
+                        "label": "Case 2 재발(135일) → 재회복(180일)",
+                        "value": "LA:Ao 2.4 → 1.36",
+                        "sub": "약물 임의 중단 후 혈당 431→137 · 프럭토사민 558→331"
+                  }
+            ],
+            "textbook": {
+                  "connection": "iCatCare 2025 고양이 당뇨병 합의 가이드라인(교과서/iCat_DM_cats_2025.pdf)은 당뇨 고양이에서 새로 발생한 심장 변화가 있을 때 말단비대증(HST)을 의심하도록 권고하며, 조기·신속한 혈당 조절을 통한 당독성(glucotoxicity) 역전 및 관해 촉진을 강조함. 본 국내 증례군은 케톤뇨 없는 미치료 당뇨 고양이에서도 급성 저심박출·가역적 CHF(일시적 심근 비후, TMT 유사 패턴)가 발생할 수 있으며, 혈당 조절과 CHF의 재현성 있는 역전 관계를 직접 보여줌.",
+                  "excerpts": [
+                        {
+                              "source": "iCat_DM_cats_2025.pdf (교과서 · iCatCare 2025 Consensus Guidelines, PDF p.5)",
+                              "note": "당뇨병 고양이의 심장 변화 시 말단비대증(HST) 감별 권고 정설",
+                              "quote": "Weight gain despite suboptimal diabetic control, extreme polyphagia or a recent onset of respiratory stridor or cardiac changes in a diabetic cat should raise suspicion of HST."
+                        },
+                        {
+                              "source": "iCat_DM_cats_2025.pdf (교과서 · iCatCare 2025 Consensus Guidelines, PDF p.3)",
+                              "note": "신속한 혈당 조절을 통한 당독성 가역성 및 관해 촉진 정설",
+                              "quote": "In these cases there is a greater tendency towards reversal of glucotoxicity and recovery of beta cell function."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "고양이에서 일시적 심근 비후(TMT) 등 가역적 심근병증은 염증·스트레스·감염·내분비 질환(갑상선기능항진증·고알도스테론증·저부갑상선기능저하증 등)과 연관되어 보고되어 왔음.",
+                  "gap": "당뇨병(DM)은 고양이의 대표적 전신 대사질환으로 이완기 기능장애 및 심부전 위험 증가와 연관되지만, 조절 불량 DM 자체와 가역적 심근 비후·급성 CHF의 인과적·시간적 경과는 이전에 보고된 바 없었음.",
+                  "hypothesis": "미치료 고혈당에 의한 대사 이상이 가역적 심근 재형성 및 CHF를 유발하고, 인슐린 혈당 조절이 심장 지표 회복에 기여할 수 있다는 가설하에 국내 2례의 연속 심초음파·바이오마커 추이를 보고함."
+            },
+            "populationDesign": {
+                  "studyDesign": "국내 수원 본동물메디컬센터·전북대학교 수의과대학 공동 후향적 증례군 보고(n=2). 연구비 지원 없음, 이해충돌 없음. 내원~회복~재발(Case 2)~장기 추적까지 연속 심초음파·흉부 X-ray·NT-proBNP·프럭토사민 측정.",
+                  "inclusionExclusion": "타 병원에서 DM 진단 후 인슐린 미투여 상태로 급성 호흡곤란·저체온·저혈압으로 내원한 고양이 2두(수액 처치력 없음, 케톤뇨/고케톤혈증 없음, 총 T4 정상).",
+                  "baselineClinical": "Case 1: 8세 4.0 kg FS BSH (진단 1개월 경과), SBP 90 mmHg, T 36.6°C, RR 64, HR 147, 혈당 359 mg/dL, 프럭토사민 416 μmol/L, NT-proBNP >1500 pmol/L, T4 1.2 μg/dL. Case 2: 12세 6.0 kg MN KSH (진단 2개월 경과), SBP 70 mmHg, T 36.9°C, RR 60, HR 160, 혈당 625 mg/dL, 프럭토사민 365 μmol/L, NT-proBNP 1367 pmol/L, T4 1.0 μg/dL, 변성누출액 흉수 25 mL.",
+                  "followUp": "Case 1: 4주 내 심장약 중단, 이후 당뇨 관해로 인슐린 중단 → 6개월 이상 무재발(Day 190 IVSd 4.6, LA:Ao 1.47). Case 2: Day 135(보호자 임의 약물 중단 약 2개월 후) 혈당 431·프럭토사민 558·LA:Ao 2.4로 CHF 재발 → 재조절 후 Day 180 IVSd 5.8·LA:Ao 1.36·NT-proBNP <50, 11개월 추적 시 모든 약물 중단 후 안정."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "Case 1 연속 심초음파 (Day 0 → 13 → 34 → 190)",
+                              "value": "IVSd 7.3→5.5→4.7→4.6 mm · LA:Ao 2.19→1.42→1.65→1.47",
+                              "detail": "LVFWd 6.4→4.7→4.2→4.4 mm, LA FS 7.6%→25.5%→34%, LVIDd 9.4→12.0 mm, NT-proBNP >1500→<50 pmol/L."
+                        },
+                        {
+                              "label": "Case 2 연속 심초음파 (Day 0 → 17 → 재발 135 → 180)",
+                              "value": "IVSd 8.5→5.8→6.3→5.8 mm · LA:Ao 1.8→1.5→2.4→1.36",
+                              "detail": "LVFWd 7.5→4.0→5.3→5.2 mm, LA FS 8.5%→29%→16%→32%, NT-proBNP 1367→<50 pmol/L. 재발 시 재조절 후 완전 회복."
+                        },
+                        {
+                              "label": "초기 안정화 프로토콜",
+                              "value": "O₂ + Furosemide + Pimobendan + Clopidogrel + Dobutamine + Insulin",
+                              "detail": "저심박출 소견으로 dobutamine CRI 2.5 μg/kg/min, pimobendan 0.25 mg/kg PO q12h, clopidogrel 18.75 mg PO q24h, regular insulin IM 후 glargine SC 전환."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 미치료·조절 불량 당뇨 고양이에서 급성 호흡곤란과 좌심실 벽 비후·좌심방 확장이 관찰될 때 원발성 HCM으로 단정하지 말고, 심부전 안정화와 적극적 인슐린 혈당 조절 후 2–4주 뒤 연속 심초음파·NT-proBNP 재평가를 통해 가역성 여부를 확인해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 특히 Case 2에서 인슐린·심장약 임의 중단 시 CHF·좌심방 확장·고혈당이 동반 재발(Day 135)하고 재조절 후 재회복(Day 180)된 're-challenge/de-challenge' 유사 경과가 대사 이상과의 연관성을 강하게 시사함.",
+                        "핵심 한계(표본·배제 검사): 단 2두의 증례군이며, IGF-1 검사가 거부되어 말단비대증(HST)을 혈청학적으로 완전 배제하지 못함(다만 빠른 당뇨 관해로 임상적 가능성은 낮음).",
+                        "탈수 가성비대·원발성 심근병증 감별: 두 증례 모두 초기 LVIDd가 정상 미만(9.4, 10.2 mm)으로 탈수에 의한 가성비대(pseudohypertrophy) 요소가 일부 개입했을 수 있고(단, LA 확장과 폐부종 동반으로 탈수 단독 설명 불가), 스트레스성 고혈당 및 급성기 원발성 심근병증 가능성도 잔존함."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (Case 1 심초음파) · Figure 2 (Case 2 흉부 X-ray) · Figure 3 (Case 2 재발·회복 심초음파)",
+                  "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 Day 0 vs 회복 후(및 Case 2 Day 135 재발 시)의 심초음파·흉부 방사선 연속 변화 영상을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13213086/",
+                  "otherFigures": "PMC13213086 본문 Figures 1–3 & Tables 1–2"
             }
       }
     ]
