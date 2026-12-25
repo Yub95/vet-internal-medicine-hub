@@ -846,7 +846,7 @@
 
   <script>
     // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
-    const LAST_UPDATED_AT = '2026-12-24 19:20 KST';
+    const LAST_UPDATED_AT = '2026-12-25 07:56 KST';
     (function renderLastUpdated() {
       const el = document.getElementById('lastUpdatedBadge');
       if (!el) return;
@@ -6879,8 +6879,319 @@
       "치료 관련/비연관 이상반응 및 혈액·요검사 안전성 요약"
     ]
   }
-}
-]
+},
+      {
+            "id": "jvim_aalag172_liver_tumor_conservative_2026",
+            "journal": "JVIM",
+            "system": "종양",
+            "species": "개 (Canine)",
+            "badge": "JVIM Original Article 2026",
+            "evidenceLevel": "단일 3차 리퍼럴 병원 후향적 코호트 연구 (n=49 · Schwarzman AMC, 2013–2023)",
+            "titleKo": "보존적 관리 개 간종양 49두의 예후 및 생존 위험 인자 분석",
+            "titleEn": "Prognosis and associated risk factors after conservative management of dogs with liver tumors",
+            "authors": "Shana R Coffey, Chick W C Weisse, Jonathan T Ferrari, Antonia A DeJesus, Audrey P King, Jason A Chua",
+            "pubDate": "2026-08-24",
+            "citation": "J Vet Intern Med. 2026 Aug 24;40(4):aalag172",
+            "doi": "10.1093/jvimsj/aalag172",
+            "pmcid": "PMC13502893",
+            "pmid": "42636475",
+            "license": "Open Access (CC BY-NC 4.0 · Oxford / JVIM)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13502893/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13502893/",
+            "cardTakeaway": "보존적 관리된 개 간종양 49두의 중앙 생존기간은 313일(범위 2–1,308일)로 기존 보고보다 길었음. 체중 감소(128일 vs 341일)·복수/복강출혈(227일 vs 331.5일)·다발성 종괴(209.5일 vs 346일)·AST 상승·Hct 저하가 불량한 예후 인자였음.",
+            "kpis": [
+                  {
+                        "label": "코호트 / 중앙 생존기간",
+                        "value": "49두 / MST 313일",
+                        "sub": "범위 2–1,308일 (평균 337일 · 전원 사망 확인)"
+                  },
+                  {
+                        "label": "체중 감소 유무 MST",
+                        "value": "128일 vs 341일",
+                        "sub": "8두 vs 41두 · P=.03"
+                  },
+                  {
+                        "label": "다발성 종괴 (>3 cm) MST",
+                        "value": "209.5일 vs 346일",
+                        "sub": "12두 vs 37두 · P=.004"
+                  },
+                  {
+                        "label": "Hct · AST (Cox 회귀)",
+                        "value": "Hct HR 0.948 · AST HR 1.001",
+                        "sub": "Hct 1단위↑ 사망위험 5.2%↓ (P=.01) · AST P=.02"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Small Animal Medical Differential Diagnosis(교과서, 4판)는 간세포암종(HCC)과 혈관육종(HSA)을 개 혈복강(출혈성 복수)의 핵심 종양성 원인 및 원발성 간종양 감별진단으로 제시함. 본 연구는 수술·색전술·항암을 시행하지 않은 보존적 관리군(n=49)에서 실제로 복수(13두 중 혈성 12두)와 빈혈(낮은 Hct), 다발성 종괴, 체중 감소가 핵심 예후 인자임을 정량 입증함.",
+                  "excerpts": [
+                        {
+                              "source": "Small_Animal_Diff_Dx_4th.pdf (교과서 · 4th ed., p.24 / Abdominal Effusion)",
+                              "note": "혈복강(출혈성 복강 삼출액)의 종양성 원인으로서 혈관육종·간세포암종 명시",
+                              "quote": "Blood: Coagulopathy, Trauma, Neoplasia (hemangiosarcoma, hepatocellular carcinoma), Iatrogenic (postsurgical)"
+                        },
+                        {
+                              "source": "Small_Animal_Diff_Dx_4th.pdf (교과서 · 4th ed., p.251 / Hepatobiliary Neoplasia)",
+                              "note": "원발성 간종양 주요 감별 목록 정설",
+                              "quote": "NEOPLASIA — Primary: hepatocellular carcinoma, hepatocellular adenoma, hepatic hemangiosarcoma, biliary carcinoma; Other hepatic tumors: leiomyosarcoma, liposarcoma, myxosarcoma, fibrosarcoma, biliary adenoma, hepatic carcinoid"
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "개 원발성 간종양은 발생률 0.6–1.3%(이 중 HCC 52–59.4%)로 드물며, 외과적 절제가 표준 치료이나 색전술·방사선·항암도 시행됨. 기존 소규모 보고에서 비절제군 MST는 270일(범위 0–415일), 전신 항암군은 197일, 색전술군은 337–629일이었음.",
+                  "gap": "내과적·경제적 이유로 수술이나 중재적 치료를 거절하고 순수 보존적 관리만 받은 개 간종양 환자군에 특화된 생존 기간 및 예후 인자 데이터가 부재했음.",
+                  "hypothesis": "보존적 관리 개 간종양에서 병력·혈액검사·CT 기반 지표 중 생존 기간을 예측하는 유의한 위험 인자가 존재할 것이라 가설 설정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "미국 단일 3차 리퍼럴 병원(The Schwarzman Animal Medical Center, NY) 후향적 코호트 연구(2013–2023년). 연구비 지원 없음, 이해충돌 없음. Kaplan–Meier/log-rank 및 Cox 비례위험모형(SAS 9.4) 적용. CT 종양 부피는 전문의 1명·3년차 전공의 1명이 OsiriX MD로 독립 측정(>10% 차이 시 합의).",
+                  "inclusionExclusion": "포함: CT로 단일 또는 다발성 간 종괴(>3 cm) 확인 + 확정 치료(절제·중재·방사선·항암) 미시행 + 사망일 확인된 보호자 소유견 **49두**. 제외: 이전 종양 재발, 사망일 미상, 분석 시점 생존견. (타 장기 동반 종양은 제외하지 않음.)",
+                  "baselineClinical": "32개 품종(믹스 11, 소형견 다수). 중앙 체중 10 kg(평균 14.2, 범위 1.81–40 kg), 중앙 연령 13세(6.1–16.5세). 중성화 수컷 26두(53%), 중성화 암컷 23두(47%). 종괴 분포: 좌엽 19, 다발성(>3 cm) 12, 우엽 11, 중앙 7. 중앙 장경 8 cm, 중앙 부피 173.6 cm³, 중앙 부피/체중비 14.8 cm³/kg.",
+                  "followUp": "전원(49/49두) 사망 또는 안락사로 중도절단(censoring) 없음. 사인 확인 35두 중 종양 직접 사인 9두, 비종양 사인 7두, 불명확 19두(나머지 14두 사인 미기록). 세포학 15/49두, 조직학 7/49두만 시행."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "전체 생존기간 & 복수 유무",
+                              "value": "전체 MST 313일 · 복수 227일 vs 331.5일",
+                              "detail": "복수(13두: 혈성 12, 비혈성 1) vs 무복수(36두), P=.03. 체중 감소(8두) 128일 vs 없음(41두) 341일, P=.03."
+                        },
+                        {
+                              "label": "다발성 간 종괴 (>3 cm)",
+                              "value": "209.5일 vs 346일 (P=.004)",
+                              "detail": "다발성(12두) vs 단일(37두). 타 장기 동반 종양 유무는 생존과 유의한 연관 없음(P=.11)."
+                        },
+                        {
+                              "label": "CT 30일 내 혈액검사 (Cox 회귀)",
+                              "value": "Hct HR 0.948 (P=.01) · AST HR 1.001 (P=.02)",
+                              "detail": "Hct 1단위 상승당 사망 위험 5.2% 감소. AST 1단위 상승당 0.1% 증가. 세포학 진단 구분(P=.68)은 유의성 없음."
+                        },
+                        {
+                              "label": "CT 영상 지표 (유의성 없음)",
+                              "value": "부피/체중비 P=.94 · 장경 P=.54",
+                              "detail": "간엽 위치(우 P=.08, 좌 P=.86, 중앙 P=.88), 공동화(cavitation, P=.82) 모두 생존과 유의한 연관 없음. 부피-장경 간 Spearman r=0.86."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 간종양 진단 후 수술을 거절하더라도 일상적 문진(체중 감소)·영상(복수, >3 cm 다발성 종괴)·기본 혈액검사(Hct, AST)만으로 현실적인 예후(중앙 약 4–11개월)를 상담할 수 있으며, 색전술 등 중재 치료(기존 보고 MST 337–629일) 대비 기대 효과를 균형 있게 제시할 수 있음."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 전원 사망일이 확인되어 중도절단 없이 순수 보존적 관리군의 생존기간(MST 313일)을 정량화했으며, 즉시 측정 가능한 일상 지표(체중감소·복수·다발성·AST·Hct)의 예후적 의의를 제시함.",
+                        "핵심 한계(선택 편향 & 조직학 부재): CT까지 진행한 보호자만 포함되어 있어 중재/수술 고위험군 편향과 소형·노령견 편중이 있을 수 있으며, 조직학 확진이 7/49두(14%)뿐이라 양성 vs 악성 간종양 혼재 가능성이 큼.",
+                        "기타 한계: 단일 기관 후향적 설계, 혈소판 수치 미분석, 사인 미확인 비율 높음(14두 미기록, 19두 불명확), 본문 초록(부피/체중비 P=.8)과 Results(P=.94) 간 표기 차이 존재."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (전체·체중감소·복수·다발성 KM 생존곡선)",
+                  "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 전체(A), 체중 감소(B: 128 vs 341일), 복수(C: 227 vs 331일), 다발성 종괴(D: 209 vs 346일) Kaplan–Meier 생존곡선을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13502893/",
+                  "otherFigures": "PMC13502893 Figure 1 (A–D)"
+            }
+      },
+      {
+            "id": "jfms_1410414_feline_hypothyroidism_2026",
+            "journal": "JFMS",
+            "system": "내분비",
+            "species": "고양이 (Feline)",
+            "badge": "JFMS Original Article 2026",
+            "evidenceLevel": "다국가 관찰 증례군 연구 (n=17 · 브라질·미국·아르헨티나·이탈리아, 2021–2025)",
+            "titleKo": "성묘 자연발생 원발성 갑상선기능저하증 17례의 임상·검사·영상 특성 및 치료 반응",
+            "titleEn": "Spontaneous adult-onset primary hypothyroidism in 17 cats",
+            "authors": "Gustavo C Cobucci, Santiago Teyssandier, Flávia M Tavares, Marcella MF Rosa, Federico Fracassi, Carlos A Geraldo Júnior, Cristina Aparecida Dias Bueno, Mariana Palha de Brito Jardim, Flávia da Silva Lourenço, Diego Daniel Miceli, Jorge Daniel García, Elber Alberto Soler Arias, Mark E Peterson",
+            "pubDate": "2025-12-15",
+            "citation": "J Feline Med Surg. 2025 Dec 15;28(2):1098612X251410414",
+            "doi": "10.1177/1098612X251410414",
+            "pmcid": "PMC12891420",
+            "pmid": "41395771",
+            "license": "Open Access (CC BY-NC 4.0 · SAGE / JFMS)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891420/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891420/",
+            "cardTakeaway": "성묘 자연발생 원발성 갑상선기능저하증 17두 전례에서 TSH 상승(>0.38 ng/mL, 중앙 4.25), 76.5%에서 T4 저하가 확인됐으며 위축성(58.8%)이 갑상선종형(41.2%)보다 많았음. Levothyroxine 투여 후 전례 임상 호전됐고 질소혈증 4/5두 정상화 및 병발 당뇨 2두 관해가 관찰됨.",
+            "kpis": [
+                  {
+                        "label": "코호트 / 연령·성별",
+                        "value": "17두 (중앙 8세)",
+                        "sub": "2–14세 · DSH 94.1%(16/17) · 중성화 수컷 58.8%"
+                  },
+                  {
+                        "label": "갑상선 호르몬 (T4 / TSH)",
+                        "value": "T4↓ 76.5% · TSH↑ 100%",
+                        "sub": "TSH 범위 1.10–>12 ng/mL (중앙 4.25)"
+                  },
+                  {
+                        "label": "갑상선 영상 표현형",
+                        "value": "위축형 58.8% · 종대형 41.2%",
+                        "sub": "위축 10두 vs 양측성 갑상선종(goiter) 7두"
+                  },
+                  {
+                        "label": "Levothyroxine 반응 (n=15)",
+                        "value": "호전 100% · 당뇨 관해 2두",
+                        "sub": "중앙 133–138 μg/cat/d · 질소혈증 4/5두 정상화"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Canine & Feline Endocrinology(분할/Endo Ch.4)는 고양이 갑상선 질환에서 요오드 결핍·갑상선기능저하와 TSH 상승·갑상선종(goiter)의 병태생리 및 의인성 갑상선기능저하가 신기능/심장 회복에 미치는 영향을 주로 다룸. 본 연구는 그동안 전 세계 문헌에 18례만 보고되었던 성묘 '자연발생' 원발성 갑상선기능저하증 17례를 한 번에 보고하며, 위축형(58.8%) 비중과 원인불명 질소혈증·조절 불량 당뇨병에서의 의심 필요성을 크게 확장함.",
+                  "excerpts": [
+                        {
+                              "source": "Chapter_4_-_Feline_Hyperthyroidism.pdf (분할/Endo · Ch.4, PDF p.5)",
+                              "note": "갑상선호르몬 저하 → TSH 상승 → 갑상선 과형성 및 갑상선종(goiter) 병태생리 정설",
+                              "quote": "Low thyroid hormone concentrations cause increased TSH concentrations, which lead to thyroid hyperplasia and goiter."
+                        },
+                        {
+                              "source": "Chapter_4_-_Feline_Hyperthyroidism.pdf (분할/Endo · Ch.4, PDF p.15)",
+                              "note": "고양이 갑상선 호르몬 상태와 신혈류량·GFR(질소혈증)의 생리적 연관 정설",
+                              "quote": "Untreated hyperthyroid cats have a higher GFR, as measured by iohexol clearance or scintigraphy, than the same cats after reestablishment of the euthyroid state"
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "고양이 자연발생 원발성 갑상선기능저하증은 매우 드문 것으로 알려져 기존 전 세계 보고가 18례에 불과함. 주로 어린 고양이의 선천성(dyshormonogenesis)이 잘 알려져 있으나 성묘에서는 기력저하·체중증가·피모 불량 등 비특이적 증상으로 놓치기 쉬움.",
+                  "gap": "성묘 자연발생 갑상선기능저하증에서 위축형 vs 갑상선종형 비율, 신기능(질소혈증) 및 당뇨병 조절에 미치는 영향, 장기 levothyroxine 용량 반응에 관한 다국가 코호트가 부족했음.",
+                  "hypothesis": "4개국 내분비·핵의학 전문기관 증례를 수집하면 성묘 갑상선기능저하증의 임상·영상 스펙트럼과 치료 가역성을 체계적으로 정립할 수 있을 것이라 가정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "4개국(브라질 8, 미국 4, 아르헨티나 4, 이탈리아 1) 다기관 관찰 증례군 연구(ambispective, 2021–2025년). 연구비 지원 없음, 이해충돌 없음. Wilcoxon signed-rank 비모수 검정으로 치료 전후 T4·TSH·크레아티닌 비교.",
+                  "inclusionExclusion": "포함: >1세 성묘 + T4 저하/정상하한 + TSH 상승 확진 + 갑상선 영상(신티그래피/초음파/CT) 필수. 제외: 설폰아마이드/TMP, 메티마졸, 방사성요오드(131I), 갑상선절제술 병력(의인성 배제).",
+                  "baselineClinical": "중앙 연령 8세(IQR 6.5–10.5, 범위 2–14세), DSH 16/17(94.1%), Siamese 1, 전원 중성화(수컷 10/17, 58.8%). 증상 지속 중앙 12개월(IQR 4–24, 2–96개월). 주요 증상: 기력저하 76.5%(13), 피모 불량 52.9%(9), 체중 증가 52.9%(9), 촉진 가능 갑상선종 41.2%(7), 당뇨병 악화 11.8%(2). 검사 이상: 질소혈증(>2.0 mg/dL) 29.4%(5), 고콜레스테롤혈증 17.6%(3), 빈혈 17.6%(3), 고혈당 17.6%(3).",
+                  "followUp": "15/17두 levothyroxine 치료 추적(기간 중앙 15.5개월, IQR 7.0–24). 시작 용량 중앙 100 μg/cat/day(20.3 μg/kg/d) → 6개월 후 중앙 150 μg/cat/day(27.2 μg/kg/d); 초록 기준 전체 중앙 133 μg/cat/day(Discussion 본문 138 μg/cat/d). 10두 q24h, 5두 q12h."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "호르몬 진단 프로파일 (n=17)",
+                              "value": "T4 저하 13 (76.5%) · TSH 상승 17 (100%)",
+                              "detail": "T4 정상하한(무증상/잠재성) 4두 포함. 모든 증례에서 cTSH 측정치 >0.38 ng/dL(범위 1.10–>12 ng/mL, 중앙 4.25)."
+                        },
+                        {
+                              "label": "영상 표현형 (신티그래피 10 · 초음파 6 · CT 1)",
+                              "value": "위축형 10 (58.8%) · 갑상선종형 7 (41.2%)",
+                              "detail": "신티그래피 10두 중 5두 섭취 소실(위축), 5두 양측 종대 및 %TcTU 상승(1두는 이소성 갑상선 2개 동반 → 투약 12개월 후 정상화 및 이소성 병변 소실)."
+                        },
+                        {
+                              "label": "치료 반응 (levothyroxine, n=15)",
+                              "value": "초기 활력 호전 13/15 (4–6주 내) · 부작용 0건",
+                              "detail": "갑상선종 6두 소실, 체중 감량 4두, 피모 정상화 3두, 모색 탈색 회복 1두, 천명음·목소리 변화 소실."
+                        },
+                        {
+                              "label": "신기능 & 당뇨병 동반 결과",
+                              "value": "질소혈증 4/5두 정상화 · 당뇨 관해 2/2두",
+                              "detail": "치료 전 질소혈증 5두 중 4두가 정상 크레아티닌으로 회복. 기존 당뇨병 악화로 내원했던 위축형 2두가 보충 후 당뇨 관해 도달."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 원인불명 질소혈증, 비만·무기력·피모 저하, 또는 조절 불량 당뇨병 성묘에서 T4가 낮거나 정상 하한이라면 반드시 cTSH 측정을 병행해 자연발생 원발성 갑상선기능저하증을 감별해야 함. 단, 브라질 등 남미에서 4년간 8례가 집중된 점은 실제로 일반 진료에서 과소진단되고 있음을 시사함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 기존 세계 보고(18례)에 필적하는 17례를 다국가로 수집하고 신티그래피·초음파·CT 영상 및 장기 투약 반응을 정밀 제시함.",
+                        "핵심 한계(표본·진단 기준 편향): 생화학적으로 T4 저하/정상하한 + TSH 상승이 확인된 증례만 포함되어 초기 또는 중추성 갑상선기능저하증은 제외됨.",
+                        "기타 한계: 조직생검 미시행으로 림프구성 갑상선염 vs 특발성 위축의 병리학적 감별 불가, 기관별 T4 검사법 및 영상 기법 비표준화. (원문 표/본문 내 수컷 비율 표기에 58.8%[10/17]와 '68.8%' 오탈자, 용량 중앙값 133 vs 138 μg/cat/d 표기 차이 존재.)"
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–5 (임상 사진 · 호르몬/Cr 변화 · 갑상선 신티그래피)",
+                  "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 탈색·피모 변화 전후 사진(Figure 1), T4·TSH·Cr 치료 전후 그래프(Figure 2), 갑상선종형 vs 위축형 신티그래피 영상(Figures 3–5)을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891420/",
+                  "otherFigures": "PMC12891420 Figures 1–5 & Table 1"
+            }
+      },
+      {
+            "id": "fvets_1751348_secondary_af_va_2026",
+            "journal": "화제 논문(기타 저널)",
+            "system": "순환기",
+            "species": "개 (Canine)",
+            "badge": "Front Vet Sci 2026 (주목 연구)",
+            "evidenceLevel": "다기관 후향적 관찰 연구 (n=59 · 이탈리아 5개 센터, 2014–2025)",
+            "titleKo": "이차성 심방세동(AF) 개 59두에서 동반 심실부정맥(VA)의 빈도 및 홀터 모니터링 필수성",
+            "titleEn": "Signalment, clinical characteristics, and echocardiographic findings in dogs affected by secondary atrial fibrillation with and without concomitant frequent and complex ventricular arrhythmias",
+            "authors": "Giovanni Romito, Chiara Mazzoldi, Chiara Riccio, Marcello Fogli, Paola Paradies, Alessandra Recchia, Nazzareno Giuseppe Pelle, Fabio Testa, Carlotta Valente, Helen Poser, Giulia Arcuri, Barbara Contiero, Carlo Guglielmini",
+            "pubDate": "2026-01-26",
+            "citation": "Front Vet Sci. 2026 Jan 26;13:1751348",
+            "doi": "10.3389/fvets.2026.1751348",
+            "pmcid": "PMC12883385",
+            "pmid": "41669194",
+            "license": "Open Access (CC BY 4.0 · Frontiers)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12883385/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12883385/",
+            "cardTakeaway": "이차성 심방세동(AF) 개 59두 중 98.3%에서 심실부정맥(VA)이 동반됐고, 54.2%는 VPC ≥100회/일, 57.6%는 Lown-Wolf 등급 ≥4의 중증 VA를 보였음. 신호·임상·일반 심초음파 지표 17개 중 어느 것도 빈발/중증 VA를 구별하지 못해 24시간 홀터가 필수적임.",
+            "kpis": [
+                  {
+                        "label": "코호트 / 기저 심질환",
+                        "value": "59두 (MMVD 59.3%)",
+                        "sub": "DCM 28.8%(17) · 선천성 11.9%(7) · ACVIM C/D 83.1%"
+                  },
+                  {
+                        "label": "동반 심실부정맥 (VA)",
+                        "value": "98.3% (58/59두)",
+                        "sub": "전체 중앙 VPC 265회/일 (1–1,759)"
+                  },
+                  {
+                        "label": "빈발 VPC / 중증 VA",
+                        "value": "≥100회 54.2% · LW≥4 57.6%",
+                        "sub": "LW 4등급(couplet/triplet) 39.0% · 5등급(VT) 18.6%"
+                  },
+                  {
+                        "label": "17개 지표 감별력",
+                        "value": "유의 변수 0/17개",
+                        "sub": "모든 임상·심초음파 변수 P>.05 (다변량 미시행)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "ACVIM MMVD 합의문(2019)은 심방세동(AF) 동반 시 24시간 홀터 평균 심박수 <125 bpm 조절(diltiazem±digoxin)을 Class I으로 권고함. 본 연구는 이차성 AF에서 심박수 조절이 적절해도 돌연사(SD)가 발생하는 이유로 동반 심실부정맥(98.3%, Lown-Wolf ≥4 57.6%)에 주목하며, 일반 심초음파·임상 지표로는 이를 예측할 수 없으므로 홀터를 '심박수 평가'뿐 아니라 '동반 VA 감별' 목적으로도 반드시 시행해야 함을 강조함.",
+                  "excerpts": [
+                        {
+                              "source": "ACVIM_MMVD_2019.pdf (교과서 · ACVIM Consensus Statement, p.1135 / PDF p.9)",
+                              "note": "AF 합병 MMVD에서 24시간 홀터 기반 평균 심박수 <125 bpm 조절 권고 정설",
+                              "quote": "In cases complicated by atrial fibrillation, diltiazem, often in combination with digoxin (see below), is recommended to control ventricular rate. ... Ideally, mean heart rate as measured by Holter monitoring in dogs with well-controlled signs of CHF receiving stable drug dosage regimens should be close to normal or at least <125 beats per minute."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "개 이차성 심방세동(AF)은 MMVD·DCM의 대표적 합병증이며 평균 심박수 ≤125 bpm 조절이 생존을 유의하게 연장하지만, 적절한 심박수 조절 하에서도 돌연사(SD) 비율이 여전히 높음.",
+                  "gap": "단시간(≤5분) 체표 ECG는 AF 개에서 심실조기수축(VPC) 수와 복잡도를 예측하지 못함이 이미 알려졌으나, 신호·임상 정보·표준 심초음파 지표만으로 고위험 동반 VA를 선별할 수 있는지는 검증되지 않았음.",
+                  "hypothesis": "특정 신호·임상·좌심방/좌심실 심초음파 지표가 이차성 AF에서 빈발(≥100 VPCs/일) 또는 중증(Lown-Wolf ≥4) VA를 예측할 수 있을 것이라 가설 설정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "이탈리아 5개 기관(대학병원 3, 민간 2) 다기관 후향적 관찰 연구(2014년 2월–2025년 2월). 연구비: 파도바대학 OA 출판 지원, 이해충돌 없음. Student's t-test 및 two-proportion z-test로 단변량 비교(유의 변수 없어 다변량 회귀 미시행).",
+                  "inclusionExclusion": "포함: 이차성 AF 확진 + 진단 시점 24시간 홀터 + 완전한 경흉부 심초음파 기록 보유 **59두**. 제외: 기록 불완전, 홀터 부재, 단독(lone) AF, 발작성(paroxysmal) AF. Ashman 현상(rate-dependent aberrancy)은 연결 간격·정지기·파형·군집성으로 수동 감별 배제.",
+                  "baselineClinical": "평균 연령 10±4세, 평균 체중 32±17 kg, 수컷 72.9%(43/59), 믹스 25.4%(15/59). 기저 심질환: MMVD 59.3%(35), DCM 28.8%(17), 선천성 11.9%(7). ACVIM B2 16.9%(10), C/D 83.1%(49). 심장 외 동반질환 32.2%(19). 초기 항부정맥제: diltiazem+digoxin 45.8%(27), digoxin 단독 22.0%(13), diltiazem 단독 10.2%(6), amiodarone 단독 10.2%(6) 등.",
+                  "followUp": "진단 시점 단면 분석(생존 추적 미포함). Lown-Wolf 등급 기준: 0(없음), 1(단발 VPC), 2(이단맥/삼단맥), 3(가속성 심실고유리듬), 4(couplet/triplet), 5(VT ≥4연속, >180 bpm)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "VA 유병률 및 Lown-Wolf 분포",
+                              "value": "98.3% (58/59두) · LW≥4 57.6% (34/59두)",
+                              "detail": "LW 0: 1두(1.7%), LW 1: 16두(27.1%), LW 2: 7두(11.9%), LW 3: 1두(1.7%), LW 4: 23두(39.0%), LW 5: 11두(18.6%)."
+                        },
+                        {
+                              "label": "≥100 VPCs/일 vs <100 VPCs/일",
+                              "value": "32두(54.2%) vs 27두 (유의 차이 없음)",
+                              "detail": "단일 변수 최저 p값은 LAD(61.13±12.83 vs 52.29±18.48 mm, p=0.102). LA:Ao(2.22 vs 2.22, p=0.974), LVIDdN(1.95 vs 1.94, p=0.943), FS%(30 vs 29.58, p=0.900), 기저 심질환·병기 모두 p>0.05."
+                        },
+                        {
+                              "label": "LW ≥4 vs LW <4",
+                              "value": "34두(57.6%) vs 25두 (유의 차이 없음)",
+                              "detail": "LVIDdN(1.87 vs 2.05, p=0.068), EDVi(125.47 vs 154.59 mL/m², p=0.078), LA:Ao(2.22 vs 2.22, p=0.958), ACVIM C+D(85% vs 80%, p=0.856) 모두 유의하지 않음."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 이차성 AF 환자에서는 증상·좌심방 크기·좌심실 기능만으로 동반 중증 심실부정맥 여부를 전혀 예측할 수 없으므로, 비용·협조가 허락하는 한 24시간 홀터를 시행해 평균 심박수(<125 bpm)와 동반 VA 중증도(amiodarone/mexiletine 고려)를 동시에 평가해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 5개 기관 59두에서 Ashman 현상을 수동 배제하고 17개 임상·심초음파 지표를 전수 비교해 '홀터 대체 불가'를 명확히 실증함.",
+                        "핵심 한계(표본 크기 & 검정력): 표본이 59두로 비교적 작아 미세한 예측 효과(예: LVIDdN p=0.068, EDVi p=0.078)를 검출하지 못했을 가능성(제2종 오류)이 있음.",
+                        "기타 한계: 전해질 불균형 미보정, 항부정맥제(amiodarone 억제 vs digoxin 유발 가능) 효과 미분석, 우심 지표 및 TDI/STE 미포함. (원문 Abstract '32/59 [54.2%]' vs Results '32/58 [55.2%]' 및 VPC 범위 '1–1,759' vs 고빈도군 '585–3,436' 표기 불일치 주의.)"
+                  ]
+            },
+            "figure": {
+                  "label": "Tables 1–2 (홀터 기반 17개 변수 비교) · PMC 원문",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 VPC ≥100회/일 군 비교(Table 1) 및 Lown-Wolf 등급 ≥4 군 비교(Table 2) 전체 수치를 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12883385/",
+                  "otherFigures": "PMC12883385 Tables 1–2"
+            }
+      }
+    ]
 
     const STORAGE_KEYS = {
       hidden: 'vet_journal_hub_v2_hidden',
