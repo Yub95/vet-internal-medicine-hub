@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25 00:46 KST",
+  "updatedAt": "2026-12-25 10:27 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 27,
-    "completed": 27,
-    "htmlReady": 27,
-    "audioReady": 27
+    "total": 28,
+    "completed": 28,
+    "htmlReady": 28,
+    "audioReady": 28
   },
   "topics": [
     {
@@ -396,6 +396,29 @@
       "audioFileName": "audio_20261210_1niQG4ZS.mp3",
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-29",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "간담도·췌장",
+      "title": "Acute Pancreatitis (Canine)",
+      "displayTitle": "Acute Pancreatitis (Canine)",
+      "originalTitle": "Acute Pancreatitis (Canine)",
+      "status": "완료",
+      "references": "Ettinger Ch. 276 (276_-Pancreatitis_Etiology_Pathogenesis_and_Pathophysiologic_Consequences.pdf), Ettinger Ch. 277 (277_-Pancreatitis_in_Dogs_Diagnosis_and_Management.pdf), Ettinger Ch. 153 (153_-_Nutritional_Management_of_Exocrine_Pancreatic_Disease.pdf), Pancreatitis_Advances in the diagnosis of acute pancreatitis in dogs.pdf (Cridge et al., JVIM 2021), Pancreatitis_New insights (2022 Cridge).pdf (JVIM 2022), Pancreatitis Lipase (2025).pdf (Kook, JVIM 2025;39:e70188), Pancreatitis_Steroid (2019 Okanishi).pdf (JSAP 2019), Pancreatitis_Steroid (2021 Nelsen).pdf (Bjørnkjær-Nielsen & Bjørnvad, Acta Vet Scand 2021), Pancreatitis - VINcyclopedia of Diseases - VIN.pdf (rev. 7/16/2024), Practical Management of Acute Pancreatitis in Dogs - Fetch SD 2022 - VIN.pdf (Byers 2022). [미열람 고지: Nelson & Couto 04 Hepatobiliary and Exocrine Pancreatic Disorders.pdf (13.5 MB > 10 MB 제한 초과)]",
+      "htmlPath": "./topics/topic_00000000_1KofelDe.html",
+      "htmlFileName": "topic_00000000_1KofelDe.html",
+      "htmlDriveId": "1KofelDePEteS-VwQ3gXJT1Qrva9AOKJJ",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1KofelDePEteS-VwQ3gXJT1Qrva9AOKJJ/view",
+      "audioPath": "./audio/audio_00000000_1ZmZc72Z.mp3",
+      "audioFileName": "audio_00000000_1ZmZc72Z.mp3",
+      "audioDriveId": "1ZmZc72ZNXNYkSAu3MSTretZMaM8W4klU",
+      "audioDriveUrl": "https://drive.google.com/file/d/1ZmZc72ZNXNYkSAu3MSTretZMaM8W4klU/view",
       "audioDuration": "",
       "ready": true,
       "pendingNote": ""
