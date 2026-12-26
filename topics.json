@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-26 00:49 KST",
+  "updatedAt": "2026-12-26 10:18 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 29,
-    "completed": 29,
-    "htmlReady": 29,
-    "audioReady": 29
+    "total": 30,
+    "completed": 30,
+    "htmlReady": 30,
+    "audioReady": 30
   },
   "topics": [
     {
@@ -396,6 +396,29 @@
       "audioFileName": "audio_20261210_1niQG4ZS.mp3",
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-31",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "혈액·면역",
+      "title": "Immune Thrombocytopenia (ITP)",
+      "displayTitle": "Immune Thrombocytopenia (ITP)",
+      "originalTitle": "Immune Thrombocytopenia (ITP)",
+      "status": "완료",
+      "references": "Nelson & Couto (nelson_13_hematology.txt, nelson_11_immune.txt); Ettinger 9e (175_-_Immune_Thrombocytopenia_von_Willebrand_Disease_and_Other_Platelet_Disorders.pdf, 59_-_Thrombocytopenia_Thrombocytosis.pdf); ACVIM_ITP Diagnosis (2024).pdf; ACVIM_ITP Treatment (2024).pdf; ITP_Bone marrow cytology (2007).pdf; The Cat Ch. 28 (the_cat_28_hematology.txt); VIN Canine IMT (rev. 7/12/2025) & Feline IMT (rev. 6/11/2021) | [10MB 초과 미열람 고지: ITP_Bleeding score DOGiBAT (2017).pdf 24.7MB; Thrombocytopenia_Immune-Mediated.pdf 67.8MB]",
+      "htmlPath": "./topics/topic_00000000_1zee-YgP.html",
+      "htmlFileName": "topic_00000000_1zee-YgP.html",
+      "htmlDriveId": "1zee-YgPyzIiaQ_SAGvtAr5KwnCu2Crx3",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1zee-YgPyzIiaQ_SAGvtAr5KwnCu2Crx3/view",
+      "audioPath": "./audio/audio_00000000_1FIgp7Ax.mp3",
+      "audioFileName": "audio_00000000_1FIgp7Ax.mp3",
+      "audioDriveId": "1FIgp7AxtpNMK9cRsQ4A68shsI-GaszA4",
+      "audioDriveUrl": "https://drive.google.com/file/d/1FIgp7AxtpNMK9cRsQ4A68shsI-GaszA4/view",
       "audioDuration": "",
       "ready": true,
       "pendingNote": ""

@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+<title>Immune Thrombocytopenia (ITP) — 내과 데일리 스터디</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2f7;
+  --text: #182230;
+  --text-muted: #526071;
+  --border: #d8e0ea;
+  --primary: #1d4ed8;
+  --primary-soft: #e8efff;
+  --accent: #0f766e;
+  --accent-soft: #e6f7f5;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --font-scale: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #273449;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-soft: rgba(59,130,246,0.18);
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45,212,191,0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251,191,36,0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248,113,113,0.18);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #273449;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: rgba(59,130,246,0.18);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45,212,191,0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251,191,36,0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248,113,113,0.18);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { font-size: calc(16px * var(--font-scale)); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  padding-bottom: 86px;
+}
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container, .bottom-nav-inner { max-width: 760px; margin: 0 auto; }
+}
+@media (min-width: 1024px) {
+  .container, .bottom-nav-inner { max-width: 980px; margin: 0 auto; }
+}
+header.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.top-inner {
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+@media (min-width: 768px) and (max-width: 1023px) { .top-inner { max-width: 760px; margin: 0 auto; } }
+@media (min-width: 1024px) { .top-inner { max-width: 980px; margin: 0 auto; } }
+.title-wrap h1 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+.title-wrap .sub { font-size: 0.78rem; color: var(--text-muted); }
+.controls { display: flex; align-items: center; gap: 6px; }
+.font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.ctrl-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: none;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctrl-btn.active { background: var(--primary); color: #fff; }
+.theme-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Badges */
+.badge-sp {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Cards Tab */
+.deck-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.84rem; color: var(--text-muted); }
+.progress-bar { width: 100%; height: 6px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+.progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+.card-stage { perspective: 1200px; min-height: 290px; }
+.flashcard { display: none; cursor: pointer; }
+.flashcard.active { display: block; }
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+.flashcard.flipped .card-inner { transform: rotateY(180deg); }
+.card-face {
+  position: relative;
+  min-height: 290px;
+  backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.card-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  background: var(--surface);
+  border-color: var(--accent);
+}
+.card-meta { display: flex; justify-content: space-between; align-items: center; }
+.card-num { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+.card-q { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+.card-a { font-size: 0.96rem; line-height: 1.62; }
+.card-hint { margin-top: auto; font-size: 0.8rem; color: var(--primary); text-align: center; font-weight: 600; padding-top: 10px; border-top: 1px dashed var(--border); }
+.card-src-note { margin-top: auto; font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.act-btn { padding: 12px; border-radius: 12px; border: 1px solid var(--border); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+.act-retry { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.act-know { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.card-nav { display: flex; justify-content: space-between; margin-top: 10px; }
+.nav-mini { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; }
+
+/* Summary Tab */
+.accordion-toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.tool-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+details.sec {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details.sec > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+}
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--primary);
+  transition: transform 0.2s;
+}
+details.sec[open] > summary::before { transform: rotate(90deg); }
+details.sec[open] > summary { border-bottom: 1px solid var(--border); }
+.sec-body { padding: 14px 16px; font-size: 0.92rem; }
+.sec-body h4 { margin: 14px 0 6px; font-size: 0.93rem; color: var(--primary); }
+.sec-body h4:first-child { margin-top: 0; }
+.sec-body ul { margin: 4px 0 10px; padding-left: 20px; }
+.sec-body li { margin-bottom: 5px; }
+.callout {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 0.88rem;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+}
+.callout.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+table.dt th, table.dt td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+table.dt th { background: var(--surface-alt); font-weight: 700; }
+.src-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Slides Tab */
+.slides-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+.slide-card {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 768px) { .slide-card { flex: 0 0 47%; } }
+@media (min-width: 1024px) { .slide-card { flex: 0 0 38%; } }
+.slide-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.slide-tag { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+.slide-title { margin: 0 0 10px; font-size: 1.02rem; color: var(--primary); }
+.slide-body { flex: 1; overflow-y: auto; font-size: 0.88rem; }
+.slide-body ul { margin: 0; padding-left: 18px; }
+.slide-body li { margin-bottom: 7px; }
+.slide-footer { text-align: right; font-size: 0.76rem; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); }
+
+/* Infographic */
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+/* Modal */
+dialog#srcModal {
+  max-width: 560px;
+  width: 92%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+dialog#srcModal::backdrop { background: rgba(15,23,42,0.55); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 800; }
+.modal-close { background: transparent; border: none; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+.modal-body { padding: 14px 16px; font-size: 0.88rem; }
+.modal-item { padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; margin-bottom: 10px; }
+.modal-src { font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+.modal-loc { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
+.modal-quote { font-style: italic; font-size: 0.84rem; line-height: 1.5; }
+
+/* Scroll top button */
+#toTopBtn {
+  position: fixed;
+  right: 14px;
+  bottom: 76px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  z-index: 45;
+  display: none;
+}
+
+/* Bottom Nav */
+nav.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 60;
+}
+.bottom-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.nav-tab {
+  background: transparent;
+  border: none;
+  padding: 9px 4px 11px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.nav-tab .emo { font-size: 1.15rem; }
+.nav-tab.active { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-inner">
+    <div class="title-wrap">
+      <h1>Immune Thrombocytopenia (ITP)</h1>
+      <div class="sub">혈액·면역 · 2026-12-26 오전 · 개·고양이 공통</div>
+    </div>
+    <div class="controls">
+      <div class="font-group" role="group" aria-label="글자 크기 조절">
+        <button class="ctrl-btn" data-scale="0.9">90%</button>
+        <button class="ctrl-btn active" data-scale="1">100%</button>
+        <button class="ctrl-btn" data-scale="1.15">115%</button>
+        <button class="ctrl-btn" data-scale="1.3">130%</button>
+      </div>
+      <button class="theme-btn" id="themeToggle" aria-label="라이트/다크 전환">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: CARDS -->
+  <section id="tab-cards" class="tab-panel active">
+    <div class="deck-status">
+      <span id="deckCount">카드 1 / 9</span>
+      <span id="masteredCount">알고 있음 0 · 다시 보기 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="card-stage">
+      <div class="flashcard active" data-idx="0">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">1 / 9</span></div>
+            <div class="card-q">ACVIM 2024 진단 합의문에서 ITP 진단 알고리즘의 첫 번째 필수 확인 기준과 개에서 ITP를 강하게 지지하는 혈소판 수치는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">정답 · 1/9</span></div>
+            <div class="card-a">혈액도말 검사로 확인된 혈소판 수 <b>&lt;100,000/μL</b>(위양성·응집 배제 필수)가 첫 단계입니다. 개에서는 <b>&lt;20,000/μL</b>가 ITP를 지지하나 단독 확진은 불가하며, 배제 진단이 원칙입니다.</div>
+            <div class="card-src-note">ACVIM ITP Diagnosis (2024) · Ettinger Ch. 59</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="1">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">2 / 9</span></div>
+            <div class="card-q">혈액도말에서 혈소판 수치를 간이 추정하는 공식(ACVIM 2024)은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">정답 · 2/9</span></div>
+            <div class="card-a">단층(monolayer) 부위에서 유침 렌즈(×100) <b>10시야 평균 혈소판 수 × 15,000~20,000</b> = /μL 추정치입니다. 반드시 저배율로 슬라이드 body와 feathered edge의 <b>혈소판 응집(clump)</b>을 먼저 확인합니다.</div>
+            <div class="card-src-note">ACVIM ITP Diagnosis (2024)</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="2">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[개 전용]</span><span class="card-num">3 / 9</span></div>
+            <div class="card-q">개에서 임상적으로 유의미한 출혈이 동반된 pITP의 1차 응급 보조치료제와 주의 품종·상호작용은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[개 전용]</span><span class="card-num">정답 · 3/9</span></div>
+            <div class="card-a"><b>Vincristine 0.02 mg/kg IV 단회</b>(25 kg 초과 시 최대 0.5 mg/m²)를 스테로이드와 병용합니다. <b>ABCB1 (MDR1) 변이</b> 호발 품종(콜리, 셰틀랜드 쉽독 등)은 주의·회피하고, <b>Cyclosporine</b> 병용 시 호중구 감소증 위험이 있어 며칠 지연 투여 및 호중구 모니터링이 필수입니다.</div>
+            <div class="card-src-note">ACVIM ITP Treatment (2024)</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="3">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[고양이 전용]</span><span class="card-num">4 / 9</span></div>
+            <div class="card-q">고양이 ITP에서 vincristine vs hIVIg 중 ACVIM 2024가 우선 고려하도록 제안하는 응급 보조치료는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[고양이 전용]</span><span class="card-num">정답 · 4/9</span></div>
+            <div class="card-a">고양이에서는 vincristine의 혈소판 상승 효과가 미미하거나 근거가 불충분하므로, 임상 출혈·난치성 pITP에서는 <b>hIVIg (0.5~1.0 g/kg IV 단회, 6~12시간 주입)</b>를 vincristine보다 우선 고려합니다.</div>
+            <div class="card-src-note">ACVIM ITP Treatment (2024) · VIN Feline IMT</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="4">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[고양이 전용]</span><span class="card-num">5 / 9</span></div>
+            <div class="card-q">고양이 혈소판감소증에서 원발성 ITP 진단 전 반드시 배제해야 하는 2대 주요 원인과 비율(The Cat Ch. 28)은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[고양이 전용]</span><span class="card-num">정답 · 5/9</span></div>
+            <div class="card-a">고양이 원발성 IMTP는 드물며 대부분 이차성입니다. 혈소판감소증 고양이 41마리 연구에서 <b>감염성 질환 46%</b>(FeLV 양성 30%), <b>종양 39%</b>가 원인이었습니다. 이차성 원인 배제 전 모든 환자에게 면역억제 스테로이드를 투여해서는 안 됩니다.</div>
+            <div class="card-src-note">The Cat Ch. 28 · VIN Feline IMT</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="5">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">6 / 9</span></div>
+            <div class="card-q">고립성 중증 혈소판감소증(&lt;20,000/μL) 개에서 골수 세포검사(cytology)의 진단적 효용성은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">정답 · 6/9</span></div>
+            <div class="card-a">Miller &amp; Lunn (2007) 연구에서 중증 고립성 혈소판감소증 개 <b>36마리 중 0마리</b>에서 골수 세포검사가 비거핵구계 이상이나 확정 진단을 제공했습니다(경증~중등도 19마리 중 4마리만 이상). 따라서 다른 혈구 감소가 없는 단순 중증 사례에서는 통상적 골수 검사의 진단적 가치가 낮습니다.</div>
+            <div class="card-src-note">ITP Bone Marrow Cytology (2007)</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="6">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">7 / 9</span></div>
+            <div class="card-q">ACVIM 2024에서 2차 면역억제제(azathioprine, cyclosporine, MMF, leflunomide 등) 추가가 권고되는 4가지 상황은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">정답 · 7/9</span></div>
+            <div class="card-a">① 스테로이드 시작 <b>5~7일 내 무반응</b>, ② 관해 후 <b>감량 중 재발</b>, ③ 심각한 스테로이드 부작용 발생·예상, ④ <b>25 kg 초과 대형견</b>(조기 감량 유도). 3제 병용이 결과를 개선한다는 근거는 없습니다.</div>
+            <div class="card-src-note">ACVIM ITP Treatment (2024)</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="7">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">8 / 9</span></div>
+            <div class="card-q">ACVIM 2024 기준 관해(remission) 도달 후 글루코코르티코이드 감량 원칙과 모니터링 주기는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">정답 · 8/9</span></div>
+            <div class="card-a">혈소판 안정 확인 직후 <b>2~4주마다 약 25%씩 점진 감량</b>합니다. 관해 후에는 <b>최소 3개월간 월 1회</b> 병력·신체검사·CBC로 추적하고, 이후 점진적으로 간격을 연장합니다. 감량 직전마다 혈액도말 확인이 권장됩니다.</div>
+            <div class="card-src-note">ACVIM ITP Treatment (2024)</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="8">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">9 / 9</span></div>
+            <div class="card-q">ITP 환자의 위장관 보호제(gastroprotectants) 및 혈소판 수혈 적응증(ACVIM 2024)은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="badge-sp">[개·고양이 공통]</span><span class="card-num">정답 · 9/9</span></div>
+            <div class="card-a">위장관 보호제는 <b>흑색변(melena)이 관찰되거나 의심되는 경우</b> 고려합니다. 혈소판 제제 수혈은 말초 파괴로 효과가 매우 짧아 <b>중증 또는 생명 위협 출혈</b>이 있을 때에만 제한적으로 고려합니다.</div>
+            <div class="card-src-note">ACVIM ITP Treatment (2024) · Nelson & Couto</div>
+          </div>
+        </div>
+      </div></div>
+    <div class="card-actions">
+      <button class="act-btn act-retry" id="btnRetry">다시 보기</button>
+      <button class="act-btn act-know" id="btnKnow">알고 있음</button>
+    </div>
+    <div class="card-nav">
+      <button class="nav-mini" id="btnPrev">← 이전</button>
+      <button class="nav-mini" id="btnNext">다음 →</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: SUMMARY -->
+  <section id="tab-summary" class="tab-panel">
+    <div class="accordion-toolbar">
+      <button class="tool-btn" id="btnExpandAll">모두 펼치기</button>
+      <button class="tool-btn" id="btnCollapseAll">모두 접기</button>
+    </div>
+
+    <details class="sec" open>
+      <summary>① 병태생리 · 정의 · 종별 역학 <span class="badge-sp">[개·고양이 공통]</span></summary>
+      <div class="sec-body">
+        <p><strong>면역매개 혈소판감소증(ITP)</strong>은 제2형 과민반응(Type II hypersensitivity)에 기반한 자가면역 질환으로, <strong>말초 혈소판 파괴 증가</strong>와 <strong>골수 거핵구(megakaryocyte) 성숙·생산 억제</strong>가 동시에 작용합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;Nelson &amp; Couto Ch. 70 (Immune)&quot;, &quot;loc&quot;: &quot;nelson_11_immune.txt&quot;, &quot;quote&quot;: &quot;Immune-mediated thrombocytopenia is a Type II hypersensitivity mechanism with tissue-specific autoantibodies. Breed predispositions in dogs include Cocker Spaniel, Poodle, German Shepherd Dog, and Old English Sheepdog.&quot;}, {&quot;src&quot;: &quot;175_-_Immune_Thrombocytopenia...pdf&quot;, &quot;loc&quot;: &quot;Ettinger Ch. 175 (Callan &amp; Catalfamo)&quot;, &quot;quote&quot;: &quot;ITP involves both peripheral platelet destruction and impaired megakaryocyte maturation/production via humoral (anti-GPIIb/IIIa) and cell-mediated attacks. Mucosal bleeding (epistaxis, melena, hematuria) and life-threatening CNS/pulmonary hemorrhage may occur.&quot;}]">출처</button></p>
+        <ul>
+          <li><strong>표적 항원</strong>: 개에서 혈소판 피브리노겐 수용체인 <code>GPIIb/IIIa</code>(integrin αIIbβ3) 에피토프에 대한 항체가 확인되며, 항체 매개 제거·보체 활성화·세포독성 T세포 파괴가 복합 작용합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;175_-_Immune_Thrombocytopenia...pdf&quot;, &quot;loc&quot;: &quot;Ettinger Ch. 175 (Callan &amp; Catalfamo)&quot;, &quot;quote&quot;: &quot;ITP involves both peripheral platelet destruction and impaired megakaryocyte maturation/production via humoral (anti-GPIIb/IIIa) and cell-mediated attacks. Mucosal bleeding (epistaxis, melena, hematuria) and life-threatening CNS/pulmonary hemorrhage may occur.&quot;}, {&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Non-PICO 1 / PICO 1&quot;, &quot;quote&quot;: &quot;We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs &gt;25 kg. Use with caution in ABCB1 (MDR1) mutation breeds.&quot;}]">출처</button></li>
+          <li><strong>원발성(pITP, non-associative)</strong> vs <strong>이차성(sITP, associative)</strong>: 감염·종양·약물 등 기저 트리거가 확인되지 않으면 pITP, 존재하면 sITP로 분류합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Diagnosis (2024).pdf&quot;, &quot;loc&quot;: &quot;LeVine et al., JVIM 2024&quot;, &quot;quote&quot;: &quot;The first step of the diagnostic algorithms, &#x27;Platelet count &lt;100 000/μL confirmed by blood smear examination,&#x27; warrants further emphasis. We suggest that a platelet count &lt;20 000/μL supports a diagnosis of ITP in dogs but is insufficient to independently make such a diagnosis.&quot;}]">출처</button></li>
+          <li><strong>[개 전용]</strong> 가장 흔한 후천성 1차 지혈 장애이며 사망률은 최대 27%까지 보고됩니다. 호발 품종은 Cocker Spaniel, Poodle(전 크기), German Shepherd Dog, Old English Sheepdog입니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;Nelson &amp; Couto Ch. 70 (Immune)&quot;, &quot;loc&quot;: &quot;nelson_11_immune.txt&quot;, &quot;quote&quot;: &quot;Immune-mediated thrombocytopenia is a Type II hypersensitivity mechanism with tissue-specific autoantibodies. Breed predispositions in dogs include Cocker Spaniel, Poodle, German Shepherd Dog, and Old English Sheepdog.&quot;}, {&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Non-PICO 1 / PICO 1&quot;, &quot;quote&quot;: &quot;We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs &gt;25 kg. Use with caution in ABCB1 (MDR1) mutation breeds.&quot;}]">출처</button></li>
+          <li><strong>[고양이 전용]</strong> 원발성 ITP는 드물고 대부분 이차성입니다. 성별·연령·품종 소인은 확립되어 있지 않으며, 개에 비해 자발성 출혈은 덜 흔하고 잇몸 출혈이 자주 관찰됩니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;The Cat Ch. 28 (Hematology)&quot;, &quot;loc&quot;: &quot;the_cat_28_hematology.txt&quot;, &quot;quote&quot;: &quot;Primary IMTP is rare in cats. In 41 thrombocytopenic cats, infectious disease accounted for 46% (FeLV positive in 30%) and malignancy for 39%. Do not administer immunosuppressive glucocorticoids to all thrombocytopenic cats before excluding secondary causes.&quot;}, {&quot;src&quot;: &quot;Immune-Mediated Thrombocytopenia (Feline).pdf&quot;, &quot;loc&quot;: &quot;VINcyclopedia (rev. 6/11/2021)&quot;, &quot;quote&quot;: &quot;IMT is rare in the cat and most cases are secondary to other diseases. No sex, age, or breed predisposition is documented. Spontaneous hemorrhage is less common in cats than in dogs; gingival bleeding is a frequent sign.&quot;}]">출처</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>② 진단 알고리즘 · 감별 · 골수 검사 <span class="badge-sp">[개·고양이 공통]</span></summary>
+      <div class="sec-body">
+        <div class="callout"><strong>ACVIM 2024 1단계 원칙:</strong> 반드시 <strong>혈소판 수 &lt;100,000/μL + 혈액도말 확인</strong>으로 시작합니다. 저배율에서 슬라이드 body와 feathered edge의 응집(clump)을 먼저 확인해 위혈소판감소증을 배제하고, 단층 부위 유침(×100) 10시야 평균 × 15,000~20,000으로 수치를 추정합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Diagnosis (2024).pdf&quot;, &quot;loc&quot;: &quot;LeVine et al., JVIM 2024&quot;, &quot;quote&quot;: &quot;The first step of the diagnostic algorithms, &#x27;Platelet count &lt;100 000/μL confirmed by blood smear examination,&#x27; warrants further emphasis. We suggest that a platelet count &lt;20 000/μL supports a diagnosis of ITP in dogs but is insufficient to independently make such a diagnosis.&quot;}, {&quot;src&quot;: &quot;59_-_Thrombocytopenia_Thrombocytosis.pdf&quot;, &quot;loc&quot;: &quot;Ettinger Ch. 59 (Brooks)&quot;, &quot;quote&quot;: &quot;Healthy platelet count: ~200,000 to 500,000/μL (Cornell Advia 2120: Canine 186–545k, Feline 195–624k). Severe spontaneous hemorrhage is uncommon above 30,000/μL unless concurrent coagulopathy or vascular defect exists.&quot;}]">출처</button></div>
+        <ul>
+          <li><strong>정상 혈소판 참고치</strong>: 대략 200,000~500,000/μL (Cornell Advia 2120: 개 186~545k/μL, 고양이 195~624k/μL). 응고장애·혈관결함이 없으면 30,000/μL 이상에서 중증 자발 출혈은 드뭅니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;59_-_Thrombocytopenia_Thrombocytosis.pdf&quot;, &quot;loc&quot;: &quot;Ettinger Ch. 59 (Brooks)&quot;, &quot;quote&quot;: &quot;Healthy platelet count: ~200,000 to 500,000/μL (Cornell Advia 2120: Canine 186–545k, Feline 195–624k). Severe spontaneous hemorrhage is uncommon above 30,000/μL unless concurrent coagulopathy or vascular defect exists.&quot;}]">출처</button></li>
+          <li><strong>[개] 수치가 주는 단서</strong>: ITP는 <strong>&lt;20,000~25,000/μL</strong>가 흔하지만 단독 확진은 불가합니다. 에를리히증·아나플라즈마증·비장 침범 림프종·살서제 중독은 50,000~75,000/μL 범위가 더 흔합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Diagnosis (2024).pdf&quot;, &quot;loc&quot;: &quot;LeVine et al., JVIM 2024&quot;, &quot;quote&quot;: &quot;The first step of the diagnostic algorithms, &#x27;Platelet count &lt;100 000/μL confirmed by blood smear examination,&#x27; warrants further emphasis. We suggest that a platelet count &lt;20 000/μL supports a diagnosis of ITP in dogs but is insufficient to independently make such a diagnosis.&quot;}, {&quot;src&quot;: &quot;Nelson &amp; Couto Ch. 82/87 (Hematology)&quot;, &quot;loc&quot;: &quot;nelson_13_hematology.txt&quot;, &quot;quote&quot;: &quot;Platelet counts of &lt;25,000/μL are common in dogs with IMT, whereas counts of 50,000 to 75,000/μL are more common in ehrlichiosis, anaplasmosis, lymphoma with splenic involvement, or rodenticide toxicity. Always obtain a complete drug history first.&quot;}]">출처</button></li>
+          <li><strong>약물력 확인 최우선</strong>: 복용 약물이 있다면 증명될 때까지 약물 유발로 간주하고, 가능 시 중단 후 <strong>2~6일 내 혈소판 회복</strong>을 평가합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;Nelson &amp; Couto Ch. 82/87 (Hematology)&quot;, &quot;loc&quot;: &quot;nelson_13_hematology.txt&quot;, &quot;quote&quot;: &quot;Platelet counts of &lt;25,000/μL are common in dogs with IMT, whereas counts of 50,000 to 75,000/μL are more common in ehrlichiosis, anaplasmosis, lymphoma with splenic involvement, or rodenticide toxicity. Always obtain a complete drug history first.&quot;}]">출처</button></li>
+          <li><strong>[고양이 필수 배제]</strong> 혈소판감소증 고양이 41마리 연구에서 <strong>감염 46%</strong>(FeLV 양성 30%), <strong>종양 39%</strong>가 원인이었습니다. 이차성 배제 전 일괄적 면역억제 스테로이드 투여는 금기입니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;The Cat Ch. 28 (Hematology)&quot;, &quot;loc&quot;: &quot;the_cat_28_hematology.txt&quot;, &quot;quote&quot;: &quot;Primary IMTP is rare in cats. In 41 thrombocytopenic cats, infectious disease accounted for 46% (FeLV positive in 30%) and malignancy for 39%. Do not administer immunosuppressive glucocorticoids to all thrombocytopenic cats before excluding secondary causes.&quot;}]">출처</button></li>
+          <li><strong>골수 세포검사의 제한적 효용</strong>: Miller &amp; Lunn (2007) 연구에서 고립성 중증 혈소판감소증(&lt;20,000/μL) 개 <strong>36마리 중 0마리</strong>에서 골수 세포검사가 비거핵구계 이상이나 확정 진단을 주었습니다(경증~중등도 19마리 중 4마리만 이상). <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ITP_Bone marrow cytology (2007).pdf&quot;, &quot;loc&quot;: &quot;Miller &amp; Lunn, JAVMA 2007;231:1540-1544&quot;, &quot;quote&quot;: &quot;In 36 dogs with severe isolated thrombocytopenia (&lt;20,000/μL), bone marrow cytology did not reveal substantial nonmegakaryocytic abnormalities or yield a definitive diagnosis in any dog, whereas 4/19 dogs with mild-to-moderate thrombocytopenia had abnormalities.&quot;}]">출처</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>③ 1차 치료 · 응급 보조치료 (종별 비교) <span class="badge-sp">[개·고양이 구분]</span></summary>
+      <div class="sec-body">
+        <p><strong>1차 표준 치료</strong>는 면역억제 용량의 글루코코르티코이드(prednisone/prednisolone 등)입니다. 최소/무출혈 환자는 스테로이드 단독으로 관리하며, 폐·CNS·명백한 위장관 출혈 등 임상적으로 유의미한 출혈이 있을 때 응급 보조치료를 병용합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Non-PICO 1 / PICO 1&quot;, &quot;quote&quot;: &quot;We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs &gt;25 kg. Use with caution in ABCB1 (MDR1) mutation breeds.&quot;}, {&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;PICO 3 / PICO 4&quot;, &quot;quote&quot;: &quot;2nd immunosuppressive drug is suggested when there is no response within 5-7 days of glucocorticoids, relapse during tapering, severe adverse effects, or in dogs &gt;25 kg to enable more rapid glucocorticoid tapering. No evidence adding a 3rd drug improves outcomes.&quot;}]">출처</button></p>
+        <div class="table-wrap">
+          <table class="dt">
+            <thead><tr><th>약제</th><th>개 [개 전용]</th><th>고양이 [고양이 전용]</th><th>핵심 주의사항</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Vincristine</strong></td><td>0.02 mg/kg IV 단회 (25 kg↑ 최대 0.5 mg/m²) — 1차 응급 보조치료 권고</td><td>근거 부족·효과 미미 (비우선)</td><td>ABCB1(MDR1) 변이 품종 주의; Cyclosporine 병용 시 지연 투여·호중구 추적</td></tr>
+              <tr><td><strong>hIVIg</strong></td><td>0.5~1.0 g/kg IV 단회 (6~12h) — vincristine 금기/위험 시 대안</td><td><strong>vincristine보다 우선 고려</strong> (0.5~1.0 g/kg IV 단회)</td><td>반복 투여 비권장(근거 부족); 초기 회복 가속 목적</td></tr>
+              <tr><td><strong>2차 면역억제제</strong></td><td>Azathioprine, mCyclosporine, MMF, Leflunomide</td><td>mCyclosporine, Leflunomide 등</td><td>5~7일 무반응·감량 중 재발·부작용·25 kg↑ 대형견에서 고려</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><strong>3제 병용 경고:</strong> ACVIM 2024는 3번째 면역억제제 추가가 임상 결과를 개선한다는 근거가 없으며 부작용만 증가시킬 수 있음을 명시합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;PICO 3 / PICO 4&quot;, &quot;quote&quot;: &quot;2nd immunosuppressive drug is suggested when there is no response within 5-7 days of glucocorticoids, relapse during tapering, severe adverse effects, or in dogs &gt;25 kg to enable more rapid glucocorticoid tapering. No evidence adding a 3rd drug improves outcomes.&quot;}]">출처</button></div>
+        <ul>
+          <li><strong>Vincristine 효과 수치(개)</strong>: ≥40,000/μL 도달 시간 4.9±1.1일 vs 단독 6.8±4.5일, 입원 기간 5.4±0.3일 vs 7.3±0.5일 단축(후속 RCT 2.5일). 생존율 차이는 없음(양 군 95%). <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Non-PICO 1 / PICO 1&quot;, &quot;quote&quot;: &quot;We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs &gt;25 kg. Use with caution in ABCB1 (MDR1) mutation breeds.&quot;}]">출처</button></li>
+          <li><strong>hIVIg 비교(개)</strong>: 단기 회복 가속 효과는 강하나 퇴원 생존율·수혈 요구량·장기 생존율에는 유의한 차이 없음. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;PICO 2 / Cats&quot;, &quot;quote&quot;: &quot;We suggest a hIVIg dosage of 0.5-1.0 g/kg IV given once over 6-12 hours. In cats, hIVIg should be considered in preference to vincristine as an adjunctive emergency treatment option in cats with pITP.&quot;}]">출처</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>④ 수혈 · 위장관 보호 · 난치성 구제치료 <span class="badge-sp">[개·고양이 공통]</span></summary>
+      <div class="sec-body">
+        <ul>
+          <li><strong>혈소판 제제 수혈</strong>: 말초 파괴로 수혈 혈소판이 즉시 제거되므로 <strong>중증 또는 생명 위협 출혈</strong> 시에만 제한적으로 고려합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Gastroprotectants / Transfusion&quot;, &quot;quote&quot;: &quot;We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding.&quot;}, {&quot;src&quot;: &quot;Nelson &amp; Couto Ch. 82/87 (Hematology)&quot;, &quot;loc&quot;: &quot;nelson_13_hematology.txt&quot;, &quot;quote&quot;: &quot;Platelet counts of &lt;25,000/μL are common in dogs with IMT, whereas counts of 50,000 to 75,000/μL are more common in ehrlichiosis, anaplasmosis, lymphoma with splenic involvement, or rodenticide toxicity. Always obtain a complete drug history first.&quot;}]">출처</button></li>
+          <li><strong>적혈구 수혈</strong>: 임상적으로 유의한 빈혈 또는 출혈성 저혈량증 교정을 위해 사용합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Gastroprotectants / Transfusion&quot;, &quot;quote&quot;: &quot;We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding.&quot;}]">출처</button></li>
+          <li><strong>위장관 보호제</strong>: 흑색변(melena)이 관찰되거나 의심되는 경우 고려합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Gastroprotectants / Transfusion&quot;, &quot;quote&quot;: &quot;We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding.&quot;}]">출처</button></li>
+          <li><strong>난치성 ITP 구제 옵션 [개 전용]</strong>: <strong>Romiplostim</strong>(TPO 수용체 작용제, 안전·유효 가능하나 매우 높은 비용이 제한), <strong>치료적 혈장교환술(TPE)</strong>(표준 불응 중증례), <strong>비장절제술(Splenectomy)</strong>(반복 재발 시 잠복 감염 배제 후 고려). <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Romiplostim / TPE&quot;, &quot;quote&quot;: &quot;In dogs with refractory ITP with substantial risk for clinical bleeding, romiplostim may be considered, though very high cost limits routine use. TPE can be considered in severely affected refractory dogs.&quot;}]">출처</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>⑤ 감량 · 모니터링 · 재발 관리 · 백신 <span class="badge-sp">[개·고양이 공통]</span></summary>
+      <div class="sec-body">
+        <ul>
+          <li><strong>스테로이드 감량 규칙</strong>: 혈소판 안정 확인 직후 <strong>2~4주마다 약 25%씩</strong> 점진 감량합니다. 감량 직전마다 신체검사 + CBC + 혈액도말 확인, 감량 후 <strong>1~3주 내</strong> 재평가합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Non-PICO 14 &amp; 16&quot;, &quot;quote&quot;: &quot;We suggest decreasing the glucocorticoid dosage by approximately 25% every 2-4 weeks provided platelet count is stable and confirmed immediately before each dosage reduction. Patients in remission should be monitored monthly with CBC for 3 months.&quot;}]">출처</button></li>
+          <li><strong>관해 후 모니터링</strong>: 최소 <strong>3개월간 월 1회</strong> 병력·신체검사·CBC로 추적한 뒤 점진적으로 간격을 연장합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Non-PICO 14 &amp; 16&quot;, &quot;quote&quot;: &quot;We suggest decreasing the glucocorticoid dosage by approximately 25% every 2-4 weeks provided platelet count is stable and confirmed immediately before each dosage reduction. Patients in remission should be monitored monthly with CBC for 3 months.&quot;}]">출처</button></li>
+          <li><strong>재발 시 대응</strong>: 반드시 진단을 재확인(새 이차성 원인·약물·여행력 조사)하고, 감량 중 재발이면 용량을 재상승시킨 뒤 <strong>더 완만한 감량 속도</strong>(간격 2배 또는 감량폭 축소)로 전환합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Non-PICO 14 &amp; 16&quot;, &quot;quote&quot;: &quot;We suggest decreasing the glucocorticoid dosage by approximately 25% every 2-4 weeks provided platelet count is stable and confirmed immediately before each dosage reduction. Patients in remission should be monitored monthly with CBC for 3 months.&quot;}]">출처</button></li>
+          <li><strong>예방접종 안전성</strong>: 면역억제제 완전 중단 ≥1개월 후 접종한 12마리에서 재발 0건이 보고되었습니다. 스테로이드 저용량 지속 투여 중 접종 시 접종 후 <strong>2주 및 5주</strong>에 혈소판 확인을 고려합니다. <button class="src-btn" data-sources="[{&quot;src&quot;: &quot;ACVIM_ITP Treatment (2024).pdf&quot;, &quot;loc&quot;: &quot;Gastroprotectants / Transfusion&quot;, &quot;quote&quot;: &quot;We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding.&quot;}]">출처</button></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>⑥ 참고 출처 및 미열람 파일 안내</summary>
+      <div class="sec-body">
+        <h4>열람·교차 검증 출처 (총 9건)</h4>
+        <ul>
+          <li><strong>Nelson &amp; Couto</strong> <em>Small Animal Internal Medicine</em> — <code>nelson_13_hematology.txt</code> (Ch. 82/87 Hematology)</li>
+          <li><strong>Nelson &amp; Couto</strong> <em>Small Animal Internal Medicine</em> — <code>nelson_11_immune.txt</code> (Ch. 70 Immune-Mediated Disorders)</li>
+          <li><strong>Ettinger</strong> <em>Textbook of Veterinary Internal Medicine</em> — <code>175_-_Immune_Thrombocytopenia_von_Willebrand_Disease_and_Other_Platelet_Disorders.pdf</code> (Ch. 175, Callan &amp; Catalfamo)</li>
+          <li><strong>Ettinger</strong> <em>Textbook of Veterinary Internal Medicine</em> — <code>59_-_Thrombocytopenia_Thrombocytosis.pdf</code> (Ch. 59, Brooks)</li>
+          <li><strong>ACVIM Consensus (Diagnosis)</strong> — <code>ACVIM_ITP Diagnosis (2024).pdf</code> (LeVine et al., <em>JVIM</em> 2024;1–24)</li>
+          <li><strong>ACVIM Consensus (Treatment)</strong> — <code>ACVIM_ITP Treatment (2024).pdf</code> (LeVine et al., <em>JVIM</em> 2024;1–26)</li>
+          <li><strong>Miller &amp; Lunn (2007)</strong> — <code>ITP_Bone marrow cytology (2007).pdf</code> (<em>JAVMA</em> 2007;231:1540–1544)</li>
+          <li><strong>The Cat</strong> — <code>the_cat_28_hematology.txt</code> (Ch. 28 Hematology)</li>
+          <li><strong>VINcyclopedia of Diseases</strong> — <code>Immune-Mediated Thrombocytopenia - VIN.pdf</code> (Canine, rev. 7/12/2025) &amp; <code>Immune-Mediated Thrombocytopenia (Feline).pdf</code> (rev. 6/11/2021)</li>
+        </ul>
+        <h4>10 MB 초과 미열람 파일 투명 고지</h4>
+        <ul>
+          <li><code>ITP_Bleeding score DOGiBAT (2017).pdf</code> — <strong>24.7 MB</strong> (용량 제한으로 직접 미열람; DOGiBAT 개념은 ACVIM 2024 본문 인용 범위 내 기술)</li>
+          <li><code>Thrombocytopenia_Immune-Mediated.pdf</code> — <strong>67.8 MB</strong> (용량 제한으로 직접 미열람)</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- TAB 3: SLIDES -->
+  <section id="tab-slides" class="tab-panel">
+    <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">좌우로 스와이프하여 핵심 요약 슬라이드 11장을 확인하세요.</div>
+    <div class="slides-track">
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">01 · 개요 & 병태생리</span><span class="badge-sp">[개·고양이 공통]</span></div>
+          <h3 class="slide-title">ITP의 정의와 2중 기전</h3>
+          <div class="slide-body"><ul><li><b>Type II 과민반응</b> (Nelson &amp; Couto Ch. 70): 항혈소판 자가항체(GPIIb/IIIa 등)에 의한 말초 파괴</li><li><b>골수 생성 억제</b> (Ettinger Ch. 175): 항체 및 세포독성 T세포가 거핵구(megakaryocyte) 성숙까지 저해</li><li>개: 가장 흔한 후천성 1차 지혈 장애, 사망률 최대 27%</li><li>고양이: 원발성 pITP는 매우 드묾(대부분 이차성)</li></ul></div>
+          <div class="slide-footer">1 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">02 · 종별 역학 & 소인</span><span class="badge-sp">[개 전용] vs [고양이 전용]</span></div>
+          <h3 class="slide-title">품종 소인과 임상 양상 차이</h3>
+          <div class="slide-body"><ul><li><b>[개 전용]</b> 호발 품종(Nelson &amp; Couto): Cocker Spaniel, Poodle, German Shepherd Dog, Old English Sheepdog</li><li><b>[개 전용]</b> 자발성 출혈이 더 흔함(점상출혈, 반상출혈, 비출혈, 흑색변, 혈뇨, CNS/폐 출혈)</li><li><b>[고양이 전용]</b> 성별·연령·품종 소인 없음. 자발성 출혈은 개보다 적고 잇몸 출혈이 흔한 징후</li><li>정상 혈소판 참고치(Ettinger Ch. 59): 개 186~545k/μL, 고양이 195~624k/μL</li></ul></div>
+          <div class="slide-footer">2 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">03 · 진단 원칙 (1)</span><span class="badge-sp">[개·고양이 공통]</span></div>
+          <h3 class="slide-title">도말 확인 & 감별 혈소판 수치</h3>
+          <div class="slide-body"><ul><li>첫 단계: <b>&lt;100,000/μL + 혈액도말 확인</b>(저배율 응집 배제 → 유침 10시야 평균 × 15,000~20,000)</li><li><b>[개]</b> ITP는 흔히 <b>&lt;20,000~25,000/μL</b></li><li><b>[개]</b> 에를리히증·아나플라즈마·림프종·살서제 중독은 <b>50,000~75,000/μL</b>가 더 흔함(Nelson &amp; Couto)</li><li>약물력 최우선 확인: 의심 약물 중단 후 <b>2~6일 내 회복</b> 평가</li></ul></div>
+          <div class="slide-footer">3 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">04 · 진단 원칙 (2)</span><span class="badge-sp">[개·고양이 공통]</span></div>
+          <h3 class="slide-title">골수 검사 & 이차성 원인 배제</h3>
+          <div class="slide-body"><ul><li><b>골수 세포검사(Miller &amp; Lunn 2007)</b>: 고립성 중증(&lt;20k) 36마리 중 확정 진단 0건 → 다른 혈구 감소가 없으면 진단 가치 낮음</li><li>경증~중등도(20k~200k) 19마리 중 4마리에서 비거핵구계 이상 확인</li><li><b>[고양이 필수 배제]</b> 감염 46%(FeLV 양성 30%), 종양 39%(The Cat Ch. 28)</li><li>DIC 감별: PT/aPTT/D-dimer/antithrombin/fibrinogen 중 ≥2 이상 동반 여부</li></ul></div>
+          <div class="slide-footer">4 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">05 · 1차 표준 치료</span><span class="badge-sp">[개·고양이 공통]</span></div>
+          <h3 class="slide-title">글루코코르티코이드 & 중증도 개별화</h3>
+          <div class="slide-body"><ul><li>면역억제 용량 스테로이드가 모든 pITP의 1차 치료제(prednisone/prednisolone 등)</li><li>최소/무출혈 환자: 스테로이드 단독 관리 고려(부작용 취약 시 조기 2차제)</li><li>대부분의 개는 스테로이드 시작 후 <b>7일 이내</b> 50,000~100,000/μL 도달</li><li>출혈 중증도 평가 도구(<b>DOGiBAT</b>)로 입원 중 출혈 진행 모니터링</li></ul></div>
+          <div class="slide-footer">5 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">06 · 응급 보조치료 (개)</span><span class="badge-sp">[개 전용]</span></div>
+          <h3 class="slide-title">Vincristine vs hIVIg</h3>
+          <div class="slide-body"><ul><li><b>Vincristine 0.02 mg/kg IV 단회</b>(25 kg↑ 최대 0.5 mg/m²): 회복 기간 4.9일 vs 6.8일, 입원 5.4일 vs 7.3일</li><li><b>주의</b>: ABCB1(MDR1) 변이 호발 품종 회피·주의</li><li><b>상호작용</b>: Cyclosporine 동시 투여 시 호중구 감소증 위험 → 며칠 지연 투여 + 호중구 추적</li><li><b>hIVIg 0.5~1.0 g/kg IV 단회</b>(6~12시간): vincristine 금기·위험 시 대체(반복 투여 비권장)</li></ul></div>
+          <div class="slide-footer">6 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">07 · 응급 보조치료 (고양이)</span><span class="badge-sp">[고양이 전용]</span></div>
+          <h3 class="slide-title">고양이는 hIVIg 우선 고려</h3>
+          <div class="slide-body"><ul><li>고양이에서 vincristine(0.02~0.025 mg/kg, 0.4 mg/m²)은 효과 미미하거나 근거 불충분</li><li>ACVIM 2024 제안: 임상 출혈·난치성 pITP 고양이에서 <b>hIVIg를 vincristine보다 우선 고려</b></li><li>스테로이드 단독으로 회복이 느릴 수 있으므로 심각한 출혈 시 조기 2차 면역억제제 고려</li><li>반드시 FeLV/FIV·종양·약물 이차성 원인 배제 후 면역억제 진행</li></ul></div>
+          <div class="slide-footer">7 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">08 · 2차 면역억제제</span><span class="badge-sp">[개·고양이 공통]</span></div>
+          <h3 class="slide-title">추가 적응증과 약물 선택 원칙</h3>
+          <div class="slide-body"><ul><li>적응증: ① <b>5~7일 내 무반응</b>, ② 감량 중 재발, ③ 스테로이드 중증 부작용, ④ <b>25 kg 초과 대형견</b></li><li>선택지(알파벳순): Azathioprine(개), Modified Cyclosporine, Leflunomide, Mycophenolate Mofetil(MMF)</li><li><b>3제 병용 금지 권고</b>: 효과 개선 근거 없이 감염·독성 위험만 증가</li><li>감량 시 스테로이드 우선 감량 또는 교대 감량(전원 합의 미도달, 수개월 소요)</li></ul></div>
+          <div class="slide-footer">8 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">09 · 수혈 & 지지치료</span><span class="badge-sp">[개·고양이 공통]</span></div>
+          <h3 class="slide-title">혈소판 수혈, 적혈구 수혈, 위장관 보호제</h3>
+          <div class="slide-body"><ul><li><b>혈소판 제제 수혈</b>: 말초 파괴로 수명이 매우 짧음 → <b>중증·생명 위협 출혈 시에만</b> 제한적 고려</li><li><b>적혈구 수혈</b>: 임상적으로 유의한 빈혈·출혈성 저혈량증 교정 목적</li><li><b>위장관 보호제</b>: 흑색변(melena) 관찰 또는 의심 시 고려</li><li>예방접종: 관해 후 약물 중단 ≥1개월 시 재발 위험 낮음(12마리 재발 0건). 지속 투여 중이면 접종 후 2주·5주 혈소판 확인</li></ul></div>
+          <div class="slide-footer">9 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">10 · 난치성 & 구제치료</span><span class="badge-sp">[개 전용]</span></div>
+          <h3 class="slide-title">Romiplostim · TPE · 비장절제술</h3>
+          <div class="slide-body"><ul><li><b>Romiplostim</b> (TPO 수용체 작용제): 난치성·스테로이드 금기 개에서 안전·유효 가능하나 <b>매우 높은 비용</b>이 한계</li><li><b>치료적 혈장교환술(TPE)</b>: 표준 치료 불응 중증 개에서 고려(비용·위험 저울질)</li><li><b>비장절제술(Splenectomy)</b>: 반복 재발·장기 면역억제 필요 시 고려(잠복 감염 배제 선행)</li></ul></div>
+          <div class="slide-footer">10 / 11</div>
+        </div>
+        <div class="slide-card">
+          <div class="slide-header"><span class="slide-tag">11 · 감량 & 장기 모니터링</span><span class="badge-sp">[개·고양이 공통]</span></div>
+          <h3 class="slide-title">재발 방지 25% 감량 규칙</h3>
+          <div class="slide-body"><ul><li><b>감량 속도</b>: 혈소판 안정 확인 직후 <b>2~4주마다 약 25%씩</b> 점진 감량</li><li>감량 직전마다 신체검사 + CBC + 혈액도말 확인, 감량 후 <b>1~3주 내</b> 재평가</li><li><b>관해 후 추적</b>: 최소 <b>3개월간 월 1회</b> CBC 후 점진 연장</li><li>재발 시: 반드시 <b>진단 재확인</b> → 용량 재상승 후 더 느린 속도로 감량(간격 2배 또는 감량폭 축소)</li></ul></div>
+          <div class="slide-footer">11 / 11</div>
+        </div></div>
+  </section>
+
+  <!-- TAB 4: INFOGRAPHIC -->
+  <section id="tab-infographic" class="tab-panel">
+    <div class="info-card">
+      <h3 style="margin:0 0 12px; font-size:1rem;">ITP 진단·치료 의사결정 알고리즘 (ACVIM 2024 · Nelson &amp; Couto · Ettinger 종합)</h3>
+      <svg viewBox="0 0 820 500" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ITP 진단 및 치료 플로우차트">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,1 L10,5 L0,9 z" fill="#64748b"/>
+          </marker>
+        </defs>
+        <!-- Step 1 -->
+        <rect x="210" y="14" width="400" height="58" rx="12" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="410" y="39" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">1단계: 혈소판 &lt;100,000/μL + 혈액도말 확인</text>
+        <text x="410" y="59" text-anchor="middle" font-size="11.5" fill="#1e40af">저배율 응집(clump) 배제 · ×100 10시야 평균 × 15,000~20,000</text>
+        <line x1="410" y1="72" x2="410" y2="102" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Step 2 -->
+        <rect x="190" y="104" width="440" height="62" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="410" y="129" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">2단계: 이차성 원인(sITP) · 약물력 · DIC 배제</text>
+        <text x="410" y="149" text-anchor="middle" font-size="11.5" fill="#78350f">개: &lt;20~25k 시사 / 고양이: 감염 46%(FeLV 30%)·종양 39% 필수 배제</text>
+        <line x1="290" y1="166" x2="180" y2="206" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="530" y1="166" x2="640" y2="206" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Branch Left: Mild / No bleeding -->
+        <rect x="30" y="208" width="300" height="66" rx="12" fill="#e6f7f5" stroke="#0f766e" stroke-width="2"/>
+        <text x="180" y="233" text-anchor="middle" font-size="13.5" font-weight="800" fill="#115e59">최소 출혈 / 무출혈 pITP</text>
+        <text x="180" y="253" text-anchor="middle" font-size="11.5" fill="#134e4a">글루코코르티코이드 단독 1차 치료</text>
+        <text x="180" y="267" text-anchor="middle" font-size="10.5" fill="#0f766e">(25 kg↑ 대형견·부작용 취약 시 조기 2차제)</text>
+
+        <!-- Branch Right: Significant bleeding -->
+        <rect x="490" y="208" width="300" height="66" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="640" y="233" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b">임상적 유의 출혈 (CNS·폐·GI)</text>
+        <text x="640" y="253" text-anchor="middle" font-size="11.5" fill="#7f1d1d">스테로이드 + 응급 보조치료 병용</text>
+        <text x="640" y="267" text-anchor="middle" font-size="10.5" fill="#991b1b">개: Vincristine 우선 · 고양이: hIVIg 우선</text>
+
+        <!-- Merge arrows to Step 3 -->
+        <line x1="180" y1="274" x2="340" y2="314" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="640" y1="274" x2="480" y2="314" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Step 3: 5-7d Response -->
+        <rect x="150" y="316" width="520" height="64" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+        <text x="410" y="341" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">3단계: 5~7일 반응 평가 및 2차 면역억제제</text>
+        <text x="410" y="361" text-anchor="middle" font-size="11.5" fill="#334155">무반응 · 감량 재발 · 중증 부작용 · 25 kg↑ → 2차제 추가 (3제 병용 근거 없음)</text>
+
+        <!-- Arrows to Step 4 -->
+        <line x1="290" y1="380" x2="210" y2="416" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="530" y1="380" x2="610" y2="416" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Step 4 Left: Remission -->
+        <rect x="30" y="418" width="360" height="64" rx="12" fill="#e6f7f5" stroke="#0f766e" stroke-width="2"/>
+        <text x="210" y="443" text-anchor="middle" font-size="13.5" font-weight="800" fill="#115e59">관해(Remission) 유지 및 감량</text>
+        <text x="210" y="463" text-anchor="middle" font-size="11.5" fill="#134e4a">2~4주마다 약 25% 감량 · 3개월간 월 1회 CBC</text>
+
+        <!-- Step 4 Right: Refractory -->
+        <rect x="430" y="418" width="360" height="64" rx="12" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="610" y="443" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">난치성 · 생명 위협 출혈 구제</text>
+        <text x="610" y="463" text-anchor="middle" font-size="11.5" fill="#1e40af">혈소판 수혈(위협 시만) · Romiplostim · TPE · 비장절제술</text>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<button id="toTopBtn" aria-label="맨 위로">↑</button>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-tab active" data-target="tab-cards"><span class="emo">🗂️</span><span>카드</span></button>
+    <button class="nav-tab" data-target="tab-summary"><span class="emo">📄</span><span>요약</span></button>
+    <button class="nav-tab" data-target="tab-slides"><span class="emo">🎞️</span><span>슬라이드</span></button>
+    <button class="nav-tab" data-target="tab-infographic"><span class="emo">📊</span><span>인포그래픽</span></button>
+  </div>
+</nav>
+
+<dialog id="srcModal">
+  <div class="modal-head">
+    <span>출처 및 원문 발췌</span>
+    <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</dialog>
+
+<script>
+(function() {
+  // Font Scale
+  const FONT_KEY = 'vet-hub-font-scale';
+  const THEME_KEY = 'vet-hub-theme';
+  function applyScale(val) {
+    document.documentElement.style.setProperty('--font-scale', val);
+    document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', b.dataset.scale === String(val)));
+    try { localStorage.setItem(FONT_KEY, String(val)); } catch(e) {}
+  }
+  function applyTheme(t) {
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+    try { if (t) localStorage.setItem(THEME_KEY, t); } catch(e) {}
+  }
+  try {
+    const s = localStorage.getItem(FONT_KEY);
+    if (s) applyScale(s);
+    const t = localStorage.getItem(THEME_KEY);
+    if (t) applyTheme(t);
+  } catch(e) {}
+  document.querySelectorAll('[data-scale]').forEach(btn => btn.addEventListener('click', () => applyScale(btn.dataset.scale)));
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || typeof ev.data !== 'object') return;
+    if (ev.data.type === 'vet-hub-font-scale' && ev.data.scale) applyScale(ev.data.scale);
+    if (ev.data.type === 'vet-hub-theme' && ev.data.theme) applyTheme(ev.data.theme);
+  });
+
+  // Tabs
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Flashcards
+  const cards = Array.from(document.querySelectorAll('.flashcard'));
+  let curIdx = 0;
+  const status = new Array(cards.length).fill(0); // 1=know, -1=retry
+  function renderDeck() {
+    cards.forEach((c, i) => {
+      c.classList.toggle('active', i === curIdx);
+      c.classList.remove('flipped');
+    });
+    const know = status.filter(x => x === 1).length;
+    const retry = status.filter(x => x === -1).length;
+    document.getElementById('deckCount').textContent = `카드 ${curIdx+1} / ${cards.length}`;
+    document.getElementById('masteredCount').textContent = `알고 있음 ${know} · 다시 보기 ${retry}`;
+    document.getElementById('progressFill').style.width = `${((know) / cards.length) * 100}%`;
+  }
+  cards.forEach(c => c.addEventListener('click', () => c.classList.toggle('flipped')));
+  document.getElementById('btnPrev').addEventListener('click', () => { curIdx = (curIdx - 1 + cards.length) % cards.length; renderDeck(); });
+  document.getElementById('btnNext').addEventListener('click', () => { curIdx = (curIdx + 1) % cards.length; renderDeck(); });
+  document.getElementById('btnKnow').addEventListener('click', () => { status[curIdx] = 1; curIdx = (curIdx + 1) % cards.length; renderDeck(); });
+  document.getElementById('btnRetry').addEventListener('click', () => { status[curIdx] = -1; curIdx = (curIdx + 1) % cards.length; renderDeck(); });
+  renderDeck();
+
+  // Accordions
+  document.getElementById('btnExpandAll').addEventListener('click', () => document.querySelectorAll('details.sec').forEach(d => d.open = true));
+  document.getElementById('btnCollapseAll').addEventListener('click', () => document.querySelectorAll('details.sec').forEach(d => d.open = false));
+
+  // Source Modal
+  const modal = document.getElementById('srcModal');
+  const modalBody = document.getElementById('modalBody');
+  document.querySelectorAll('.src-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      try {
+        const list = JSON.parse(btn.dataset.sources || '[]');
+        modalBody.innerHTML = list.map(item => `
+          <div class="modal-item">
+            <div class="modal-src">${item.src}</div>
+            <div class="modal-loc">${item.loc}</div>
+            <div class="modal-quote">"${item.quote}"</div>
+          </div>`).join('');
+        modal.showModal();
+      } catch(err) {}
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+
+  // Scroll to top
+  const toTop = document.getElementById('toTopBtn');
+  window.addEventListener('scroll', () => { toTop.style.display = window.scrollY > 220 ? 'block' : 'none'; });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+</script>
+
+<!-- vet-hub-ui-v9 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-outer {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 수평 캐러셀(.slide-track) 내부 슬라이드: 나란히 배치 유지 */
+  .slide-track > .slide-item,
+  .slide-track > .slide,
+  .slides-track > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 단일 활성(.active) 토글형 슬라이드: 비활성 슬라이드는 display:none 보존 (1페이지 고정 버그 수정) */
+  .slide-viewport > .slide-item,
+  .slide-viewport > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport > .slide-item:not(.active) {
+    display: none !important;
+  }
+  .slide-viewport > .slide-item.active {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 4-1) <summary> 헤더 내부 em/i/strong 인라인 줄바꿈·우측 잘림 방지 */
+  .vh-sum-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    white-space: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .vh-sum-text em,
+  .vh-sum-text i,
+  .vh-sum-text strong,
+  .vh-sum-text b {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  details > summary > .badge,
+  details > summary > .vh-cite-btn {
+    flex-shrink: 0 !important;
+    margin-left: 6px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      var btnParent = kept[0].parentElement || nav;
+      if (btnParent !== nav) {
+        nav.classList.add("vh-tabbar-outer");
+        nav.classList.remove("vh-tabbar-4");
+      }
+      btnParent.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 2-1) <summary> 내부 텍스트/<em> 인라인 흐름 정리 (flex 분할·잘림 방지) */
+  function fixSummaryHeaders() {
+    document.querySelectorAll("details > summary").forEach(function (sum) {
+      if (sum.querySelector(".vh-sum-text")) return;
+      var nodes = Array.prototype.slice.call(sum.childNodes);
+      if (!nodes.length) return;
+      var textWrap = document.createElement("span");
+      textWrap.className = "vh-sum-text";
+      var tailNodes = [];
+      nodes.forEach(function (n) {
+        if (n.nodeType === 1 && (n.classList.contains("badge") || n.classList.contains("vh-cite-btn") || n.classList.contains("vh-acc-chev"))) {
+          tailNodes.push(n);
+        } else {
+          textWrap.appendChild(n);
+        }
+      });
+      if (!textWrap.textContent.trim()) return;
+      sum.innerHTML = "";
+      sum.appendChild(textWrap);
+      tailNodes.forEach(function (t) { sum.appendChild(t); });
+    });
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    var existingTops = Array.prototype.slice.call(
+      document.querySelectorAll('#vhTopBtn, #topFab, .top-fab, #backToTop, .back-to-top, .scroll-top, .to-top, button[aria-label*="맨 위"], button[aria-label*="위로"]')
+    );
+    if (existingTops.length > 0) {
+      // 이미 원본 HTML에 ↑ 버튼이 있으면 중복 제거 후 1개만 유지
+      for (var k = 1; k < existingTops.length; k++) {
+        existingTops[k].remove();
+      }
+      return;
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (최대 3개) */
+  function initCiteModal() {
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    fixSummaryHeaders();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v9 -->
+
+
+<!-- vet-study-font-scale-v1 -->
+<style data-vh-font>
+  :root { --font-scale: 1; }
+  html {
+    font-size: calc(100% * var(--font-scale, 1));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  /* 카드 · 요약 · 슬라이드 본문 비례 확대 (390px 모바일 가로 넘침 방지) */
+  body.vh-scaled .card p,
+  body.vh-scaled .card li,
+  body.vh-scaled .card td,
+  body.vh-scaled .card th,
+  body.vh-scaled .sec-card p,
+  body.vh-scaled .sec-card li,
+  body.vh-scaled .sec-card td,
+  body.vh-scaled .sec-card th,
+  body.vh-scaled .flashcard .q,
+  body.vh-scaled .flashcard .a,
+  body.vh-scaled .fc-q,
+  body.vh-scaled .fc-a,
+  body.vh-scaled .slide-body,
+  body.vh-scaled .slide-content,
+  body.vh-scaled .slide-list,
+  body.vh-scaled .slide-list li,
+  body.vh-scaled .slide-points li,
+  body.vh-scaled .slide-bullets li,
+  body.vh-scaled .bullet-list li,
+  body.vh-scaled .bullet-list p {
+    font-size: calc(14px * var(--font-scale, 1)) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+  body.vh-scaled .card h2,
+  body.vh-scaled .card h3,
+  body.vh-scaled .sec-card .sec-head {
+    font-size: calc(16px * var(--font-scale, 1)) !important;
+  }
+  body.vh-scaled .slide-title {
+    font-size: calc(17px * var(--font-scale, 1)) !important;
+  }
+
+  /* 단독 열람 시 우측 상단 컴팩트 글자 크기 조절 버튼 (버튼 크기는 고정) */
+  .vh-font-ctrl {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9992;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-font-ctrl button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    height: 26px;
+    min-width: 26px;
+    padding: 0 5px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .vh-font-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vh-font-ctrl .vh-font-val {
+    color: #0f766e;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 허브 iframe 내부에서는 상단 허브 바의 글자 크기 컨트롤을 사용하므로 페이지 내 중복 컨트롤 숨김 */
+  body.vh-in-iframe .font-controls,
+  body.vh-in-iframe .font-ctrl,
+  body.vh-in-iframe .font-size-ctrl,
+  body.vh-in-iframe .vh-font-ctrl {
+    display: none !important;
+  }
+</style>
+<script data-vh-font>
+(function () {
+  var KEY = "vet-hub-font-scale";
+  var STEPS = [0.9, 1.0, 1.15, 1.3];
+  var curScale = 1.0;
+
+  function clampStep(val) {
+    var num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 1.0;
+    var best = STEPS[1];
+    var minDiff = Infinity;
+    for (var i = 0; i < STEPS.length; i++) {
+      var d = Math.abs(STEPS[i] - num);
+      if (d < minDiff) { minDiff = d; best = STEPS[i]; }
+    }
+    return best;
+  }
+
+  function applyScale(val, save) {
+    var scale = clampStep(val);
+    curScale = scale;
+    document.documentElement.style.setProperty("--font-scale", String(scale));
+    document.documentElement.style.setProperty("font-size", Math.round(scale * 100) + "%");
+    if (document.body) {
+      if (Math.abs(scale - 1.0) > 0.01) document.body.classList.add("vh-scaled");
+      else document.body.classList.remove("vh-scaled");
+    }
+    if (save) {
+      try { localStorage.setItem(KEY, String(scale)); } catch (e) {}
+    }
+    updateStandaloneCtrl();
+  }
+
+  function stepIndex(scale) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (Math.abs(STEPS[i] - scale) < 0.01) return i;
+    }
+    return 1;
+  }
+
+  function updateStandaloneCtrl() {
+    var ctrl = document.getElementById("vhFontCtrl");
+    if (!ctrl) return;
+    var idx = stepIndex(curScale);
+    var dec = ctrl.querySelector("[data-vh-dec]");
+    var inc = ctrl.querySelector("[data-vh-inc]");
+    var rst = ctrl.querySelector("[data-vh-rst]");
+    if (dec) dec.disabled = idx === 0;
+    if (inc) inc.disabled = idx === STEPS.length - 1;
+    if (rst) rst.textContent = Math.round(curScale * 100) + "%";
+  }
+
+  function mountStandaloneCtrl() {
+    // 허브 iframe 안에서는 허브 상단 바 버튼을 사용하므로 중복 삽입하지 않음
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
+    var box = document.createElement("div");
+    box.id = "vhFontCtrl";
+    box.className = "vh-font-ctrl";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "글자 크기 조절");
+    box.innerHTML =
+      '<button type="button" data-vh-dec aria-label="글자 작게">가-</button>' +
+      '<button type="button" data-vh-rst class="vh-font-val" aria-label="보통 크기">100%</button>' +
+      '<button type="button" data-vh-inc aria-label="글자 크게">가+</button>';
+    box.querySelector("[data-vh-dec]").addEventListener("click", function () {
+      var i = Math.max(0, stepIndex(curScale) - 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-inc]").addEventListener("click", function () {
+      var i = Math.min(STEPS.length - 1, stepIndex(curScale) + 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-rst]").addEventListener("click", function () {
+      applyScale(1.0, true);
+    });
+    document.body.appendChild(box);
+    updateStandaloneCtrl();
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-font-scale" && Number.isFinite(Number(d.scale))) {
+      applyScale(Number(d.scale), true);
+    }
+  });
+
+  function init() {
+    if (window.self !== window.top && document.body) {
+      document.body.classList.add("vh-in-iframe");
+    }
+    var saved = 1.0;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) saved = Number(raw) || 1.0;
+    } catch (e) {}
+    applyScale(saved, false);
+    mountStandaloneCtrl();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-font-scale-v1 -->
+
+
+<!-- vet-study-theme-v11 -->
+<style data-vh-theme>
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    /* 공통 CSS 변수 일괄 오버라이드 (신규·구버전 테마 변수 대응) */
+    --bg: #0b1117;
+    --bg-elevated: #141c24;
+    --bg-subtle: #1e293b;
+    --surface: #162033;
+    --surface-alt: #1e293b;
+    --card: #162033;
+    --card-bg: #162033;
+    --panel: #162033;
+    --border: #2c3b4f;
+    --line: #2c3b4f;
+    --text: #f1f5f9;
+    --ink: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-soft: #94a3b8;
+    --muted: #94a3b8;
+    --vh-dk-bg: #0b1117;
+    --vh-dk-surface: #162033;
+    --vh-dk-subtle: #1e293b;
+    --vh-dk-border: #2c3b4f;
+    --vh-dk-text: #f1f5f9;
+    --vh-dk-muted: #a6b2c2;
+    --vh-dk-accent: #2dd4bf;
+    --vh-dk-accent-soft: rgba(45, 212, 191, 0.16);
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: var(--vh-dk-bg) !important;
+    color: var(--vh-dk-text) !important;
+  }
+
+  /* 카드 · 플래시카드 앞/뒷면 · 아코디언 · 슬라이드 · 인포그래픽 · 모달 */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .card-face,
+  html[data-theme="dark"] .card-face.front,
+  html[data-theme="dark"] .card-face.back,
+  html[data-theme="dark"] .flashcard-face,
+  html[data-theme="dark"] .fc-face,
+  html[data-theme="dark"] .sec-card,
+  html[data-theme="dark"] article.card,
+  html[data-theme="dark"] section.card,
+  html[data-theme="dark"] details.acc,
+  html[data-theme="dark"] .accordion,
+  html[data-theme="dark"] .vh-acc-item,
+  html[data-theme="dark"] .flashcard,
+  html[data-theme="dark"] .fc-card,
+  html[data-theme="dark"] .fc-front,
+  html[data-theme="dark"] .fc-back,
+  html[data-theme="dark"] .slide-frame,
+  html[data-theme="dark"] .slide-card,
+  html[data-theme="dark"] .slide-shell,
+  html[data-theme="dark"] .slide-viewport,
+  html[data-theme="dark"] .slide-item,
+  html[data-theme="dark"] .slide-wrap .slide,
+  html[data-theme="dark"] .info-card,
+  html[data-theme="dark"] .modal-sheet,
+  html[data-theme="dark"] .vh-cite-sheet,
+  html[data-theme="dark"] .quiz-box {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .card-face.back {
+    background: #132132 !important;
+    border-top-color: #2dd4bf !important;
+  }
+
+  /* 헤더 · 아코디언 헤더 · 슬라이드 상/하단 · 모달 헤더 */
+  html[data-theme="dark"] details.acc summary,
+  html[data-theme="dark"] .acc-head,
+  html[data-theme="dark"] .acc-body,
+  html[data-theme="dark"] .vh-acc-head,
+  html[data-theme="dark"] .sec-head,
+  html[data-theme="dark"] .slide-head,
+  html[data-theme="dark"] .slide-foot,
+  html[data-theme="dark"] .slide-top,
+  html[data-theme="dark"] .vh-cite-sheet-head {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .acc-body {
+    background: var(--vh-dk-surface) !important;
+  }
+
+  /* 보조 박스 · 표 · 출처 카드 · 카드 번호 배지 */
+  html[data-theme="dark"] .kpi-tile,
+  html[data-theme="dark"] .info-box,
+  html[data-theme="dark"] .sub-box,
+  html[data-theme="dark"] .callout,
+  html[data-theme="dark"] .note-box,
+  html[data-theme="dark"] .card-num,
+  html[data-theme="dark"] .src-item,
+  html[data-theme="dark"] .vh-cite-card,
+  html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .svg-wrap,
+  html[data-theme="dark"] th {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .progress-track {
+    background: #2c3b4f !important;
+  }
+  html[data-theme="dark"] td,
+  html[data-theme="dark"] tr,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] li,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] strong,
+  html[data-theme="dark"] summary,
+  html[data-theme="dark"] .card-q,
+  html[data-theme="dark"] .card-a {
+    color: var(--vh-dk-text);
+    border-color: var(--vh-dk-border);
+  }
+  html[data-theme="dark"] .header-sub,
+  html[data-theme="dark"] .section-kicker,
+  html[data-theme="dark"] .vh-acc-chev,
+  html[data-theme="dark"] .vh-cite-excerpt,
+  html[data-theme="dark"] .card-hint,
+  html[data-theme="dark"] .info-sub,
+  html[data-theme="dark"] .kpi-tile .l {
+    color: var(--vh-dk-muted) !important;
+  }
+
+  /* 버튼 · 카드 번호 원형 버튼(.dot-btn) · 출처 버튼 */
+  html[data-theme="dark"] .dot-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .dot-btn.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #14b8a6 !important;
+  }
+  html[data-theme="dark"] .nav-btn,
+  html[data-theme="dark"] .toggle-all-btn,
+  html[data-theme="dark"] .quiz-toggle,
+  html[data-theme="dark"] .modal-close,
+  html[data-theme="dark"] .src-btn,
+  html[data-theme="dark"] .vh-acc-btn,
+  html[data-theme="dark"] .vh-cite-close,
+  html[data-theme="dark"] .slide-controls button,
+  html[data-theme="dark"] .slide-ctrl button,
+  html[data-theme="dark"] .btn {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .btn-primary,
+  html[data-theme="dark"] .nav-btn.primary {
+    background: #0f766e !important;
+    border-color: #14b8a6 !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .vh-cite-btn {
+    background: var(--vh-dk-accent-soft) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    color: #5eead4 !important;
+  }
+  html[data-theme="dark"] .vh-cite-src {
+    color: #5eead4 !important;
+  }
+
+  /* 하단 4탭바 */
+  html[data-theme="dark"] nav.tabbar,
+  html[data-theme="dark"] nav.bottom-nav,
+  html[data-theme="dark"] nav.bottom-tabs,
+  html[data-theme="dark"] nav.tab-bar {
+    background: rgba(20, 28, 36, 0.96) !important;
+    border-top-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button,
+  html[data-theme="dark"] nav.bottom-nav button,
+  html[data-theme="dark"] nav.bottom-tabs button,
+  html[data-theme="dark"] nav.tab-bar button {
+    color: var(--vh-dk-muted) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button.active,
+  html[data-theme="dark"] nav.bottom-nav button.active,
+  html[data-theme="dark"] nav.bottom-tabs button.active,
+  html[data-theme="dark"] nav.tab-bar button.active {
+    color: #5eead4 !important;
+    background: var(--vh-dk-accent-soft) !important;
+  }
+
+  /* JS 밝은 배경 자동 감지 보정 대상 */
+  html[data-theme="dark"] [data-vh-dk-bg="surface"] {
+    background: #162033 !important;
+    color: #f1f5f9 !important;
+    border-color: #2c3b4f !important;
+  }
+  html[data-theme="dark"] [data-vh-dk-bg="subtle"] {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+
+  /* 하드코딩된 밝은 인라인 배경색 안전 오버라이드 */
+  html[data-theme="dark"] [style*="background:#fff"],
+  html[data-theme="dark"] [style*="background: #fff"],
+  html[data-theme="dark"] [style*="background:#ffffff"],
+  html[data-theme="dark"] [style*="background: #ffffff"],
+  html[data-theme="dark"] [style*="background:#f8fafc"],
+  html[data-theme="dark"] [style*="background: #f8fafc"],
+  html[data-theme="dark"] [style*="background:#f8fffe"],
+  html[data-theme="dark"] [style*="background: #f8fffe"],
+  html[data-theme="dark"] [style*="background:#fcfdff"],
+  html[data-theme="dark"] [style*="background: #fcfdff"],
+  html[data-theme="dark"] [style*="background:#f1f5f9"],
+  html[data-theme="dark"] [style*="background: #f1f5f9"],
+  html[data-theme="dark"] [style*="background:white"],
+  html[data-theme="dark"] [style*="background: white"] {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+
+  /* SVG 인포그래픽 내부 흰 배경 / 진한 글자 가독성 보정 */
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#fff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#ffffff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#FFFFFF"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fafc"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f1f5f9"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fffe"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="white"] {
+    fill: #1e293b !important;
+    stroke: #334155 !important;
+  }
+  html[data-theme="dark"] .svg-wrap svg text[fill="#0f172a"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#111827"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#1e293b"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#334155"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#475569"] {
+    fill: #e2e8f0 !important;
+  }
+
+  /* 글자 크기 컨트롤 다크 톤 */
+  html[data-theme="dark"] .vh-font-ctrl,
+  html[data-theme="dark"] .font-ctrl,
+  html[data-theme="dark"] .font-controls {
+    background: rgba(20, 28, 36, 0.94) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl button,
+  html[data-theme="dark"] .font-ctrl button,
+  html[data-theme="dark"] .font-controls button {
+    color: var(--vh-dk-text) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl .vh-font-val {
+    color: #5eead4 !important;
+  }
+
+  /* 단독 열람 시 컴팩트 다크 모드 토글 버튼 */
+  .vh-theme-btn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9993;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .vh-theme-btn:active { transform: scale(0.94); }
+  html[data-theme="dark"] .vh-theme-btn {
+    background: rgba(20, 28, 36, 0.94);
+    border-color: #2c3b4f;
+    color: #f1f5f9;
+  }
+  body.vh-has-font-ctrl .vh-theme-btn {
+    right: 112px;
+  }
+</style>
+<script data-vh-theme>
+(function () {
+  var THEME_KEY = "vet-hub-theme";
+
+  function parseRgb(str) {
+    if (!str) return null;
+    var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return {
+      r: Number(m[1]),
+      g: Number(m[2]),
+      b: Number(m[3]),
+      a: m[4] === undefined ? 1 : Number(m[4])
+    };
+  }
+
+  function isVeryLight(rgb) {
+    if (!rgb || rgb.a < 0.5) return false;
+    var lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    return lum >= 0.80;
+  }
+
+  function fixBrightDarkSurfaces() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (!isDark) {
+      document.querySelectorAll("[data-vh-dk-bg]").forEach(function (el) {
+        el.removeAttribute("data-vh-dk-bg");
+      });
+      return;
+    }
+    var sel = "div, section, article, aside, main, details, summary, button, table, thead, tbody, tr, th, td";
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.hasAttribute("data-vh-dk-bg")) continue;
+      if (el.closest(".vh-theme-btn, .vh-font-ctrl, .top-header, .top-fab, .vh-top-btn")) continue;
+      if (el.classList.contains("sp-badge") || el.classList.contains("badge") || el.classList.contains("meta-chip")) continue;
+      var st = window.getComputedStyle(el);
+      var bg = parseRgb(st.backgroundColor);
+      if (isVeryLight(bg)) {
+        var isSmallBtn = el.tagName === "BUTTON" || el.tagName === "TH" || el.classList.contains("dot-btn");
+        el.setAttribute("data-vh-dk-bg", isSmallBtn ? "subtle" : "surface");
+      }
+    }
+  }
+
+  function getInitialTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function applyTheme(theme, save, notifyParent) {
+    var norm = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", norm);
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, norm); } catch (e) {}
+    }
+    var btn = document.getElementById("vhThemeBtn");
+    if (btn) btn.textContent = norm === "dark" ? "☀️" : "🌙";
+    if (notifyParent && window.self !== window.top) {
+      try { window.parent.postMessage({ type: "vet-hub-theme", theme: norm }, "*"); } catch (e) {}
+    }
+    setTimeout(fixBrightDarkSurfaces, 40);
+  }
+
+  function mountStandaloneThemeBtn() {
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhThemeBtn") || document.getElementById("themeBtn")) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl")) {
+      document.body.classList.add("vh-has-font-ctrl");
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhThemeBtn";
+    btn.type = "button";
+    btn.className = "vh-theme-btn";
+    btn.setAttribute("aria-label", "다크/라이트 테마 전환");
+    btn.title = "다크/라이트 테마 전환";
+    var cur = document.documentElement.getAttribute("data-theme") || "light";
+    btn.textContent = cur === "dark" ? "☀️" : "🌙";
+    btn.addEventListener("click", function () {
+      var next = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark";
+      applyTheme(next, true, true);
+    });
+    document.body.appendChild(btn);
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-theme" && (d.theme === "dark" || d.theme === "light")) {
+      applyTheme(d.theme, true, false);
+    }
+  });
+
+  applyTheme(getInitialTheme(), false, false);
+
+  function init() {
+    applyTheme(getInitialTheme(), false, false);
+    mountStandaloneThemeBtn();
+    // 탭 전환·카드 뒤집기 등으로 동적으로 생기는 밝은 배경도 안전 보정
+    document.addEventListener("click", function () {
+      if (document.documentElement.getAttribute("data-theme") === "dark") {
+        setTimeout(fixBrightDarkSurfaces, 80);
+      }
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-theme-v11 -->
+
+</body>
+</html>
