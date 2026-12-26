@@ -283,6 +283,255 @@
   .src-name { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
   .src-quote { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0; font-style: italic; }
 </style>
+<style id="vet-study-responsive-v14">
+  /* 1) 플래시카드 앞·뒷면 정렬 통일: 배지와 본문 사이 과도한 빈 공간 제거 */
+  .card-face,
+  .card-face.front,
+  .card-face.back,
+  .card-front,
+  .card-back,
+  .fc-face,
+  .fc-front,
+  .fc-back,
+  .flashcard-front,
+  .flashcard-back {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+  }
+  .card-face > *,
+  .card-front > *,
+  .card-back > * {
+    margin-top: 0;
+  }
+  .card-hint,
+  .fc-hint,
+  .flip-hint,
+  .tap-hint,
+  .card-face .hint {
+    margin-top: auto !important;
+    padding-top: 10px;
+  }
+  .section-intro {
+    padding-top: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-panel {
+    scroll-margin-top: 12px;
+  }
+
+  /* 2) 모바일 기본 (< 768px): 전체 폭 100% + 터치 친화적 여백 */
+  .app-shell,
+  .container,
+  .study-shell,
+  .study-container,
+  .page-wrap,
+  .main-wrap,
+  .content-wrap,
+  main.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-nav,
+  .tab-bar,
+  .bottom-tabs,
+  .vh-bottom-nav,
+  nav[role="tablist"] {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3) 태블릿 (768px ~ 1023px): max-width 760px 중앙 정렬 */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 20px 22px 28px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 22px !important;
+      padding-right: 22px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 22px 24px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(16px, calc((100vw - 760px) / 2)) !important;
+      padding-right: max(16px, calc((100vw - 760px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+
+  /* 4) 데스크톱 (>= 1024px): max-width 980px 중앙 정렬 (390px/430px 모바일 고정 폭 해제) */
+  @media (min-width: 1024px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 24px 28px 34px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 26px !important;
+      padding-right: 26px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 26px 30px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(20px, calc((100vw - 980px) / 2)) !important;
+      padding-right: max(20px, calc((100vw - 980px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+  /* 5) 아코디언 <summary> 화살표(▼) 줄바꿈 깨짐 방지 — 한 줄 가로 정렬 */
+  details.accordion > summary,
+  details > summary {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    list-style: none !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    line-height: 1.45 !important;
+    flex-wrap: nowrap !important;
+  }
+  details > summary::-webkit-details-marker,
+  details > summary::marker {
+    display: none !important;
+    content: "" !important;
+  }
+  details > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    content: "▸";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9em;
+    line-height: 1;
+    opacity: 0.85;
+    transition: transform 0.2s ease;
+  }
+  details[open] > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    transform: rotate(90deg);
+  }
+  details > summary > .acc-num,
+  details > summary .acc-num {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  details > summary .acc-arrow,
+  details > summary .acc-chevron,
+  details > summary .vh-acc-chev {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-left: auto !important;
+  }
+  /* 6) 원본 모두 펼치기/접기 버튼이 있는 경우 중복 .vh-acc-bar 숨김 (JS 이중 안전장치 포함) */
+  .summary-hint-row .toggle-all-btn,
+  .summary-controls .toggle-all-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+</style>
+<script id="vet-study-dedup-acc-v14">
+(function () {
+  function dedupAccBars() {
+    var bars = document.querySelectorAll('.vh-acc-bar');
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      var panel = bar.closest('.tab-panel, [role="tabpanel"], section') || document.body;
+      var nativeBtn = panel.querySelector('#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]');
+      if (!nativeBtn) {
+        var btns = panel.querySelectorAll('button');
+        for (var j = 0; j < btns.length; j++) {
+          if (btns[j].closest('.vh-acc-bar')) continue;
+          var t = (btns[j].textContent || '').trim();
+          if (/^모두\s*(펼치기|접기)$/.test(t)) { nativeBtn = btns[j]; break; }
+        }
+      }
+      if (nativeBtn) {
+        bar.remove();
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', dedupAccBars);
+  } else {
+    dedupAccBars();
+  }
+  setTimeout(dedupAccBars, 120);
+})();
+</script>
+
 </head>
 <body>
 
@@ -804,7 +1053,8 @@
   }, { passive: true });
 })();
 </script>
-<!-- vet-hub-ui-v9 -->
+
+<!-- vet-hub-ui-v12 -->
 <style data-vh-v7>
   /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
   .vh-tabbar-outer {
@@ -816,7 +1066,7 @@
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     width: 100% !important;
-    max-width: 720px !important;
+    max-width: 980px !important;
     margin: 0 auto !important;
     gap: 4px !important;
     align-items: stretch !important;
@@ -1244,8 +1494,19 @@
   }
 
   /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function hasNativeAccToggle(panel) {
+    if (panel.querySelector("#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]")) return true;
+    var btns = panel.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].closest(".vh-acc-bar")) continue;
+      var t = (btns[i].textContent || "").trim();
+      if (/^모두\s*(펼치기|접기)$/.test(t)) return true;
+    }
+    return false;
+  }
+
   function insertAccToolbar(panel, expandAll, collapseAll) {
-    if (panel.querySelector(".vh-acc-bar")) return;
+    if (panel.querySelector(".vh-acc-bar") || hasNativeAccToggle(panel)) return;
     var bar = document.createElement("div");
     bar.className = "vh-acc-bar";
     var bOpen = document.createElement("button");
@@ -1480,8 +1741,23 @@
     updateVisibility();
   }
 
-  /* 4) 출처 팝업 모달 (최대 3개) */
+  /* 4) 출처 팝업 모달 (원본 '출처 및 원문 발췌' 모달이 있으면 중복 생성/바인딩 금지) */
+  function hasNativeCiteModal() {
+    var nodes = document.querySelectorAll('.modal-sheet, .modal-title, [role="dialog"], .cite-modal, #sourceModal, #citeModal');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].closest("#vhCiteBackdrop")) continue;
+      var txt = nodes[i].textContent || "";
+      if (/출처\s*및\s*원문\s*발췌|원문\s*발췌/.test(txt)) return true;
+    }
+    return false;
+  }
+
   function initCiteModal() {
+    if (hasNativeCiteModal()) {
+      var old = document.getElementById("vhCiteBackdrop");
+      if (old) old.remove();
+      return;
+    }
     if (document.getElementById("vhCiteBackdrop")) return;
     var backdrop = document.createElement("div");
     backdrop.id = "vhCiteBackdrop";
@@ -1558,6 +1834,7 @@
   }
 
   function attachCiteButtons() {
+    if (hasNativeCiteModal()) return;
     document.querySelectorAll("[data-sources]").forEach(function (el) {
       if (el.dataset.vhCiteBound === "1") return;
       el.dataset.vhCiteBound = "1";
@@ -1619,7 +1896,7 @@
   }
 })();
 </script>
-<!-- /vet-hub-ui-v9 -->
+<!-- /vet-hub-ui-v12 -->
 
 
 <!-- vet-study-font-scale-v1 -->

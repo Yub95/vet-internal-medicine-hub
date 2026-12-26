@@ -137,8 +137,19 @@ ACCORDION_SNIPPET = f"""
     );
   }}
 
+  function hasNativeAccToggle(panel) {{
+    if (panel.querySelector('#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]')) return true;
+    var btns = panel.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {{
+      if (btns[i].closest('.vh-acc-bar')) continue;
+      var t = (btns[i].textContent || '').trim();
+      if (/^모두\s*(펼치기|접기)$/.test(t)) return true;
+    }}
+    return false;
+  }}
+
   function insertToolbar(panel, expandAll, collapseAll) {{
-    if (panel.querySelector('.vh-acc-bar')) return;
+    if (panel.querySelector('.vh-acc-bar') || hasNativeAccToggle(panel)) return;
     var bar = document.createElement('div');
     bar.className = 'vh-acc-bar';
     var bOpen = document.createElement('button');
@@ -869,16 +880,17 @@ def inject_accordion(html_text: str, force_update: bool = False) -> tuple[str, b
 
 
 
-UI_V7_MARKER = "vet-hub-ui-v9"
+UI_V7_MARKER = "vet-hub-ui-v12"
 OLD_PATCH_PATTERNS = [
     re.compile(r"\s*<!--\s*vet-hub-accordion-v1\s*-->.*?<!--\s*/vet-hub-accordion-v1\s*-->\s*", re.S),
     re.compile(r"\s*<!--\s*vet-hub-enhancements-v2\s*-->.*?</script>\s*", re.S),
     re.compile(r"\s*<!--\s*vet-hub-ui-v7\s*-->.*?<!--\s*/vet-hub-ui-v7\s*-->\s*", re.S),
     re.compile(r"\s*<!--\s*vet-hub-ui-v9\s*-->.*?<!--\s*/vet-hub-ui-v9\s*-->\s*", re.S),
+    re.compile(r"\s*<!--\s*vet-hub-ui-v12\s*-->.*?<!--\s*/vet-hub-ui-v12\s*-->\s*", re.S),
 ]
 
 UI_V7_SNIPPET = r"""
-<!-- vet-hub-ui-v9 -->
+<!-- vet-hub-ui-v12 -->
 <style data-vh-v7>
   /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
   .vh-tabbar-outer {
@@ -890,7 +902,7 @@ UI_V7_SNIPPET = r"""
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     width: 100% !important;
-    max-width: 720px !important;
+    max-width: 980px !important;
     margin: 0 auto !important;
     gap: 4px !important;
     align-items: stretch !important;
@@ -1318,8 +1330,19 @@ UI_V7_SNIPPET = r"""
   }
 
   /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function hasNativeAccToggle(panel) {
+    if (panel.querySelector("#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]")) return true;
+    var btns = panel.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].closest(".vh-acc-bar")) continue;
+      var t = (btns[i].textContent || "").trim();
+      if (/^모두\s*(펼치기|접기)$/.test(t)) return true;
+    }
+    return false;
+  }
+
   function insertAccToolbar(panel, expandAll, collapseAll) {
-    if (panel.querySelector(".vh-acc-bar")) return;
+    if (panel.querySelector(".vh-acc-bar") || hasNativeAccToggle(panel)) return;
     var bar = document.createElement("div");
     bar.className = "vh-acc-bar";
     var bOpen = document.createElement("button");
@@ -1554,8 +1577,23 @@ UI_V7_SNIPPET = r"""
     updateVisibility();
   }
 
-  /* 4) 출처 팝업 모달 (최대 3개) */
+  /* 4) 출처 팝업 모달 (원본 '출처 및 원문 발췌' 모달이 있으면 중복 생성/바인딩 금지) */
+  function hasNativeCiteModal() {
+    var nodes = document.querySelectorAll('.modal-sheet, .modal-title, [role="dialog"], .cite-modal, #sourceModal, #citeModal');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].closest("#vhCiteBackdrop")) continue;
+      var txt = nodes[i].textContent || "";
+      if (/출처\s*및\s*원문\s*발췌|원문\s*발췌/.test(txt)) return true;
+    }
+    return false;
+  }
+
   function initCiteModal() {
+    if (hasNativeCiteModal()) {
+      var old = document.getElementById("vhCiteBackdrop");
+      if (old) old.remove();
+      return;
+    }
     if (document.getElementById("vhCiteBackdrop")) return;
     var backdrop = document.createElement("div");
     backdrop.id = "vhCiteBackdrop";
@@ -1632,6 +1670,7 @@ UI_V7_SNIPPET = r"""
   }
 
   function attachCiteButtons() {
+    if (hasNativeCiteModal()) return;
     document.querySelectorAll("[data-sources]").forEach(function (el) {
       if (el.dataset.vhCiteBound === "1") return;
       el.dataset.vhCiteBound = "1";
@@ -1693,7 +1732,7 @@ UI_V7_SNIPPET = r"""
   }
 })();
 </script>
-<!-- /vet-hub-ui-v9 -->
+<!-- /vet-hub-ui-v12 -->
 """
 
 
@@ -1713,7 +1752,7 @@ def inject_ui_v7(html_text: str, force_update: bool = False) -> tuple[str, bool]
     """통합 UI v7 스니펫(4탭 하단바·아코디언·맨 위로 버튼·슬라이드 통일·출처 팝업) 주입."""
     if UI_V7_MARKER in html_text and not force_update:
         # 옛 패치가 함께 남아 있는 경우에만 정리 후 재주입
-        has_legacy = ("vet-hub-accordion-v1" in html_text) or ("vet-hub-enhancements-v2" in html_text) or ("vet-hub-ui-v7" in html_text)
+        has_legacy = ("vet-hub-accordion-v1" in html_text) or ("vet-hub-enhancements-v2" in html_text) or ("vet-hub-ui-v7" in html_text) or ("vet-hub-ui-v9" in html_text)
         if not has_legacy:
             return html_text, False
     cleaned, _ = strip_legacy_patches(html_text)
@@ -2386,6 +2425,285 @@ def inject_theme_bridge(html_text: str, force_update: bool = False) -> tuple[str
     return updated, True
 
 
+
+
+# ---------------------------------------------------------------------------
+# 기기간 자동 반응형 레이아웃 + 플래시카드 상단 정렬 공통 패치 (v13)
+# ---------------------------------------------------------------------------
+RESPONSIVE_V14_MARKER = 'id="vet-study-responsive-v14"'
+RESPONSIVE_V14_BLOCK_RE = re.compile(
+    r'\s*(?:<style[^>]*id=["\']vet-study-responsive-v1[0-9]["\'][^>]*>.*?</style>|<script[^>]*id=["\']vet-study-dedup-acc-v1[0-9]["\'][^>]*>.*?</script>)\s*',
+    flags=re.I | re.S,
+)
+
+RESPONSIVE_V14_SNIPPET = """<style id="vet-study-responsive-v14">
+  /* 1) 플래시카드 앞·뒷면 정렬 통일: 배지와 본문 사이 과도한 빈 공간 제거 */
+  .card-face,
+  .card-face.front,
+  .card-face.back,
+  .card-front,
+  .card-back,
+  .fc-face,
+  .fc-front,
+  .fc-back,
+  .flashcard-front,
+  .flashcard-back {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+  }
+  .card-face > *,
+  .card-front > *,
+  .card-back > * {
+    margin-top: 0;
+  }
+  .card-hint,
+  .fc-hint,
+  .flip-hint,
+  .tap-hint,
+  .card-face .hint {
+    margin-top: auto !important;
+    padding-top: 10px;
+  }
+  .section-intro {
+    padding-top: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-panel {
+    scroll-margin-top: 12px;
+  }
+
+  /* 2) 모바일 기본 (< 768px): 전체 폭 100% + 터치 친화적 여백 */
+  .app-shell,
+  .container,
+  .study-shell,
+  .study-container,
+  .page-wrap,
+  .main-wrap,
+  .content-wrap,
+  main.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-nav,
+  .tab-bar,
+  .bottom-tabs,
+  .vh-bottom-nav,
+  nav[role="tablist"] {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3) 태블릿 (768px ~ 1023px): max-width 760px 중앙 정렬 */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 20px 22px 28px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 22px !important;
+      padding-right: 22px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 22px 24px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(16px, calc((100vw - 760px) / 2)) !important;
+      padding-right: max(16px, calc((100vw - 760px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+
+  /* 4) 데스크톱 (>= 1024px): max-width 980px 중앙 정렬 (390px/430px 모바일 고정 폭 해제) */
+  @media (min-width: 1024px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 24px 28px 34px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 26px !important;
+      padding-right: 26px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 26px 30px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(20px, calc((100vw - 980px) / 2)) !important;
+      padding-right: max(20px, calc((100vw - 980px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+  /* 5) 아코디언 <summary> 화살표(▼) 줄바꿈 깨짐 방지 — 한 줄 가로 정렬 */
+  details.accordion > summary,
+  details > summary {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    list-style: none !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    line-height: 1.45 !important;
+    flex-wrap: nowrap !important;
+  }
+  details > summary::-webkit-details-marker,
+  details > summary::marker {
+    display: none !important;
+    content: "" !important;
+  }
+  details > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    content: "▸";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9em;
+    line-height: 1;
+    opacity: 0.85;
+    transition: transform 0.2s ease;
+  }
+  details[open] > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    transform: rotate(90deg);
+  }
+  details > summary > .acc-num,
+  details > summary .acc-num {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  details > summary .acc-arrow,
+  details > summary .acc-chevron,
+  details > summary .vh-acc-chev {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-left: auto !important;
+  }
+  /* 6) 원본 모두 펼치기/접기 버튼이 있는 경우 중복 .vh-acc-bar 숨김 (JS 이중 안전장치 포함) */
+  .summary-hint-row .toggle-all-btn,
+  .summary-controls .toggle-all-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+</style>
+<script id="vet-study-dedup-acc-v14">
+(function () {
+  function dedupAccBars() {
+    var bars = document.querySelectorAll('.vh-acc-bar');
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      var panel = bar.closest('.tab-panel, [role="tabpanel"], section') || document.body;
+      var nativeBtn = panel.querySelector('#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]');
+      if (!nativeBtn) {
+        var btns = panel.querySelectorAll('button');
+        for (var j = 0; j < btns.length; j++) {
+          if (btns[j].closest('.vh-acc-bar')) continue;
+          var t = (btns[j].textContent || '').trim();
+          if (/^모두\s*(펼치기|접기)$/.test(t)) { nativeBtn = btns[j]; break; }
+        }
+      }
+      if (nativeBtn) {
+        bar.remove();
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', dedupAccBars);
+  } else {
+    dedupAccBars();
+  }
+  setTimeout(dedupAccBars, 120);
+})();
+</script>
+"""
+
+
+def inject_responsive_v14(html_text: str, force_update: bool = False) -> tuple[str, bool]:
+    """토픽 HTML에 기기간 자동 반응형 레이아웃 + 플래시카드 정렬 CSS(v13)를 중복 없이 주입."""
+    if RESPONSIVE_V14_MARKER in html_text and not force_update:
+        return html_text, False
+    cleaned = RESPONSIVE_V14_BLOCK_RE.sub("\n", html_text)
+    m = re.search(r"</head>", cleaned, flags=re.I)
+    if m:
+        updated = cleaned[: m.start()] + RESPONSIVE_V14_SNIPPET + "\n" + cleaned[m.start() :]
+    else:
+        m2 = re.search(r"</body>", cleaned, flags=re.I)
+        if m2:
+            updated = cleaned[: m2.start()] + RESPONSIVE_V14_SNIPPET + "\n" + cleaned[m2.start() :]
+        else:
+            updated = cleaned + "\n" + RESPONSIVE_V14_SNIPPET
+    return updated, True
+
+
 def postprocess_existing_topics(force_update: bool = False, dry_run: bool = False) -> int:
     """이미 내려받아진 topics/*.html에도 금지 문구 정화 + 아코디언 스크립트를 1회 자동 적용."""
     if not TOPICS_DIR.exists():
@@ -2402,7 +2720,8 @@ def postprocess_existing_topics(force_update: bool = False, dry_run: bool = Fals
         updated, acc_added = inject_ui_v7(cleaned, force_update=force_update)
         updated, font_added = inject_font_scale_bridge(updated, force_update=force_update)
         updated, theme_added = inject_theme_bridge(updated, force_update=force_update)
-        acc_added = acc_added or font_added or theme_added
+        updated, resp_added = inject_responsive_v14(updated, force_update=force_update)
+        acc_added = acc_added or font_added or theme_added or resp_added
 
         if removed or acc_added:
             modified_count += 1
@@ -2410,7 +2729,7 @@ def postprocess_existing_topics(force_update: bool = False, dry_run: bool = Fals
             if removed:
                 notes.append(f"금지 문구 {removed}건 제거")
             if acc_added:
-                notes.append("UI v7 통합 스니펫 적용")
+                notes.append("UI v14 반응형·정렬·아코디언 통합 스니펫 적용")
             print(f"  [후처리] {html_path.name}: {', '.join(notes)}")
             if not dry_run:
                 html_path.write_text(updated, encoding="utf-8")
@@ -2480,6 +2799,10 @@ def download_drive_file(file_id: str, dest_path: Path, expected_kind: str) -> bo
     cleaned, theme_added = inject_theme_bridge(cleaned)
     if theme_added:
         print(f"  [다크 모드] 테마 동기화 브리지 적용 -> {dest_path.name}")
+
+    cleaned, resp_added = inject_responsive_v14(cleaned)
+    if resp_added:
+        print(f"  [반응형 v14] 모바일·태블릿·데스크톱 반응형 + 카드 정렬 CSS 적용 -> {dest_path.name}")
 
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     dest_path.write_text(cleaned, encoding="utf-8")
