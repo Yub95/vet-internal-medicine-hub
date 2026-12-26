@@ -846,7 +846,7 @@
 
   <script>
     // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
-    const LAST_UPDATED_AT = '2026-12-25 19:58 KST';
+    const LAST_UPDATED_AT = '2026-12-26 07:29 KST';
     (function renderLastUpdated() {
       const el = document.getElementById('lastUpdatedBadge');
       if (!el) return;
@@ -7495,6 +7495,327 @@
                   "imgSrc": "",
                   "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13213086/",
                   "otherFigures": "PMC13213086 본문 Figures 1–3 & Tables 1–2"
+            }
+      },
+      {
+            "id": "PMC13759974",
+            "journal": "JVIM",
+            "system": "순환기",
+            "species": "개",
+            "badge": "최신 원저 · 신장 도플러",
+            "evidenceLevel": "Level 2 (전향적 코호트)",
+            "titleKo": "MMVD 개에서 신장 내 도플러 초음파로 평가한 신장 내 저관류 및 정맥 울혈의 예후적 의의",
+            "titleEn": "Evaluation of intrarenal hypoperfusion and renal congestion assessed by intrarenal Doppler ultrasonography in dogs with myxomatous mitral valve disease",
+            "authors": "Yuki Iwai, Tomoya Morita, Hiroki Terukina, Masahiro Yamasaki (Iwate University, Japan)",
+            "pubDate": "2026-11-13",
+            "citation": "J Vet Intern Med. 2026 Nov 13;40(6):aalag273",
+            "doi": "10.1093/jvimsj/aalag273",
+            "pmcid": "PMC13759974",
+            "pmid": "43021594",
+            "license": "CC BY 4.0",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13759974/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13759974/pdf/",
+            "cardTakeaway": "MMVD 개에서 신장 엽간동맥 심박수 보정 VTI(VTIc)는 무증상(B2) 단계부터 감소하며 저관류(VTIc <8.3)는 불량한 예후와 연관됨. 정맥 울혈 지표(VII >0.37)와 결합한 4분류 탐색적 평가에서 동반 이상군(Subset 4)의 심신사망 위험이 가장 높았음(보정 HR 11.20, P<.001).",
+            "kpis": [
+                  {
+                        "label": "대상 코호트 (전향적)",
+                        "value": "MMVD 80두 + 대조 62두",
+                        "sub": "B1=29 · B2=31 · C=18 · D=2 (IRIS 3–4 CKD 제외)"
+                  },
+                  {
+                        "label": "신장 저관류 지표 (VTIc)",
+                        "value": "B1 11.75 → B2 8.35 → C/D 6.91",
+                        "sub": "VTIc <8.3 (n=36) MST 449일 (단변량 HR 2.97, P=.01)"
+                  },
+                  {
+                        "label": "신장 울혈 지표 (VII)",
+                        "value": "VII >0.37 (n=14) MST 180일",
+                        "sub": "보정 HR 2.67 (1.04–6.88, P=.04) · 연속 0.1당 HR 1.24"
+                  },
+                  {
+                        "label": "4분류 동반 이상군 (Subset 4)",
+                        "value": "MST 108일 · 보정 HR 11.20",
+                        "sub": "VII >0.37 & VTIc <8.3 (n=10, 8건 사망, P<.001)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "ACVIM 2019 MMVD 가이드라인(교과서/ACVIM_MMVD_2019.pdf)은 심부전 개에서 신기능 저하를 중요한 동반질환으로 명시하며, 이뇨제 투여 후 Cr·BUN·전해질의 정기 추적 모니터링을 권고함. 본 연구는 혈청 크레아티닌 상승이나 명백한 울혈성 심부전(Stage C/D)이 발현되기 전 무증상 Stage B2 단계에서부터 신장 도플러 지표(VTIc)가 신장 저관류를 반영해 감소하고, 정맥 울혈 지표(VII)와 결합 시 심신사망 위험을 강하게 층화함을 제시함.",
+                  "excerpts": [
+                        {
+                              "source": "ACVIM_MMVD_2019.pdf (교과서 · ACVIM 2019 MMVD Consensus, PDF p.7)",
+                              "note": "심부전 개에서 신기능 저하의 중요 동반질환 정설",
+                              "quote": "Impaired renal function in particular represents an important comorbidity in dogs with heart failure. (Class I, LOE: expert opinion)"
+                        },
+                        {
+                              "source": "ACVIM_MMVD_2019.pdf (교과서 · ACVIM 2019 MMVD Consensus, PDF p.8)",
+                              "note": "이뇨제 시작 후 신장 지표 모니터링 권고",
+                              "quote": "Serum creatinine, BUN, and electrolyte concentrations should be measured 3 to 14 days after starting furosemide."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "점액성 승모판 질환(MMVD) 개에서 심신증후군(cardiovascular-renal axis disorder)은 주요 합병증이자 예후 인자이나, 전통적 혈청 지표(Cr, SDMA)는 신장 내 혈역학적 변화(저관류 vs 정맥 울혈)를 직접 구분하거나 조기 탐지하는 데 한계가 있음.",
+                  "gap": "신장 내 도플러 초음파를 이용한 정맥 임피던스 지수(VII)는 정맥 울혈을 반영하는 것으로 알려져 있으나, 개 MMVD에서 동맥 저관류 지표(심박수 보정 VTIc)와 정맥 울혈 지표(VII)를 동시 평가해 임상 단계별 변화 및 장기 생존을 검증한 전향적 연구는 없었음.",
+                  "hypothesis": "MMVD 진행에 따라 신장 내 저관류(VTIc 감소)와 정맥 울혈(VII 상승)이 단계적으로 악화되며, 두 지표를 결합한 4분류 평가가 심장·신장 관련 사망 위험을 유의하게 예측할 것이라는 가설을 검증함."
+            },
+            "populationDesign": {
+                  "studyDesign": "일본 이와테대학교 단일기관 전향적 코호트 연구(2019년 11월–2024년 11월). JSPS 연구비 지원(20K15657), 이해충돌 없음. 원고 교정에 ChatGPT-5.5 사용 명시. 1차 평가변수는 심장 또는 신장 관련 복합 사망. 결과 판정자는 눈가림(blinded) 처리되지 않음.",
+                  "inclusionExclusion": "MMVD 개 91두 선별 중 11두 제외 후 최종 80두 등록(B1=29, B2=31, C=18, D=2) + 정상 대조군 62두. IRIS Stage 3–4 만성신장병(Cr >2.8 mg/dL), 심방세동/심실빈맥, 중대한 전신질환 동반 개체 제외.",
+                  "baselineClinical": "정상 대조군(n=62): 체중 중앙값 4.0 kg, 연령 4.5세, VTIc 기준범위 8.3–22.0(중앙값 13.2), VII 기준범위 0.13–0.37(평균 0.23±0.05). MMVD군(n=80): 체중 중앙값 4.7 kg, 평균 연령 11.4±2.4세, 고혈압 24두, MINE 경증 17/중등도 23/중증 38/말기 2, 폐고혈압 확률 낮음 45/중간 12/높음 23.",
+                  "followUp": "중앙 추적기간 476일(생존군 704일). 총 23/80두(29%) 1차 평가변수 도달(심장사 18두, 신장사 5두, 안락사 0두, 승모판 성형술 2두 중도절단). HR 보정식: VTIc = VTI / √(R-R interval)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "병기별 VTIc & VII 변화",
+                              "value": "VTIc: B1 11.75 > B2 8.35 > C/D 6.91",
+                              "detail": "VTIc B1 vs B2 P=.003, B2 vs C/D P=.003. VII는 B1 0.24 / B2 0.26 대비 C/D 0.49(0.29–1.00, P<.001). 불연속 IRVF 7두는 전원 우심부전성 복수 동반."
+                        },
+                        {
+                              "label": "다변량 생존분석 (VII vs VTIc)",
+                              "value": "VII >0.37 보정 HR 2.67 (P=.04)",
+                              "detail": "VII >0.37 MST 180일(vs ≤0.37 ND, P<.001); 연속 VII(0.1 단위) 보정 HR 1.24(1.07–1.42, P=.003). VTIc <8.3 단변량 HR 2.97(P=.01), 보정 HR 1.84(0.68–4.98, P=.23)."
+                        },
+                        {
+                              "label": "신장 혈역학 4분류 탐색적 분석",
+                              "value": "Subset 4 보정 HR 11.20 (MST 108일)",
+                              "detail": "S1(정상/정상, n=40, 사건 4) 기준 S2(VII↑/VTIc정상, n=4, 사건 2) HR 3.72(P=.09), S3(VII정상/VTIc↓, n=26, 사건 9) HR 3.85(1.11–13.39, P=.03), S4(동반이상, n=10, 사건 8) HR 11.20(3.02–41.48, P<.001)."
+                        },
+                        {
+                              "label": "임상·심초음파 상관성",
+                              "value": "VTIc vs MINE ρ=−0.46 (P<.001)",
+                              "detail": "VTIc는 Cr(ρ=−0.33, P=.01), RV-FAC(ρ=0.37, P<.001), RV Tei(ρ=−0.25, P=.03), VII(ρ=−0.23, P=.04)와 유의한 상관. HR 보정 후 VTIc–HR 상관 소실(ρ=−0.40 → −0.16, P=.21)."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: MMVD 개에서 신장 도플러 초음파는 크레아티닌 상승 전인 Stage B2부터 신장 저관류(VTIc <8.3)를 포착하며, 정맥 울혈(VII >0.37)이 동반되면 생존기간이 급감함(MST 108일)."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 대조군(n=62)에서 정상 기준범위(VTIc 8.3–22.0, VII 0.13–0.37)와 심박수 보정 공식 유효성을 직접 수립한 뒤, 전향적 MMVD 코호트(n=80)에서 장기 심신사망까지 추적한 설계가 탄탄함.",
+                        "핵심 한계(표본·눈가림): 결과 판정자가 눈가림 처리되지 않았고, 4분류 중 특히 Subset 2(n=4)와 Subset 4(n=10)의 표본 수·사건 수가 적어 신뢰구간(HR 3.02–41.48)이 넓으므로 탐색적 결과로 해석해야 함.",
+                        "보정식·약물·GFR 미측정: VTIc 심박수 보정식은 소아 인체 연구에서 차용되어 개에서의 별도 검증이 미흡하며, 약물 투여(피모벤단 45, ACEi 31, 이뇨제 24 등)가 표준화되지 않았고 고혈압 배제 및 직접 GFR 측정이 이뤄지지 않음."
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–5 (신장 도플러 파형 · 병기별 VTIc/VII · 4분류 생존곡선)",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 신장 엽간동맥·정맥 도플러 측정 예시와 Subset 1–4별 Kaplan-Meier 생존곡선을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13759974/",
+                  "otherFigures": "PMC13759974 본문 Figures 1–5 & Tables 1–4"
+            }
+      },
+      {
+            "id": "PMC11256181",
+            "journal": "JVIM",
+            "system": "혈액·면역",
+            "species": "개·고양이",
+            "badge": "합의문 · ITP 치료",
+            "evidenceLevel": "Level 1 (ACVIM 가이드라인)",
+            "titleKo": "개와 고양이 면역매개성 혈소판감소증(ITP) 치료에 관한 ACVIM 합의문 (2026년 11월 정오표 반영 확인)",
+            "titleEn": "ACVIM consensus statement on the treatment of immune thrombocytopenia in dogs and cats",
+            "authors": "Dana N LeVine, Robert Goggs, Barbara Kohn, Andrew J Mackin, et al. (17 evidence evaluators)",
+            "pubDate": "2024-05-23",
+            "citation": "J Vet Intern Med. 2024 May 23;38(4):1982–2007 (erratum 2026 Nov 20;40(6):aalag318)",
+            "doi": "10.1111/jvim.17079",
+            "pmcid": "PMC11256181",
+            "pmid": "38779941",
+            "license": "CC BY-NC-ND 4.0",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11256181/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11256181/pdf/",
+            "cardTakeaway": "개·고양이 ITP 치료 표준화를 위해 20개 PICO·19개 비-PICO 질문을 델파이 합의로 정리한 ACVIM 최초 치료 합의문. 개 중증 출혈에는 글루코코르티코이드+vincristine(0.02 mg/kg IV) 병용이 1차 응급 보조요법으로 권고되며(MDR1 변이 품종은 hIVIg 우선), 고양이는 azathioprine 금기·vincristine 비권고임.",
+            "kpis": [
+                  {
+                        "label": "합의 구조 (근거 평가자 17명)",
+                        "value": "20개 PICO + 19개 비-PICO",
+                        "sub": "총 288편 문헌 분석 · 델파이 합의 (최초 ITP 치료 지침)"
+                  },
+                  {
+                        "label": "개 응급 보조요법 (1차)",
+                        "value": "Vincristine 0.02 mg/kg IV",
+                        "sub": ">25 kg 최대 0.5 mg/m² · MDR1 변이 품종은 hIVIg 우선"
+                  },
+                  {
+                        "label": "고양이 핵심 금기·비권고",
+                        "value": "AZA 금기 · Vincristine 비권고",
+                        "sub": "2차 약제: chlorambucil 또는 modified CsA"
+                  },
+                  {
+                        "label": "치료 목표 & 테이퍼링",
+                        "value": "Plt ≥100,000/μL (무출혈)",
+                        "sub": "2–4주마다 약 25% 감량 · 재발률 9–47%"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Nelson & Couto 내과학 교과서(교과서 분할/Nelson_13_Hematology.pdf 및 Nelson_11_Immune_Mediated.pdf)는 이미 개 ITP에서 vincristine 0.5 mg/m²(또는 0.02 mg/kg) IV 및 hIVIg(0.25–1.5 g/kg IV)의 용법과 기전을 제시해 왔음. 이번 ACVIM 최초 ITP 치료 합의문은 기존 교과서 권고를 288편 체계적 문헌 평가 및 델파이 합의로 고도화하여, 개 중증 출혈 시 GC+vincristine(또는 hIVIg)의 근거 수준을 명확히 하고, 특히 고양이에서의 vincristine 비권고 및 azathioprine 금기 원칙을 명문화함.",
+                  "excerpts": [
+                        {
+                              "source": "Nelson_13_Hematology.pdf (교과서 분할 · Ch.87 Disorders of Platelets, PDF p.58)",
+                              "note": "개 ITP에서 vincristine의 기존 기전·용량 기술",
+                              "quote": "Vincristine at a dose of 0.5 mg/m2 given IV traditionally has been recommended for dogs with IMT. This drug stimulates megakaryocyte endomitosis, resulting in early platelet release from the bone marrow. However, because vinca alkaloids bind to tubulin, the platelets released prematurely are not fully functional..."
+                        },
+                        {
+                              "source": "Nelson_11_Immune_Mediated.pdf (교과서 분할 · Ch.72 Immunosuppressive Drugs, PDF p.15)",
+                              "note": "Vincristine·hIVIg 기존 투여 용량 요약표",
+                              "quote": "Vincristine 0.02 mg/kg IV single dose; hIVIg 0.25-1.5 g/kg IV over 6–12 h."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "면역매개성 혈소판감소증(ITP)은 개에서 비교적 흔하고 고양이에서는 드문 자가면역 질환으로, 중증 출혈 및 높은 단기 사망 위험에도 불구하고 오랫동안 표준화된 다기관 치료 지침이 부재했음.",
+                  "gap": "글루코코르티코이드 단독 vs 병용요법, vincristine·hIVIg의 우선순위, 2차 면역억제제 선택, 항혈전제·위보호제 병용, 비장절제술 및 감량 프로토콜에서 임상의 간 편차가 컸으며 고양이 특이 근거는 매우 제한적이었음.",
+                  "hypothesis": "체계적 문헌 검토(288편)와 델파이 합의를 통해 개와 고양이 ITP의 급성기 안정화, 유지 면역억제, 불응성 구제요법 및 감량·재발 관리에 대한 근거 기반 임상 권고를 확립하고자 함."
+            },
+            "populationDesign": {
+                  "studyDesign": "ACVIM 공식 임상 합의문(체계적 문헌검색 + 17명 근거 평가자(EE) 참여 + 델파이 합의 패널). 2024년 5월 23일 최초 발표, 2026년 11월 20일 정오표(40(6):aalag318) 게시 확인.",
+                  "inclusionExclusion": "최종 문헌 풀 288편(초기 선별 273편 + 전향 인용 11편 + EE 추가 4편). 20개 PICO 질문(개 13, 고양이 7) 및 19개 비-PICO 임상 질문 평가.",
+                  "baselineClinical": "치료 반응 정의(목표 Plt ≥100,000/μL, 무출혈): 무반응(NR) <30,000/μL 또는 2주 이상 출혈 지속; 부분관해(PR) 30,000–<100,000/μL + 기저치 2배 초과 + 무출혈; 완전관해(CR) ≥100,000/μL 무출혈; 완전유지관해(Full remission) 투약 중단 후에도 ≥100,000/μL 유지.",
+                  "followUp": "감량 원칙: 완전관해 확인 후 매 2–4주마다 약 25%씩 점진 감량하며 각 감량 단계 전 CBC 확인 권고. 문헌상 개 ITP 재발률 9–47%."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "개 응급 보조요법 (Vincristine vs hIVIg)",
+                              "value": "둘 다 39/40 합의 (중등도~높음 LOE)",
+                              "detail": "Vincristine 0.02 mg/kg IV 단회(>25 kg 시 최대 0.5 mg/m²; 중등도 LOE; 호중구감소증[19/127] 예방 위해 사이클로스포린 투여 수일 지연). hIVIg 0.5–1.0 g/kg IV(6–12시간, 높은 LOE/강력 권고; ABCB1/MDR1 변이 품종에서 우선)."
+                        },
+                        {
+                              "label": "개 2차 면역억제제 & 구제요법",
+                              "value": "AZA / modified CsA / Leflunomide / MMF",
+                              "detail": "2제 초과 병용 비권고(낮은 LOE). Romiplostim은 불응성·GC 금기 시 약한 권고(5+1두 근거; eltrombopag는 개에서 효과 가능성 낮음). 비장절제술(23/24 퇴원, CR 10·PR 4·재발 7)은 불응성에서 약한 권고."
+                        },
+                        {
+                              "label": "개 보조요법 (TPE·항혈전·위보호)",
+                              "value": "TPE 루틴 비권고 · 중증 저혈소판 시 항혈전 비권고",
+                              "detail": "혈장교환술(TPE) 일상적 시행 비권고. 중증 혈소판감소증 시 항혈전제 일반적으로 미적응. 흑색변(melena) 동반 시 위보호제 고려."
+                        },
+                        {
+                              "label": "고양이 특이 권고안",
+                              "value": "Vincristine 비권고 · AZA 절대 금기",
+                              "detail": "고양이 응급 보조요법은 vincristine보다 hIVIg 우선(낮은 LOE). 2차 약제는 chlorambucil(만성 혈소판감소 위험 주의) 또는 modified CsA 사용(AZA는 치명적 골수억제로 금기). Romiplostim·TPE·일상적 비장절제 비권고."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 중증 출혈 개에서 GC+vincristine(0.02 mg/kg IV, >25 kg 시 최대 0.5 mg/m²)을 고려하되 MDR1 변이 품종에서는 hIVIg를 우선하고, 고양이에서는 vincristine과 azathioprine을 피해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 개·고양이 ITP 치료 전반을 다룬 최초의 ACVIM 체계적 합의문으로, 288편의 문헌을 PICO별로 평가하고 응급·유지·불응성·감량 기준까지 실전적으로 통합함.",
+                        "핵심 한계(근거 수준): 무작위 대조시험(RCT)이 매우 부족해 hIVIg(높음)와 vincristine(중등도)을 제외한 대다수 PICO 권고가 낮음(Low) 또는 근거 없음(None) 수준에 기반함.",
+                        "정오표 확인 필요: 2026년 11월 20일 정오표(40(6):aalag318)가 공식 게시되었으므로 실제 처방·용량 인용 전 출판사 원문 정정 사항을 최종 확인하는 것이 안전함."
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–2 (개·고양이 ITP 단계별 치료 알고리즘) & Tables",
+                  "caption": "CC BY-NC-ND 4.0 라이선스로 PMC 원문에서 급성기 중증 출혈 대응부터 감량·재발 치료까지의 의사결정 알고리즘과 권고안 요약을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11256181/",
+                  "otherFigures": "PMC11256181 본문 Figures 1–2 & Tables 1–3"
+            }
+      },
+      {
+            "id": "PMC13870153",
+            "journal": "화제 논문(기타 저널)",
+            "system": "감염",
+            "species": "고양이",
+            "badge": "화제 최신 원저 · VRU",
+            "evidenceLevel": "Level 3 (후향적 쌍대 비교)",
+            "titleKo": "고양이 전염성 복막염(FIP)에서 항바이러스제(GS-441524) 치료 전후 복부초음파 소견 변화",
+            "titleEn": "Ultrasonographic Findings in Confirmed or Presumed Feline Infectious Peritonitis Before and After Antiviral Treatment",
+            "authors": "Tannaz Karouei, Dirk Hendrik Nicolaas van den Broek, Marieke Knies, Irene Afra Schaafsma (Utrecht University / AniCura Haaglanden)",
+            "pubDate": "2026-12-14",
+            "citation": "Vet Radiol Ultrasound. 2026 Dec 14;68(1):e70302",
+            "doi": "10.1111/vru.70302",
+            "pmcid": "PMC13870153",
+            "pmid": "43187976",
+            "license": "CC BY-NC-ND 4.0",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870153/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870153/pdf/",
+            "cardTakeaway": "GS-441524 치료(최소 12주) 완료 약 4주 후 고양이 FIP(n=34)의 복부초음파 병변 대부분이 유의하게 호전됐으나(장간막 고에코 100% 소실, 복수 22/27 소실), 공장 림프절 종대(36.4%)·신수질 선조(26.5%) 등 경미한 잔존 소견은 생화학적 관해 후에도 남아 치료 실패로 오인해서는 안 됨.",
+            "kpis": [
+                  {
+                        "label": "대상 코호트 (치료 전후 쌍대)",
+                        "value": "고양이 FIP 34두",
+                        "sub": "112두 선별 · 중앙 연령 1.61세 · 수컷 70.6%"
+                  },
+                  {
+                        "label": "장간막 고에코 & 복수 소실",
+                        "value": "고에코 70.6% → 0%",
+                        "sub": "복수 79.4% → 14.7% (중등도 이상 32.4% → 0%, P<.001)"
+                  },
+                  {
+                        "label": "치료 후 잔존 병변 주의",
+                        "value": "림프절 36.4% · 신수질 26.5%",
+                        "sub": "공장 LN 높이 9.10 → 4.05 mm · 간종대 67.6% → 35.3%"
+                  },
+                  {
+                        "label": "혈청 지표 호전 (중앙값)",
+                        "value": "γ-globulin 38.0 → 17.0 g/L",
+                        "sub": "T.Bil 9.0→2.5 · 체중 3.29→4.30 kg (P<.001)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Small Animal Medical Differential Diagnosis(교과서/Small_Animal_Diff_Dx_4th.pdf)는 FIP를 비감염성 삼출액(복수·혈관염), 전신성 신장 침범 감염질환, 고글로불린혈증 및 림프절 종대의 핵심 감별진단으로 분류함. 본 최신 영상학 원저는 항바이러스제(GS-441524) 도입 이후 실제 임상에서 가장 빈번히 마주하는 질문인 '치료 종료 시점의 잔존 초음파 이상을 치료 실패·재발로 봐야 하는가?'에 대해, 상당수의 경미한 병변이 생화학적·임상적 관해 후에도 남음을 정량적으로 입증함.",
+                  "excerpts": [
+                        {
+                              "source": "Small_Animal_Diff_Dx_4th.pdf (교과서 · Part 1 Abdominal Distension & Effusions, PDF p.23)",
+                              "note": "비감염성 삼출성 복수의 대표 감별진단으로서 FIP",
+                              "quote": "Exudate (>5000 Cells, >3.0 Total Solids, >1.025 Specific Gravity) NONSEPTIC Pancreatitis FIP Urine Bile Neoplasia (mesothelioma, lymphoma, carcinomatosis, any mass that causes lymphatic or vascular obstruction)"
+                        },
+                        {
+                              "source": "Small_Animal_Diff_Dx_4th.pdf (교과서 · Part 1 Renal Azotemia & Systemic Disease, PDF p.35)",
+                              "note": "신장 병변을 동반하는 대표 전신 감염질환으로서 FIP",
+                              "quote": "Systemic disease with renal manifestations: Infections (FIP, borreliosis, babesiosis, leishmaniasis, bacterial endocarditis)"
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "항바이러스제(GS-441524 등) 도입으로 치명적이던 FIP의 완치·장기 관해가 보편화되었으나, 치료 종료 전후 모니터링에서 복부초음파 병변의 해소 속도와 잔존 소견의 임상적 의미에 대한 객관적 기준이 부족했음.",
+                  "gap": "치료 종료 시점 또는 직후에 림프절 종대, 신장 피수질 경계 감소, 간종대 등이 남아 있을 때 이것이 불완전 치료·재발 전조인지, 아니면 회복 과정의 지연 소실·잔존 반흔인지 구분한 쌍대(paired) 연구가 드물었음.",
+                  "hypothesis": "GS-441524 최소 12주 치료를 마친 FIP 고양이에서 대다수 복부초음파 병변은 유의하게 소실·감소하지만 일부 경미한 잔존 병변은 생화학적 관해 후에도 지속될 것이라는 가설하에 전후 비교 분석을 수행함."
+            },
+            "populationDesign": {
+                  "studyDesign": "네덜란드 위트레흐트대학교·AniCura Haaglanden 전향적 임상 프로그램 데이터의 후향적 쌍대 비교 분석(2023년 6월–2024년 9월).",
+                  "inclusionExclusion": "총 112두 선별 중 단일 초음파만 시행한 78두(안락사 12두 포함)를 제외하고 치료 전후 쌍대 초음파가 확보된 34두 최종 분석(FCoV RT-qPCR 확진 30두, IHC 1두, 임상·치료반응 추정 3두).",
+                  "baselineClinical": "중앙 연령 1.61세(0.29–10.67), 수컷 70.6%(24/34), DSH 41%(14/34). 체중은 3.29 kg에서 치료 후 4.30 kg으로 증가(P<.001).",
+                  "followUp": "GS-441524 경구 10–12 mg/kg/일(안구형 15, 신경형 10 mg/kg q12h) 또는 remdesivir IV 10–20 mg/kg/일 투여. 중앙 치료기간 12주(12–16주). 종료 후 초음파는 중앙 4주(1–8주) 시점에 시행(전후 간격 중앙 16.6주)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "복강·장간막 & 간담도 변화",
+                              "value": "장간막 고에코 70.6% → 0% (P<.001)",
+                              "detail": "복수 79.4%(27/34) → 14.7%(5/34, P<.001; 경증 초과 32.4% → 0%). 간종대 67.6% → 35.3%(P=.007), 담낭벽 비후 50% → 10.7%(P=.003), 담도 슬러지 39.3% → 10.7%(P=.008)."
+                        },
+                        {
+                              "label": "신장 초음파 소견 변화 (n=68신장)",
+                              "value": "신수질 선조 57.4% → 26.5% (P=.001)",
+                              "detail": "피수질 경계 감소 60.3% → 29.4%(P=.001), 피막하 테두리(subcapsular rim) 17.6% → 2.9%(P=.003). 경미한 잔존 소견이 약 1/4에서 지속."
+                        },
+                        {
+                              "label": "공장 림프절 & 위장관 변화",
+                              "value": "림프절 종대 90.9% → 36.4% (P<.001)",
+                              "detail": "공장 LN 높이 9.10 → 4.05 mm(P<.001), 주변 지방 고에코 63.6% → 13.6%(P<.001). 회장벽 비후 29.4% → 0%(P=.034), 결장 층 소실 28.6% → 3.6%(P=.039)."
+                        },
+                        {
+                              "label": "혈청·생화학 지표 변화",
+                              "value": "γ-globulin 38.0 → 17.0 g/L (P<.001)",
+                              "detail": "총빌리루빈 9.0 → 2.5 µmol/L(P<.001), 담즙산 6.0 → 1.0 µmol/L(P<.001), Cr 76.5 → 117.0 µmol/L(P<.001; 근육량 회복 반영 추정), ALT 46.5 → 55.0 U/L(P=.285)."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 12주 항바이러스 치료 완료 4주 후에도 공장 림프절 종대(36.4%)·신수질 선조(26.5%)·간종대(35.3%) 등이 경미하게 남을 수 있으므로, 임상 증상과 혈청 글로불린이 정상화된 경우 초음파 잔존 소견만으로 치료 실패나 불필요한 장기 투약을 결정해서는 안 됨."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: GS-441524 시대 FIP 환자에서 복부 장기별 초음파 병변의 치료 전후 소실률과 크기 변화를 정량적으로 비교해, 실전 추적 관찰 시 과잉 치료를 줄여주는 매우 유용한 기준을 제시함.",
+                        "핵심 한계(생존 편향·눈가림 부재): 단일 초음파만 시행한 78두(안락사 12두 포함)가 제외된 생존·반응자 편향이 존재하며, 영상 판독자가 치료 전후 영상을 나란히(side-by-side) 비눈가림 판독해 기대 편향이 개입했을 수 있음.",
+                        "검사 간격·다중비교 미보정: 치료 후 초음파 시점이 1–8주로 다양했고, 금식 여부 미기록(담도 슬러지 영향), 다중 비교 보정 미적용, 잔존 병변의 조직학적 확인 부재가 한계로 남음."
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–4 (FIP 치료 전후 복수·림프절·신장·장간막 초음파 쌍대 영상)",
+                  "caption": "CC BY-NC-ND 4.0 라이선스로 PMC 원문에서 항바이러스 치료 전 급성 병변과 종료 후 잔존·호전 초음파 비교 영상을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870153/",
+                  "otherFigures": "PMC13870153 본문 Figures 1–4 & Tables 1–3"
             }
       }
     ]
