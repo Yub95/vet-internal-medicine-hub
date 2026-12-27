@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-26 23:58 KST",
+  "updatedAt": "2026-12-27 09:56 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 31,
-    "completed": 31,
-    "htmlReady": 31,
-    "audioReady": 31
+    "total": 32,
+    "completed": 32,
+    "htmlReady": 32,
+    "audioReady": 32
   },
   "topics": [
     {
@@ -397,6 +397,29 @@
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
       "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-33",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "종양",
+      "title": "Hemangiosarcoma (HSA)",
+      "displayTitle": "Hemangiosarcoma (HSA)",
+      "originalTitle": "Hemangiosarcoma (HSA)",
+      "status": "완료",
+      "references": "Nelson & Couto Ch. 81 (Part 12 Oncology, 9.73 MB); 325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325, 1.64 MB); Where Are We Now? Updates on a Prospective Multi-Center Study of over 400 Dogs with Hemangiosarcoma (ePUSH) (2025).pdf (ACVIM 2025, 5.06 MB); HSA_Diagnosis, Prognosis, Treatment (2023).pdf (ABROVET Consensus, 2.89 MB); Hemangiosarcoma (HSA).md (58 KB) [※ 10 MB 초과 미열람 고지: Hemangiosarcoma.pdf (67.95 MB)]",
+      "htmlPath": "./topics/topic_00000000_12YzOnLG.html",
+      "htmlFileName": "topic_00000000_12YzOnLG.html",
+      "htmlDriveId": "12YzOnLGjO9GJNuZyhAjJtflNfOTTOD_U",
+      "htmlDriveUrl": "https://drive.google.com/file/d/12YzOnLGjO9GJNuZyhAjJtflNfOTTOD_U/view",
+      "audioPath": "./audio/audio_00000000_1t1ZCUU-.mp3",
+      "audioFileName": "audio_00000000_1t1ZCUU-.mp3",
+      "audioDriveId": "1t1ZCUU-izsyIDJ80nTIGptttbxwtXE0A",
+      "audioDriveUrl": "https://drive.google.com/file/d/1t1ZCUU-izsyIDJ80nTIGptttbxwtXE0A/view",
+      "audioDuration": "10:38",
       "ready": true,
       "pendingNote": ""
     },
