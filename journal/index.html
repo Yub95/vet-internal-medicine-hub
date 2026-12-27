@@ -695,10 +695,6 @@
       color: #e2e8f0 !important;
     }
   </style>
-
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="VetJournal Hub">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
 <body data-mode="auto">
   <div id="appShell">
@@ -846,7 +842,7 @@
 
   <script>
     // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
-    const LAST_UPDATED_AT = '2026-12-26 19:08 KST';
+    const LAST_UPDATED_AT = '2026-12-27 19:25 KST';
     (function renderLastUpdated() {
       const el = document.getElementById('lastUpdatedBadge');
       if (!el) return;
@@ -8127,6 +8123,622 @@
                   "imgSrc": "",
                   "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12378080/",
                   "otherFigures": "PMC12378080 본문 Figures 1–3 & Tables 1–6"
+            }
+      },
+      {
+            "id": "vco_70034_carboplatin_sdma_dogs_2026",
+            "journal": "VCO",
+            "system": "종양",
+            "species": "개 (Canine)",
+            "badge": "VCO Original Article 2026",
+            "evidenceLevel": "단일 기관 전향적 약동학·독성 코호트 연구 (n=30 · NC State, 2021–2022)",
+            "titleKo": "개에서 카보플라틴 항암 독성 및 청소율 예측 인자로서 혈청 SDMA의 임상적 의의",
+            "titleEn": "Serum Symmetric Dimethylarginine as a Predictor of Toxicity of Carboplatin in Dogs",
+            "authors": "Alexandra Gareau, Mark G Papich, Brolin J Evans, Joanne L Intile",
+            "pubDate": "2025-12-23",
+            "citation": "Vet Comp Oncol. 2025 Dec 23;24(1):140–149",
+            "doi": "10.1111/vco.70034",
+            "pmcid": "PMC12875759",
+            "pmid": "41432140",
+            "license": "Open Access (CC BY-NC-ND 4.0 · Wiley / VCO)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875759/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875759/",
+            "cardTakeaway": "정상 크레아티닌이라도 혈청 SDMA 상승(>14 μg/dL) 개는 카보플라틴 청소율이 유의하게 낮았으며(평균 93.9 vs 185.4 mL/h/kg, p<0.001), 중증 위장관 독성(80% vs 12%, p=0.022) 및 치료 관련 사망(60% vs 0%, p<0.001) 위험이 크게 높아 투약 전 SDMA 측정이 권장됨.",
+            "kpis": [
+                  {
+                        "label": "코호트 / SDMA 상승군",
+                        "value": "30두 / 5두 (17%)",
+                        "sub": "Cr <1.5 mg/dL · >15 kg 종양견 · 300 mg/m² IV"
+                  },
+                  {
+                        "label": "청소율 (SDMA↑ vs 정상)",
+                        "value": "93.9 vs 185.4 mL/h/kg",
+                        "sub": "p < 0.001 · SDMA 2배 상승 시 CL 약 56% 수준"
+                  },
+                  {
+                        "label": "Grade 3–4 위장관 독성",
+                        "value": "80% vs 12%",
+                        "sub": "4/5두 vs 3/25두 · OR 1.41 (p = 0.022)"
+                  },
+                  {
+                        "label": "치료 관련 사망/안락사",
+                        "value": "60% vs 0%",
+                        "sub": "3/5두 vs 0/25두 · OR 1.84 (CI 1.22–14.0, p < 0.001)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 소동물임상종양학 6판(Ch.12)은 고양이에서 카보플라틴 청소율·골수독성이 GFR과 명확히 비례함을 제시하면서도, 일반 항암제 용량 산정 표준은 여전히 체표면적(BSA, mg/m²) 기반이라고 기술함. 본 전향적 약동학(PK) 연구는 개에서도 정상 크레아티닌 상태에서 SDMA 상승(>14 μg/dL)이 청소율 급감 및 치명적 위장관·골수독성(사망 60%)을 강하게 예측함을 최초로 입증함.",
+                  "excerpts": [
+                        {
+                              "source": "Withrow and MacEwen's Small Animal Clinical Oncology, 6th Ed. (part12 · Ch.12, PDF p.26)",
+                              "note": "카보플라틴 GFR–청소율/호중구 최저치 상관(고양이 정설) 및 BSA(mg/m²) 투약 표준",
+                              "quote": "Studies on the PK and myelotoxicity of carboplatin in cats have shown a clear relationship between drug exposure and the neutrophil nadir and also drug clearance and GFR (Fig. 12.5). ... The current drug-dosing convention for cancer drugs is the use of body surface area (BSA) for dose normalization (mg/m2). Exceptions to this paradigm are the use of body weight (mg/kg) for dogs that weigh less than 15 kg and for cats with DOX dosing, based on empiric evidence showing a better toxicity profile for smaller animals when mg/kg dosing is used."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "카보플라틴은 거의 전량 사구체 여과(GFR)를 통해 신장으로 배설되는 2세대 백금계 항암제임. 인의(Calvert 공식)와 고양이에서는 GFR 기반 개별 용량 산정이 독성 예측 및 감소에 확립되어 있으나, 개에서는 여전히 BSA(300 mg/m²) 기반 투약 후 고질소혈증 시 경험적 감량에 의존함.",
+                  "gap": "개에서는 GFR 직접 측정의 실용적 한계로 대체 지표인 혈청 SDMA(>14 μg/dL, GFR 약 49% 감소 반영)가 카보플라틴 청소율 및 독성을 예측할 수 있는지 전향적으로 검증된 바 없었음.",
+                  "hypothesis": "치료 전 SDMA 상승(>14 μg/dL) 개는 표준 용량 카보플라틴 투여 후 청소율이 감소하고 중증 혈액학적·위장관 독성 위험이 높을 것이라 가설 설정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "미국 NC State 수의과대학 단일 기관 전향적 코호트 및 집단 약동학(NLME) 연구(2021년 5월–2022년 9월). VCS Resident Research Grant 지원, 이해충돌 없음. HPLC 혈장 농도 측정(0, 30분, 1, 2, 4시간; 29두·142검체) 및 Phoenix WinNonlin/NLME 1-compartment 분석.",
+                  "inclusionExclusion": "포함: 체중 >15 kg, 조직학/세포학/BRAF 양성 확진 종양견, VCOG 수행도 0–1, 크레아티닌 <1.5 mg/dL, 호중구 >1,500/μL, 혈소판 ≥100,000/μL, HCT ≥25%. 제외: 병용 세포독성 항암제, 탈수 >5%, 중증 간/심장/호흡기·미조절 내분비 질환.",
+                  "baselineClinical": "30두(평균 10.1세, 범위 2.6–14.7세; 평균 체중 31.1 kg, 14.5–64.8 kg). 골육종 15두(의심 2두 포함), 흑색종 6, 요로상피암 2, 항문낭선암 2, 혈관육종 2 등. 15두가 NSAID 병용 중. 사전 감량 없이 카보플라틴 300 mg/m² IV bolus + ondansetron 0.5 mg/kg IV 투여.",
+                  "followUp": "투약 후 7, 14, 21일째 CBC 및 보호자 설문으로 VCOG-CTCAE v2 부작용 평가."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "SDMA 상승군(n=5) 특성",
+                              "value": "SDMA 15–25 μg/dL (저농축뇨 동반)",
+                              "detail": "5두 모두 USG 1.004–1.029로 불충분한 농축뇨 동반. 2두(SDMA 22, 25)는 Cr 1.7·1.4 mg/dL; 3두(SDMA 15, 17, 19)는 Cr 정상 범위."
+                        },
+                        {
+                              "label": "약동학(PK): 청소율 & NLME 공변량",
+                              "value": "93.9 vs 185.4 mL/h/kg (p < 0.001)",
+                              "detail": "SDMA는 청소율(CL)에 유의한 공변량(dCL/dSDMA = −0.787, p < 0.01)이나 분포용적(V)에는 무영향. SDMA가 평균의 2배이면 CL은 약 56%로 감소. 전체 STS 평균 AUC 62.92 h·μg/mL, 반감기 0.90 h. 체중 대비 CL 로그 기울기가 ~1.0으로 BSA(allometric 0.67–0.72)보다 체중 비례(isometric, mg/kg)에 가까움(R²=0.55)."
+                        },
+                        {
+                              "label": "혈액학적 독성 (Grade 3–4 호중구감소)",
+                              "value": "75% (3/4) vs 40% (10/25)",
+                              "detail": "SDMA 상승군 3/4두가 Grade 4 호중구감소(1두 패혈증 안락사), 1두는 채혈 미시행 후 5일째 안락사. 로지스틱 OR 1.02(CI 0.84–1.22, p=0.864; 본문 Fisher p=0.076)."
+                        },
+                        {
+                              "label": "위장관 독성 & 사망률 (Grade 3–4/5)",
+                              "value": "GI 80% vs 12% · 사망 60% vs 0%",
+                              "detail": "GI 독성 OR 1.41(Table 4 CI 1.05–1.90, p=0.022; 본문 텍스트 '1.05–1.41' 오기 주의). 사망/안락사: SDMA↑ 3/5두(5일째 역류·호흡기, 13일째 Grade 4 식욕부진·기력저하, 패혈증) vs 정상 0/25두(OR 1.84, CI 1.22–14.0, p<0.001)."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 크레아티닌이 정상(<1.5 mg/dL)이더라도 카보플라틴 투여 전 SDMA와 요비중(USG)을 반드시 확인해야 함. SDMA >14 μg/dL 및 농축뇨 저하가 확인되면 표준 300 mg/m² 투약 대신 선제 감량 및 조기·빈번한 CBC 모니터링을 고려해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 개에서 전향적 HPLC 약동학(NLME) 분석과 임상 독성(VCOG-CTCAE v2)을 결합해 정상 Cr 상태의 SDMA 상승이 청소율 저하·독성·사망을 예측함을 실증함.",
+                        "핵심 한계(표본 크기): SDMA 상승군이 5두로 매우 작고 1두(SDMA 19)는 PK 채혈·사후 혈액검사 없이 5일째 안락사됨.",
+                        "교란 및 측정 한계: 단일 시점 SDMA 측정(IRIS CKD 확정 기준 미충족), NSAID 장기 병용(15/30두) 영향 완전 배제 불가, 종양 자체에 의한 SDMA 상승 가능성(림프종 등), 본문 GI OR 95% CI 오기('1.05–1.41' vs Table 4 '1.05–1.90') 주의.",
+                        "외삽 주의: >15 kg 중·대형견 대상이므로 소형견(<15 kg)의 mg/kg 투약 체계 검증이 추가로 필요함."
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–4 (PK 농도 곡선 · Allometric Scaling · SDMA-CL 공변량)",
+                  "caption": "CC BY-NC-ND 4.0 라이선스로 PMC 원문에서 카보플라틴 혈장 농도-시간 곡선(Fig 1), 체중-청소율 등척성 관계(Fig 2), NLME 개별/집단 적합도(Fig 3), SDMA의 청소율(ηCl) 감소 효과(Fig 4)를 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875759/",
+                  "otherFigures": "PMC12875759 본문 Figures 1–4 & Tables 1–4"
+            }
+      },
+      {
+            "id": "vco_70038_brain_rt_thresholds_2026",
+            "journal": "VCO",
+            "system": "종양",
+            "species": "개 (Canine)",
+            "badge": "VCO Original Article 2026",
+            "evidenceLevel": "2개 전향적 무작위 임상시험 통합 분석 (n=105 · 취리히 대학교)",
+            "titleKo": "10 × 4 Gy 방사선 치료를 받은 개 뇌종양 105두의 정상 뇌 선량-용적 임계치와 생존 분석",
+            "titleEn": "Brain Dose–Volume Thresholds and Survival in Dogs With Intracranial Tumours Treated With the 10 × 4 Gy Radiotherapy Schedule: A Combined Analysis of Two Trials",
+            "authors": "Sergejs Unterkirhers, Valeria Sabina Meier, Carla Rohrer Bley",
+            "pubDate": "2025-12-19",
+            "citation": "Vet Comp Oncol. 2025 Dec 19;24(1):177–185",
+            "doi": "10.1111/vco.70038",
+            "pmcid": "PMC12875757",
+            "pmid": "41420297",
+            "license": "Open Access (CC BY 4.0 · Wiley / VCO)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875757/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875757/",
+            "cardTakeaway": "10 × 4 Gy 두개내 방사선 치료 개 105두 분석에서 정상 뇌(Brain–GTV) V32 Gy ≤13 cm³(중앙 OS 29.1 vs 16.7개월, 보정 HR 1.74, p=0.019)와 전뇌 gEUD ≤30 Gy(24.1 vs 12.2개월, 보정 HR 2.22, p=0.01)가 긴 생존기간과 독립적으로 연관됨.",
+            "kpis": [
+                  {
+                        "label": "코호트 / 전체 중앙 OS",
+                        "value": "105두 / 681일 (22.4개월)",
+                        "sub": "1년 생존 67% · 2년 43% · 뇌수막종 45%·교종 36%"
+                  },
+                  {
+                        "label": "Brain–GTV V32 Gy",
+                        "value": "≤13 cm³ (29.1 vs 16.7 mo)",
+                        "sub": "보정 13.36 cm³ HR 1.74 (p=0.019) · 비보정 11.5 HR 2.08"
+                  },
+                  {
+                        "label": "전뇌 gEUD",
+                        "value": "≤30 Gy (24.1 vs 12.2 mo)",
+                        "sub": "보정 30.07 Gy HR 2.22 (CI 1.18–4.19, p=0.01)"
+                  },
+                  {
+                        "label": "개별 뇌용적 보정 gEUD",
+                        "value": "769일 vs 420일",
+                        "sub": "HR 1.81 (p=0.017) · I_crit = 6.06×10⁷ Gy⁴·cm³"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 소동물임상종양학 6판(Ch.31)은 뇌종양 방사선 치료 시 지연성 방사선 괴사 등 중추신경 독성의 핵심 결정 인자로 1회 선량, 총 선량, 조사되는 정상 뇌 용적을 꼽으며 저분할 프로토콜에서 약 15%가 지연성 부작용으로 사망한 보고를 인용함. 본 연구는 2개 전향적 RCT(n=105)를 통합해 10 × 4 Gy 스케줄에서 정상 뇌 V32/V35/V38 Gy와 gEUD의 구체적 정량 상한선을 처음으로 확립함.",
+                  "excerpts": [
+                        {
+                              "source": "Withrow and MacEwen's Small Animal Clinical Oncology, 6th Ed. (part14 · Ch.31, PDF p.96)",
+                              "note": "뇌종양 방사선 치료 시 조사 용적·선량에 따른 지연성 방사선 괴사 정설",
+                              "quote": "Important radiobiologic considerations when treating brain tumors include the radiation dose per fraction, total radiation dose, and the volume of the brain irradiated. In one study of hypofractionated RT, delivery of a high dose per fraction resulted in the death of nearly of 15% of treated dogs because of suspected delayed radiation side effects."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "개 두개내 종양에 대한 방사선 치료(18–20회 표준, 10×4 Gy 중등도 저분할, 3–5회 정위방사선치료)는 중앙 생존기간 1–2년을 달성하나, 정상 뇌 과다 조사 시 지연성 방사선 괴사 위험이 큼.",
+                  "gap": "인의에서는 단일분할 SRS 시 정상 뇌 V12 Gy ≤5–10 cm³ 같은 정량 제약이 확립돼 있으나, 개에서는 검증된 전향적 정상 뇌 선량-용적 제약(dose–volume constraint)이 부재해 인의 기준을 외삽해 왔음.",
+                  "hypothesis": "전향적 무작위 임상시험 2건을 통합해 종양 용적·체중 보정 후에도 생존기간(OS)과 독립적으로 연관되는 정상 뇌 선량-용적 임계치를 규명할 수 있을 것이라 가설 설정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "스위스 취리히 대학교 단일 기관 전향적 무작위 대조시험 2건 통합 분석(n=105: Study 1 균일 40 Gy vs dose-painting ~48 Gy 56두; Study 2 40 Gy vs SIB ~46 Gy 49두). SNSF 연구비 지원, 이해충돌 없음. Python(lifelines, scikit-survival) 기반 44개 선량-용적 지표 탐색, 잔차 기반 종양 용적·체중 보정, 부트스트랩(B=1000) 및 BH/BY 다중비교 보정.",
+                  "inclusionExclusion": "MRI 영상 기반 두개내 종양으로 IMRT/VMAT 10 × 4 Gy 방사선 치료를 받은 105두 포함(대조 프로토콜 52두 49.5%, 선량증강 프로토콜 53두 50.5%). 조직학 확진은 대부분 미시행.",
+                  "baselineClinical": "중앙 연령 9.2세(3.2–14.5세), 중앙 체중 14.4 kg(2.0–40.8 kg), 단두종 42.9%(45두). 추정 종양: 수막종 44.8%(47), 교종 36.2%(38), 뇌하수체 19.0%(20). 위치: 전뇌 61.0%(64), 뇌하수체 19.0%(20), 뇌간 8.6%(9), 소뇌 3.8%(4). 중앙 GTV 2.8 cm³, PTV 11.3 cm³, 전뇌 용적 89.2 cm³(46.9–123.7 cm³).",
+                  "followUp": "전체 중앙 추적 559일(45–2,441일; 생존 중 절단 환자 중앙 728일). 관찰 종료 시 79두(75%) 사망."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "Brain–GTV V32 Gy (핵심 지표)",
+                              "value": "≤13 cm³: 29.1개월 vs 16.7개월",
+                              "detail": "비보정 최적 11.5 cm³(HR 2.08, CI 1.32–3.26, p=0.001). 체중·GTV 보정 후 13.36 cm³(HR 1.74, CI 1.10–2.76, p=0.019). 부트스트랩 1000회 중앙값 11.41 cm³(IQR 11.22–11.50), BY 다중비교 보정 q_BY=0.008(유의)."
+                        },
+                        {
+                              "label": "Brain–GTV V35 & V38 Gy",
+                              "value": "V35 ≤10 cm³ · V38 ≤8 cm³ (각 29.4 vs 16.7 mo)",
+                              "detail": "V35 보정 10.39 cm³(HR 1.75, p=0.015, q_BY=0.008); V38 보정 8.15 cm³(HR 1.65, p=0.031, q_BY=0.014). 단 V38 부트스트랩 범위는 더 넓음(IQR 4.48–7.26)."
+                        },
+                        {
+                              "label": "전뇌 gEUD & 개별 뇌용적 보정",
+                              "value": "≤30 Gy: 24.1개월 vs 12.2개월",
+                              "detail": "보정 30.07 Gy(HR 2.22, CI 1.18–4.19, p=0.01; q_BH=0.022, q_BY=0.050). 뇌용적 보정 개인화 상한(60 cm³ 약 33 Gy vs 100 cm³ 약 29 Gy) 준수 시 중앙 OS 769일 vs 420일(HR 1.81, p=0.017)이나 부트스트랩 안정성은 중등도(p<0.05 비율 40.5%)."
+                        },
+                        {
+                              "label": "뇌하수체 제외 민감도 분석 (n=85)",
+                              "value": "V32 ≤12 vs >12 cm³: 28.7 vs 16.2개월",
+                              "detail": "비뇌하수체 종양만 따로 분석해도 Brain–GTV V32 Gy 효과가 유지됨(log-rank p=0.009)."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 개 10 × 4 Gy 방사선 치료 계획 시 정상 뇌(Brain–GTV)의 V32 Gy ≤13 cm³, V35 Gy ≤10 cm³, V38 Gy ≤8 cm³, 전뇌 gEUD ≤30 Gy를 목표로 설정하면 과도한 고선량 조사로 인한 사망 위험(약 1.7–2.2배)을 낮추는 데 도움이 됨."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 2개 전향적 무작위 임상시험 통합(n=105), 종양 용적·체중 잔차 보정, 부트스트랩(1000회), FDR(BH/BY) 보정, 뇌하수체 제외 민감도 분석까지 통계적 완성도가 매우 높음.",
+                        "핵심 한계(평가변수): 전체 생존(OS)만을 평가해 보호자 안락사 결정 교란을 배제할 수 없고, 신경학적 악화나 영상 기반 방사선 괴사를 직접 확인하지 못함.",
+                        "프로토콜 특이성: 10회 분할(40–48 Gy) 전용 기준이므로 18–20회 표준 분할이나 1–5회 정위방사선치료(SRT)에 직접 적용할 수 없음.",
+                        "조직학 미확인: MRI 기반 추정 진단이어서 종양 등급별 생물학적 차이를 완전히 통제하지 못함."
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–3 (전체 OS · 선량-용적 KM · 개인화 gEUD)",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 전체 생존 곡선(Fig 1), Brain–GTV V32/V35/V38/gEUD Kaplan-Meier 생존 곡선(Fig 2), 뇌용적별 개인화 gEUD 상한 곡선(Fig 3)을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875757/",
+                  "otherFigures": "PMC12875757 본문 Figures 1–3 & Tables 1–3"
+            }
+      },
+      {
+            "id": "vco_70007_feline_fll_cie_rt_2025",
+            "journal": "VCO",
+            "system": "종양",
+            "species": "고양이 (Feline)",
+            "badge": "VCO Original Article 2025",
+            "evidenceLevel": "전향적 단일군 Phase II 파일럿 임상시험 (n=14 · NC State)",
+            "titleKo": "고양이 림프구 림프종/만성 염증성 장병증(FLL/CIE) 복합체에서 저선량 복강 방사선 치료(8 Gy) 파일럿 연구",
+            "titleEn": "Treatment of Feline Lymphocytic Lymphoma/Chronic Inflammatory Enteropathy Complex With Low Dose Abdominal Cavity Radiation Therapy",
+            "authors": "Tracy L Gieger, Michael W Nolan, Jody Gookin, Victoria Elizabeth Watson",
+            "pubDate": "2025-07-29",
+            "citation": "Vet Comp Oncol. 2025 Jul 29;23(4):549–557",
+            "doi": "10.1111/vco.70007",
+            "pmcid": "PMC12617684",
+            "pmid": "40726309",
+            "license": "Open Access (CC BY-NC 4.0 · Wiley / VCO)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12617684/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12617684/",
+            "cardTakeaway": "스테로이드·항암제 무투약 FLL/CIE 고양이에게 저선량 복강 방사선(2 Gy × 4회 = 8 Gy)을 시행한 결과, 잔존 12두 중 9두(75%)가 340일 이상 지속된 임상적 호전(CR 5, PR 4)을 보였고 6두는 중앙 635일간 안정 유지됨. 투약 불가·스테로이드 금기 고양이에 대안이 될 수 있음.",
+            "kpis": [
+                  {
+                        "label": "등록 / 진단 분포",
+                        "value": "14두 (EATL-II 8 · CIE 6)",
+                        "sub": "치료 완료 13두 · 평가 가능 12두 (Simon Phase II)"
+                  },
+                  {
+                        "label": "지속 임상 반응률",
+                        "value": "75% (9/12두)",
+                        "sub": "CR 5(FLL 4, CIE 1) · PR 4(FLL 2, CIE 2) · >340일 지속"
+                  },
+                  {
+                        "label": "장기 무증상/안정 유지",
+                        "value": "6두 · 중앙 635일",
+                        "sub": "범위 447–1,014일 · 3두 341/449/465일째 진행"
+                  },
+                  {
+                        "label": "급성 GI 악화 (1–3주 내)",
+                        "value": "69% (9/13두)",
+                        "sub": "VRTOG v2 G2 8두(외래 회복) · G5 1두(흡인성 폐렴)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 소동물임상종양학 6판(Ch.33)은 고양이 저등급(소세포/림프구) 림프종의 표준 치료로 chlorambucil + prednisolone 보존 항암을 제시하며 높은 반응률과 1.5–3년 이상의 생존을 기술함. 본 전향적 파일럿 연구는 당뇨·심부전 등으로 스테로이드 금기이거나 매일 경구 투약이 어려운 고양이에서 저선량 복강 RT(8 Gy)가 약물 없는 대안이 될 수 있음을 처음 탐색함.",
+                  "excerpts": [
+                        {
+                              "source": "Withrow and MacEwen's Small Animal Clinical Oncology, 6th Ed. (part14 · Ch.33, PDF p.147)",
+                              "note": "고양이 저등급 림프종 표준 약물 치료(chlorambucil + prednisolone) 정설",
+                              "quote": "Indolent (low-grade) subtypes in any anatomic site are managed with conservative chemotherapy (chlorambucil and prednisolone), with high response rates and durable survival durations (≥1.5–3 years) expected."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "고양이 만성 장병증(FCE)은 림프구 림프종(FLL)과 만성 염증성 장병증(CIE/IBD)을 포함하며, 임상·초음파·내시경 소견이 겹쳐 조직검사+IHC+PARR로 감별함. 표준 치료(prednisolone+chlorambucil)는 높은 반응률(95–96%)을 보임.",
+                  "gap": "장기 스테로이드는 당뇨병·심부전 위험 고양이에서 금기일 수 있고, chlorambucil 장기 복용은 돌연변이·이차 암 위험과 비용·투약 순응도 한계가 있으나 비약물 대안 연구가 전무했음.",
+                  "hypothesis": "고양이 림프아구성 장 림프종에서 효과적이었던 저선량 전복강 방사선 치료(8 Gy)를 진행이 완만한 FLL/CIE 복합체에 적용하면 장기 임상 호전을 얻을 수 있을 것이라 가설 설정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "미국 NC State 수의과대학 전향적 단일군 Phase II Simon Minimax 파일럿 시험(좋은 치료 70% vs 불량 30%, α=0.05, 검정력 80% → 10두 + 탈락 대비 4두 = 14두). 이해충돌 없음. 격일 2 Gy × 4회 = 8 Gy(IMRT 12두, 3D-CRT 2두; 중앙 7일간 완료, CBCT 유도), 전례 cobalamin 250 μg SC/주 및 maropitant/ondansetron 예방 투여.",
+                  "inclusionExclusion": "포함: GI 증상 ≥3주, 전신마취 가능, 과거 스테로이드·항암제 투여력 전혀 없음(저알레르기 식이는 등록 >30일 전 시작 시 허용). 상·하부 위장관 내시경 각 부위 ≥10점 생검 후 WSAVA·CD3/CD20 IHC·PARR 확정 진단.",
+                  "baselineClinical": "14두(중앙 9세, 2–11세; 중성화 수컷 11, 중성화 암컷 3; 모두 DSH/DLH; 중앙 5 kg). 증상 기간 >1년 10두. EATL-II(FLL) 8두, LPE(CIE) 6두(3두 호산구성 장염 동반). 전례 초음파상 근층 비후·층소실/림프절 종대.",
+                  "followUp": "중앙 추적 **482일**(범위 428–1,014일). 가정용 체중계 제공 및 FCEAI 기반 보호자 설문(2개월간 매주 → 이후 2개월마다)으로 2개월 이상 유지 시 CR/PR 판정."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "장기 임상 반응률 (평가 가능 12두)",
+                              "value": "75% (9/12두 · CR 5, PR 4)",
+                              "detail": "CR 5두(FLL 4, CIE 1): 체중 유지/증가 + 전 항목 호전. PR 4두(FLL 2, CIE 2): 체중 감소 중단 + ≥2항목 호전(구토 일부 지속). 9두 모두 340일 이상 유지."
+                        },
+                        {
+                              "label": "장기 생존 / 진행 & 비반응군",
+                              "value": "무증상/안정 6두 (중앙 635일)",
+                              "detail": "범위 447–1,014일(5두 무증상, 1두 안정). 3두는 341, 449, 465일째 진행 의심/확인으로 스테로이드 전환. 비반응 4두: 2두 1개월 내 스테로이드 시작 후 호전, 1두 강제 급여 후 흡인성 폐렴 사망, 1두 6주 후 전신 림프아구성 림프종 진행 사망."
+                        },
+                        {
+                              "label": "급성 독성 및 치료 지연",
+                              "value": "GI 일시 악화 69% (9/13두)",
+                              "detail": "VRTOG v2.0 Grade 2 8두(외래 보존치료 회복), Grade 5 1두(보호자 시린지 강제 급여 후 흡인성 폐렴 사망). 2회차 후 3두(2–6일) 치료 지연, 1두 자진 철회."
+                        },
+                        {
+                              "label": "추적 초음파 (9두)",
+                              "value": "전례 병변 안정 · 신규 췌장염 없음",
+                              "detail": "근층 비후·층소실 및 림프절 종대는 치료 전과 유사하게 안정 유지."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 본 8 Gy 프로토콜은 스테로이드 금기(당뇨·심부전) 또는 매일 경구 투약이 불가능한 FLL/CIE 고양이의 대안 후보임. 단, 69%에서 치료 1–3주 내 일시적 GI 악화가 나타나므로 보호자에게 사전 설명 및 항구토/식욕촉진제 등 지지치료 준비가 필수적이며, 무리한 시린지 강제 급여는 피해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 내시경 다부위 생검(≥10점/부위)+IHC+PARR의 정밀 확진과 전향적 Simon Phase II 설계, 가정 체중계·FCEAI 기반 객관적 추적 수행.",
+                        "핵심 한계(표본 및 대조군): 14두 단일군 파일럿으로 표준 치료(prednisolone+chlorambucil) 대비 직접 비교 근거가 없음.",
+                        "조사 범위 및 재진단 한계: 젊은 고양이의 후기 장기 독성을 우려해 간 앞쪽·신장·방광 일부를 차폐해 잔존 림프종 재발 가능성을 남겼고, 임상 진행 3두는 조직 재검사가 미시행됨.",
+                        "급성 GI 악화 해석: 반복 마취·이동 스트레스에 의한 췌장염/원발질환 악화와 실제 RT 급성 독성을 완전히 구분하기 어려웠음."
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–3 (PTV 선량 분포 · DVH · 조직학/IHC)",
+                  "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 위장관 PTV 선량 분포 CT(Fig 1), 선량-용적 히스토그램(Fig 2), EATL-II vs LPE 조직병리 및 CD3/CD20 IHC 사진(Fig 3)을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12617684/",
+                  "otherFigures": "PMC12617684 본문 Figures 1–3 & Tables 1–2"
+            }
+      },
+      {
+            "id": "jvim_aalag098_gilvetmab_melanoma_mct_2026",
+            "journal": "JVIM",
+            "system": "종양",
+            "species": "개 (Canine)",
+            "badge": "JVIM Original Article 2026",
+            "evidenceLevel": "다기관 전향적·공개·단일군 임상시험 (n=51 흑색종·MCT + n=15 림프종 · USDA 조건부 허가 근거 연구)",
+            "titleKo": "개 흑색종·비만세포종(MCT)에서 견화 항-PD-1 단일클론항체 gilvetmab의 유효성 및 안전성 평가",
+            "titleEn": "Efficacy and safety evaluation of gilvetmab in dogs with melanoma and mast cell tumor",
+            "authors": "Esther Chon, Mohamad Morsey, Terry Katz, Kazumi Yamada, Dennis Bailey, Philip J Bergman, Holly Burr, Craig A Clifford, Heather Heeb, Christina Manley, Brenda Phillips, Gerald Post, David M Vail, Anthony Rusk, Matthew L Stock",
+            "pubDate": "2026-06-05",
+            "citation": "J Vet Intern Med. 2026 Jun 5;40(3):aalag098",
+            "doi": "10.1093/jvimsj/aalag098",
+            "pmcid": "PMC13240851",
+            "pmid": "42247661",
+            "license": "Open Access (CC BY 4.0 · Oxford / JVIM)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13240851/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13240851/",
+            "cardTakeaway": "견화 항-PD-1 항체 gilvetmab 단독요법은 개 Stage I–III 비만세포종(ORR 46%, 중앙 TTP 미도달)과 Stage II–III 흑색종(ORR 20%, 중앙 TTP 56일)에서 의미 있는 유효성과 수용 가능한 초기 안전성(약물 관련 SAE 5.9%)을 보였음. 반면 림프종(n=15)에서는 객관적 반응이 없었음(ORR 0%).",
+            "kpis": [
+                  {
+                        "label": "객관적 반응률 (ORR)",
+                        "value": "MCT 46% · 흑색종 20%",
+                        "sub": "MCT 12/26(CI 27–67%) · 흑색종 5/25(CI 7–41%) · 림프종 0%"
+                  },
+                  {
+                        "label": "임상적 이득률 (CR+PR+SD)",
+                        "value": "66.7% (34/51)",
+                        "sub": "MCT 중앙 TTP 미도달(종료 시 39% 무진행) · 흑색종 56일"
+                  },
+                  {
+                        "label": "약물 관련 중대 이상반응 (SAE)",
+                        "value": "5.9% (3/51)",
+                        "sub": "아나필락시스 1 · 저혈압 1(주입반응 4%) · 종양 출혈 1"
+                  },
+                  {
+                        "label": "가진행(Pseudoprogression)",
+                        "value": "흑색종 2두 (10 mg/kg)",
+                        "sub": "초기 50–92% 증가 후 CR·SD로 축소 (4%까지)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 종양학 교과서(분할/Withrow part12, p.68)는 PD-1·CTLA-4 등 면역관문억제제가 인의 진행성 흑색종·신세포암·비소세포폐암에서 지속적 항종양 반응을 보였으며, 개에서도 유사 항체가 여러 연구진에 의해 개발 중이라고 기술함. 본 2026년 JVIM 논문은 바로 그 후속 결실로서 미국 농무부(USDA) 조건부 허가의 근거가 된 최초의 상용 견화 항-PD-1 단일클론항체(gilvetmab) 다기관 전향 임상시험 결과임.",
+                  "excerpts": [
+                        {
+                              "source": "Withrow_part12_p185-372.pdf (분할/Withrow · PDF p.68)",
+                              "note": "면역관문억제제(PD-1/CTLA-4)의 인의 성과 및 개에서의 개발 단계 정설",
+                              "quote": "By using antibodies to block negative signaling by certain checkpoint molecules such as PD-1 and CTLA-4, remarkable, and durable, antitumor responses have been observed in a significant, but minority, subset of patients with advanced tumors such as melanoma, renal cell carcinoma, and non–small cell lung cancer. The development of checkpoint targeted immunotherapies has reignited the field of immunotherapy for cancer, and similar antibodies for treatment of cancer in dogs are under development by several different groups, including ours."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "면역관문억제제(ICI)는 T세포 표면 PD-1과 종양세포의 PD-L1/L2 결합을 차단해 종양의 면역회피를 해제하며 인의에서 19종 이상 암종에 50건 넘는 FDA 승인을 받았음.",
+                  "gap": "수의 종양학에서도 실험적 항-PD-1/PD-L1 항체의 효과가 보고됐으나, 널리 사용 가능한 상용 ICI가 부재했음.",
+                  "hypothesis": "견화 항-PD-1 단일클론항체 gilvetmab이 측정 가능한 병변을 가진 개 흑색종, 비만세포종(MCT), 림프종에서 합리적인 유효성 기대치(ORR ≥20%)와 수용 가능한 안전성을 보일 것이라 가정하고 USDA 조건부 허가 근거 시험을 수행함."
+            },
+            "populationDesign": {
+                  "studyDesign": "미국 9개 기관 다기관·전향적·공개(open-label)·단일군(single-arm) 임상시험(GCP 및 USDA Memorandum 800.301 준수). 연구비 및 스폰서: Merck Animal Health(이해충돌 명시). 평가 기준: cRECIST v1.0(흑색종·MCT) 및 림프종 반응 기준.",
+                  "inclusionExclusion": "선별 74두 중 66두 등록(Stage IV 4두, 타 전이종양 2두, 질소혈증·수신증 2두 제외): 흑색종 25두(구강 88%, 피부 8%, 발가락 4%; Stage II 7, III 17, 이탈 등록 IV 1), MCT 26두(피부/피하, substage a; Stage I 14, II 3, III 9), 다중심성 림프종 15두(Stage III 8, IV 4, V 3; 재발 5, T세포/미상 9). 연령 ≥1세, 체중 ≥3 kg, 최장경 ≥2 cm, VCOG PS 0–1. 단기 스테로이드/항암/RT/TKI는 21일, 면역치료는 42일 washout.",
+                  "baselineClinical": "중앙 연령: 흑색종 12세(6.4–16.2), MCT 8.8세(6.4–13.1). 중앙 체중: 흑색종 25.2 kg, MCT 29.1 kg. 이전 치료 경험: 흑색종 68%(17/25), MCT 53.8%(14/26). 진단 방법: 세포학 흑색종 68%·MCT 80.8%.",
+                  "followUp": "투약 용법: diphenhydramine 2 mg/kg 전처치 후 gilvetmab 20 mg/mL 원액 30분 IV 주입. 초기 6 mg/kg q28d(×5회) → 이후 10 mg/kg q14d(×10회) 증량군 운영(8두는 6 mg/kg 완료 후 10 mg/kg으로 증량: 흑색종 1, MCT 7). 연구 완주: 흑색종 24%(6/25, 중앙 66일), MCT 57.7%(15/26, 중앙 140일)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "흑색종 반응 (n=25, cRECIST v1.0)",
+                              "value": "ORR 20% (5/25, 95% CI 7–41%)",
+                              "detail": "CR 2(8%), PR 3(12%), SD 10(40%), PD 8(32%), NE 2(8%). 중앙 TTP 56일(연구 종료 시 무진행 14%). Stage III에서 OR 5/17(29.4%). 용량별: 6 mg/kg q28d 13.3%(2/15) vs 10 mg/kg q14d 30.0%(3/10)."
+                        },
+                        {
+                              "label": "비만세포종(MCT) 반응 (n=26)",
+                              "value": "ORR 46% (12/26, 95% CI 27–67%)",
+                              "detail": "CR 2(8%), PR 10(38%), SD 7(27%), PD 6(23%), NE 1(4%). 중앙 TTP 미도달(연구 종료 시 무진행 39%). Stage I 50%(7/14), II 33.3%(1/3), III 44.4%(4/9). 용량별: 6 mg/kg 46.7%(7/15) vs 10 mg/kg 45.5%(5/11)."
+                        },
+                        {
+                              "label": "다중심성 림프종 (n=15)",
+                              "value": "ORR 0% (단독요법 유효성 미달)",
+                              "detail": "14/15두 6 mg/kg q28d 투여(중앙 1회), 11두 PD로 중단 → USDA 림프종 조건부 허가 미승인."
+                        },
+                        {
+                              "label": "가진행(Pseudoprogression) 의심 2례",
+                              "value": "흑색종 10 mg/kg q14d 투여군 2두",
+                              "detail": "1두는 Day 28에 표적 병변 50% 증가 후 Day 84에 CR 도달(Day 112 유지). 1두는 Day 56에 92% 증가 후 Day 140에 기저 4%까지 축소(최종 SD 판정)."
+                        },
+                        {
+                              "label": "안전성 · 이상반응 (n=51)",
+                              "value": "SAE 7두(13.7%) · 약물 관련 SAE 3두(5.9%)",
+                              "detail": "흔한 AR: 기력저하 29.4%, 식욕감퇴 17.6%, 구토 13.7%, 체중감소 11.88%, ALP 상승 11.8%. 확정 관련 SAE 2두(4%): MCT 주입 중 아나필락시스(6 mg/kg) 및 저혈압(10 mg/kg). 가능 관련 SAE 1두: MCT 파열 출혈. 보호자 QoL 긍정 유지 96%(47/49), PS 0–1 유지 84%(42/50)."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 항-PD-1 투여 중 초기 종양 크기 증가만으로 성급히 PD 판정·치료 중단하면 가진행(pseudoprogression) 증례를 놓칠 수 있으므로, 임상 상태·PS가 양호하다면 연속 추적(iRECIST 개념)을 신중히 고려해야 함. MCT에서는 주입 반응(아나필락시스·저혈압 4%) 및 종양 파열·출혈을 면밀히 감시해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 개 종양학 최초의 대규모 상용 항-PD-1 항체 다기관 전향적·GCP 준수 임상시험으로, 흑색종·MCT에 대한 객관적 반응률과 안전성·target engagement(T세포 PD-1 점유) 데이터를 투명하게 제시함.",
+                        "핵심 한계(설계·대조군 부재): 공개(open-label)·단일군 비대조 연구로 확증적 생존기간(OS) 우월성이나 두 용량(6 mg/kg q28d vs 10 mg/kg q14d) 간 통계적 비교 검정력이 없음.",
+                        "측정·이해충돌 한계: 캘리퍼 측정에 의존해 정밀 영상(CT) 반응 평가가 부재했으며, 저자 다수가 Merck Animal Health 임직원·자문위원·연구책임자임.",
+                        "추적 기간·irAE 한계: 장기 추적 후 지연성 면역관련 이상반응(irAE) 발생률 평가가 불충분하므로(타 항-PD-1 보고에서 455일째 발현 사례 존재), 향후 허가 본시험 및 방사선·화학요법 병용 연구 확인이 필수적임."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 2 (워터폴 플롯) · Figure 3 (가진행 궤적) · Figures 4–5 (PK & Target Engagement)",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 흑색종·MCT 표적 병변 최대 변화량 워터폴 플롯(Figure 2), 10 mg/kg 흑색종 가진행 2례의 크기 변화 궤적(Figure 3), 혈청 농도 및 CD4/CD5/CD8 T세포 PD-1 수용체 점유율(Figures 4–5)을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13240851/",
+                  "otherFigures": "PMC13240851 본문 Figures 1–5 & Tables 1–10"
+            }
+      },
+      {
+            "id": "jfms_1432299_feline_renal_neoplasia_us_2026",
+            "journal": "JFMS",
+            "system": "비뇨기",
+            "species": "고양이 (Feline)",
+            "badge": "JFMS Original Article 2026",
+            "evidenceLevel": "다기관 후향적 영상 비교 연구 (n=187 고양이 · 373 신장 · 7개 대학병원, 2010–2024)",
+            "titleKo": "고양이 신장 종양 187례(373 신장)의 초음파 특징 비교: 림프종 vs 신세포암 vs 육종",
+            "titleEn": "Ultrasonographic features of feline renal neoplasia: a retrospective study on 187 cases",
+            "authors": "Alessia Cordella, Jennifer Lenz, Mileva Bertal, Manabu Kurihara, Agustina Anson, Federica Serafini, Helen Dirrig, Linda Dillenbeck, Stefano De Arcangeli, Wilfried Mai",
+            "pubDate": "2026-03-03",
+            "citation": "J Feline Med Surg. 2026 Mar 3;28(4):1098612X261432299",
+            "doi": "10.1177/1098612X261432299",
+            "pmcid": "PMC13100399",
+            "pmid": "41775677",
+            "license": "Open Access (CC BY 4.0 · SAGE / JFMS)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13100399/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13100399/",
+            "cardTakeaway": "고양이 신장 종양 187두 중 림프종(63%)·신세포암(28.5%) 순이었으며, 림프종은 양측성(75%)·신종대·피막하 저에코 띠(75%)·질소혈증(60%)이 특징인 반면 신세포암은 단일 비균질 종괴(71%, OR 4.55)·중등도 이상 신우확장이 유의하게 많았음.",
+            "kpis": [
+                  {
+                        "label": "종양 분포 (n=187 / 373 신장)",
+                        "value": "림프종 63% · 암종 28.5%",
+                        "sub": "육종 5%(10) · 선종 2%(3) · 조직구육종 1% · 신모세포종 0.5%"
+                  },
+                  {
+                        "label": "양측성 / 타 장기 침범",
+                        "value": "림프종 75% vs 암종 11%",
+                        "sub": "타 장기 침범 61%(72/118) vs 36%(19/53, P=.026)"
+                  },
+                  {
+                        "label": "단일 종괴 비균질성 (암종 예측)",
+                        "value": "OR 4.55 (P=.002)",
+                        "sub": "95% CI 1.75–11.80 · 암종 71%(42/59) 단일 종괴"
+                  },
+                  {
+                        "label": "종괴 없는 신장 크기 (림프종)",
+                        "value": "51.3 ± 9.8 mm (P=.02)",
+                        "sub": "암종 46.1 ± 6.4 mm · 육종 42.8 ± 8.9 mm"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 종양학 교과서(분할/Withrow Ch.33, PDF p.39)는 고양이 신장 림프종이 흔히 양측성(>80%) 불규칙 신종대와 피막하 저에코 띠로 나타나며 약 1/3에서 타 복강 장기 침범을 동반한다고 기술함. 본 7개 대학병원 다기관 연구(n=187)는 이를 대규모로 재검증해 림프종 75% 양측성·75% 피막하 띠를 확인한 동시에, 타 장기 침범률은 61%로 훨씬 높고 단일 종괴의 20%도 림프종이며 피막하 띠가 암종·육종에도 나타날 수 있음을 정량 규명함.",
+                  "excerpts": [
+                        {
+                              "source": "Withrow_33_Hematopoietic_Tumors.pdf (분할/Withrow · Ch.33, PDF p.39)",
+                              "note": "고양이 신장 림프종의 기존 교과서 초음파 특징 및 타 장기 침범 정설",
+                              "quote": "Ultrasonographic imaging usually reveals bilateral (>80%), irregular renomegaly with hypoechoic subcapsular thickening. Approximately one-third of cases will have ultrasonographic evidence of other abdominal organ involvement. The disease is usually diffuse throughout the renal cortex and transabdominal FNA cytology or core biopsy is diagnostic in most cases."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "고양이 원발성 신장 종양은 전체 종양의 2% 미만으로 드물며 림프종(항암화학요법 우선)과 신세포암(신적출술 우선)의 치료 전략이 정반대이므로 정확한 감별 진단이 필수적임.",
+                  "gap": "기존 문헌은 림프종·암종 각각의 소규모 기술에 그쳐, 대규모 다기관 코호트에서 다양한 신장 종양 유형 간 초음파 및 임상병리 지표를 직접 비교·회귀분석한 연구가 부족했음.",
+                  "hypothesis": "양측성 침범, 단일 종괴 vs 다발성 결절, 피막하 저에코 띠, 에코성/균질성, 신우확장 정도, 신종대 크기가 고양이 신장 종양 유형 감별에 통계적으로 유의한 차이를 보일 것이라 가설 설정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "미국·유럽 7개 대학 수의과병원(UPenn, Alfort, NCSU, Tufts, Purdue, RVC, CSU) 다기관 후향적 연구(2010–2024년). 연구비 지원 없음, 이해충돌 없음. 모든 영상은 ECVDI 전문의(AC)가 일괄 재판독함.",
+                  "inclusionExclusion": "초기 216두 중 비확진·치료 후 초음파·영상 불량 29두 제외 → **187두(373 신장)** 최종 포함(신장 기증 이력 1두는 단일 신장). 세포학 또는 조직학 확진 필수. 통계: 신장 단위 초음파 분석 + 환자 단위 양측성·임상병리 분석, 이항 로지스틱 회귀분석(Stata 18.0).",
+                  "baselineClinical": "중앙 연령 11세(범위 1–21세), 수컷 53%(100/187, 중성화 93), 암컷 47%(87/187, 중성화 82). DSH 154두(82%), DLH 12두. 진단 경로: 림프종 세포학 91%(107/118), 암종 세포학 58%(31/53)·조직학 42%(22/53), 육종 세포학 70%(7/10).",
+                  "followUp": "종양 이환 신장 총 287개 분석(반대측 정상 86개 제외). 완전 복부 초음파 93.5%(175/187), 흉부 영상 56%(105/187), 생화학 166두, 요검사 109두 확보."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "단일 종괴(n=95 신장) 비교",
+                              "value": "암종 71%(42/59) · 림프종 20%(42/207)",
+                              "detail": "저에코: 림프종 81%(36/42)·육종 86%(6/7) vs 암종 40%(17/42, P=.001). 비균질 에코성(다변량 암종 예측): OR 4.55(95% CI 1.75–11.80, P=.002). 피막하 저에코 띠 동반: 림프종 26/42 vs 암종 12/42(P=.004). 신우부(hilum) 저에코 종괴: 림프종 21%(9/42) vs 암종 4%(2/42)."
+                        },
+                        {
+                              "label": "단일 종괴 없는 신장(n=192 신장)",
+                              "value": "신종대·결절 → 암종 가능성 ↓",
+                              "detail": "림프종 신장 길이 51.3 ± 9.8 mm vs 암종 46.1 ± 6.4 mm vs 육종 42.8 ± 8.9 mm(P=.02). 암종 예측 회귀: 신종대 OR 0.09(0.02–0.40, P=.002), 결절 OR 0.07(0.01–0.82, P=.034), 신우확장 OR 3.73(1.39–10.0, P=.009). 다발성 결절은 육종(6/7)·조직구육종(2/3)·림프종(59/165)에서 흔함."
+                        },
+                        {
+                              "label": "임상병리 & 타 장기 침범",
+                              "value": "질소혈증: 림프종 60% vs 암종 24% (P<.001)",
+                              "detail": "Creatinine 상승 64/106 vs 11/46(P<.001), BUN 상승 66/106 vs 12/46(P<.001). 림프종 내 양측성은 BUN 상승 OR 2.5(1–6.4, P=.04). 림프종 타 장기 침범 61%(GI 35, 간/비장 15, 림프절 12). 암종은 복막 파종 9두·대정맥/대동맥/신정맥 혈전 3두."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 피막하 저에코 띠는 림프종(75%)에서 가장 흔하지만 암종·육종·FIP에서도 관찰되므로 단독 확진은 금물임. 다만 표재성 위치라 초음파 유도 FNA 표적으로 매우 유용하며, 단일 종괴라 하더라도 저에코·신우부(hilum) 연속 병변이면 림프종(20%)을 반드시 감별해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 7개 대학병원 14년치 187두(373 신장)라는 역대 최대 규모 코호트를 ECVDI 전문의 1인이 일괄 판독하여 종괴 유무별 로지스틱 회귀 오즈비를 제시함.",
+                        "핵심 한계(표본 비독립성): 신장 단위로 분석하여 양측성 질환(림프종 75%)에서 개체 내 군집 효과(within-patient clustering)가 통계적 유의성을 과장했을 가능성이 있음.",
+                        "후향적·대조군 한계: 14년간 다양한 초음파 기기·검사자가 참여했고 수액 투여 여부(신우확장 교란)가 누락됨. 또한 FIP·혈종·농양 등 비종양성 대조군이 없어 종양 vs 비종양 감별 특이도는 알 수 없음."
+                  ]
+            },
+            "figure": {
+                  "label": "Figures 1–5 (단일 종괴 · 피막하 띠 · 신우부 종괴 · 다발 결절 초음파)",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 암종·선종·신모세포종(Fig 1), 피막하 저에코 띠 비교(Fig 2, 5), 신우부 림프관 주행 따라 연속된 림프종 종괴(Fig 3), 다발성 결절(Fig 4) 고해상도 초음파 영상을 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13100399/",
+                  "otherFigures": "PMC13100399 본문 Figures 1–5 & Tables 1–5"
+            }
+      },
+      {
+            "id": "animals_srma_vcm_hemostasis_2025",
+            "journal": "화제 논문(기타 저널)",
+            "system": "신경",
+            "species": "개 (Canine)",
+            "badge": "Animals (MDPI) Prospective 2025",
+            "evidenceLevel": "다기관 전향적 탐색 코호트 연구 (n=20 · 영국 4개 리퍼럴 병원, 2023–2025)",
+            "titleKo": "개 스테로이드 반응성 수막염-동맥염(SRMA) 20두의 점탄성 응고 모니터링(VCM) 지혈 기능 평가",
+            "titleEn": "An Explorative Study of Haemostasis in Canine Steroid-Responsive Meningitis–Arteritis Using Viscoelastic Monitoring",
+            "authors": "Kine Bergum Hjellegjerde, Berry Wong, Sophie Wyatt, Elena Scarpante, Patricia Alvarez, Annette Wessmann, Lucy McMahon, Adam Mugford, Josep Brocal",
+            "pubDate": "2025-12-24",
+            "citation": "Animals (Basel). 2025 Dec 24;16(1):50",
+            "doi": "10.3390/ani16010050",
+            "pmcid": "PMC12785131",
+            "pmid": "41514738",
+            "license": "Open Access (CC BY 4.0 · MDPI / Animals)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785131/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785131/",
+            "cardTakeaway": "SRMA 개 20두에 Entegrion VCM Vet™을 시행한 최초의 전향 다기관 연구에서 3두(15%)가 지혈 이상(과응고 1두, 과섬유소용해 2두)을 보였고 17두(85%)는 정상 범위였음. 전례에서 임상적 혈관 합병증은 없었으나 SRMA의 섬유소용해계·혈관내피 연구 필요성을 제시함.",
+            "kpis": [
+                  {
+                        "label": "코호트 (영국 4개 병원)",
+                        "value": "20두 (중앙 9.5개월)",
+                        "sub": "범위 3–37개월 · 전향적 수집 (2023.04–2025.04)"
+                  },
+                  {
+                        "label": "VCM 지혈 이상 비율",
+                        "value": "15% (3/20두)",
+                        "sub": "정상 85%(17) · 과응고 1두 · 과섬유소용해 2두"
+                  },
+                  {
+                        "label": "과섬유소용해 2례 LI30/LI45",
+                        "value": "54%/36% · 78%/56%",
+                        "sub": "기준치 <85% 미만 · 임상 출혈·혈전 0두"
+                  },
+                  {
+                        "label": "퇴원 생존 / 재발률",
+                        "value": "생존 100% / 재발 20%",
+                        "sub": "Prednisolone 평균 2.2 mg/kg q24h · 4두 재발(90–310일)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Nelson & Couto 소동물내과학(분할/Nelson Ch.82, PDF p.22)은 점탄성 검사(TEG 등)가 혈전 형성 속도와 강도뿐 아니라 1·2차 지혈 및 섬유소용해 기능을 포괄 평가한다고 정의함. SRMA는 최근 급성형에서 CNS 자발 출혈·혈관 합병증이 보고되고 있으나(2025년 연구 최대 21.2%), 본 논문은 현장형 전혈 점탄성 장치(VCM Vet™)로 SRMA 코호트의 응고·용해 상태를 전향적 평가한 첫 연구로, 내피세포 손상 외에 과섬유소용해(10%)라는 잠재 기전을 조명함.",
+                  "excerpts": [
+                        {
+                              "source": "Nelson_13_Hematology.pdf (분할/Nelson · Ch.82, PDF p.22)",
+                              "note": "점탄성 응고검사(TEG/viscoelastic)의 정의 및 1·2차 지혈·섬유소용해 통합 평가 원리",
+                              "quote": "Thromboelastography (TEG) allows for the evaluation of blood coagulation via assessment of the speed and strength of clot formation. TEG is dependent on the function of the primary and secondary hemostatic systems and fibrinolysis, all of which can be affected by certain illnesses, environmental conditions, and pharmacologic agents."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "개 스테로이드 반응성 수막염-동맥염(SRMA)은 주로 6–18개월령 중·대형견에 호발하는 전신 비감염성 면역매개 염증 질환으로, 리퍼럴 병원 내 신경계 질환의 1.6–2%를 차지함.",
+                  "gap": "급성 SRMA에서 경막외/뇌내/종격동 자발 출혈 등 혈관 합병증이 꾸준히 보고되고 있으나, 코호트 수준에서 현장형 점탄성 응고 모니터링(VCM Vet™)으로 지혈 프로파일을 분석한 선행 연구는 전무했음.",
+                  "hypothesis": "SRMA 환축 중 일부에서 점탄성 응고 모니터링상 저응고·과응고 또는 과섬유소용해 이상이 관찰될 것이라 가정하고 4개 병원 전향 탐색 연구를 수행함."
+            },
+            "populationDesign": {
+                  "studyDesign": "영국 4개 리퍼럴 병원(Anderson Moores, Dick White, Pride, RVC) 다기관 전향적 탐색 연구(2023년 4월–2025년 4월). 외부 연구비 없음(카트리지 Entegrion 기증, 논문 사전 검토 없음). 본문은 문법 교정 목적 GPT-4.1-mini 사용을 명시.",
+                  "inclusionExclusion": "신경학/내과 전문의가 전형적 증상(발열 ≥39.2°C, 척추 과민)·CSF 호중구성 세포증가증·감염 배제·스테로이드 반응으로 확진한 20두 포함. 제외: 내원 8주 내 항혈전제/섬유소용해제/면역억제제 투약, CBC 미실시, 혈소판 <66×10⁹/L, HCT <30% 또는 ≥60%. 신경 결손 유무는 제외 기준에 두지 않음.",
+                  "baselineClinical": "중앙 연령 9.5개월(3–37개월), 중앙 체중 14.05 kg(3.1–58.5 kg). 믹스견 40%(8/20), 미니어처 슈나우저 15%(3/20), 저먼 셰퍼드 10%(2/20). 증상: 경부 과민 85%(17), 기력저하 55%(11), 발열 55%(11), 흉요추 과민 35%(7), CRP 중앙 98.7 mg/L(27.6–230). CSF TNCC 중앙 150/μL(7–8,000), TP 중앙 51.15 mg/dL(18.8–817.3). 전례에서 내원 시 신경 결손 및 임상 출혈/혈전 징후 없음.",
+                  "followUp": "진단 후 추적: >4주 12두, 4–18일 4두, 익일 소실 4두. 이상 VCM 3두 추적기간은 각각 5일, 44일, 314일."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "정상 응고 (Normocoagulable)",
+                              "value": "17/20두 (85%)",
+                              "detail": "사전 확립 참고치(CT 241–470s, CFT 104–266s, α 43–64°, MCF 29–44 VCM units, LI30 99–100%, LI45 98–100%) 기준 ≥25% 이탈 2항목 이상 없음."
+                        },
+                        {
+                              "label": "과응고 (Hypercoagulable) 1례",
+                              "value": "Dog 16 (7개월령 Weimaraner 암컷)",
+                              "detail": "CT 169s(감소), MCF 56 VCM units(증가; 25% 이탈 경계 55 직상회). 314일 추적 동안 혈관 합병증·재발 없음."
+                        },
+                        {
+                              "label": "과섬유소용해 (Hyperfibrinolytic) 2례",
+                              "value": "LI30/LI45 <85%",
+                              "detail": "Dog 11(9개월령 믹스 수컷): LI30 54%, LI45 36%(5일 추적 무증상). Dog 20(19개월령 믹스 암컷): LI30 78%, LI45 56%(44일 추적 무증상). 나머지 응고 지표는 정상."
+                        },
+                        {
+                              "label": "생존 및 재발 결과",
+                              "value": "퇴원 생존 20/20 (100%) · 재발 4/20 (20%)",
+                              "detail": "Prednisolone 평균 2.2 mg/kg q24h 투여 후 전례 임상 호전. 재발(90, 136, 146, 310일째) 4두 모두 초기 VCM 정상."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 출혈·신경 결손이 없는 전형적 급성 SRMA 개에서도 10%(2/20)에서 무증상 과섬유소용해 소견이 관찰될 수 있으나, VCM은 혈관내피 기능을 반영하지 못하고 비정상 응고의 23–44%를 정상으로 오분류할 수 있어(중등도 특이도) 출혈 의심 시 ROTEM·D-dimer 등 추가 검사를 병행해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: SRMA 환축에서 현장형 점탄성 응고검사(VCM Vet™)를 적용한 최초의 다기관 전향적 탐색 연구로, 무증상 과섬유소용해 가능성을 새롭게 제기함.",
+                        "핵심 한계(표본·대조군 부재): 표본이 20두로 작고 자체 대조군·기기 간 보정·표준 응고검사(PT/aPTT/D-dimer/ROTEM)·고급 영상(MRI)이 누락됨.",
+                        "선택 편향 및 기준치 한계: 내원 시 신경 결손·혈관 합병증이 있는 중증 SRMA 증례가 전혀 포함되지 않았으며, 과섬유소용해 컷오프(LI30/LI45 <85%)도 인의 기준을 개에 외삽한 것이라 임상적 의의 해석에 주의가 필요함."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (Entegrion VCM Vet™ 예시 파형) · Table 2 (20두 개별 지표)",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 Entegrion VCM Vet™ 출력 파형 예시(Figure 1) 및 SRMA 20두 전체의 CT·CFT·α각·MCF·LI30·LI45 개별 수치(Table 2)를 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785131/",
+                  "otherFigures": "PMC12785131 본문 Figure 1 & Tables 1–2"
             }
       }
     ]
