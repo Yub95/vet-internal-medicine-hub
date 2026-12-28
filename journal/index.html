@@ -846,7 +846,7 @@
 
   <script>
     // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
-    const LAST_UPDATED_AT = '2026-12-28 07:45 KST';
+    const LAST_UPDATED_AT = '2026-12-28 19:20 KST';
     (function renderLastUpdated() {
       const el = document.getElementById('lastUpdatedBadge');
       if (!el) return;
@@ -9060,6 +9060,322 @@
           "imgSrc": "",
           "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13296299/",
           "otherFigures": "PMC13296299 본문 Figures & Tables"
+        }
+      },
+      {
+        "id": "jvim_aalaf062_acute_pain_srma_2026",
+        "journal": "JVIM",
+        "system": "응급·중환자",
+        "species": "개·고양이 (Canine & Feline)",
+        "badge": "JVIM Systematic Review 2026",
+        "evidenceLevel": "COSMIN v2.0 / PRISMA 2024 체계적 문헌고찰 (25개 연구 · 15종 도구)",
+        "titleKo": "개·고양이 급성 통증 평가도구 15종의 측정 특성 및 근거 수준 체계적 문헌고찰 (COSMIN)",
+        "titleEn": "A systematic review of acute pain scoring instruments and their measurement properties in cats and dogs",
+        "authors": "Jungyoon Lee, Paulo V Steagall (City University of Hong Kong, Université de Montréal)",
+        "pubDate": "2026-02-02",
+        "citation": "J Vet Intern Med. 2026 Feb 2;40(1):aalaf062",
+        "doi": "10.1093/jvimsj/aalaf062",
+        "pmcid": "PMC12862644",
+        "pmid": "41742551",
+        "license": "Open Access (CC BY-NC 4.0 · Oxford / JVIM)",
+        "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12862644/",
+        "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12862644/",
+        "cardTakeaway": "개·고양이 급성 통증 평가도구 15종(25개 연구)의 COSMIN 기반 체계적 문헌고찰 결과, 고양이 도구(MCPS·UFEPS-SF·FGS)가 전 7개 측정 특성에서 높은 근거 수준과 충분한 결과를 보인 반면 개 도구는 개발 연구·반응도 보고가 부족해 근거 수준이 상대적으로 낮았음.",
+        "kpis": [
+          {
+            "label": "분석 규모 (PRISMA 2024)",
+            "value": "25개 연구 · 15종 도구",
+            "sub": "고양이 6 · 개 6 · 공통 단차원 3 (354건 검색)"
+          },
+          {
+            "label": "고양이 최상위 도구 (전 7영역 High)",
+            "value": "FGS · MCPS · UFEPS-SF",
+            "sub": "구조·신뢰·측정오차·타당·반응도 모두 충분(+)"
+          },
+          {
+            "label": "개 주요 도구 (CMPS-SF)",
+            "value": "개발 Moderate · 반응도 결여",
+            "sub": "적격 연구 중 개 도구 반응도(Responsiveness) 보고 0건"
+          },
+          {
+            "label": "단차원 도구 (VAS·NRS·SDS)",
+            "value": "NRS > VAS > SDS",
+            "sub": "NRS 신뢰·준거타당도 High(+) vs VAS 준거타당도 High(−)"
+          }
+        ],
+        "textbook": {
+          "connection": "Ettinger 소동물내과학(분할/Ettinger · Ch.6 Pain Medicine: Key Concepts, PDF p.1·p.4)은 통증을 수의학 제4의 활력징후로 규정하고 대학병원 내원 개의 20–38%가 통증을 겪으며 안면 표정(grimace·squinting·귀·수염 위치) 및 행동 변화 관찰을 강조함. 본 JVIM 2026 문헌고찰은 임상에서 널리 쓰이는 15종 급성 통증 척도의 심리측정학적 타당도와 근거 수준을 COSMIN v2.0 기준으로 최초 일괄 검증함.",
+          "excerpts": [
+            {
+              "source": "Ettinger_Ch6_Pain.pdf (분할/Ettinger · Ch.6, PDF p.1)",
+              "note": "제4의 활력징후로서 통증의 위치 및 대학병원 내원 개 통증 유병률",
+              "quote": "Pain, as a domain in the practice of medicine for all species, has been an underrecognized and undertreated public health problem1 for decades, leading to elevation of pain as the fourth veterinary vital sign.2 Between 20% and 38% of dogs presenting to veterinary teaching hospitals were identified as painful in a series of cross sectional studies,3-5 making pain a very common reason to seek veterinary care."
+            },
+            {
+              "source": "Ettinger_Ch6_Pain.pdf (분할/Ettinger · Ch.6, PDF p.4)",
+              "note": "급성 통증 평가 시 주요 안면 표정 변화 지표(고양이 수염·귀 포함)",
+              "quote": "Changes in Facial Expression • Squinting of eyes • Grimace • Abnormal carriage of ears • Holding whiskers in abnormal position (cats, in particular) • Avoidance of gaze"
+            }
+          ]
+        },
+        "introBackground": {
+          "context": "수의 임상에서 급성 통증의 정확한 정량화는 진통 중재(rescue analgesia) 결정과 입원 환축 복지 향상의 핵심이며, 다차원 행동 척도와 안면 표정 척도(FGS) 등이 널리 활용됨.",
+          "gap": "개·고양이 급성 통증 평가도구를 최신 COSMIN v2.0(Risk of Bias v3.0) 기준으로 체계적으로 비교해 각 측정 특성(신뢰도·타당도·반응도 등)의 근거 수준을 통합 평가한 리뷰가 부재했음.",
+          "hypothesis": "고양이와 개를 위한 다차원 복합 통증 평가도구는 단차원 척도(VAS/NRS/SDS)보다 높은 근거 수준을 보이며, 개발 시기에 따라 현대 심리측정학 기준 충족도에 차이가 있을 것이라 가정함."
+        },
+        "populationDesign": {
+          "studyDesign": "2024 PRISMA for Outcome Measurement Instruments(OMIs) 및 COSMIN v2.0 가이드라인 준수 체계적 문헌고찰. Morris Animal Foundation 장학금(25FEANVS-0014) 지원, 이해충돌 없음.",
+          "inclusionExclusion": "5개 DB(MEDLINE/EBSCOHost, PubMed, Web of Science, CAB Abstracts, SCOPUS, 2025년 2월 최종 검색)에서 354건 식별 → 중복 181건 제거 → 173건 스크리닝 → 143건·원문 12건 제외 + snowball 7건 추가 → 최종 25개 연구 포함. 만성 통증, 비서열 척도, 비영어 논문 제외.",
+          "baselineClinical": "고양이 6종(FGS 7연구, MCPS 4, UFEPS-SF 2, rCMPS-F 1, CMPS-F 2, CSU-FAPS 2), 개 6종(CMPS 2, CMPS-SF 3, modified CMPS 1, UMPS 1, 4A-VET 1, modified 4A-VET 1), 공통 단차원 3종(VAS 3, NRS 2, SDS 1).",
+          "followUp": "COSMIN Risk of Bias(V/A/D/I 등급) 및 7개 측정 특성(개발, 내적일관성, 신뢰도, 측정오차, 준거타당도, 구성타당도, 반응도)별 근거 수준(High/Moderate/Low/Very Low)과 결과 충분성(+/−/?) 평가."
+        },
+        "outcomes": {
+          "metrics": [
+            {
+              "label": "고양이 최상위 도구 (전 7영역 High·+)",
+              "value": "FGS · MCPS · UFEPS-SF",
+              "detail": "FGS(5항목, 0–1.0, rescue >0.39): 7개 영역 모두 High(+). MCPS(4영역, 0–30, >7/30): 전 영역 High(+)(단 측정오차 일부 ?). UFEPS-SF(4항목, 0–12, ≥4/12): 전 영역 High(+)."
+            },
+            {
+              "label": "고양이 기타 도구 (근거 제한적)",
+              "value": "rCMPS-F · CMPS-F · CSU-FAPS",
+              "detail": "rCMPS-F(0–16, ≥4/16): 준거·반응도 Low. CMPS-F(0–20, ≥5/20): 신뢰·구성 Low. CSU-FAPS(0–4, rescue 기준 없음): 신뢰도 비일관(+/−), 준거타당도 Low(−)."
+            },
+            {
+              "label": "개 다차원 도구 (반응도 연구 공백)",
+              "value": "CMPS-SF 최선, 반응도 0건",
+              "detail": "CMPS-SF(0–24, ≥6/24 또는 0–20, ≥5/20): 개발 Moderate(+), 신뢰 High(+/− 비일관), 측정오차·준거(?), 구성 High(+), 반응도 누락. CMPS는 내적일관성 High(−, α<0.70)."
+            },
+            {
+              "label": "개 기타 및 단차원 척도",
+              "value": "NRS 양호 · VAS·SDS 한계",
+              "detail": "UMPS(개발 Moderate, 구성 Low), 4A-VET(내적 High+, 신뢰 Very Low, 구성 Moderate−). 공통 단차원 중 NRS(0–10)는 신뢰·준거 High(+), VAS(100 mm)는 준거 High(−), SDS는 신뢰 Very Low(−)."
+            }
+          ],
+          "dosingHighlight": "임상 포인트: 고양이는 FGS(>0.39/1.0)·UFEPS-SF(≥4/12)·MCPS(>7/30) 중 선택 시 높은 심리측정학적 신뢰도를 확보할 수 있으며, 개는 현재 CMPS-SF(≥6/24, 보행 불가 시 ≥5/20)가 가장 실용적이나 진통제 투여 전후 반응도 및 일관성 검증 연구 보강이 시급함."
+        },
+        "appraisal": {
+          "bullets": [
+            "강점: 최신 COSMIN v2.0 및 PRISMA 2024 방법론을 개·고양이 급성 통증 도구 15종에 적용해 도구별 강약점과 근거 격차(특히 개 도구의 반응도 부재)를 명확히 시각화함.",
+            "언어 및 범위 한계: 영어 출판 논문만 포함해 교차문화 타당도(cross-cultural validity)가 제외됐고, 해석가능성(interpretability)과 임상 실행가능성(feasibility)은 정식 평가되지 않음.",
+            "리뷰어 구성 한계: 제3의 중재자 없이 2명의 리뷰어만 평가를 수행했고, 과거 개발된 개 통증 척도는 현대 심리측정 기준 정립 이전 안면 타당도 위주로 설계된 구조적 배경을 고려해야 함."
+          ]
+        },
+        "figure": {
+          "label": "PMC12862644 본문 Tables 5–6 & PRISMA Flow",
+          "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 15종 급성 통증 평가도구의 COSMIN 근거 수준 매트릭스 및 구조 비교표를 확인할 수 있음.",
+          "imgSrc": "",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12862644/",
+          "otherFigures": "PMC12862644 Tables 5–6 (COSMIN Evidence Grading)"
+        }
+      },
+      {
+        "id": "animals_16010031_gbm_bile_amr_korea_2025",
+        "journal": "화제 논문(기타 저널)",
+        "system": "간담도·췌장",
+        "species": "개 (Canine)",
+        "badge": "Animals (MDPI) Korea Retrospective 2025",
+        "evidenceLevel": "국내 단일 리퍼럴 병원 후향적 코호트 (n=65 · 서울 헬릭스동물메디컬센터)",
+        "titleKo": "국내 담낭점액종 담낭절제술 개 65두의 담즙 배양·다제내성균(MDR/XDR) 분포 및 간담도 병리 분석",
+        "titleEn": "Bile Culture, Antimicrobial Susceptibility, and Hepatobiliary Pathology in Dogs Undergoing Cholecystectomy for Gallbladder Mucocele",
+        "authors": "Ji-Min Choe, Hyoju Kim, Jeonyeon Hwang, Hwi-Yool Kim (Helix Animal Medical Center & Konkuk University, Seoul)",
+        "pubDate": "2025-12-22",
+        "citation": "Animals (Basel). 2025 Dec 22;16(1):31",
+        "doi": "10.3390/ani16010031",
+        "pmcid": "PMC12784747",
+        "pmid": "41514719",
+        "license": "Open Access (CC BY 4.0 · MDPI / Animals)",
+        "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12784747/",
+        "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12784747/",
+        "cardTakeaway": "서울 소재 리퍼럴 병원 담낭절제술 개 65두에서 담즙 배양 양성률은 21.3%(13/61)로 중등도였으나 양성 균주의 84.6%(11/13: MDR 53.8%·XDR 30.8%)가 다제/광범위 내성균이었고 토이푸들이 유의하게 과대표현됨(35.4%, OR 3.1, p<0.001). 배양·감수성 검사 기반 항생제 선택과 동반 간 생검이 필수적임.",
+        "kpis": [
+          {
+            "label": "코호트 (서울 리퍼럴 센터)",
+            "value": "65두 (중앙 12.9세 · 4.4 kg)",
+            "sub": "토이푸들 35.4%(OR 3.1, p<0.001) · ASA≥III 69.2%"
+          },
+          {
+            "label": "담즙 배양 양성률 (n=61)",
+            "value": "21.3% (13/61두)",
+            "sub": "E. coli 38.5% · Enterococcus 30.8% · 혼합 38.5%"
+          },
+          {
+            "label": "양성 균주 내성률 (MDR/XDR)",
+            "value": "84.6% (11/13균주)",
+            "sub": "MDR 53.8%(7) · XDR 30.8%(4) · 감수성 15.4%(2)"
+          },
+          {
+            "label": "30일 예후 및 병리 동반률",
+            "value": "사망 4.6% (3/65두)",
+            "sub": "중대 합병증 12.3% · 간염 61.9% · 담관병증 61.9%"
+          }
+        ],
+        "textbook": {
+          "connection": "Ettinger 소동물내과학(분할/Ettinger · Ch.273, PDF p.3–4 및 Ch.272, PDF p.1)은 개 담낭점액종 호발 품종으로 Shetland Sheepdog·Cocker Spaniel·Miniature Schnauzer·Border Terrier·Pomeranian·Beagle을 제시하고, 담낭 파열률 약 20% 및 장내 세균(E. coli, Enterococcus spp.)의 담도 침입을 기술함. 본 국내 리퍼럴 연구는 서구권과 달리 토이푸들의 압도적 호발(35.4%)과 국내 담즙 분리균의 극도로 높은 다제·광범위 내성 비율(84.6%)을 실증함.",
+          "excerpts": [
+            {
+              "source": "Ettinger_Ch273_Biliary_Noninfectious.pdf (분할/Ettinger · Ch.273, PDF p.3–4)",
+              "note": "서구 교과서 기준 담낭점액종 호발 품종 및 임상적 파열 위험",
+              "quote": "GBM typically affects older dogs (median 10 years) but has been diagnosed in dogs 1.5-17 years of age without sex predisposition.2-9 There is a predilection for purebred dogs with Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, and Beagle being most common.6,8,10 ... Gallbladder rupture occurs in about 20% of dogs with clinical signs due to GBM, a negative prognostic indicator."
+            },
+            {
+              "source": "Ettinger_Ch272_Biliary_Infectious.pdf (분할/Ettinger · Ch.272, PDF p.1)",
+              "note": "개·고양이 담도 질환에서 가장 흔한 장내 세균 원인체",
+              "quote": "Bacteria most commonly identified in dogs and cats with biliary tract disease, regardless of the underlying disorder, are the enteric organisms Escherichia coli, Enterococcus spp., Bacteroides spp., and Clostridium spp. (ch. 195).5,7"
+            }
+          ]
+        },
+        "introBackground": {
+          "context": "개 담낭점액종(GBM)은 소형 노령견에서 흔하며 수술적 담낭절제술이 표준 치료이지만, 동반 담즙 세균 감염률과 항생제 내성 양상은 지역·병원 환경에 따라 크게 다름.",
+          "gap": "토이푸들·말티즈·포메라니안 등 소형견 비중이 높은 국내 리퍼럴 병원 환경에서 담낭점액종 환축의 담즙 배양 양성률, MDR/XDR 내성 패턴, 동반 간 조직병리 데이터를 통합 보고한 연구가 부족했음.",
+          "hypothesis": "국내 담낭절제술 개에서 호발 품종 분포는 서구 교과서와 차이를 보일 것이며, 양성 담즙 배양 균주에서 높은 다제내성(MDR/XDR) 비율과 동반 간염·담관병증 병리가 관찰될 것이라 가정함."
+        },
+        "populationDesign": {
+          "studyDesign": "서울 헬릭스동물메디컬센터 단일 기관 후향적 연구(2022년 1월–2025년 9월, 건국대 석사학위 연구·외부 펀딩/COI 없음). 개복 담낭절제술 및 주술기 데이터 ≥70% 보유 65두 포함.",
+          "inclusionExclusion": "초음파상 담낭점액종 의심으로 개복 담낭절제술을 시행한 개 65두(담즙 배양 n=61, 담낭 조직병리 n=52, 간 생검 n=21). 혐기성 배양은 본 연구 프로토콜에서 제외됨.",
+          "baselineClinical": "중앙 연령 12.9세(5.7–17.8; 평균 12.5±3.0), 중앙 체중 4.4 kg(1.5–16.3), 기저질환 66.2%, ASA ≥III 69.2%. 품종: 토이푸들 23(35.4% vs 병원 전체 15.2%, OR 3.1, 95% CI 1.9–5.1, p<0.001), 말티즈 11(16.9%), 포메라니안 9(13.8%), 믹스 8(12.3%).",
+          "followUp": "술전 혈액(GGT 87.1%, CRP 73.8%, ALT 72.3%, ALP 72.3%, T-bil 33.8%), 초음파 패턴(성상/줄무늬 41.5%, 키위 29.2%, 비유동 슬러지 27.7%, 담도 폐색 41.5%), 담즙 배양·감수성, 30일 합병증/사망 및 90일 재입원율 분석."
+        },
+        "outcomes": {
+          "metrics": [
+            {
+              "label": "담즙 배양 양성률 및 균종 (n=61)",
+              "value": "21.3% (13/61두)",
+              "detail": "음성 48/61(78.7%). 분리균: E. coli 5/13(38.5%), Enterococcus spp. 4/13(30.8%), E. cloacae 2/13(15.4%), P. aeruginosa·E. hirae·E. hormaechei 각 1건. 혼합 감염 5/13(38.5%)."
+            },
+            {
+              "label": "항생제 내성 및 감수성률",
+              "value": "MDR 53.8% · XDR 30.8%",
+              "detail": "전체 기준 MDR 7/61(11.5%), XDR 4/61(6.6%), 전약제 감수성 2/61(3.3%). 감수성: florfenicol 100.0%, imipenem 90.9% vs amoxicillin-clavulanate 23.1%, cefazolin 15.4%."
+            },
+            {
+              "label": "주술기 임상 결과 (n=65)",
+              "value": "30일 사망 4.6% (3/65두)",
+              "detail": "30일 중대 합병증 8/65(12.3%), ICU 입원 23/65(35.4%), 90일 재입원 6/65(9.2%). 항생제 매칭 여부는 합병증(χ²=1.29, p=0.256) 및 입원기간(p=0.700)과 통계적 유의차 없음."
+            },
+            {
+              "label": "담낭(n=52) 및 간(n=21) 병리",
+              "value": "점막과형성 90.4% · 간염 61.9%",
+              "detail": "담낭: 점막과형성 90.4%(47/52), 염증 67.3%(경증 42.3·중등도 19.2·중증 5.8%), 섬유화 15.4%, 파열 1.9%(1/52), 조직 세균 0%. 간: 간염 61.9%, 담관병증 61.9%, 섬유화 57.1%."
+            }
+          ],
+          "dosingHighlight": "임상 포인트: 국내 담낭점액종 수술 시 경험적 amoxicillin-clavulanate(감수성 23.1%)·cefazolin(15.4%) 내성이 매우 높아, 술중 담즙 배양·감수성 검사를 통한 표적 항생제 조정과 동반 간 생검(간염·담관병증 61.9%)이 강력히 권고됨."
+        },
+        "appraisal": {
+          "bullets": [
+            "강점: 국내 실제 임상(서울 리퍼럴 센터)의 토이푸들 호발 특성과 MDR/XDR 내성률(양성 균주의 84.6%)을 구체적 약제별 감수성 수치와 함께 보고해 한국 수의사에게 즉각적 임상 가치를 제공함.",
+            "표본·검정력 한계: 단일 센터 후향적 설계이며 간 생검(21/65두) 표본이 작고, 전 환축이 술후 광범위 항생제를 투여받아 항생제 매칭과 합병증 간 연관성 분석의 검정력이 낮음.",
+            "검사·추적 한계: 혐기성 배양이 제외돼 실제 세균 양성률이 과소평가됐을 수 있으며, 염증 침윤 세포 유형의 체계적 기록과 30일 이상 장기 생존 분석이 부재함."
+          ]
+        },
+        "figure": {
+          "label": "PMC12784747 본문 Figures & Tables (배양·감수성 및 병리 분포)",
+          "caption": "CC BY 4.0 라이선스로 PMC 원문에서 분리균주별 항생제 감수성 히트맵과 담낭/간 조직병리 중증도 도표를 확인할 수 있음.",
+          "imgSrc": "",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12784747/",
+          "otherFigures": "PMC12784747 Antimicrobial Susceptibility & Pathology Tables"
+        }
+      },
+      {
+        "id": "viruses_18040452_abcd_fip_update_2026",
+        "journal": "화제 논문(기타 저널)",
+        "system": "감염",
+        "species": "고양이 (Feline)",
+        "badge": "Viruses ABCD Guidelines 2026",
+        "evidenceLevel": "유럽고양이질병자문위원회(ABCD) 최신 치료 가이드라인 개정판 (2026)",
+        "titleKo": "2026 ABCD 고양이 전염성 복막염(FIP) 치료 가이드라인 개정판: 경구 GS-441524·42일 프로토콜·모니터링",
+        "titleEn": "Update on Treatment of Feline Infectious Peritonitis: European Advisory Board on Cat Diseases (ABCD) Guidelines",
+        "authors": "Séverine Tasker, Andrea M Spiri, Katrin Hartmann, Diane D Addie, Margaret J Hosie et al. (European ABCD)",
+        "pubDate": "2026-04-09",
+        "citation": "Viruses. 2026 Apr 9;18(4):452",
+        "doi": "10.3390/v18040452",
+        "pmcid": "PMC13120026",
+        "pmid": "42043241",
+        "license": "Open Access (CC BY 4.0 · MDPI / Viruses)",
+        "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13120026/",
+        "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13120026/",
+        "cardTakeaway": "2026 ABCD FIP 치료 개정판은 경구 GS-441524(15 mg/kg PO q24h)가 90% 초과 성공률의 1차 표준이며, 삼출형 등에서 42일 단기 요법이 기존 84일과 동등한 효과를 보인다고 제시함. Remdesivir IV는 경구 불가 중증 초기 가교용, molnupiravir·EIDD-1931은 변이원성으로 후순위 구제요법으로 권고됨.",
+        "kpis": [
+          {
+            "label": "1차 표준 (경구 GS-441524)",
+            "value": "성공률 >90% (80–100%)",
+            "sub": "15 mg/kg PO q24h (신경·안구 10–15 mg/kg q12h 고려)"
+          },
+          {
+            "label": "치료 기간 패러다임 변화",
+            "value": "84일 → 42일 단기 요법",
+            "sub": "전향적 RCT(95%) 및 300+두 이기관 코호트 근거"
+          },
+          {
+            "label": "Molnupiravir (1차/구제)",
+            "value": "1차 72–91% · 구제 86–100%",
+            "sub": "변이원성·느린 반응·호중구감소증으로 후순위 권고"
+          },
+          {
+            "label": "중단·모니터링 핵심 지표",
+            "value": "AGP 2회 연속 정상 + 체중",
+            "sub": "1–2주 간격 AGP 정상화 · SAA는 7일 내 급감"
+          }
+        ],
+        "textbook": {
+          "connection": "Ettinger 소동물내과학(분할/Ettinger · Ch.200 Coronavirus Infection, PDF p.8)은 GS-441524 초기 임상시험(31두 중 25두 회복=84%, 8두 재발) 단계의 실험적 치료로 FIP를 기술함. 본 2026 ABCD 가이드라인은 그 이후 축적된 수백 두 규모 RCT·코호트 근거를 반영해 FIP를 완치 가능 질환으로 공식 재정의하고 42일 단기 경구 요법·약제 우선순위·AGP 기반 종료 기준을 체계화함.",
+          "excerpts": [
+            {
+              "source": "Ettinger_Ch200_Coronavirus_FIP.pdf (분할/Ettinger · Ch.200, PDF p.8)",
+              "note": "GS-441524 초기 임상시험 성적(25/31두 회복, 8두 재발) 및 임상 호전 속도",
+              "quote": "The most promising new drug is a nucleoside analog developed by Gilead Sciences, GS-441524. It is a bioactive metabolite of remdesivir, a COVID-19 treatment approved for emergency use by the U.S. Food and Drug Administration (FDA). ... The initial clinical trial of GS-441524 reported recovery in 25 of 31 (84%) naturally infected cats. Of the recovered cats, owners reported a return to “near normal” within 2 weeks of treatment. Fever resolved within the first 12-36 hours, accompanied by a return in appetite. Effusions were reported to resolve over 10-14 days. Relapse occurred in 8 cats and was successfully treated with a second course of treatment in 5."
+            }
+          ]
+        },
+        "introBackground": {
+          "context": "과거 치명적 질환이었던 FIP는 GS-441524 등 뉴클레오시드 유사체 항바이러스제 도입으로 대다수 환묘에서 치료·완치가 가능한 질환으로 전환됨.",
+          "gap": "2023년 ABCD 개정판 이후 경구 GS-441524 42일 단기 요법, 경구 remdesivir, molnupiravir, EIDD-1931, 동반 심근염/IMHA 관리 및 AGP 모니터링 연구가 급증함에 따라 임상 지침의 신속한 통합 업데이트가 요구됐음.",
+          "hypothesis": "본 가이드라인은 최신 문헌 합성을 통해 가용 항바이러스제·보조치료의 임상적 우선순위, 용량·기간 및 모니터링·종료 기준의 국제 표준 합의를 제시함."
+        },
+        "populationDesign": {
+          "studyDesign": "유럽고양이질병자문위원회(ABCD) 전문가 합의 가이드라인 개정판(2023년판 이후 2026년 4월 최신 업데이트). 독립 위원회 작성(후원사: Boehringer Ingelheim, MSD, Vetoquinol, Virbac; 작성·출판 불개입).",
+          "inclusionExclusion": "112개 참고문헌 기반: GS-441524, remdesivir, molnupiravir(EIDD-2801), EIDD-1931, GC376, nirmatrelvir/ritonavir, rfIFN-ω, mefloquine 및 면역조절·대증요법 연구 포괄.",
+          "baselineClinical": "삼출형(effusive), 비삼출형(non-effusive), 신경·안구형, 심근염·IMHA 동반 FIP 및 FeLV/FIV 동시 감염 고양이 전반을 포괄.",
+          "followUp": "약제별 작용기전·규제 현황·투여 경로·용량·기간·생존율·부작용(Table 1), 대증치료(Table 2), 예후 인자 및 AGP/SAA/PCR 모니터링 전략을 구조화해 제시."
+        },
+        "outcomes": {
+          "metrics": [
+            {
+              "label": "GS-441524 & Remdesivir",
+              "value": "GS-441524 PO 15 mg/kg q24h",
+              "detail": "5개 연구에서 90–100% 성공률(91–100%). 42일 요법이 84일과 동등(RCT 95%, 이기관 300+두). Remdesivir IV(6–20 mg/kg q24h)는 경구 불가 중증 초기 가교 후 경구 GS-441524로 전환."
+            },
+            {
+              "label": "Molnupiravir & EIDD-1931",
+              "value": "구제 86–100% · 변이원성 주의",
+              "detail": "Molnupiravir(10–20 mg/kg PO q12h, 84일)는 1차 72–91%·재발 구제 86–100%이나 반응이 느리고 호중구감소증·변이원성 위험 존재(장갑 착용). EIDD-1931(15 mg/kg q12h)은 9두 중 1년 생존 8/9두."
+            },
+            {
+              "label": "모니터링 및 종료 기준",
+              "value": "48시간 확인 · AGP 2회 정상",
+              "detail": "치료 48시간 내 보호자 경과 확인(48시간 생존 시 회복률 96%). 체중 1–2주마다 측정해 증량 반영. 2주 내 삼출 미감소 시 GS-441524 +5 mg/kg/일 증량 고려. 1–2주 간격 AGP 2회 연속 정상 시 종료."
+            },
+            {
+              "label": "부작용 및 주의할 장기 관찰",
+              "value": "ALT 일시 상승 · 림프종 2%",
+              "detail": "GS-441524는 일시적 ALT 상승(보통 간보호제 불필요)·림프구/호산구 증가·구토/설사 가능. 성공적 치료 후 2년 내 대세포 림프종 발생 4/202두(2%) 보고. 드물게 비규제 주사제 관련 요석 보고."
+            }
+          ],
+          "dosingHighlight": "임상 포인트: 경구 GS-441524(15 mg/kg q24h; 신경/안구 시 20 mg/kg q24h 또는 10–15 mg/kg q12h)가 1차 최선이며 체중 증가 시 반드시 용량을 재계산해야 함. 42일 요법 적용 시에도 임상증상·혈액검사·AGP(2회 연속 정상) 확인 후 종료함."
+        },
+        "appraisal": {
+          "bullets": [
+            "강점: 2026년 3월 기준 최신 FIP 항바이러스 임상시험(42일 RCT, 300+두 코호트, molnupiravir/EIDD-1931, 동반 심근염/IMHA)을 단일 합의표(Tables 1–2)로 압축해 즉시 임상 적용이 가능함.",
+            "규제·제제 한계: 다수 국가에서 항바이러스제가 아직 고양이 정식 허가 전이며, 비규제(unregulated) 온라인 제품의 실제 성분 함량 편차와 법적 처방 제약이 국가별로 상이함.",
+            "장기 안전성·후순위 약제 한계: 42일 요법의 신경형 장기 재발률과 GS-441524 치료 후 2년 내 림프종 발생(2%)의 인과관계는 추가 추적 연구가 필요하며, nirmatrelvir·mefloquine은 근거가 제한적임."
+          ]
+        },
+        "figure": {
+          "label": "PMC13120026 본문 Tables 1–2 & Figure 1",
+          "caption": "CC BY 4.0 라이선스로 PMC 원문에서 항바이러스제(뉴클레오시드/비뉴클레오시드) 용량·생존율·부작용 요약표와 안구 FIP 치료 전후 사진을 확인할 수 있음.",
+          "imgSrc": "",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13120026/",
+          "otherFigures": "PMC13120026 Tables 1a/1b/2 (ABCD 2026 Regimens)"
         }
       }
     ]
