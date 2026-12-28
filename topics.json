@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-28 00:27 KST",
+  "updatedAt": "2026-12-28 10:19 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 33,
-    "completed": 33,
-    "htmlReady": 33,
-    "audioReady": 33
+    "total": 34,
+    "completed": 34,
+    "htmlReady": 34,
+    "audioReady": 34
   },
   "topics": [
     {
@@ -397,6 +397,29 @@
       "audioDriveId": "1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL",
       "audioDriveUrl": "https://drive.google.com/file/d/1niQG4ZSpLZF-A3A6TJ4ymx7x3XlKrzZL/view",
       "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
+    {
+      "id": "00000000-am-35",
+      "date": "",
+      "dateKey": "00000000",
+      "session": "오전",
+      "system": "순환기",
+      "title": "Systemic Hypertension",
+      "displayTitle": "Systemic Hypertension",
+      "originalTitle": "Systemic Hypertension",
+      "status": "완료",
+      "references": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part11_p113-269.pdf (Nelson & Couto 6e Ch. 11, pp. 211–220, 8.03 MB); 236_-Systemic_Hypertension.pdf (Ettinger 9e Ch. 236, Chalhoub & Palma, 1.56 MB); 91_-_Blood_Pressure_Measurement.pdf (Ettinger 9e Ch. 91, Sparkes, 1.16 MB); ACVIM_Systemic Hypertension (2018).pdf (Acierno et al., JVIM 2018;32:1803–1822, 1.19 MB); ISFM_Hypertension in cats (2017).pdf (Taylor et al., JFMS 2017;19:288–303, 7.35 MB); 노랑 심장책-38. Systemic Hypertension.00055.pdf (Cardiovascular Disease in Companion Animals Ch. 38, 2.83 MB) [※ 10 MB 초과 미열람 고지: 01 Cardiovascular System Disorders.pdf (21.02 MB, 분할본 part11 대체 열람), Hypertension_Systemic.pdf (67.53 MB)]",
+      "htmlPath": "./topics/topic_00000000_13k8DsdW.html",
+      "htmlFileName": "topic_00000000_13k8DsdW.html",
+      "htmlDriveId": "13k8DsdWiUqH6xoHCIoUQfw6hTN27z1AJ",
+      "htmlDriveUrl": "https://drive.google.com/file/d/13k8DsdWiUqH6xoHCIoUQfw6hTN27z1AJ/view",
+      "audioPath": "./audio/audio_00000000_1G7FvSeG.mp3",
+      "audioFileName": "audio_00000000_1G7FvSeG.mp3",
+      "audioDriveId": "1G7FvSeGFqccXj8_87m0JEPIexRP0mbFr",
+      "audioDriveUrl": "https://drive.google.com/file/d/1G7FvSeGFqccXj8_87m0JEPIexRP0mbFr/view",
+      "audioDuration": "05:47",
       "ready": true,
       "pendingNote": ""
     },
