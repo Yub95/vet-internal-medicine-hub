@@ -846,7 +846,7 @@
 
   <script>
     // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
-    const LAST_UPDATED_AT = '2026-12-29 07:20 KST';
+    const LAST_UPDATED_AT = '2026-12-29 19:25 KST';
     (function renderLastUpdated() {
       const el = document.getElementById('lastUpdatedBadge');
       if (!el) return;
@@ -9690,7 +9690,435 @@
           "otherFigures": "PMC12828097 Tables 5–6 (Caregiver burden factors)"
         }
       }
+    ,
+{
+  "id": "vco_70025_mechlorethamine_phase1_2025",
+  "journal": "VCO",
+  "system": "종양",
+  "species": "개 (Canine)",
+  "badge": "Phase 1 · 무료 OA",
+  "evidenceLevel": "Phase I 3+3 용량증량 + MTD 확장 코호트 (n=40)",
+  "titleKo": "개 림프종에서 메클로레타민(Mechlorethamine) 단독 제1상 용량 증량 시험: 최대내약용량(MTD) 10.7 mg/m² 규명",
+  "titleEn": "Phase 1 Dose Escalation of Single-Agent Mechlorethamine in Dogs With Lymphoma",
+  "authors": "Laura E Chadsey, Paul R Hess, Joanne L Intile (North Carolina State University CVM)",
+  "pubDate": "2025-11-06",
+  "citation": "Vet Comp Oncol. 2026 Mar;24(1):51–57 (Epub 2025 Nov 6)",
+  "doi": "10.1111/vco.70025",
+  "pmcid": "PMC12875749",
+  "pmid": "41198583",
+  "license": "CC BY-NC-ND 4.0",
+  "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875749/",
+  "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875749/pdf/",
+  "cardTakeaway": "관행 용량(3 mg/m²) 대비 3.5배 높은 메클로레타민 10.7 mg/m² IV가 개 림프종 단회 투여 MTD로 확인됐으며, 초치료 MTD 확장 코호트에서 Day 7 PR 60%를 달성한 반면 L/CHOP 내성군(0/7)에서는 반응이 없었음.",
+  "kpis": [
+    {
+      "label": "규명된 MTD (단회 IV)",
+      "value": "10.7 mg/m²",
+      "sub": "관행 용량 3 mg/m² 대비 약 3.5배"
+    },
+    {
+      "label": "용량제한독성 (12.3 mg/m²)",
+      "value": "G4 호중구감소 2/5",
+      "sub": "Day 7 무증상 30 · 92/μL (입원·패혈증 0건)"
+    },
+    {
+      "label": "Day 7 전체 반응률 (n=40)",
+      "value": "PR 40% (16/40)",
+      "sub": "CR 0% · SD 52.5% (21/40) · PD 7.5% (3/40)"
+    },
+    {
+      "label": "초치료 MTD 확장군 vs 내성군",
+      "value": "PR 60% vs 0%",
+      "sub": "초치료(n=10) PR 6/10 · L/CHOP 내성(n=7) 0/7"
+    }
+  ],
+  "textbook": {
+    "connection": "Withrow & MacEwen 소동물임상종양학(Ch.33 Hematopoietic Tumors, PDF p.20)은 개 림프종 구제요법으로 메클로레타민 단독 또는 MOPP 등 다제병용요법을 열거하며 전체 구제 반응률 40–90%(대부분 1.5–2.5개월 내 재발)를 제시함. 본 2025/2026 VCO 제1상 시험은 경험적으로 3 mg/m²에 머물던 단독 메클로레타민의 단회 MTD를 10.7 mg/m²로 정량화했으나, L/CHOP 내성군(0/7)에서는 단독 고용량의 교차내성 극복 효과가 확인되지 않음.",
+    "excerpts": [
+      {
+        "source": "Withrow_33_Hematopoietic_Tumors.pdf (분할/Withrow · Ch.33, PDF p.20)",
+        "note": "개 림프종 구제요법에서의 메클로레타민(MOPP 포함) 위치 및 반응 지속기간",
+        "quote": "Some rescue protocols are relatively simple and convenient single-agent treatments, whereas others are more complicated (and expensive) multiagent protocols, such as MOPP. Overall rescue response rates of 40% to 90% are reported; however, responses are usually not durable with median response durations of 1.5 to 2.5 months being typical regardless of the complexity of the protocol."
+      },
+      {
+        "source": "Withrow_33_Hematopoietic_Tumors.pdf (분할/Withrow · Ch.33, PDF p.19)",
+        "note": "T세포 림프종 유도요법에서 질소머스터드(nitrogen mustard) 등 알킬화제 활용 배경",
+        "quote": "Several alternative protocols (MOPP, LOPP, VELCAP-TSC) have been reported and reviewed for induction therapy in dogs with multicentric T-cell lymphoma. These alternative protocols tend to add or substitute alkylating agents (e.g., nitrogen mustard, lomustine, procarbazine) for DOX"
+      }
     ]
+  },
+  "introBackground": {
+    "context": "메클로레타민(mechlorethamine, 질소머스터드)은 MOPP·MPP 등 개 림프종 구제 다제병용요법의 핵심 알킬화제이지만, 단독 정맥 투여 용량(통상 3 mg/m²)은 체계적인 제1상 용량 증량 시험 없이 경험적으로 설정되어 왔음.",
+    "gap": "상업용 Mustargen 공급 중단 이후 조제(compounded) 제제가 주로 사용되고 있으며, 단독 메클로레타민의 실제 최대내약용량(MTD), 용량제한독성(DLT), 용량-독성 관계 및 항종양 활성을 전향적으로 규명한 데이터가 부재했음.",
+    "hypothesis": "조제 메클로레타민 단회 정맥 투여를 3.5 mg/m²부터 단계적으로 증량하면 관행 용량보다 높은 MTD를 안전하게 도출할 수 있고, 개 림프종에서 Day 7 객관적 반응률과 용량별 독성 프로파일을 규명할 수 있을 것."
+  },
+  "populationDesign": {
+    "studyDesign": "미국 노스캐롤라이나주립대 수의과병원(NCSU) 단일기관 공개 제1상 3+3 용량증량 시험(2023.01–2024.05, 9개 코호트 n=30) 및 MTD 확장 코호트(2024.05–2025.05, 항암·스테로이드 미치료 n=10). 총 n=40. VCS Dr. Gordon Theilen Resident Research Grant 지원, 이해충돌 없음.",
+    "inclusionExclusion": "체중 >5 kg, 중간~대세포 다발성 림프절 림프종(Substage a), 호중구 >2,500/μL, 혈소판 >100,000/μL, 빌리루빈 <0.2 mg/dL. DLT는 VCOG-CTCAE v2 기준 모든 Grade 3–4 이상반응으로 정의.",
+    "baselineClinical": "용량증량군(n=30): 중앙 연령 6세(2–13), 중앙 체중 27.5 kg(9.3–47), 19 MC/11 FS, 21 B-cell/1 T-cell(검사 22두), Stage ≥III 9두·IV 4두·V 17두. 초치료 19두, 기치료 11두(L/CHOP 내성 7두), 프레드니손 복용 7두. MTD 확장군(n=10): 중앙 연령 8.5세(3–14), 중앙 체중 25.3 kg(9.9–58.5), 5 B-cell/1 T-cell(검사 6두).",
+    "followUp": "조제 5 mg 바이알 재구성 후 45분 이내(안정성 96.7%) 3.5 mg/m² IV 완속 볼루스로 시작, 중도 5.11→8.1/8.5 mg/m² 점프 후 15%씩 증량. 전례 온단세트론 0.5 mg/kg IV, 필요시 마로피탄트/메트로니다졸, Day 4부터 마보플록사신 3–5 mg/kg PO q24h × 10일 예방 투여. Day 7 CBC·종양반응 단일 시점 평가."
+  },
+  "outcomes": {
+    "metrics": [
+      {
+        "label": "최대내약용량(MTD) 및 DLT",
+        "value": "MTD = 10.7 mg/m² IV",
+        "detail": "9.3 mg/m²에서 1/6두 무증상 G3 호중구감소(692/μL). 12.3 mg/m²에서 2/5두 무증상 G4 호중구감소(30, 92/μL, Day 7). 입원·발열성 호중구감소·사망 0건."
+      },
+      {
+        "label": "용량증량군 독성 (n=30)",
+        "value": "GI 독성 19/30 (63%)",
+        "detail": "구토 12(G1 10, G2 2), 설사 10(G1 5, G2 5), 식욕감퇴 14(G1), 절식 3(G1 2, G2 1), 기력저하 14(G1). 구토는 용량의존적(≤5.11 mg/m² 23% [3/13] vs 고용량 53% [9/17])."
+      },
+      {
+        "label": "MTD(10.7 mg/m²) 전체 독성 (n=13)",
+        "value": "G3–4 이상반응 0건",
+        "detail": "호중구감소 4(G1 3, G2 1), 혈소판감소 10(G1 6, G2 4), 구토 5(G1), 설사 3(G1 1, G2 2), 식욕감퇴 6(G1), 절식 3(G1), 기력저하 8(G1)."
+      },
+      {
+        "label": "Day 7 종양 반응 (n=40)",
+        "value": "CR 0 · PR 16 (40%) · SD 21 (52.5%) · PD 3 (7.5%)",
+        "detail": "용량증량·혼합군(n=30): PR 10(33%), SD 17(57%), PD 3(10%)이며 L/CHOP 내성 7두 중 반응 0두(0/7). 초치료 MTD 확장군(n=10): PR 6(60%), SD 4(40%)."
+      }
+    ],
+    "dosingHighlight": "임상 시사점: 본 시험은 단회 투여 안전성만 평가했으므로 반복 투여 축적 독성 및 7일 이후 반응 지속기간은 미확인 상태임. 저자들은 MTD에서 일상적인 예방적 항생제(마보플록사신) 투여는 권고하지 않음을 명시함."
+  },
+  "appraisal": {
+    "bullets": [
+      "강점: 경험적으로 고정돼 있던 메클로레타민 단독 용량(3 mg/m²)을 전향적 3+3 설계와 MTD 확장 코호트(총 n=40)로 체계적으로 재검증하고, 조제 제제 안정성(45분 내 96.7%)까지 보고함.",
+      "단회 투여·단일 시점 한계: 1회 투여 후 Day 7 CBC 최저점과 반응만 측정해 반복 투여 독성, 지연성 최저점, 무진행기간(PFS) 및 완전관해(CR) 도달 여부를 평가할 수 없음.",
+      "설계 및 보고 불일치: 3+3 설계 특성상 검정력이 제한적이며, 혈소판 응집(clumping) 가능성이 언급됨. 또한 중도 증량 구간이 본문에서는 8.5 mg/m², Tables 1·3에서는 8.1 mg/m²로 상이하게 표기되어 해석 시 주의가 필요함.",
+      "임상 적용 주의: L/CHOP 내성 7두 모두 반응이 없어(0/7) 고용량 단독 메클로레타민으로 다제내성을 극복할 근거는 부족함. 향후 다제병용(예: MOPP) 내 용량 최적화 또는 초치료 프로토콜 검증이 선행돼야 함."
+    ]
+  },
+  "figure": {
+    "label": "PMC12875749 원문 Tables 1–3 (코호트별 용량 증량·독성·반응)",
+    "caption": "CC BY-NC-ND 4.0 라이선스로 PMC 원문에서 코호트별 용량 증량 경과, VCOG-CTCAE v2 독성 빈도 및 Day 7 반응률 상세표를 확인할 수 있음.",
+    "imgSrc": "",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12875749/",
+    "otherFigures": "PMC12875749 Tables 1–3 (Dose-escalation schema, AEs, Day-7 response)"
+  }
+},
+{
+  "id": "jfms_261484858_cop_dox_cat_lymphoma_2026",
+  "journal": "JFMS",
+  "system": "종양",
+  "species": "고양이 (Feline)",
+  "badge": "후향 연구 · 무료 OA",
+  "evidenceLevel": "단일기관 후향적 코호트 (n=27, 2005–2024)",
+  "titleKo": "고양이 고등급 림프종에서 순차 COP-독소루비신(DOX) 항암 프로토콜의 유효성과 내약성",
+  "titleEn": "Efficacy and tolerability of a sequential COP and doxorubicin chemotherapy protocol for treatment of high-grade lymphoma in cats",
+  "authors": "Kayla Neiderfer, Yoshimi Iwaki, Lindsay L Donnelly, Jennifer E Bryant, Jeffrey N Bryan, Carolyn J Henry (Oregon State Univ, Univ of Missouri, VCA Dallas)",
+  "pubDate": "2026-08-28",
+  "citation": "J Feline Med Surg. 2026 Oct;28(10):1098612X261484858 (Epub 2026 Aug 28)",
+  "doi": "10.1177/1098612X261484858",
+  "pmcid": "PMC13735059",
+  "pmid": "42665890",
+  "license": "CC BY-NC 4.0",
+  "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13735059/",
+  "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13735059/pdf/",
+  "cardTakeaway": "고양이 고등급 림프종 1차 순차 COP(6주)→DOX(6회) 요법은 6주 ORR 77.7%, 전체 중앙 생존기간(MST) 154일을 보였으며, DOX 종료 시 CR 달성군은 MST 546일·PFS 554.5일로 장기 생존함. G3–4 호중구감소는 COP 구간에만 발생했고 DOX 구간에는 0건이었음.",
+  "kpis": [
+    {
+      "label": "6주 ORR / 최대 반응률",
+      "value": "77.7% / 85.2%",
+      "sub": "COP: CR 37.0% (10/27) · PR 44.4% (12/27)"
+    },
+    {
+      "label": "중앙 PFS / MST (전체)",
+      "value": "98일 / 154일",
+      "sub": "PFS IQR 41–141 · MST IQR 102–546"
+    },
+    {
+      "label": "DOX 종료 시 CR 달성군",
+      "value": "PFS 554.5일 · MST 546일",
+      "sub": "P<.0001 (PFS) · P=.002 (MST)"
+    },
+    {
+      "label": "G3–4 이상반응 (VCOG)",
+      "value": "COP 6건 vs DOX 0건",
+      "sub": "COP G3 3 · G4 3 · 지연 23회 vs DOX 2회"
+    }
+  ],
+  "textbook": {
+    "connection": "Withrow & MacEwen 소동물임상종양학(Ch.33 Hematopoietic Tumors, PDF p.29)은 고양이 중간·고등급 림프종의 표준 1차 치료로 CHOP 또는 COP 기반 다제항암을 제시하며 반응률 50–65%, 생존기간 <1년을 보고함. 본 2026 JFMS 연구는 COP 6주 유도 후 3주 간격 DOX를 순차 배치해 내약성(DOX 구간 중증 독성 0건)과 CR 달성군의 장기 생존(MST 546일)을 확인했으나, 전체 MST는 154일로 기존 범위의 하단에 위치함.",
+    "excerpts": [
+      {
+        "source": "Withrow_33_Hematopoietic_Tumors.pdf (분할/Withrow · Ch.33, PDF p.29)",
+        "note": "고양이 중간·고등급 림프종의 CHOP/COP 기반 항암 반응률 및 예후 요약",
+        "quote": "Intermediate- or high-grade subtypes of any anatomic site are managed with more aggressive CHOP- or COP-based chemotherapy protocols (Tables 33.11, 33.12), with moderate response rates (50%–65%) and less durable (<1 year) survival durations expected. Cats with intermediate- or high-grade lymphoma that achieve a complete response with chemotherapy (approximately 35% of cases)"
+      }
+    ]
+  },
+  "introBackground": {
+    "context": "고양이 고등급(대세포) 림프종은 표준 CHOP·COP 기반 항암으로 치료하지만 보호자 방문 부담, 약물 독성, 내성 발생으로 인해 다양한 변형 프로토콜이 임상에 적용되고 있음.",
+    "gap": "초기 6주간 주간 COP 유도로 빠른 종양 감소를 유도한 뒤 3주 간격 독소루비신(DOX) 6회를 순차 투여하는 변형 1차 프로토콜의 장기 유효성, 안전성 및 예후인자가 체계적으로 보고되지 않았음.",
+    "hypothesis": "순차 COP-DOX 프로토콜은 고양이 고등급 림프종에서 양호한 초기 반응률과 높은 내약성을 보이며, 특히 DOX 종료 시 CR 달성 및 혈액학적 지표(LMR 등)가 장기 생존과 유의하게 연관될 것."
+  },
+  "populationDesign": {
+    "studyDesign": "미국 미주리대(추정) 단일기관 20년 후향적 연구(2005–2024), 1차 치료로 변형 순차 COP/DOX를 받은 고등급·대세포 림프종 고양이 n=27. 외부 연구비 지원 및 이해충돌 없음.",
+    "inclusionExclusion": "세포검사(19두) 또는 조직병리(8두)로 확진된 고등급 림프종 1차 치료례. 프로토콜: 1–6주 주간 COP(빈크리스틴 0.5 mg/m² IV, 사이클로포스파미드 150 mg/m² PO 2일 분할, 프레드니솔론 40 mg/m² q24h×7일→20 mg/m² q48h) 후 7·10·13·16·19·22주 DOX(1 mg/kg 또는 25 mg/m² IV q3w × 6회). L-asparaginase 병용 허용(10두, 14회, 중앙 572.20 IU/kg).",
+    "baselineClinical": "중앙 연령 11세(1–17), 중앙 체중 4.7 kg(2.04–8.39), 18 MC/1 FI/8 FS, DSH 22/27두. 발생 부위: GI 9(33.3%), 간·비장 5, 다발성 5, 비강 3, 점막피부 2, 흉강 1, 신장 1, 피부 1. FeLV/FIV 검사 9두 전원 음성.",
+    "followUp": "총 투여 횟수 COP 132회(중앙 6, 범위 2–6), DOX 77회(중앙 3, 범위 1–6; 중앙 용량 16.49 mg/m², 범위 13.01–24.9). 진행일자 확인 17두, 사망 24두, 생존 추적 3두(201, 628, 785일)."
+  },
+  "outcomes": {
+    "metrics": [
+      {
+        "label": "항암 반응률",
+        "value": "6주 ORR 77.7% · 최대 85.2%",
+        "detail": "COP 최대 반응 CR 10(37.0%), PR 12(44.4%). 4두(14.8%) 무반응. COP 불응(SD/PD) 5두 중 DOX 전환 후 본문 Results는 3두 반응(1 CR+2 PR), 초록은 1 PR로 상이하게 기술됨."
+      },
+      {
+        "label": "생존 분석 (PFS · MST)",
+        "value": "PFS 98일 · MST 154일",
+        "detail": "PFS IQR 41–141일(n=17), MST IQR 102–546일. DOX 종료 시 CR 달성군은 PFS 554.5일(P<.0001), MST 546일(P=.002)로 유의하게 우수함."
+      },
+      {
+        "label": "유의한 불량 예후인자",
+        "value": "LMR <3.4 · 고칼슘혈증 · 비강형",
+        "detail": "LMR <3.4: PFS 81 vs 127일(P=.035), MST 107 vs 430일(P=.003). 고칼슘혈증: MST 109 vs 177.5일(P=.029). 비강 림프종: PFS 17일(P=.001). L-asparaginase: PFS 59.5 vs 127일(P=.012, 선택 편향 추정)."
+      },
+      {
+        "label": "안전성 및 신기능",
+        "value": "G3–4 호중구감소 COP 6건 vs DOX 0건",
+        "detail": "고등급 독성(G3 3, G4 3)은 전원 COP 구간에 국한됨(발열성 호중구감소·치료관련 사망 0건). 투여 지연 COP 23회(호중구감소 18) vs DOX 2회. 중앙 크레아티닌 1.1→1.2→1.1 mg/dL(n=19→9→6)로 안정적."
+      }
+    ],
+    "dosingHighlight": "LMR(림프구/단핵구 비) <3.4는 MST가 4분의 1(107일 vs 430일)로 급감하는 강력한 예후지표로 재확인되었으며, DOX 구간에는 3주 간격 스케줄로 방문 빈도를 줄이면서도 중증 골수억제와 신독성 악화가 관찰되지 않음."
+  },
+  "appraisal": {
+    "bullets": [
+      "강점: 20년간 축적된 실임상 코호트에서 순차 COP→DOX 프로토콜의 구간별 독성(COP 집중 vs DOX 0건)과 크레아티닌 추이, LMR <3.4 예후력을 구체적으로 제시함.",
+      "표본·이질성 한계: 단일기관 소표본(n=27) 후향 연구이며 GI·간비장·다발성·비강 등 예후가 크게 다른 해부학적 아형이 혼재돼 있음.",
+      "측정·보고 편향: 2010년 전후 반응 판정 기준 변경(WHO→VCOG), 보호자 보고 기반 독성(회상 편향), DOX 투여 후 Day 7 CBC 및 요비중(USG) 검사 불일치, 그리고 초록과 본문 Results 간 COP 불응 후 DOX 반응 두수(1 PR vs 3두) 불일치가 존재함.",
+      "교란 요인: L-asparaginase 투여군에서 PFS가 더 짧게 나타난 것은 초기 중증도가 높은 환자에 선별 투여된 적응증 교란(confounding by indication) 가능성이 높음."
+    ]
+  },
+  "figure": {
+    "label": "PMC13735059 원문 본문 Kaplan–Meier 생존곡선 및 예후인자 표",
+    "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 전체 PFS/MST 생존곡선, DOX 종료 시 CR 달성 여부별 생존 차이 및 LMR <3.4 분석표를 확인할 수 있음.",
+    "imgSrc": "",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13735059/",
+    "otherFigures": "PMC13735059 Survival curves & prognostic factor analysis"
+  }
+},
+{
+  "id": "fvets_1759873_mmvd_poc_lactate_2026",
+  "journal": "화제 논문(기타 저널)",
+  "system": "순환기",
+  "species": "개 (Canine)",
+  "badge": "국내 다기관 · 무료 OA",
+  "evidenceLevel": "후향적 관찰 연구 (n=33, 국내 2개 상급병원)",
+  "titleKo": "개 MMVD 관리 상태 및 급성 비대상성 심부전(CHF) 평가에서 발바닥 모세혈 현장형(POC) 젖산 측정의 임상적 유용성",
+  "titleEn": "Clinical utility of point-of-care lactate measurement for assessing management status and prognosis in dogs with myxomatous mitral valve disease",
+  "authors": "Wangyu Choi, Ji-young Ha, Eon-Seung Jeong, Young-Min Yun (제주대 수의대 · 잠실베스트 · 시우동물의료센터)",
+  "pubDate": "2026-02-20",
+  "citation": "Front Vet Sci. 2026 Feb 20;13:1759873",
+  "doi": "10.3389/fvets.2026.1759873",
+  "pmcid": "PMC12962887",
+  "pmid": "41800316",
+  "license": "CC BY 4.0",
+  "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12962887/",
+  "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12962887/pdf/",
+  "cardTakeaway": "호흡곤란 위험이 큰 MMVD 환견에서 발바닥 모세혈 POC 젖산(StatStrip Xpress®)은 Stage B2(2.17)와 조절된 Stage C(2.50 mmol/L) 간 차이가 없었던 반면, 급성 비대상성 Stage C에서는 5.61 mmol/L로 현저히 상승함(AUC 0.94; 기준치 3.0 mmol/L에서 민감도 100%, NPV 100%).",
+  "kpis": [
+    {
+      "label": "급성 비대상성 Stage C 젖산",
+      "value": "5.61 ± 1.98 mmol/L",
+      "sub": "중앙 5.4 (범위 3.0–8.2) · P=0.002"
+    },
+    {
+      "label": "B2 vs 조절된 Stage C",
+      "value": "2.17 vs 2.50 mmol/L",
+      "sub": "유의차 없음 (P=0.456)"
+    },
+    {
+      "label": "ROC 진단능 (AUC)",
+      "value": "0.94 (95% CI 0.85–1.00)",
+      "sub": "P<0.001 · Youden cut-off 3.0 mmol/L"
+    },
+    {
+      "label": "3.0 mmol/L 민감도 · 특이도 · NPV",
+      "value": "100% · 72% · 100%",
+      "sub": "≥3.0 비율: B2 15.4% · 조절C 23.1% · 급성C 100%"
+    }
+  ],
+  "textbook": {
+    "connection": "ACVIM MMVD 합의 지침(2019, PDF p.4 & p.7)은 Stage C를 입원이 필요한 급성 심부전과 외래 관리가 가능한 만성 조절 심부전을 모두 포함하는 이질적 군으로 명시하며, NT-proBNP를 보조 바이오마커로 권고함. 본 국내 2개 상급병원 연구는 기존 심장 바이오마커와 달리 실시간 전신 조직 관류를 반영하는 최소침습 발바닥 모세혈 젖산 측정을 도입해 급성 비대상성 Stage C 감별 보조지표로서 가능성을 제시함.",
+    "excerpts": [
+      {
+        "source": "ACVIM_MMVD_2019.pdf (교과서 · ACVIM Consensus, PDF p.4)",
+        "note": "Stage C 내 급성 입원 심부전과 외래 조절 심부전의 임상적 이질성 명시",
+        "quote": "Stage C denotes dogs with either current or past clinical signs of heart failure caused by MMVD. Because of important treatment differences between dogs with acute heart failure requiring hospital care and those in which heart failure can be treated on an outpatient basis, these issues have been addressed separately by the panel."
+      },
+      {
+        "source": "ACVIM_MMVD_2019.pdf (교과서 · ACVIM Consensus, PDF p.7)",
+        "note": "유증상 MMVD에서 보조 바이오마커(NT-proBNP)의 높은 음성예측 가치 원리",
+        "quote": "A normal or near normal NT-proBNP concentration in a dog with clinical signs of cough, dyspnea, or exercise intolerance strongly suggests that heart failure is not the cause of the clinical signs."
+      }
+    ]
+  },
+  "introBackground": {
+    "context": "MMVD는 개 후천성 심장질환의 약 75%를 차지하며 Stage C에는 안정적으로 조절되는 환견과 즉각 처치가 필요한 급성 비대상성 환견이 함께 포함됨. 급성 호흡곤란 환견에서 경정맥 채혈을 위한 보정은 치명적 악화를 초래할 수 있음.",
+    "gap": "기존 심장 바이오마커(NT-proBNP·cTnI)는 심근 벽응력·손상을 주로 반영하며 실시간 전신 조직 저관류를 직접 정량화하지 못함. 또한 선행 MMVD 젖산 연구들은 정맥혈을 사용하고 Stage C 내부의 혈역학적 안정성 여부를 구분하지 않았음.",
+    "hypothesis": "발바닥 모세혈 기반 휴대용 젖산 측정기(StatStrip Xpress®)를 사용하면 최소 보정만으로 안정적 Stage C(B2와 유사)와 급성 비대상성 Stage C(현저한 고젖산혈증)를 구분할 수 있을 것."
+  },
+  "populationDesign": {
+    "studyDesign": "국내 2개 상급 동물의료센터(잠실베스트·시우) 후향적 관찰 연구(2025.06–2025.11). 제주대 IACUC 승인(2025-0105), RISE 사업 지원, 이해충돌 없음.",
+    "inclusionExclusion": "총 n=33 (Stage B2 n=13, 조절된 Stage C n=13, 급성 비대상성 Stage C n=7). Stage D(푸로세미드 >8 mg/kg/day), 종양·패혈증·미조절 내분비질환 등 젖산 상승 전신질환 배제.",
+    "baselineClinical": "평균 연령 13.6세, 평균 체중 4.3 kg (B2 13.5±3.4세/4.2 kg, 조절C 12.5±3.0세/3.8 kg, 급성C 14.0±2.3세/4.4 kg; 군 간 연령·체중·성별·품종 유의차 없음). 품종은 말티즈(16)·푸들(7) 등 소형견 중심.",
+    "followUp": "내원 후 약 5분 내 조용한 환경에서 발바닥 모세혈 0.3–0.6 μL를 채취해 StatStrip Xpress®로 전혈 젖산 측정. 단일 시점 측정(연속 추적 없음). 사후 검정력 96%(Cohen's d=2.01)."
+  },
+  "outcomes": {
+    "metrics": [
+      {
+        "label": "군별 전혈 젖산 농도 (평균±SD)",
+        "value": "B2 2.17 · 조절C 2.50 · 급성C 5.61 mmol/L",
+        "detail": "Kruskal-Wallis P=0.002. 급성C는 B2·조절C 대비 모두 유의하게 높음(Dunn P=0.002). B2 vs 조절C 유의차 없음(P=0.456). 중앙값: B2 1.8(0.6–3.7), 조절C 2.5(1.1–5.0), 급성C 5.4(3.0–8.2)."
+      },
+      {
+        "label": "Cut-off 3.0 mmol/L 이상 비율",
+        "value": "B2 15.4% · 조절C 23.1% · 급성C 100%",
+        "detail": "B2 2/13두, 조절C 3/13두, 급성C 7/7두가 3.0 mmol/L 이상. Table 3 2×2 표에서는 High(>3.0) FP 7두로 집계됨(경계치 3.0 포함 여부 표기 확인 필요)."
+      },
+      {
+        "label": "ROC 진단 성능 (혈역학적 불안정)",
+        "value": "AUC 0.94 (95% CI 0.85–1.00, P<0.001)",
+        "detail": "최적 기준치 3.0 mmol/L: 민감도 100%, 특이도 72.0%, NPV 100.0%."
+      },
+      {
+        "label": "사망 증례 관찰",
+        "value": "비생존 2두: 5.4 · 8.2 mmol/L",
+        "detail": "연구 내 가장 높은 젖산 수치를 보인 2두가 사망했으나 표본 수 부족으로 예후 cut-off 확정은 불가함."
+      }
+    ],
+    "dosingHighlight": "임상 해석 주의: 3.0 mmol/L는 이분법적 진단 경계가 아니라 '임상적 불확실성 증가 구간(gray zone)'으로 해석해야 하며, 신체검사(호흡수·심박수)·영상·기존 심장 지표와 통합해 모니터링 및 재평가 근거로 활용해야 함."
+  },
+  "appraisal": {
+    "bullets": [
+      "강점: 말티즈·푸들 위주 국내 소형견 상급병원 실제 코호트에서 Stage C를 '조절 vs 급성 비대상성'으로 세분화하고, 보정 스트레스를 최소화하는 발바닥 모세혈 POC 젖산의 실용성을 입증함.",
+      "표본·설계 한계: 급성 비대상성 Stage C가 n=7로 매우 작고 단일 시점 측정만 수행해 연속 젖산 변화(lactate clearance)나 정량적 예후 모델을 제시하지 못함.",
+      "동반 지표 부재 및 경계치 불일치: 동시 측정된 혈압·정맥혈/중심검사 젖산 비교·관류 지표가 없으며, 본문(B2 2+조절C 3=5두 ≥3.0)과 Table 3(FP 7두) 간 숫자 불일치가 있어 특이도 해석 시 유의가 필요함.",
+      "국내 임상 적용성: 국내 소형견 품종 분포와 부합해 응급실 트리아지 시 3.0 mmol/L 미만이면 급성 저관류 가능성이 낮음(NPV 100%)을 빠르게 스크리닝하는 보조 도구로 활용 가치가 높음."
+    ]
+  },
+  "figure": {
+    "label": "PMC12962887 Figure 2 (군별 젖산 박스플롯) & Figure 3 (ROC 곡선)",
+    "caption": "CC BY 4.0 라이선스로 PMC 원문에서 Stage B2·조절된 C·급성 비대상성 C 젖산 분포 및 3.0 mmol/L 기준선, AUC 0.94 ROC 곡선을 확인할 수 있음.",
+    "imgSrc": "",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12962887/",
+    "otherFigures": "PMC12962887 Fig 1 (flowchart), Fig 2 (boxplot), Fig 3 (ROC)"
+  }
+},
+{
+  "id": "cvj_67_535_ps_cpcph_rv_2026",
+  "journal": "화제 논문(기타 저널)",
+  "system": "순환기",
+  "species": "개 (Canine)",
+  "badge": "심초음파 비교 · 무료 OA",
+  "evidenceLevel": "후향적 단면 관찰 연구 (n=64)",
+  "titleKo": "폐동맥협착(PS)과 만성 모세혈관전 폐고혈압(cPCPH) 견의 우심·좌심 형태 및 수축기능 심초음파 비교",
+  "titleEn": "Right and left heart morphology and function in dogs with compensated chronic right ventricular pressure overload secondary to pulmonic stenosis or precapillary pulmonary hypertension",
+  "authors": "Emilie Van Renterghem, Marine Lekane, Kris Gommeren, Anne-Christine Merveille (University of Liège, Belgium)",
+  "pubDate": "2026-05-01",
+  "citation": "Can Vet J. 2026 May;67(5):535–545",
+  "doi": "10.0000/cvj.67.535",
+  "pmcid": "PMC13142056",
+  "pmid": "42095173",
+  "license": "CVMA Open Access (PMC Free)",
+  "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13142056/",
+  "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13142056/pdf/",
+  "cardTakeaway": "유사한 보상성 우심실 압력과부하(RVPG >55 mmHg) 조건에서 PS 견은 cPCPH 견보다 우심실 동심성 비대가 뚜렷하고 확장·수축기능 저하·수축기 심실중격 편평화(EIs) 및 중등도~중증 TR이 적었음(RVPG 보정 후에도 질환군 독립 효과 유지).",
+  "kpis": [
+    {
+      "label": "중앙 RVPG (PS vs cPCPH)",
+      "value": "108 vs 91 mmHg",
+      "sub": "P=0.022 · ANCOVA로 RVPG 보정 분석"
+    },
+    {
+      "label": "우심실 확장 (RVIDd/Ao · N-RVAd)",
+      "value": "cPCPH 0.13 · 1.17",
+      "sub": "PS 0.10 (P=0.004) · 0.83 (P=0.010)"
+    },
+    {
+      "label": "우심실 수축기능 (RVFAC · N-RVAs)",
+      "value": "PS 57% vs cPCPH 37%",
+      "sub": "P=0.004 · N-RVAs 0.35 vs 0.69 (P=0.001)"
+    },
+    {
+      "label": "중등도~중증 TR / 수축기 EIs",
+      "value": "cPCPH 72% · EIs 1.50",
+      "sub": "PS 6% (P<0.001) · EIs 1.22 (P=0.013)"
+    }
+  ],
+  "textbook": {
+    "connection": "ACVIM 폐고혈압 합의 지침(2020, PDF p.5 & p.7)은 심초음파로 PH 확률을 평가할 때 삼첨판 역류 속도(TRV >3.4 m/s, PG >46 mmHg)와 더불어 심실중격 편평화(특히 수축기), 폐동맥 확장, 우심방 확장 등 해부학적 징후를 통합 해석할 것을 권고함. 본 2026 CVJ 연구는 동일한 수준의 압력과부하라도 선천성 PS(동심성 비대·기능 보존)와 만성 모세혈관전 PH(편심성 확장·조기 수축기능 저하·더 심한 EIs)의 우심실 리모델링이 본질적으로 다름을 정량 증명함.",
+    "excerpts": [
+      {
+        "source": "ACVIM_PH_2020.pdf (교과서 · ACVIM Consensus, PDF p.5)",
+        "note": "폐고혈압 심초음파 확률 평가 시 3개 해부학적 부위 징후(Table 3)",
+        "quote": "Anatomic site 1: Ventricles — Flatting of the interventricular septum (especially systolic flattening) | Anatomic site 2: Pulmonary artery — Pulmonary artery enlargement (PA/Ao >1.0) | Anatomic site 3: Right atrium and caudal vena cava — Right atrial enlargement"
+      },
+      {
+        "source": "ACVIM_PH_2020.pdf (교과서 · ACVIM Consensus, PDF p.7)",
+        "note": "중등도 이상 폐고혈압의 기준 TR 역류 압력차/속도 컷오프",
+        "quote": "a tricuspid regurgitation PG cutoff of >46 mm Hg (TRV >3.4 m/s). This roughly equates to what has been conventionally referred to as at least moderate PH."
+      }
+    ]
+  },
+  "introBackground": {
+    "context": "폐동맥협착(PS)과 만성 모세혈관전 폐고혈압(cPCPH)은 모두 만성 우심실 압력과부하(RVPO)를 유발하지만, 인의·실험 모델에서는 동일 압력이라도 PS보다 PH에서 우심실 확장 및 부전이 더 빨리 진행하는 것으로 알려져 있음.",
+    "gap": "수의학에서 우심부전(R-CHF)이 없는 보상성 단계의 PS와 cPCPH 견을 직접 비교해 RVPG를 보정한 뒤 우심실·좌심실 리모델링 및 수축기능 차이를 규명한 연구가 부족했음.",
+    "hypothesis": "R-CHF가 없는 보상성 상태에서도 유사한 RVPG 수준에서 cPCPH 견은 PS 견보다 더 심한 우심실 확장, 수축기능 저하 및 좌심실 압박(중격 편평화)을 보일 것."
+  },
+  "populationDesign": {
+    "studyDesign": "벨기에 리에주대 후향적 단면 관찰 연구(2014.11–2022.03). 비진정 심초음파 시행, 단일 수의심장전문의가 EchoPac으로 모든 계측(3회 연속 박동 평균). 총 n=64(PS 31, cPCPH 18, 정상 대조 15).",
+    "inclusionExclusion": "PS: 폐동맥판 이상 및 고정 경폐동맥압력차 >55 mmHg(동적 성분 <25 mmHg 또는 <30%). cPCPH: >1개월 만성 호흡기·심혈관 증상 및 TR 속도 >3.7 m/s(RVPG >55 mmHg). R-CHF 병력/현재 소견, 급성 PTE(Group 4a), 유의한 MMVD(LA/Ao ≥1.6 등) 배제.",
+    "baselineClinical": "PS(n=31): 중앙 연령 0.50세(0.10–14), 체중 7.2 kg, 프렌치 불독 12·잉글리시 불독 4 등 단두종 다수, 아테놀롤 4두. cPCPH(n=18): 중앙 연령 8.95세(2.8–15.9, P<0.001), 체중 6.45 kg, 치와와 8두 등. 원인: Group 3(7)·Group 5(7)·Group 6(4). 대조(n=15): 1.5세, 12.5 kg.",
+    "followUp": "단면 비교 연구. 그룹 간 RVPG 차이(PS 108 vs cPCPH 91 mmHg) 보정을 위해 ANCOVA 수행."
+  },
+  "outcomes": {
+    "metrics": [
+      {
+        "label": "우심실 확장 및 비대 패턴",
+        "value": "PS 동심성 비대 vs cPCPH 편심성 확장",
+        "detail": "RVIDd/Ao: cPCPH 0.13 vs PS 0.10(P=0.004). N-RVAd: 1.17 vs 0.83(P=0.010). RVFWd/LVFWd: PS 1.00 vs cPCPH 0.90(P=0.020). RVFWd/RVIDd: PS 0.44 vs cPCPH 0.31(P<0.001)."
+      },
+      {
+        "label": "우심실 수축기능 (RVFAC · N-RVAs · N-TAPSE)",
+        "value": "RVFAC: PS 57% vs cPCPH 37%",
+        "detail": "N-RVAs: cPCPH 0.69 vs PS 0.35(P=0.001). RVFAC·N-RVAs는 RVPG와 무관하게 질환군 자체에 의해 좌우됨(P<0.001). 단순 비교 시 N-TAPSE 유의차 없으나 ANCOVA 보정 후 cPCPH에서 RVPG 상승에 따른 저하 유의(P=0.030)."
+      },
+      {
+        "label": "좌심실 상호작용 및 중격 편평화",
+        "value": "EIs: cPCPH 1.50 vs PS 1.22 (P=0.013)",
+        "detail": "LVEDV-I·LVESV-I는 대조군(52.7, 21.6) 대비 PS(30.8, 9.7)·cPCPH(27.35, 6.75) 모두 감소(P<0.001). ANCOVA에서 EId·EIs·LVESV-I는 RVPG와 질환군 모두에 유의하게 영향받음(P<0.042)."
+      },
+      {
+        "label": "삼첨판 역류(TR) 중증도",
+        "value": "중등도~중증: cPCPH 72% vs PS 6%",
+        "detail": "cPCPH 경증 5(27.8%)·중등도 5(27.8%)·중증 8(44.4%). PS 없음 18(58.1%)·경증 11(35.5%)·중등도 1(3.2%)·중증 1(3.2%), P<0.001."
+      }
+    ],
+    "dosingHighlight": "임상 시사점: cPCPH에서 흔한 중등도~중증 TR은 전부하 증가로 RVFAC·TAPSE를 과대평가(거짓 정상화)할 수 있어, 참고범위 내 수치(>30%)라도 조기 수축기능 저하 가능성을 염두에 두고 EIs·LVESV-I 및 RVPG 보정 추세를 함께 평가해야 함."
+  },
+  "appraisal": {
+    "bullets": [
+      "강점: 단순 압력차 비교의 함정을 ANCOVA로 보정해 '원인 질환 자체(선천성 PS vs 만성 cPCPH)'가 우심실 적응 양상과 좌심실 압박을 독립적으로 결정함을 보여줌.",
+      "DOI 메타데이터 참고: PMC 원문 페이지에 공식 DOI 문자열이 별도 표기되지 않아 관리용 식별자(`10.0000/cvj.67.535`) 대신 PMID `42095173` 및 PMCID `PMC13142056` 링크로 원문 접근을 우선 안내함.",
+      "연령·품종·약물 교란: PS군은 선천성 특성상 훨씬 어리고(0.5세 vs 8.95세) 단두종이 많았으며, cPCPH군은 일부 실데나필·피모벤단 등을 복용 중이었음(단, 이뇨·혈관확장제 복용에도 불구하고 cPCPH 기능이 더 낮았음).",
+      "측정 한계: 침습적 우심도자술 없이 도플러 압력차로 RVPG를 추정했고(우심방압·폐동맥압 미가산), 측정 가능한 TR이 없는 PH 환견은 선택 편향으로 제외되었을 수 있음."
+    ]
+  },
+  "figure": {
+    "label": "PMC13142056 Figure 1 (RVPG 대비 우심·좌심 지표 상관분석)",
+    "caption": "PMC 원문에서 RVPG 증가에 따른 RVFWd/LVFWd, RVFWd/RVIDd, LVESV-I, EIs, N-TAPSE의 PS vs cPCPH 기울기 차이를 확인할 수 있음.",
+    "imgSrc": "",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13142056/",
+    "otherFigures": "PMC13142056 Table 3 (full echo table) & Fig 1 (ANCOVA scatter plots)"
+  }
+}
+]
 
     const STORAGE_KEYS = {
       hidden: 'vet_journal_hub_v2_hidden',
