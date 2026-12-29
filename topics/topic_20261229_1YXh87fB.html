@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Acute Hemorrhagic Diarrhea Syndrome (Canine) | 내과 데일리 스터디</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2f7;
+  --text: #182230;
+  --text-muted: #526071;
+  --border: #d8e0ea;
+  --primary: #1d4ed8;
+  --primary-soft: #e8efff;
+  --accent: #0f766e;
+  --accent-soft: #e6f7f5;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --font-scale: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #273449;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-soft: rgba(59,130,246,0.18);
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45,212,191,0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251,191,36,0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248,113,113,0.18);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #273449;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: rgba(59,130,246,0.18);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45,212,191,0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251,191,36,0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248,113,113,0.18);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { font-size: calc(16px * var(--font-scale)); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  padding-bottom: 86px;
+}
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container, .bottom-nav-inner { max-width: 760px; margin: 0 auto; }
+}
+@media (min-width: 1024px) {
+  .container, .bottom-nav-inner { max-width: 980px; margin: 0 auto; }
+}
+header.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.top-inner {
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+@media (min-width: 768px) and (max-width: 1023px) { .top-inner { max-width: 760px; margin: 0 auto; } }
+@media (min-width: 1024px) { .top-inner { max-width: 980px; margin: 0 auto; } }
+.title-wrap h1 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+.title-wrap .sub { font-size: 0.78rem; color: var(--text-muted); }
+.controls { display: flex; align-items: center; gap: 6px; }
+.font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.ctrl-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: none;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctrl-btn.active { background: var(--primary); color: #fff; }
+.theme-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Badges */
+.badge-sp {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Cards Tab */
+.deck-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.84rem; color: var(--text-muted); }
+.progress-bar { width: 100%; height: 6px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+.progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+.card-stage { perspective: 1200px; min-height: 290px; }
+.flashcard { display: none; cursor: pointer; }
+.flashcard.active { display: block; }
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+.flashcard.flipped .card-inner { transform: rotateY(180deg); }
+.card-face {
+  position: relative;
+  min-height: 290px;
+  backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.card-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  background: var(--surface);
+  border-color: var(--accent);
+}
+.card-meta { display: flex; justify-content: space-between; align-items: center; }
+.card-num { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+.card-q { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+.card-a { font-size: 0.96rem; line-height: 1.62; }
+.card-hint { margin-top: auto; font-size: 0.8rem; color: var(--primary); text-align: center; font-weight: 600; padding-top: 10px; border-top: 1px dashed var(--border); }
+.card-src-note { margin-top: auto; font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.act-btn { padding: 12px; border-radius: 12px; border: 1px solid var(--border); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+.act-retry { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.act-know { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.card-nav { display: flex; justify-content: space-between; margin-top: 10px; }
+.nav-mini { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; }
+
+/* Summary Tab */
+.accordion-toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.tool-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+details.sec {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details.sec > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+}
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--primary);
+  transition: transform 0.2s;
+}
+details.sec[open] > summary::before { transform: rotate(90deg); }
+details.sec[open] > summary { border-bottom: 1px solid var(--border); }
+.sec-body { padding: 14px 16px; font-size: 0.92rem; }
+.sec-body h4 { margin: 14px 0 6px; font-size: 0.93rem; color: var(--primary); }
+.sec-body h4:first-child { margin-top: 0; }
+.sec-body ul { margin: 4px 0 10px; padding-left: 20px; }
+.sec-body li { margin-bottom: 5px; }
+.callout {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 0.88rem;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+}
+.callout.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+table.dt th, table.dt td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+table.dt th { background: var(--surface-alt); font-weight: 700; }
+.src-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Slides Tab */
+.slides-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+.slide-card {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 768px) { .slide-card { flex: 0 0 47%; } }
+@media (min-width: 1024px) { .slide-card { flex: 0 0 38%; } }
+.slide-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.slide-tag { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+.slide-title { margin: 0 0 10px; font-size: 1.02rem; color: var(--primary); }
+.slide-body { flex: 1; overflow-y: auto; font-size: 0.88rem; }
+.slide-body ul { margin: 0; padding-left: 18px; }
+.slide-body li { margin-bottom: 7px; }
+.slide-footer { text-align: right; font-size: 0.76rem; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); }
+
+/* Infographic */
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+/* Modal */
+dialog#srcModal {
+  max-width: 560px;
+  width: 92%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+dialog#srcModal::backdrop { background: rgba(15,23,42,0.55); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 800; }
+.modal-close { background: transparent; border: none; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+.modal-body { padding: 14px 16px; font-size: 0.88rem; }
+.modal-item { padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; margin-bottom: 10px; }
+.modal-src { font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+.modal-loc { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
+.modal-quote { font-style: italic; font-size: 0.84rem; line-height: 1.5; }
+
+/* Scroll top button */
+#toTopBtn {
+  position: fixed;
+  right: 14px;
+  bottom: 76px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  z-index: 45;
+  display: none;
+}
+
+/* Bottom Nav */
+nav.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-width: none; transform: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 60; }
+.bottom-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.nav-tab {
+  background: transparent;
+  border: none;
+  padding: 9px 4px 11px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.nav-tab .emo { font-size: 1.15rem; }
+.nav-tab.active { color: var(--primary); }
+</style>
+<style id="vet-study-responsive-v14">
+  /* 1) 플래시카드 앞·뒷면 정렬 통일: 배지와 본문 사이 과도한 빈 공간 제거 */
+  .card-face,
+  .card-face.front,
+  .card-face.back,
+  .card-front,
+  .card-back,
+  .fc-face,
+  .fc-front,
+  .fc-back,
+  .flashcard-front,
+  .flashcard-back {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+  }
+  .card-face > *,
+  .card-front > *,
+  .card-back > * {
+    margin-top: 0;
+  }
+  .card-hint,
+  .fc-hint,
+  .flip-hint,
+  .tap-hint,
+  .card-face .hint {
+    margin-top: auto !important;
+    padding-top: 10px;
+  }
+  .section-intro {
+    padding-top: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-panel {
+    scroll-margin-top: 12px;
+  }
+
+  /* 2) 모바일 기본 (< 768px): 전체 폭 100% + 터치 친화적 여백 */
+  .app-shell,
+  .container,
+  .study-shell,
+  .study-container,
+  .page-wrap,
+  .main-wrap,
+  .content-wrap,
+  main.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-nav,
+  .tab-bar,
+  .bottom-tabs,
+  .vh-bottom-nav,
+  nav[role="tablist"] {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3) 태블릿 (768px ~ 1023px): max-width 760px 중앙 정렬 */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 20px 22px 28px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 22px !important;
+      padding-right: 22px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 22px 24px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(16px, calc((100vw - 760px) / 2)) !important;
+      padding-right: max(16px, calc((100vw - 760px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+
+  /* 4) 데스크톱 (>= 1024px): max-width 980px 중앙 정렬 (390px/430px 모바일 고정 폭 해제) */
+  @media (min-width: 1024px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 24px 28px 34px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 26px !important;
+      padding-right: 26px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 26px 30px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(20px, calc((100vw - 980px) / 2)) !important;
+      padding-right: max(20px, calc((100vw - 980px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+  /* 5) 아코디언 <summary> 화살표(▼) 줄바꿈 깨짐 방지 — 한 줄 가로 정렬 */
+  details.accordion > summary,
+  details > summary {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    list-style: none !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    line-height: 1.45 !important;
+    flex-wrap: nowrap !important;
+  }
+  details > summary::-webkit-details-marker,
+  details > summary::marker {
+    display: none !important;
+    content: "" !important;
+  }
+  details > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    content: "▸";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9em;
+    line-height: 1;
+    opacity: 0.85;
+    transition: transform 0.2s ease;
+  }
+  details[open] > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    transform: rotate(90deg);
+  }
+  details > summary > .acc-num,
+  details > summary .acc-num {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  details > summary .acc-arrow,
+  details > summary .acc-chevron,
+  details > summary .vh-acc-chev {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-left: auto !important;
+  }
+  /* 6) 원본 모두 펼치기/접기 버튼이 있는 경우 중복 .vh-acc-bar 숨김 (JS 이중 안전장치 포함) */
+  .summary-hint-row .toggle-all-btn,
+  .summary-controls .toggle-all-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+</style>
+<script id="vet-study-dedup-acc-v14">
+(function () {
+  function dedupAccBars() {
+    var bars = document.querySelectorAll('.vh-acc-bar');
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      var panel = bar.closest('.tab-panel, [role="tabpanel"], section') || document.body;
+      var nativeBtn = panel.querySelector('#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]');
+      if (!nativeBtn) {
+        var btns = panel.querySelectorAll('button');
+        for (var j = 0; j < btns.length; j++) {
+          if (btns[j].closest('.vh-acc-bar')) continue;
+          var t = (btns[j].textContent || '').trim();
+          if (/^모두\s*(펼치기|접기)$/.test(t)) { nativeBtn = btns[j]; break; }
+        }
+      }
+      if (nativeBtn) {
+        bar.remove();
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', dedupAccBars);
+  } else {
+    dedupAccBars();
+  }
+  setTimeout(dedupAccBars, 120);
+})();
+</script>
+
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="header-top">
+      <div class="eyebrow">소화기 · 2026-12-29 (오전) · Row 37 · 다중 출처 종합</div>
+      <div class="controls">
+        <div class="font-btns" role="group" aria-label="글자 크기">
+          <button type="button" data-scale="0.9" onclick="setFontScale(0.9)">90%</button>
+          <button type="button" data-scale="1" onclick="setFontScale(1)">100%</button>
+          <button type="button" data-scale="1.15" onclick="setFontScale(1.15)">115%</button>
+          <button type="button" data-scale="1.3" onclick="setFontScale(1.3)">130%</button>
+        </div>
+        <button type="button" id="themeBtn" class="theme-btn" onclick="toggleTheme()" aria-label="테마 전환">🌙 다크</button>
+      </div>
+    </div>
+    <h1 class="app-title">Acute Hemorrhagic Diarrhea Syndrome (Canine)</h1>
+    <p class="app-sub">개 급성 출혈성 설사 증후군(AHDS) — Nelson 6e · Ettinger 9e Ch. 262 · Unterer &amp; Busch 2021 · VIN 2020 · Shmalberg 2019 교차 검증판</p>
+    <div class="badge-row">
+      <span class="badge">[개 전용]</span>
+      <span class="badge">5개 1차 출처</span>
+      <span class="badge">항생제 절제 원칙</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: CARDS -->
+    <section id="tab-cards" class="tab-panel active">
+      <div class="progress-row">
+        <span id="cardProgress">학습 진행 · 0 / 8 확인</span>
+        <button type="button" class="link-btn" onclick="resetCards()">초기화</button>
+      </div>
+      <div class="deck-wrap">
+        
+      <div class="flashcard" data-idx="0" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · 용어 변경 이유</span><span class="card-num">Q1 / 8</span></div>
+            <div class="card-q">과거 '출혈성 위장염(HGE)' 대신 'AHDS'라는 명칭을 사용하는 핵심 이유는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 1–4&quot;, &quot;quote&quot;: &quot;The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life.&quot;}, {&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}, {&quot;src&quot;: &quot;Nelson &amp; Couto 6e Ch. 30 (Disorders of the Stomach)&quot;, &quot;loc&quot;: &quot;pp. 462–463&quot;, &quot;quote&quot;: &quot;The name has been changed to AHDS recently because histologically the damage is in the intestines, not the stomach... These animals are typically hemoconcentrated (PCV ≥ 55%) with normal plasma total protein concentrations... Aggressive fluid therapy is initiated to treat or prevent shock, DIC, and renal failure.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a">내시경 생검 및 병리 검사에서 <strong>급성 괴사성·호중구성 병변이 소장과 대장에 국한</strong>되고, <strong>위(stomach) 염증은 동반되지 않음</strong>이 밝혀졌기 때문입니다. 현재까지 <strong>개에서만 보고</strong>된 질환입니다.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(0,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(0,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="1" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · 핵심 병인</span><span class="card-num">Q2 / 8</span></div>
+            <div class="card-q">AHDS의 가장 유력한 병인 독소와 분변 PCR·배양 검사의 해석 한계는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 1–4&quot;, &quot;quote&quot;: &quot;The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life.&quot;}, {&quot;src&quot;: &quot;VINcyclopedia of Diseases — AHDS (Canine)&quot;, &quot;loc&quot;: &quot;rev. 8/24/2020&quot;, &quot;quote&quot;: &quot;AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was &gt;60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy.&quot;}, {&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a"><strong><em>Clostridium perfringens</em> type A</strong>가 생성하는 공극 형성 독소(pore-forming toxin) <strong>NetF</strong>(31.7 kDa)가 주요 병인 인자로 지목됩니다(NetE·NetF 양성률 48.1% vs 대조군 12.1%). 단, 정상 개에서도 드물게 검출되므로 <strong>단독 확진 검사가 아닌 배제 진단 보조</strong>로만 해석합니다.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(1,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(1,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="2" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · PCV 기준 재정립</span><span class="card-num">Q3 / 8</span></div>
+            <div class="card-q">AHDS 진단 시 PCV >60%가 필수인가? 내원 시 빈혈이 있다면 무엇을 의심해야 하나?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 2, 5–7&quot;, &quot;quote&quot;: &quot;A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism.&quot;}, {&quot;src&quot;: &quot;VINcyclopedia of Diseases — AHDS (Canine)&quot;, &quot;loc&quot;: &quot;rev. 8/24/2020&quot;, &quot;quote&quot;: &quot;AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was &gt;60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a">필수가 아닙니다. 108마리 연구에서 내원 시 <strong>중앙값 PCV는 57%(범위 33–76%)</strong>였고, &gt;60%는 31%에 불과했습니다. 반대로 <strong>내원 시 빈혈(참고범위 미만)</strong>이 있다면 AHDS가 아닌 <strong>실제 장 출혈</strong>(지혈장애·궤양·종양 등)을 우선 감별해야 합니다.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(2,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(2,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="3" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · 필수 배제 질환</span><span class="card-num">Q4 / 8</span></div>
+            <div class="card-q">전해질 이상 없는 비전형 부신피질기능저하증과 AHDS를 감별하기 위해 추가할 기본 검사는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 2, 5–7&quot;, &quot;quote&quot;: &quot;A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism.&quot;}, {&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a">전형적인 저나트륨·고칼륨혈증이 없는 개도 급성 출혈성 설사로 내원할 수 있으므로, <strong>혈청 기저 코티솔(basal cortisol)</strong> 측정을 루틴 진단에 포함하는 것이 권장됩니다(&lt;2 μg/dL 시 ACTH 자극검사). 호중구감소증 동반 시 <strong>CPV PCR</strong>을 시행합니다.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(3,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(3,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="4" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · 1순위 응급 치료</span><span class="card-num">Q5 / 8</span></div>
+            <div class="card-q">AHDS 초기 치료의 최우선 핵심과 쇼크·탈수 교정 목표는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 9–12, Box 2&quot;, &quot;quote&quot;: &quot;Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR &gt;120 small/&gt;100 large, RR &gt;30, MAP &lt;80 mmHg), Temp &gt;39.5°C, WBC &lt;4,000 or &gt;25,000/µL, bands &gt;2,500/µL, immunosuppression, or PSS/liver dysfunction.&quot;}, {&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}, {&quot;src&quot;: &quot;Nelson &amp; Couto 6e Ch. 30 (Disorders of the Stomach)&quot;, &quot;loc&quot;: &quot;pp. 462–463&quot;, &quot;quote&quot;: &quot;The name has been changed to AHDS recently because histologically the damage is in the intestines, not the stomach... These animals are typically hemoconcentrated (PCV ≥ 55%) with normal plasma total protein concentrations... Aggressive fluid therapy is initiated to treat or prevent shock, DIC, and renal failure.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a"><strong>신속하고 적극적인 정맥 결정질 수액(IV isotonic crystalloid)</strong> 요법입니다. 발병 초기에 혈관 내 수분 소실로 피부 긴장도가 정상처럼 보일 수 있으나 급격히 악화되므로, <strong>쇼크 볼루스(예: 30 mL/kg 10분, 최대 3회) 또는 고속 CRI(40–60 mL/kg/h)</strong>로 <strong>PCV를 정상 중간 범위</strong>까지 교정합니다.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(4,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(4,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="5" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · 항생제 사용 원칙</span><span class="card-num">Q6 / 8</span></div>
+            <div class="card-q">비패혈성 AHDS에서 항생제를 루틴으로 쓰지 않는 이유와 반드시 써야 하는 예외 기준은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 9–12, Box 2&quot;, &quot;quote&quot;: &quot;Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR &gt;120 small/&gt;100 large, RR &gt;30, MAP &lt;80 mmHg), Temp &gt;39.5°C, WBC &lt;4,000 or &gt;25,000/µL, bands &gt;2,500/µL, immunosuppression, or PSS/liver dysfunction.&quot;}, {&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}, {&quot;src&quot;: &quot;VINcyclopedia of Diseases — AHDS (Canine)&quot;, &quot;loc&quot;: &quot;rev. 8/24/2020&quot;, &quot;quote&quot;: &quot;AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was &gt;60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a">전향적·무작위 연구에서 <strong>비패혈성 AHDS에 항생제(Amoxicillin/clavulanate, ±Metronidazole)는 회복 기간·생존율 이득이 없고</strong> 내성·장내 불균형만 유발합니다. <strong>예외 적응증:</strong> 수액 교정 후에도 지속되는 빈맥·저혈압·의식저하, 발열(&gt;39.5°C), WBC &lt;4,000 또는 &gt;25,000/μL, 간균형 호중구 &gt;2,500/μL(VIN은 &gt;1.5×10⁹/L), 면역억제, PSS/간부전.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(5,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(5,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="6" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · 영양 & 보조요법</span><span class="card-num">Q7 / 8</span></div>
+            <div class="card-q">장기간 금식 대신 조기 경장 영양을 권장하는 이유와 선호되는 진통제는?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}, {&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 9–12, Box 2&quot;, &quot;quote&quot;: &quot;Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR &gt;120 small/&gt;100 large, RR &gt;30, MAP &lt;80 mmHg), Temp &gt;39.5°C, WBC &lt;4,000 or &gt;25,000/µL, bands &gt;2,500/µL, immunosuppression, or PSS/liver dysfunction.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a">단기간 금식도 융모 위축·장벽 손상·세균 전위 위험을 높입니다. <strong>조기 경장 영양(고소화성 저지방 식이, 소량 빈회)</strong>과 항구토제(<strong>Maropitant 1 mg/kg IV/SC q24h</strong>)가 권장됩니다. 진통제는 장운동 억제·점막 손상이 적은 <strong>Buprenorphine</strong>을 선호하며 <strong>NSAIDs는 금기</strong>입니다.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(6,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(6,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard" data-idx="7" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-meta"><span class="chip">개 전용 · 예후 & 장기 합병증</span><span class="card-num">Q8 / 8</span></div>
+            <div class="card-q">입원 치료 시 AHDS의 단기 생존율과 장기적으로 흔히 남는 위장관 후유증은?</div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta"><span class="chip chip-ok">정답 · 해설</span><button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 1–4&quot;, &quot;quote&quot;: &quot;The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life.&quot;}, {&quot;src&quot;: &quot;VINcyclopedia of Diseases — AHDS (Canine)&quot;, &quot;loc&quot;: &quot;rev. 8/24/2020&quot;, &quot;quote&quot;: &quot;AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was &gt;60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy.&quot;}]" onclick="event.stopPropagation();openSrcModal(this)">출처</button></div>
+            <div class="card-a">대부분 <strong>24–72시간 내 빠르게 회복</strong>하며 입원 시 <strong>사망률 &lt;10%(생존율 90–95%, 비항생제 128마리 코호트 98%)</strong>입니다. 그러나 약 <strong>30%</strong>에서 추후 <strong>만성 설사</strong>가 발생하므로(대조군 14%), 장벽 회복·프로바이오틱스·항생제 절제가 장기 예후에도 중요합니다.</div>
+            <div class="card-actions">
+              <button type="button" class="btn-review" onclick="event.stopPropagation();markCard(7,'review')">다시 보기</button>
+              <button type="button" class="btn-know" onclick="event.stopPropagation();markCard(7,'know')">알고 있음</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="deck-nav">
+        <button type="button" onclick="moveCard(-1)">이전</button>
+        <span id="deckCounter">1 / 8</span>
+        <button type="button" onclick="moveCard(1)">다음</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="acc-toolbar">
+        <button type="button" onclick="toggleAllAcc(true)">모두 펼치기</button>
+        <button type="button" onclick="toggleAllAcc(false)">모두 접기</button>
+      </div>
+
+      <details class="acc" open>
+        <summary><span class="acc-arrow">▸</span><span class="acc-title">① 정의 · 역학 · 명칭 변경 배경 [개 전용]</span></summary>
+        <div class="acc-body">
+          <p class="lead"><strong>Acute Hemorrhagic Diarrhea Syndrome (AHDS)</strong>는 갑작스러운 심한 혈성 설사와 장강 내 대량 체액 손실을 특징으로 하는 <strong>개 전용</strong> 급성 위장관 증후군입니다. <button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 1–4&quot;, &quot;quote&quot;: &quot;The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life.&quot;}, {&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}, {&quot;src&quot;: &quot;Nelson &amp; Couto 6e Ch. 30 (Disorders of the Stomach)&quot;, &quot;loc&quot;: &quot;pp. 462–463&quot;, &quot;quote&quot;: &quot;The name has been changed to AHDS recently because histologically the damage is in the intestines, not the stomach... These animals are typically hemoconcentrated (PCV ≥ 55%) with normal plasma total protein concentrations... Aggressive fluid therapy is initiated to treat or prevent shock, DIC, and renal failure.&quot;}]" onclick="openSrcModal(this)">출처</button></p>
+          <ul>
+            <li><strong>HGE 명칭 폐기 이유:</strong> 내시경 생검 연구에서 급성 괴사성·호중구성 병변이 <strong>소장과 대장에만 국한</strong>되고 위(stomach) 염증은 없음이 확인되어, 기존 '출혈성 위장염(HGE)' 대신 AHDS를 표준 용어로 사용합니다.</li>
+            <li><strong>호발 개체:</strong> 연령·품종 무관하게 발생 가능하나, 주로 <strong>중년령(중앙값 5.0세, 0.3–16세) 소형·토이 품종(중앙값 9.8 kg, 1.5–55.2 kg)</strong>에서 흔합니다(Yorkshire terrier, Miniature schnauzer, Miniature pinscher, Maltese, Dachshund, Toy poodle, Bichon frise, Shetland sheepdog, CKCS 등).</li>
+            <li><strong>유발 요인·계절성:</strong> 전형적으로 식이 변화나 쓰레기 섭취 병력이 없으며, 한 연구에서는 겨울철 발병률이 유의하게 높았습니다.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-arrow">▸</span><span class="acc-title">② 병태생리 · 독소 기전 (NetF) · 감별</span></summary>
+        <div class="acc-body">
+          <p>급성 장 점막 상피 괴사와 혈관 투과성 급증으로 수분·전해질·단백질이 혈관 내에서 장강으로 급격히 이동합니다. <button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 1–4&quot;, &quot;quote&quot;: &quot;The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life.&quot;}, {&quot;src&quot;: &quot;VINcyclopedia of Diseases — AHDS (Canine)&quot;, &quot;loc&quot;: &quot;rev. 8/24/2020&quot;, &quot;quote&quot;: &quot;AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was &gt;60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy.&quot;}]" onclick="openSrcModal(this)">출처</button></p>
+          <ul>
+            <li><strong><em>C. perfringens</em> type A 및 NetF:</strong> 2015년 치명적 AHDS 균주 유전체 분석에서 공극 형성 독소 <strong>NetE(32.9 kDa)·NetF(31.7 kDa)·NetG(31.7 kDa)</strong>가 규명되었습니다. 분변 PCR에서 NetE/NetF 양성률이 AHDS(48.1%)에서 대조군(12.1%)보다 유의하게 높았으며, 유사 장병변을 보이는 파르보바이러스(CPV) 개에서는 검출되지 않았습니다.</li>
+            <li><strong>다른 균주 연구:</strong> 2019년 노르웨이 집단 발병에서 <em>Providencia alcalifaciens</em>가 다수 분리되어 단일 병원체 또는 유발 인자 여부가 연구 중입니다.</li>
+            <li><strong>핵심 감별진단:</strong> 개 파르보바이러스(CPV), 살모넬라·캄필로박터, 급성 췌장염, 비전형 부신피질기능저하증(애디슨병), 장폐색/장중첩/장간막염전, 약물·독소(NSAIDs, 항응고제, 독시사이클린), 응고장애, 급성 간/신부전.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-arrow">▸</span><span class="acc-title">③ 임상증상 · 혈액검사 · 진단 전략</span></summary>
+        <div class="acc-body">
+          <p>현재 비침습적 단일 확진 검사는 없으며, <strong>전형적 임상 경과 + 다른 출혈성 설사 원인 배제</strong>로 진단합니다. <button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 2, 5–7&quot;, &quot;quote&quot;: &quot;A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism.&quot;}, {&quot;src&quot;: &quot;VINcyclopedia of Diseases — AHDS (Canine)&quot;, &quot;loc&quot;: &quot;rev. 8/24/2020&quot;, &quot;quote&quot;: &quot;AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was &gt;60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy.&quot;}, {&quot;src&quot;: &quot;Nelson &amp; Couto 6e Ch. 31 (Disorders of the Intestinal Tract)&quot;, &quot;loc&quot;: &quot;pp. 482–483&quot;, &quot;quote&quot;: &quot;Patients are classically smaller breed dogs (e.g., Yorkshire Terriers, Schnauzers, Miniature Pinschers, Maltese). Diagnosis is by exclusion of other causes. Most patients have an increased PCV. Timely fluid therapy is associated with an excellent prognosis. Antimicrobial therapy has not been found beneficial.&quot;}]" onclick="openSrcModal(this)">출처</button></p>
+          <ul>
+            <li><strong>증상·신체검사:</strong> 약 50%(VIN 80%)에서 구토가 선행 후 수 시간 내 혈변이 나타납니다. 초기에는 혈관 내 수분 소실 위주라 <strong>피부 긴장도가 정상처럼 보일 수 있음</strong>에 주의합니다. 대부분 정상 체온·저체온이며 심한 복통은 드묾니다.</li>
+            <li><strong>PCV 해석 (중요 교정):</strong> 108마리 연구에서 중앙값 <strong>PCV 57%(범위 33–76%)</strong>, &gt;60%는 31%에 불과했습니다. <strong>내원 시 빈혈(참고치 미만)은 AHDS가 아닌 실제 장 출혈</strong>(응고장애·궤양·종양)을 의미합니다.</li>
+            <li><strong>백혈구·생화학:</strong> 스트레스성 백혈구상 및 경미한 좌방이동(약 50%)이 흔하나, <strong>호중구감소증</strong>(CPV 의심), <strong>호중구 &gt;20,000/μL 또는 간균형 &gt;2,500/μL</strong>(패혈증·전위 의심)는 추가 정밀 검사가 필수입니다.</li>
+            <li><strong>권장 기본 검사:</strong> PCV/TP, CBC, 혈청화학(젖산·전해질·알부민), 요비중(USG, 수액 전 신전성/신성 감별), 분변검사(기생충·CPV PCR), <strong>기저 코티솔</strong>(&lt;2 μg/dL 시 ACTH 자극검사).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-arrow">▸</span><span class="acc-title">④ 치료 프로토콜 (수액 · 항생제 절제 · 영양 · 진통)</span></summary>
+        <div class="acc-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>치료 영역</th><th>표준 권장 약제 / 전략</th><th>용량 · 임상 주의사항</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1순위 수액</strong></td><td>등장성 결정질 수액 (LRS / Acetated Ringer's)</td><td>쇼크 볼루스 30 mL/kg 10분(최대 3회) 또는 CRI 40–60 mL/kg/h.<br>목표: PCV 정상 중간, HR &lt;120(소형)/&lt;100(대형), CRT &lt;2초</td></tr>
+                <tr><td><strong>저단백 교정</strong></td><td>혈장(FFP) · 합성 콜로이드 · 알부민</td><td>Albumin &lt;1.5–2.0 g/dL + 부종/삼출/저혈량 시 고려.<br>혈장 20–25 mL/kg(DIC는 10–20 mL/kg); 사람 알부민은 제3형 과민반응 주의</td></tr>
+                <tr><td><strong>항생제 원칙</strong></td><td><strong>비패혈성 AHDS: 비권장</strong><br>예외 시 Amoxicillin/clavulanate</td><td>예외 기준 충족 시 20/2.5 mg/kg IV/SC/PO q8–12h (또는 Cefotaxime 50 mg/kg IV q8h). Metronidazole 추가 이득 없음</td></tr>
+                <tr><td><strong>항구토 · 점막</strong></td><td>Maropitant / Ondansetron / Sucralfate</td><td>Maropitant 1 mg/kg IV/SC q24h (장폐색 배제 필수).<br>Sucralfate 20–40 mg/kg PO q8–12h(식도 손상 예방, 타 약물 2시간 간격)</td></tr>
+                <tr><td><strong>진통 · 영양</strong></td><td>Buprenorphine / 조기 경장 영양</td><td>Buprenorphine 5–20 μg/kg IV/SC q6–8h 선호 (<strong>NSAIDs 금기</strong>).<br>고소화성 저지방 식이 소량 빈회 (12–24시간 내 개시 가능)</td></tr>
+                <tr><td><strong>장내 미생물</strong></td><td>다균주 프로바이오틱스 / FMT(연구 중)</td><td>유익균(<em>Blautia, C. hiranonis</em>) 회복 촉진 · 독소형 <em>C. perfringens</em> 억제.<br>Shmalberg 2019: 설사 회복일 프로바이오틱스 3.5일 vs 메트로니다졸 4.6일 vs 위약 4.8일 (p=0.17)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note"><strong>항생제 투여 예외 기준 (Unterer &amp; Busch Box 2 · Ettinger 9e Ch. 262):</strong> ① 수액·진통 후에도 지속되는 의식저하/빈맥/빈호흡(RR &gt;30)/저혈압(MAP &lt;80 mmHg) ② 내원 시 체온 &gt;39.5°C, WBC &lt;4,000 또는 &gt;25,000/μL, 간균형 &gt;2,500/μL ③ 면역억제·호중구감소증 ④ 간 세균 제거 장애(PSS·간부전). <button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 9–12, Box 2&quot;, &quot;quote&quot;: &quot;Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR &gt;120 small/&gt;100 large, RR &gt;30, MAP &lt;80 mmHg), Temp &gt;39.5°C, WBC &lt;4,000 or &gt;25,000/µL, bands &gt;2,500/µL, immunosuppression, or PSS/liver dysfunction.&quot;}, {&quot;src&quot;: &quot;Ettinger 9e Ch. 262 (Small Intestinal Diseases)&quot;, &quot;loc&quot;: &quot;pp. 1704–1705&quot;, &quot;quote&quot;: &quot;AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance.&quot;}, {&quot;src&quot;: &quot;Shmalberg et al., Front Vet Sci (2019;6:163)&quot;, &quot;loc&quot;: &quot;p. 1 (Abstract)&quot;, &quot;quote&quot;: &quot;Dogs presenting with acute diarrhea achieved acceptable fecal consistency after 3.5 ± 2.2 days when receiving probiotic, 4.6 ± 2.4 days with oral metronidazole, and 4.8 ± 2.9 days with placebo (p = 0.17). Failed to provide evidence for the common use of metronidazole.&quot;}]" onclick="openSrcModal(this)">출처</button></p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-arrow">▸</span><span class="acc-title">⑤ 합병증 모니터링 · 단기/장기 예후</span></summary>
+        <div class="acc-body">
+          <p>합병증이 없는 AHDS는 적극적인 수액·대증요법만으로 <strong>24–72시간 내 빠르게 회복</strong>합니다. <button type="button" class="src-btn" data-sources="[{&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 1–4&quot;, &quot;quote&quot;: &quot;The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life.&quot;}, {&quot;src&quot;: &quot;VINcyclopedia of Diseases — AHDS (Canine)&quot;, &quot;loc&quot;: &quot;rev. 8/24/2020&quot;, &quot;quote&quot;: &quot;AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was &gt;60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy.&quot;}, {&quot;src&quot;: &quot;Unterer &amp; Busch, Vet Clin Small Anim (2020/2021)&quot;, &quot;loc&quot;: &quot;pp. 2, 5–7&quot;, &quot;quote&quot;: &quot;A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism.&quot;}]" onclick="openSrcModal(this)">출처</button></p>
+          <ul>
+            <li><strong>주요 합병증 점검 (24–48시간 내 호전 없을 시):</strong> 패혈증·세균 전위(혈액·복수·림프절 배양), 파종성 혈관내 응고(DIC, 응고계·D-dimer), 중증 저알부민혈증(&lt;2.0 g/dL, 수액 후 재측정·UPCR·담즙산), 장중첩·췌장염.</li>
+            <li><strong>모니터링 주기:</strong> 초기 6–12시간 간격으로 PCV/TS, 전해질, 혈당, 체중, 활력징후, 소변 배출 확인(수액 과부하 주의).</li>
+            <li><strong>예후:</strong> 입원 치료 시 <strong>사망률 &lt;10%(생존율 90–95%; 항생제 미투여 128마리 코호트 생존율 98%)</strong>. 단, 추후 <strong>약 30%에서 만성 설사</strong>가 발생(대조군 14%)하므로 장기 장벽 손상과 불필요한 항생제·PPI 사용을 피하는 것이 중요합니다.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-arrow">▸</span><span class="acc-title">⑥ 참고 출처 목록 &amp; 대용량 미열람 고지</span></summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>열람·교차 검증 완료 (5개 파일):</strong>
+              <ul>
+                <li><code>Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part14_p419-547.pdf</code> (Nelson &amp; Couto 6e Ch. 26, 30, 31, pp. 462–463, 482–483, 8.60 MB)</li>
+                <li><code>Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part32_p1995-2140.pdf</code> (Ettinger 9e Ch. 262 <em>Small Intestinal Diseases</em>, pp. 1704–1705, 6.45 MB)</li>
+                <li><code>AHDS in dogs (2021).pdf</code> (Unterer &amp; Busch, <em>Vet Clin Small Anim</em> 2020/2021, 14쪽 전문, 0.95 MB)</li>
+                <li><code>Diarrhea Syndrome, Acute Hemorrhagic - VINcyclopedia of Diseases - VIN.pdf</code> (rev. 8/24/2020, 6쪽 전문, 0.54 MB)</li>
+                <li><code>Diarrhea_Probiotics vs Metronidazole (2019).pdf</code> (Shmalberg et al., <em>Front Vet Sci</em> 2019;6:163, 0.41 MB)</li>
+              </ul>
+            </li>
+            <li><strong>추가 열람 확인 (분할본 반영):</strong>
+              <ul>
+                <li><code>03 Digestive System Disorders.pdf</code> (10.09 MB — Nelson Part III 통권 원본, 10 MB 소폭 초과로 분할본 <code>part14</code>으로 대체 열람)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section id="tab-slides" class="tab-panel">
+      <div class="slide-stage">
+        
+      <div class="slide-card active" data-sidx="0">
+        <div class="slide-scroll">
+          <div class="slide-kicker">01 / 10 · 정의·역학</div>
+          <h3 class="slide-title">HGE에서 AHDS로: 개 전용 급성 출혈성 설사</h3>
+          <ul class="slide-list"><li>위(stomach) 염증 없이 소·대장 급성 괴사성·호중구성 장염만 발생</li><li>호발: 소형·토이 품종, 중년령(중앙값 5.0세, 9.8 kg; 요크셔·말티즈·미니핀·슈나우저 등)</li><li>겨울철 발병 증가 보고 · 식이 변화/부주의와 무관한 경우가 전형적</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="1">
+        <div class="slide-scroll">
+          <div class="slide-kicker">02 / 10 · 병태생리</div>
+          <h3 class="slide-title">C. perfringens NetF 독소와 혈관 투과성 급증</h3>
+          <ul class="slide-list"><li>NetF(31.7 kDa) 공극 형성 독소 양성률: AHDS 48.1% vs 대조군 12.1%</li><li>급성 장 점막 괴사 → 혈관 내 수분·단백질이 장강으로 급격히 소실</li><li>파르보바이러스(CPV) 장염에서는 NetF 균주가 검출되지 않아 단순 이차 과증식 아님</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="2">
+        <div class="slide-scroll">
+          <div class="slide-kicker">03 / 10 · 임상징후</div>
+          <h3 class="slide-title">전형적 증상 경과와 초기 탈수 함정</h3>
+          <ul class="slide-list"><li>약 50%(VIN 80%)에서 구토가 선행 후 수 시간 내 혈변(라즈베리 잼 양상) 발생</li><li>혈관 내 수분 손실이 빨라 초기 피부 긴장도는 정상처럼 보일 수 있음</li><li>대부분 정상 체온·저체온이며 심한 복통은 드묾(복통 심하면 췌장염·장중첩 감별)</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="3">
+        <div class="slide-scroll">
+          <div class="slide-kicker">04 / 10 · 혈액검사 함정</div>
+          <h3 class="slide-title">PCV 중앙값 57% — 빈혈 시 다른 원인 의심</h3>
+          <ul class="slide-list"><li>과거 기준 PCV &gt;60%는 108마리 연구 중 31%에 불과(중앙값 57%, 범위 33–76%)</li><li>내원 시 빈혈(참고치 미만)은 AHDS가 아닌 지혈장애·궤양·종양 등 실제 출혈 시사</li><li>초기 저알부민혈증은 &lt;10%이나 수액 재수화 후 재평가가 필수</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="4">
+        <div class="slide-scroll">
+          <div class="slide-kicker">05 / 10 · 감별진단</div>
+          <h3 class="slide-title">반드시 배제해야 할 핵심 질환</h3>
+          <ul class="slide-list"><li>감염: 개 파르보바이러스(CPV, 호중구감소 시 PCR), 살모넬라·캄필로박터</li><li>내분비·장기: 비전형 부신피질기능저하증(기저 코티솔 측정), 급성 췌장염·간/신부전</li><li>외과·독소: 이물·장중첩·장간막염전, NSAIDs·항응고성 쥐약·응고장애</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="5">
+        <div class="slide-scroll">
+          <div class="slide-kicker">06 / 10 · 수액 치료</div>
+          <h3 class="slide-title">최우선 1차 처치: 신속한 결정질 수액 교정</h3>
+          <ul class="slide-list"><li>쇼크 볼루스: 등장성 결정질 수액 30 mL/kg 10분 (최대 3회 반복) 또는 40–60 mL/kg/h</li><li>임상 목표: HR &lt;120(소형)/&lt;100(대형), CRT &lt;2초, PCV 정상 중간 범위</li><li>저알부민 &lt;1.5–2.0 g/dL·부종/삼출 동반 시 혈장(20–25 mL/kg) 또는 콜로이드/알부민</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="6">
+        <div class="slide-scroll">
+          <div class="slide-kicker">07 / 10 · 항생제 절제</div>
+          <h3 class="slide-title">비패혈성 AHDS는 항생제 불필요 (다중 RCT)</h3>
+          <ul class="slide-list"><li>Amoxicillin/clavulanate ± Metronidazole 모두 위약 대비 회복·생존율 이득 없음</li><li>무분별한 항생제는 내성 E. coli 증가 및 장기 장내 불균형(dysbiosis) 초래</li><li>분변 내 C. perfringens 배양·CPE·NetF 양성은 항생제 투여 근거가 아님</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="7">
+        <div class="slide-scroll">
+          <div class="slide-kicker">08 / 10 · 예외 항생제 기준</div>
+          <h3 class="slide-title">반드시 항생제를 고려하는 4가지 범주 (Box 2)</h3>
+          <ul class="slide-list"><li>수액·진통 교정 후 지속되는 전신 불안정: 의식저하, 빈맥, RR &gt;30, MAP &lt;80 mmHg</li><li>전신 염증: 체온 &gt;39.5°C, WBC &lt;4,000 또는 &gt;25,000/μL, 밴드 &gt;2,500/μL</li><li>면역저하(호중구감소·면역억제제) 또는 간 세균 제거 장애(PSS·간부전)</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="8">
+        <div class="slide-scroll">
+          <div class="slide-kicker">09 / 10 · 보조·영양 요법</div>
+          <h3 class="slide-title">조기 경장 영양 · 항구토제 · 진통제 · 프로바이오틱스</h3>
+          <ul class="slide-list"><li>금식 지양: 고소화성 저지방 식이 소량 빈회(장벽 회복·세균 전위 예방)</li><li>항구토: Maropitant 1 mg/kg IV/SC q24h (장폐색 배제 후 투여)</li><li>진통: Buprenorphine 선호(장운동 억제 최소화), NSAIDs 금기 · 다균주 프로바이오틱스 고려</li></ul>
+        </div>
+      </div>
+      <div class="slide-card" data-sidx="9">
+        <div class="slide-scroll">
+          <div class="slide-kicker">10 / 10 · 예후·장기 추적</div>
+          <h3 class="slide-title">단기 회복은 빠르나 약 30%에서 만성 설사 주의</h3>
+          <ul class="slide-list"><li>비합병증 AHDS는 수액·대증요법만으로 24–72시간 내 급격히 회복</li><li>입원 사망률 &lt;10% (생존율 90–95%, 비항생제 128마리 연구 98%)</li><li>추후 만성 설사 위험 약 30%(대조군 14%) — PPI·불필요한 항생제 남용 회피</li></ul>
+        </div>
+      </div>
+      </div>
+      <div class="deck-nav">
+        <button type="button" onclick="moveSlide(-1)">이전</button>
+        <span id="slideCounter">1 / 10</span>
+        <button type="button" onclick="moveSlide(1)">다음</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section id="tab-info" class="tab-panel">
+      <div class="info-card">
+        <h2 class="info-title">AHDS [개 전용] 진단 · 수액 · 항생제 의사결정 맵</h2>
+        <p class="info-sub">Nelson 6e · Ettinger 9e Ch. 262 · Unterer &amp; Busch 2021 · VIN 2020 통합</p>
+        <svg viewBox="0 0 680 430" width="100%" role="img" aria-label="개 AHDS 진단 및 치료 알고리즘">
+          <rect x="0" y="0" width="680" height="430" rx="16" fill="var(--surface-2)"/>
+
+          <!-- 1. Presentation & PCV -->
+          <text x="28" y="34" font-size="14" font-weight="700" fill="var(--ink)">1. 내원 시 1차 감별 (PCV &amp; 임상 징후)</text>
+          <rect x="28" y="48" width="198" height="64" rx="10" fill="#dc2626"/>
+          <text x="127" y="72" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">급성 혈성 설사 + 구토</text>
+          <text x="127" y="90" font-size="10.5" fill="#fee2e2" text-anchor="middle">소형·중년령 · 초기 피부긴장 정상 가능</text>
+          <text x="127" y="104" font-size="10.5" fill="#fee2e2" text-anchor="middle">반드시 PCV / TP 즉시 측정</text>
+
+          <rect x="242" y="48" width="198" height="64" rx="10" fill="#2563eb"/>
+          <text x="341" y="72" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">PCV 정상·상승 (중앙값 57%)</text>
+          <text x="341" y="90" font-size="10.5" fill="#dbeafe" text-anchor="middle">AHDS 강력 시사 (&gt;60%는 31%)</text>
+          <text x="341" y="104" font-size="10.5" fill="#dbeafe" text-anchor="middle">기저 코티솔·CPV PCR 배제</text>
+
+          <rect x="456" y="48" width="196" height="64" rx="10" fill="#ca8a04"/>
+          <text x="554" y="72" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">내원 시 빈혈 (참고치 미만)</text>
+          <text x="554" y="90" font-size="10.5" fill="#fef9c3" text-anchor="middle">AHDS 가능성 낮음</text>
+          <text x="554" y="104" font-size="10.5" fill="#fef9c3" text-anchor="middle">지혈장애·궤양·종양 우선 검사</text>
+
+          <!-- 2. Fluid First -->
+          <text x="28" y="148" font-size="14" font-weight="700" fill="var(--ink)">2. 최우선 처치 — 신속 결정질 수액 + 재평가</text>
+          <rect x="28" y="162" width="624" height="66" rx="12" fill="var(--surface)" stroke="#0d9488" stroke-width="1.6"/>
+          <text x="340" y="186" font-size="13" font-weight="700" fill="#0d9488" text-anchor="middle">IV 등장성 결정질 수액: 쇼크 볼루스 30 mL/kg 10분 (최대 3회) 또는 40–60 mL/kg/h</text>
+          <text x="340" y="206" font-size="11.5" fill="var(--ink)" text-anchor="middle">목표: PCV 정상 중간 · HR &lt;120(소형)/&lt;100(대형) · CRT &lt;2초 · 조기 경장 영양 + Maropitant + Buprenorphine</text>
+          <text x="340" y="221" font-size="10.5" fill="var(--muted)" text-anchor="middle">※ 수액 재수화 후 알부민 재평가 (&lt;1.5–2.0 g/dL 시 혈장/콜로이드/알부민 고려) · NSAIDs 금기</text>
+
+          <!-- 3. Antibiotic Decision -->
+          <text x="28" y="264" font-size="14" font-weight="700" fill="var(--ink)">3. 재수화 후 항생제 사용 여부 분기 (Box 2)</text>
+          <rect x="28" y="278" width="302" height="126" rx="12" fill="var(--surface)" stroke="#16a34a" stroke-width="1.6"/>
+          <text x="179" y="302" font-size="13" font-weight="700" fill="#16a34a" text-anchor="middle">비패혈성 AHDS → 항생제 NO</text>
+          <text x="179" y="324" font-size="11.5" fill="var(--ink)" text-anchor="middle">수액 · 대증요법만으로 24–72h 내 회복</text>
+          <text x="179" y="344" font-size="11" fill="var(--muted)" text-anchor="middle">RCT 결과 회복 기간·생존율 이득 없음</text>
+          <text x="179" y="362" font-size="11" fill="var(--muted)" text-anchor="middle">분변 PCR(NetF/CPE) 양성만으로 투여 금지</text>
+          <text x="179" y="388" font-size="11" font-weight="700" fill="#16a34a" text-anchor="middle">생존율 90–95% (코호트 최대 98%)</text>
+
+          <rect x="350" y="278" width="302" height="126" rx="12" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+          <text x="501" y="302" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">예외 기준 충족 → 항생제 YES</text>
+          <text x="501" y="324" font-size="11" fill="var(--ink)" text-anchor="middle">수액 후에도 지속: 의식저하·빈맥·MAP &lt;80</text>
+          <text x="501" y="342" font-size="11" fill="var(--ink)" text-anchor="middle">체온 &gt;39.5°C · WBC &lt;4k/&gt;25k · 밴드 &gt;2.5k</text>
+          <text x="501" y="360" font-size="11" fill="var(--muted)" text-anchor="middle">면역저하 / 호중구감소 / PSS·간부전</text>
+          <text x="501" y="388" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">Amoxicillin/clavulanate (±배양·감수성)</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="탭 탐색">
+    <button type="button" class="nav-btn active" data-tab="cards" onclick="switchTab('cards', this)">🗂️<span>카드</span></button>
+    <button type="button" class="nav-btn" data-tab="summary" onclick="switchTab('summary', this)">📄<span>요약</span></button>
+    <button type="button" class="nav-btn" data-tab="slides" onclick="switchTab('slides', this)">🎞️<span>슬라이드</span></button>
+    <button type="button" class="nav-btn" data-tab="info" onclick="switchTab('info', this)">📊<span>인포그래픽</span></button>
+  </nav>
+</div>
+
+<button type="button" id="topBtn" class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
+
+<div id="srcModal" class="modal-backdrop" onclick="closeSrcModal(event)">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
+    <div class="modal-head">
+      <h3 id="srcModalTitle">출처 및 원문 발췌</h3>
+      <button type="button" class="modal-close" onclick="closeSrcModal(null,true)" aria-label="닫기">×</button>
+    </div>
+    <div id="srcModalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Font Scale
+  const FONT_KEY = 'vet-hub-font-scale';
+  const THEME_KEY = 'vet-hub-theme';
+  function applyScale(val) {
+    document.documentElement.style.setProperty('--font-scale', val);
+    document.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', b.dataset.scale === String(val)));
+    try { localStorage.setItem(FONT_KEY, String(val)); } catch(e) {}
+  }
+  function applyTheme(t) {
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+    try { if (t) localStorage.setItem(THEME_KEY, t); } catch(e) {}
+  }
+  try {
+    const s = localStorage.getItem(FONT_KEY);
+    if (s) applyScale(s);
+    const t = localStorage.getItem(THEME_KEY);
+    if (t) applyTheme(t);
+  } catch(e) {}
+  document.querySelectorAll('[data-scale]').forEach(btn => btn.addEventListener('click', () => applyScale(btn.dataset.scale)));
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || typeof ev.data !== 'object') return;
+    if (ev.data.type === 'vet-hub-font-scale' && ev.data.scale) applyScale(ev.data.scale);
+    if (ev.data.type === 'vet-hub-theme' && ev.data.theme) applyTheme(ev.data.theme);
+  });
+
+  // Tabs
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Flashcards
+  const cards = Array.from(document.querySelectorAll('.flashcard'));
+  let curIdx = 0;
+  const status = new Array(cards.length).fill(0); // 1=know, -1=retry
+  function renderDeck() {
+    cards.forEach((c, i) => {
+      c.classList.toggle('active', i === curIdx);
+      c.classList.remove('flipped');
+    });
+    const know = status.filter(x => x === 1).length;
+    const retry = status.filter(x => x === -1).length;
+    document.getElementById('deckCount').textContent = `카드 ${curIdx+1} / ${cards.length}`;
+    document.getElementById('masteredCount').textContent = `알고 있음 ${know} · 다시 보기 ${retry}`;
+    document.getElementById('progressFill').style.width = `${((know) / cards.length) * 100}%`;
+  }
+  cards.forEach(c => c.addEventListener('click', () => c.classList.toggle('flipped')));
+  document.getElementById('btnPrev').addEventListener('click', () => { curIdx = (curIdx - 1 + cards.length) % cards.length; renderDeck(); });
+  document.getElementById('btnNext').addEventListener('click', () => { curIdx = (curIdx + 1) % cards.length; renderDeck(); });
+  document.getElementById('btnKnow').addEventListener('click', () => { status[curIdx] = 1; curIdx = (curIdx + 1) % cards.length; renderDeck(); });
+  document.getElementById('btnRetry').addEventListener('click', () => { status[curIdx] = -1; curIdx = (curIdx + 1) % cards.length; renderDeck(); });
+  renderDeck();
+
+  // Accordions
+  document.getElementById('btnExpandAll').addEventListener('click', () => document.querySelectorAll('details.sec').forEach(d => d.open = true));
+  document.getElementById('btnCollapseAll').addEventListener('click', () => document.querySelectorAll('details.sec').forEach(d => d.open = false));
+
+  // Source Modal
+  const modal = document.getElementById('srcModal');
+  const modalBody = document.getElementById('modalBody');
+  document.querySelectorAll('.src-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      try {
+        const list = JSON.parse(btn.dataset.sources || '[]');
+        modalBody.innerHTML = list.map(item => `
+          <div class="modal-item">
+            <div class="modal-src">${item.src}</div>
+            <div class="modal-loc">${item.loc}</div>
+            <div class="modal-quote">"${item.quote}"</div>
+          </div>`).join('');
+        modal.showModal();
+      } catch(err) {}
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+
+  // Scroll to top
+  const toTop = document.getElementById('toTopBtn');
+  window.addEventListener('scroll', () => { toTop.style.display = window.scrollY > 220 ? 'block' : 'none'; });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+</script>
+
+<!-- vet-hub-ui-v12 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-outer {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 980px !important;
+    margin: 0 auto !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 수평 캐러셀(.slide-track) 내부 슬라이드: 나란히 배치 유지 */
+  .slide-track > .slide-item,
+  .slide-track > .slide,
+  .slides-track > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 단일 활성(.active) 토글형 슬라이드: 비활성 슬라이드는 display:none 보존 (1페이지 고정 버그 수정) */
+  .slide-viewport > .slide-item,
+  .slide-viewport > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport > .slide-item:not(.active) {
+    display: none !important;
+  }
+  .slide-viewport > .slide-item.active {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 4-1) <summary> 헤더 내부 em/i/strong 인라인 줄바꿈·우측 잘림 방지 */
+  .vh-sum-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    white-space: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .vh-sum-text em,
+  .vh-sum-text i,
+  .vh-sum-text strong,
+  .vh-sum-text b {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  details > summary > .badge,
+  details > summary > .vh-cite-btn {
+    flex-shrink: 0 !important;
+    margin-left: 6px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      var btnParent = kept[0].parentElement || nav;
+      if (btnParent !== nav) {
+        nav.classList.add("vh-tabbar-outer");
+        nav.classList.remove("vh-tabbar-4");
+      }
+      btnParent.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function hasNativeAccToggle(panel) {
+    if (panel.querySelector("#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]")) return true;
+    var btns = panel.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].closest(".vh-acc-bar")) continue;
+      var t = (btns[i].textContent || "").trim();
+      if (/^모두\s*(펼치기|접기)$/.test(t)) return true;
+    }
+    return false;
+  }
+
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar") || hasNativeAccToggle(panel)) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 2-1) <summary> 내부 텍스트/<em> 인라인 흐름 정리 (flex 분할·잘림 방지) */
+  function fixSummaryHeaders() {
+    document.querySelectorAll("details > summary").forEach(function (sum) {
+      if (sum.querySelector(".vh-sum-text")) return;
+      var nodes = Array.prototype.slice.call(sum.childNodes);
+      if (!nodes.length) return;
+      var textWrap = document.createElement("span");
+      textWrap.className = "vh-sum-text";
+      var tailNodes = [];
+      nodes.forEach(function (n) {
+        if (n.nodeType === 1 && (n.classList.contains("badge") || n.classList.contains("vh-cite-btn") || n.classList.contains("vh-acc-chev"))) {
+          tailNodes.push(n);
+        } else {
+          textWrap.appendChild(n);
+        }
+      });
+      if (!textWrap.textContent.trim()) return;
+      sum.innerHTML = "";
+      sum.appendChild(textWrap);
+      tailNodes.forEach(function (t) { sum.appendChild(t); });
+    });
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    var existingTops = Array.prototype.slice.call(
+      document.querySelectorAll('#vhTopBtn, #topFab, .top-fab, #backToTop, .back-to-top, .scroll-top, .to-top, button[aria-label*="맨 위"], button[aria-label*="위로"]')
+    );
+    if (existingTops.length > 0) {
+      // 이미 원본 HTML에 ↑ 버튼이 있으면 중복 제거 후 1개만 유지
+      for (var k = 1; k < existingTops.length; k++) {
+        existingTops[k].remove();
+      }
+      return;
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (원본 '출처 및 원문 발췌' 모달이 있으면 중복 생성/바인딩 금지) */
+  function hasNativeCiteModal() {
+    var nodes = document.querySelectorAll('.modal-sheet, .modal-title, [role="dialog"], .cite-modal, #sourceModal, #citeModal');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].closest("#vhCiteBackdrop")) continue;
+      var txt = nodes[i].textContent || "";
+      if (/출처\s*및\s*원문\s*발췌|원문\s*발췌/.test(txt)) return true;
+    }
+    return false;
+  }
+
+  function initCiteModal() {
+    if (hasNativeCiteModal()) {
+      var old = document.getElementById("vhCiteBackdrop");
+      if (old) old.remove();
+      return;
+    }
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    if (hasNativeCiteModal()) return;
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    fixSummaryHeaders();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v12 -->
+
+
+<!-- vet-study-font-scale-v1 -->
+<style data-vh-font>
+  :root { --font-scale: 1; }
+  html {
+    font-size: calc(100% * var(--font-scale, 1));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  /* 카드 · 요약 · 슬라이드 본문 비례 확대 (390px 모바일 가로 넘침 방지) */
+  body.vh-scaled .card p,
+  body.vh-scaled .card li,
+  body.vh-scaled .card td,
+  body.vh-scaled .card th,
+  body.vh-scaled .sec-card p,
+  body.vh-scaled .sec-card li,
+  body.vh-scaled .sec-card td,
+  body.vh-scaled .sec-card th,
+  body.vh-scaled .flashcard .q,
+  body.vh-scaled .flashcard .a,
+  body.vh-scaled .fc-q,
+  body.vh-scaled .fc-a,
+  body.vh-scaled .slide-body,
+  body.vh-scaled .slide-content,
+  body.vh-scaled .slide-list,
+  body.vh-scaled .slide-list li,
+  body.vh-scaled .slide-points li,
+  body.vh-scaled .slide-bullets li,
+  body.vh-scaled .bullet-list li,
+  body.vh-scaled .bullet-list p {
+    font-size: calc(14px * var(--font-scale, 1)) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+  body.vh-scaled .card h2,
+  body.vh-scaled .card h3,
+  body.vh-scaled .sec-card .sec-head {
+    font-size: calc(16px * var(--font-scale, 1)) !important;
+  }
+  body.vh-scaled .slide-title {
+    font-size: calc(17px * var(--font-scale, 1)) !important;
+  }
+
+  /* 단독 열람 시 우측 상단 컴팩트 글자 크기 조절 버튼 (버튼 크기는 고정) */
+  .vh-font-ctrl {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9992;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-font-ctrl button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    height: 26px;
+    min-width: 26px;
+    padding: 0 5px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .vh-font-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vh-font-ctrl .vh-font-val {
+    color: #0f766e;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 허브 iframe 내부에서는 상단 허브 바의 글자 크기 컨트롤을 사용하므로 페이지 내 중복 컨트롤 숨김 */
+  body.vh-in-iframe .font-controls,
+  body.vh-in-iframe .font-ctrl,
+  body.vh-in-iframe .font-size-ctrl,
+  body.vh-in-iframe .vh-font-ctrl {
+    display: none !important;
+  }
+</style>
+<script data-vh-font>
+(function () {
+  var KEY = "vet-hub-font-scale";
+  var STEPS = [0.9, 1.0, 1.15, 1.3];
+  var curScale = 1.0;
+
+  function clampStep(val) {
+    var num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 1.0;
+    var best = STEPS[1];
+    var minDiff = Infinity;
+    for (var i = 0; i < STEPS.length; i++) {
+      var d = Math.abs(STEPS[i] - num);
+      if (d < minDiff) { minDiff = d; best = STEPS[i]; }
+    }
+    return best;
+  }
+
+  function applyScale(val, save) {
+    var scale = clampStep(val);
+    curScale = scale;
+    document.documentElement.style.setProperty("--font-scale", String(scale));
+    document.documentElement.style.setProperty("font-size", Math.round(scale * 100) + "%");
+    if (document.body) {
+      if (Math.abs(scale - 1.0) > 0.01) document.body.classList.add("vh-scaled");
+      else document.body.classList.remove("vh-scaled");
+    }
+    if (save) {
+      try { localStorage.setItem(KEY, String(scale)); } catch (e) {}
+    }
+    updateStandaloneCtrl();
+  }
+
+  function stepIndex(scale) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (Math.abs(STEPS[i] - scale) < 0.01) return i;
+    }
+    return 1;
+  }
+
+  function updateStandaloneCtrl() {
+    var ctrl = document.getElementById("vhFontCtrl");
+    if (!ctrl) return;
+    var idx = stepIndex(curScale);
+    var dec = ctrl.querySelector("[data-vh-dec]");
+    var inc = ctrl.querySelector("[data-vh-inc]");
+    var rst = ctrl.querySelector("[data-vh-rst]");
+    if (dec) dec.disabled = idx === 0;
+    if (inc) inc.disabled = idx === STEPS.length - 1;
+    if (rst) rst.textContent = Math.round(curScale * 100) + "%";
+  }
+
+  function mountStandaloneCtrl() {
+    // 허브 iframe 안에서는 허브 상단 바 버튼을 사용하므로 중복 삽입하지 않음
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
+    var box = document.createElement("div");
+    box.id = "vhFontCtrl";
+    box.className = "vh-font-ctrl";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "글자 크기 조절");
+    box.innerHTML =
+      '<button type="button" data-vh-dec aria-label="글자 작게">가-</button>' +
+      '<button type="button" data-vh-rst class="vh-font-val" aria-label="보통 크기">100%</button>' +
+      '<button type="button" data-vh-inc aria-label="글자 크게">가+</button>';
+    box.querySelector("[data-vh-dec]").addEventListener("click", function () {
+      var i = Math.max(0, stepIndex(curScale) - 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-inc]").addEventListener("click", function () {
+      var i = Math.min(STEPS.length - 1, stepIndex(curScale) + 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-rst]").addEventListener("click", function () {
+      applyScale(1.0, true);
+    });
+    document.body.appendChild(box);
+    updateStandaloneCtrl();
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-font-scale" && Number.isFinite(Number(d.scale))) {
+      applyScale(Number(d.scale), true);
+    }
+  });
+
+  function init() {
+    if (window.self !== window.top && document.body) {
+      document.body.classList.add("vh-in-iframe");
+    }
+    var saved = 1.0;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) saved = Number(raw) || 1.0;
+    } catch (e) {}
+    applyScale(saved, false);
+    mountStandaloneCtrl();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-font-scale-v1 -->
+
+
+<!-- vet-study-theme-v11 -->
+<style data-vh-theme>
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    /* 공통 CSS 변수 일괄 오버라이드 (신규·구버전 테마 변수 대응) */
+    --bg: #0b1117;
+    --bg-elevated: #141c24;
+    --bg-subtle: #1e293b;
+    --surface: #162033;
+    --surface-alt: #1e293b;
+    --card: #162033;
+    --card-bg: #162033;
+    --panel: #162033;
+    --border: #2c3b4f;
+    --line: #2c3b4f;
+    --text: #f1f5f9;
+    --ink: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-soft: #94a3b8;
+    --muted: #94a3b8;
+    --vh-dk-bg: #0b1117;
+    --vh-dk-surface: #162033;
+    --vh-dk-subtle: #1e293b;
+    --vh-dk-border: #2c3b4f;
+    --vh-dk-text: #f1f5f9;
+    --vh-dk-muted: #a6b2c2;
+    --vh-dk-accent: #2dd4bf;
+    --vh-dk-accent-soft: rgba(45, 212, 191, 0.16);
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: var(--vh-dk-bg) !important;
+    color: var(--vh-dk-text) !important;
+  }
+
+  /* 카드 · 플래시카드 앞/뒷면 · 아코디언 · 슬라이드 · 인포그래픽 · 모달 */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .card-face,
+  html[data-theme="dark"] .card-face.front,
+  html[data-theme="dark"] .card-face.back,
+  html[data-theme="dark"] .flashcard-face,
+  html[data-theme="dark"] .fc-face,
+  html[data-theme="dark"] .sec-card,
+  html[data-theme="dark"] article.card,
+  html[data-theme="dark"] section.card,
+  html[data-theme="dark"] details.acc,
+  html[data-theme="dark"] .accordion,
+  html[data-theme="dark"] .vh-acc-item,
+  html[data-theme="dark"] .flashcard,
+  html[data-theme="dark"] .fc-card,
+  html[data-theme="dark"] .fc-front,
+  html[data-theme="dark"] .fc-back,
+  html[data-theme="dark"] .slide-frame,
+  html[data-theme="dark"] .slide-card,
+  html[data-theme="dark"] .slide-shell,
+  html[data-theme="dark"] .slide-viewport,
+  html[data-theme="dark"] .slide-item,
+  html[data-theme="dark"] .slide-wrap .slide,
+  html[data-theme="dark"] .info-card,
+  html[data-theme="dark"] .modal-sheet,
+  html[data-theme="dark"] .vh-cite-sheet,
+  html[data-theme="dark"] .quiz-box {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .card-face.back {
+    background: #132132 !important;
+    border-top-color: #2dd4bf !important;
+  }
+
+  /* 헤더 · 아코디언 헤더 · 슬라이드 상/하단 · 모달 헤더 */
+  html[data-theme="dark"] details.acc summary,
+  html[data-theme="dark"] .acc-head,
+  html[data-theme="dark"] .acc-body,
+  html[data-theme="dark"] .vh-acc-head,
+  html[data-theme="dark"] .sec-head,
+  html[data-theme="dark"] .slide-head,
+  html[data-theme="dark"] .slide-foot,
+  html[data-theme="dark"] .slide-top,
+  html[data-theme="dark"] .vh-cite-sheet-head {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .acc-body {
+    background: var(--vh-dk-surface) !important;
+  }
+
+  /* 보조 박스 · 표 · 출처 카드 · 카드 번호 배지 */
+  html[data-theme="dark"] .kpi-tile,
+  html[data-theme="dark"] .info-box,
+  html[data-theme="dark"] .sub-box,
+  html[data-theme="dark"] .callout,
+  html[data-theme="dark"] .note-box,
+  html[data-theme="dark"] .card-num,
+  html[data-theme="dark"] .src-item,
+  html[data-theme="dark"] .vh-cite-card,
+  html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .svg-wrap,
+  html[data-theme="dark"] th {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .progress-track {
+    background: #2c3b4f !important;
+  }
+  html[data-theme="dark"] td,
+  html[data-theme="dark"] tr,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] li,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] strong,
+  html[data-theme="dark"] summary,
+  html[data-theme="dark"] .card-q,
+  html[data-theme="dark"] .card-a {
+    color: var(--vh-dk-text);
+    border-color: var(--vh-dk-border);
+  }
+  html[data-theme="dark"] .header-sub,
+  html[data-theme="dark"] .section-kicker,
+  html[data-theme="dark"] .vh-acc-chev,
+  html[data-theme="dark"] .vh-cite-excerpt,
+  html[data-theme="dark"] .card-hint,
+  html[data-theme="dark"] .info-sub,
+  html[data-theme="dark"] .kpi-tile .l {
+    color: var(--vh-dk-muted) !important;
+  }
+
+  /* 버튼 · 카드 번호 원형 버튼(.dot-btn) · 출처 버튼 */
+  html[data-theme="dark"] .dot-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .dot-btn.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #14b8a6 !important;
+  }
+  html[data-theme="dark"] .nav-btn,
+  html[data-theme="dark"] .toggle-all-btn,
+  html[data-theme="dark"] .quiz-toggle,
+  html[data-theme="dark"] .modal-close,
+  html[data-theme="dark"] .src-btn,
+  html[data-theme="dark"] .vh-acc-btn,
+  html[data-theme="dark"] .vh-cite-close,
+  html[data-theme="dark"] .slide-controls button,
+  html[data-theme="dark"] .slide-ctrl button,
+  html[data-theme="dark"] .btn {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .btn-primary,
+  html[data-theme="dark"] .nav-btn.primary {
+    background: #0f766e !important;
+    border-color: #14b8a6 !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .vh-cite-btn {
+    background: var(--vh-dk-accent-soft) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    color: #5eead4 !important;
+  }
+  html[data-theme="dark"] .vh-cite-src {
+    color: #5eead4 !important;
+  }
+
+  /* 하단 4탭바 */
+  html[data-theme="dark"] nav.tabbar,
+  html[data-theme="dark"] nav.bottom-nav,
+  html[data-theme="dark"] nav.bottom-tabs,
+  html[data-theme="dark"] nav.tab-bar {
+    background: rgba(20, 28, 36, 0.96) !important;
+    border-top-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button,
+  html[data-theme="dark"] nav.bottom-nav button,
+  html[data-theme="dark"] nav.bottom-tabs button,
+  html[data-theme="dark"] nav.tab-bar button {
+    color: var(--vh-dk-muted) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button.active,
+  html[data-theme="dark"] nav.bottom-nav button.active,
+  html[data-theme="dark"] nav.bottom-tabs button.active,
+  html[data-theme="dark"] nav.tab-bar button.active {
+    color: #5eead4 !important;
+    background: var(--vh-dk-accent-soft) !important;
+  }
+
+  /* JS 밝은 배경 자동 감지 보정 대상 */
+  html[data-theme="dark"] [data-vh-dk-bg="surface"] {
+    background: #162033 !important;
+    color: #f1f5f9 !important;
+    border-color: #2c3b4f !important;
+  }
+  html[data-theme="dark"] [data-vh-dk-bg="subtle"] {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+
+  /* 하드코딩된 밝은 인라인 배경색 안전 오버라이드 */
+  html[data-theme="dark"] [style*="background:#fff"],
+  html[data-theme="dark"] [style*="background: #fff"],
+  html[data-theme="dark"] [style*="background:#ffffff"],
+  html[data-theme="dark"] [style*="background: #ffffff"],
+  html[data-theme="dark"] [style*="background:#f8fafc"],
+  html[data-theme="dark"] [style*="background: #f8fafc"],
+  html[data-theme="dark"] [style*="background:#f8fffe"],
+  html[data-theme="dark"] [style*="background: #f8fffe"],
+  html[data-theme="dark"] [style*="background:#fcfdff"],
+  html[data-theme="dark"] [style*="background: #fcfdff"],
+  html[data-theme="dark"] [style*="background:#f1f5f9"],
+  html[data-theme="dark"] [style*="background: #f1f5f9"],
+  html[data-theme="dark"] [style*="background:white"],
+  html[data-theme="dark"] [style*="background: white"] {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+
+  /* SVG 인포그래픽 내부 흰 배경 / 진한 글자 가독성 보정 */
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#fff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#ffffff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#FFFFFF"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fafc"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f1f5f9"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fffe"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="white"] {
+    fill: #1e293b !important;
+    stroke: #334155 !important;
+  }
+  html[data-theme="dark"] .svg-wrap svg text[fill="#0f172a"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#111827"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#1e293b"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#334155"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#475569"] {
+    fill: #e2e8f0 !important;
+  }
+
+  /* 글자 크기 컨트롤 다크 톤 */
+  html[data-theme="dark"] .vh-font-ctrl,
+  html[data-theme="dark"] .font-ctrl,
+  html[data-theme="dark"] .font-controls {
+    background: rgba(20, 28, 36, 0.94) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl button,
+  html[data-theme="dark"] .font-ctrl button,
+  html[data-theme="dark"] .font-controls button {
+    color: var(--vh-dk-text) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl .vh-font-val {
+    color: #5eead4 !important;
+  }
+
+  /* 단독 열람 시 컴팩트 다크 모드 토글 버튼 */
+  .vh-theme-btn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9993;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .vh-theme-btn:active { transform: scale(0.94); }
+  html[data-theme="dark"] .vh-theme-btn {
+    background: rgba(20, 28, 36, 0.94);
+    border-color: #2c3b4f;
+    color: #f1f5f9;
+  }
+  body.vh-has-font-ctrl .vh-theme-btn {
+    right: 112px;
+  }
+</style>
+<script data-vh-theme>
+(function () {
+  var THEME_KEY = "vet-hub-theme";
+
+  function parseRgb(str) {
+    if (!str) return null;
+    var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return {
+      r: Number(m[1]),
+      g: Number(m[2]),
+      b: Number(m[3]),
+      a: m[4] === undefined ? 1 : Number(m[4])
+    };
+  }
+
+  function isVeryLight(rgb) {
+    if (!rgb || rgb.a < 0.5) return false;
+    var lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    return lum >= 0.80;
+  }
+
+  function fixBrightDarkSurfaces() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (!isDark) {
+      document.querySelectorAll("[data-vh-dk-bg]").forEach(function (el) {
+        el.removeAttribute("data-vh-dk-bg");
+      });
+      return;
+    }
+    var sel = "div, section, article, aside, main, details, summary, button, table, thead, tbody, tr, th, td";
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.hasAttribute("data-vh-dk-bg")) continue;
+      if (el.closest(".vh-theme-btn, .vh-font-ctrl, .top-header, .top-fab, .vh-top-btn")) continue;
+      if (el.classList.contains("sp-badge") || el.classList.contains("badge") || el.classList.contains("meta-chip")) continue;
+      var st = window.getComputedStyle(el);
+      var bg = parseRgb(st.backgroundColor);
+      if (isVeryLight(bg)) {
+        var isSmallBtn = el.tagName === "BUTTON" || el.tagName === "TH" || el.classList.contains("dot-btn");
+        el.setAttribute("data-vh-dk-bg", isSmallBtn ? "subtle" : "surface");
+      }
+    }
+  }
+
+  function getInitialTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function applyTheme(theme, save, notifyParent) {
+    var norm = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", norm);
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, norm); } catch (e) {}
+    }
+    var btn = document.getElementById("vhThemeBtn");
+    if (btn) btn.textContent = norm === "dark" ? "☀️" : "🌙";
+    if (notifyParent && window.self !== window.top) {
+      try { window.parent.postMessage({ type: "vet-hub-theme", theme: norm }, "*"); } catch (e) {}
+    }
+    setTimeout(fixBrightDarkSurfaces, 40);
+  }
+
+  function mountStandaloneThemeBtn() {
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhThemeBtn") || document.getElementById("themeBtn")) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl")) {
+      document.body.classList.add("vh-has-font-ctrl");
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhThemeBtn";
+    btn.type = "button";
+    btn.className = "vh-theme-btn";
+    btn.setAttribute("aria-label", "다크/라이트 테마 전환");
+    btn.title = "다크/라이트 테마 전환";
+    var cur = document.documentElement.getAttribute("data-theme") || "light";
+    btn.textContent = cur === "dark" ? "☀️" : "🌙";
+    btn.addEventListener("click", function () {
+      var next = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark";
+      applyTheme(next, true, true);
+    });
+    document.body.appendChild(btn);
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-theme" && (d.theme === "dark" || d.theme === "light")) {
+      applyTheme(d.theme, true, false);
+    }
+  });
+
+  applyTheme(getInitialTheme(), false, false);
+
+  function init() {
+    applyTheme(getInitialTheme(), false, false);
+    mountStandaloneThemeBtn();
+    // 탭 전환·카드 뒤집기 등으로 동적으로 생기는 밝은 배경도 안전 보정
+    document.addEventListener("click", function () {
+      if (document.documentElement.getAttribute("data-theme") === "dark") {
+        setTimeout(fixBrightDarkSurfaces, 80);
+      }
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-theme-v11 -->
+
+</body>
+</html>
