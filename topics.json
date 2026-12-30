@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2026-12-30 01:38 KST",
+  "updatedAt": "2026-12-30 10:55 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 37,
-    "completed": 37,
-    "htmlReady": 37,
-    "audioReady": 37
+    "total": 38,
+    "completed": 38,
+    "htmlReady": 38,
+    "audioReady": 38
   },
   "topics": [
+    {
+      "id": "20261230-am-39",
+      "date": "2026-12-30 (오전)",
+      "dateKey": "20261230",
+      "session": "오전",
+      "system": "비뇨기",
+      "title": "Feline Idiopathic Cystitis (Feline)",
+      "displayTitle": "Feline Idiopathic Cystitis (Feline)",
+      "originalTitle": "Feline Idiopathic Cystitis (Feline)",
+      "status": "완료",
+      "references": "Nelson & Couto 6e Ch.44 pp.724-729 (Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf); Ettinger 9e Ch.311 pp.2171-2178 (Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf); 2025 iCatCare Consensus Guidelines on LUT Diseases in Cats (iCat_FLUTD (2025)_part01_p1-20.pdf, part02_p21-36.pdf); Forrester & Towell (2015) (FIC_Forrester (2015).pdf); Sampaio et al. (2022) (FLUTD_Castration and Urethral obstruction (2022).pdf) [전원 직접 열람, 10 MB 초과 미열람 파일 없음]",
+      "htmlPath": "./topics/topic_20261230_1O9wUCya.html",
+      "htmlFileName": "topic_20261230_1O9wUCya.html",
+      "htmlDriveId": "1O9wUCyaNR6ZLLWm7XEttqOwFI_2vOEue",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1O9wUCyaNR6ZLLWm7XEttqOwFI_2vOEue/view",
+      "audioPath": "./audio/audio_20261230_1KsvnW9N.mp3",
+      "audioFileName": "audio_20261230_1KsvnW9N.mp3",
+      "audioDriveId": "1KsvnW9N6iQw9GH4P7xebauKOjFBf1G3j",
+      "audioDriveUrl": "https://drive.google.com/file/d/1KsvnW9N6iQw9GH4P7xebauKOjFBf1G3j/view",
+      "audioDuration": "11:30",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261229-pm-38",
       "date": "2026-12-29 (오후)",
