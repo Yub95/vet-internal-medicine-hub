@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2026-12-30 10:55 KST",
+  "updatedAt": "2026-12-31 02:08 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 38,
-    "completed": 38,
-    "htmlReady": 38,
-    "audioReady": 38
+    "total": 39,
+    "completed": 39,
+    "htmlReady": 39,
+    "audioReady": 39
   },
   "topics": [
+    {
+      "id": "20261230-pm-40",
+      "date": "2026-12-30 (오후)",
+      "dateKey": "20261230",
+      "session": "오후",
+      "system": "내분비",
+      "title": "Hypoadrenocorticism",
+      "displayTitle": "Hypoadrenocorticism",
+      "originalTitle": "Hypoadrenocorticism",
+      "status": "완료",
+      "references": "296_-Hypoadrenocorticism.pdf (Ettinger 9e Ch.296); 06 Endocrine Disorders_part02_p126-158.pdf (Nelson & Couto 6e Ch.50); Chapter_12_-_Hypoadrenocorticism.pdf (Feldman & Nelson 4e Ch.12); AAHA_Endocrinopathy (2023).pdf (2023 AAHA Selected Endocrinopathies Guidelines) [전원 10 MB 이하 직접 열람]",
+      "htmlPath": "./topics/topic_20261230pm_1JSHPN8H.html",
+      "htmlFileName": "topic_20261230pm_1JSHPN8H.html",
+      "htmlDriveId": "1JSHPN8HXySVgyDLn56I71-_DL5B8IQ2_",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1JSHPN8HXySVgyDLn56I71-_DL5B8IQ2_/view",
+      "audioPath": "./audio/audio_20261230pm_1Y3BrUZE.mp3",
+      "audioFileName": "audio_20261230pm_1Y3BrUZE.mp3",
+      "audioDriveId": "1Y3BrUZEI5TEh39WyWg93MXbAs2GFTWOc",
+      "audioDriveUrl": "https://drive.google.com/file/d/1Y3BrUZEI5TEh39WyWg93MXbAs2GFTWOc/view",
+      "audioDuration": "10:52",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261230-am-39",
       "date": "2026-12-30 (오전)",
