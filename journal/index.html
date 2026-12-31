@@ -846,7 +846,7 @@
 
   <script>
     // === 마지막 자료 업데이트 시간 (오전/저녁 자동 동기화 시 이 값만 갱신) ===
-    const LAST_UPDATED_AT = '2026-12-31 07:30 KST';
+    const LAST_UPDATED_AT = '2026-12-31 19:30 KST';
     (function renderLastUpdated() {
       const el = document.getElementById('lastUpdatedBadge');
       if (!el) return;
@@ -11135,6 +11135,312 @@
                   "imgSrc": "",
                   "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13762260/",
                   "otherFigures": "PMC13762260 본문 Figure 1 & Tables 1–4"
+            }
+      },
+      {
+            "id": "vco_70071_hcc_sbrt_dogs_2026",
+            "journal": "VCO",
+            "system": "종양",
+            "species": "개 (Canine)",
+            "badge": "VCO Original Article 2026",
+            "evidenceLevel": "단일 기관 후향적 코호트 연구 (n=12 · Colorado State Univ FACC, 2012–2023)",
+            "titleKo": "개 간세포암(HCC) 12두에서 체부정위방사선치료(SBRT)의 생존기간·이상반응·선량지표 분석",
+            "titleEn": "Retrospective Analysis of Survival and Adverse Effects Associated With Stereotactic Body Radiation Therapy in 12 Dogs With Hepatocellular Carcinoma",
+            "authors": "Victoria Lee Newberry, Mary-Keara Boss, Del Leary, Tiffany W Martin",
+            "pubDate": "2026-04-19",
+            "citation": "Vet Comp Oncol. 2026 Apr 19;24(3):485–498",
+            "doi": "10.1111/vco.70071",
+            "pmcid": "PMC13456606",
+            "pmid": "42002308",
+            "license": "Open Access (CC BY-NC-ND 4.0 · Wiley / VCO)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456606/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456606/",
+            "cardTakeaway": "간세포암(HCC) 개 12두에 SBRT(1–5회, 총 13–30 Gy) 시행 시 중앙 생존기간(MST)은 301일이었으나 급성(92%)·만성(70%) 위장관 독성과 간독성(Grade 4 HE·Grade 5 간부전)이 흔했음. GTV(>146.7 cm³) 및 종양 침범 비율(>28.7%, MST 182 vs 419일, p=0.009)이 생존을 유의하게 갈랐음.",
+            "kpis": [
+                  {
+                        "label": "코호트 / 중앙 생존기간(MST)",
+                        "value": "12두 / 301일",
+                        "sub": "범위 26–658일 · 6 Gy×5 fx군(n=6) 273일"
+                  },
+                  {
+                        "label": "간 침범 비율 <28.7% vs >28.7%",
+                        "value": "419일 vs 182일",
+                        "sub": "p=0.009 · GTV >146.7 cm³: 214 vs 392일 (p=0.04)"
+                  },
+                  {
+                        "label": "급성 / 만성 이상반응",
+                        "value": "92% / 70%",
+                        "sub": "급성 GI 11/12(G2 55%·G3 27%·G4 9%) · 간 G4 1·G5 1"
+                  },
+                  {
+                        "label": "영상 최적 반응 (n=8 CT)",
+                        "value": "SD 63% · PR 38%",
+                        "sub": "PD 0% · V15 >35.95%·BED8 >13.95 Gy8 시 ALT 상승(p=0.02)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "Withrow & MacEwen 종양학 교과서(분할/Withrow part12, PDF p.50)는 정위방사선치료(SRT/SBRT)를 영상 유도 정밀 국소 치료로 정의하면서 저분할 프로토콜과 기존 분할 치료의 생물학적 기전이 다름을 설명함. 본 연구는 수술 불가능한 개 HCC에서 SBRT의 치료 창(therapeutic window)과 정상 간·위·소장 선량 제한(ALT 상승 임계치 V7 이상, 위 평균 BED10 <8.4 Gy10)을 구체화한 희소 코호트 분석임.",
+                  "excerpts": [
+                        {
+                              "source": "Withrow_part12_p185-372.pdf (분할/Withrow · PDF p.50)",
+                              "note": "정위방사선치료(SRT/SBRT)의 생물학적·종양학적 원칙 정설",
+                              "quote": "Although time, dose, and fraction size are still the underpinnings of SRT, some of the biologic mechanisms appear to be different from conventionally fractionated RT. It can be confusing, because the term \"stereotactic RT technology\" describes the physical equipment and software required to deliver focal treatment with location confirmation. Although generally associated with hypofractionated protocols, the technology can be used for administration of traditionally fractionated RT."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "간세포암(HCC)은 개에서 가장 흔한 원발성 간종양이며 외과적 절제가 표준 치료(MST 1,460–1,836일)이지만, 종양 크기·위치·동반질환 때문에 절제 불가능한 증례가 적지 않음.",
+                  "gap": "개 HCC에 대한 SBRT 문헌은 기존 후향 증례군 1편과 증례 보고 1편에 불과해, 정상 간 조직 방사선 독성 임계치와 생존·독성 예측 선량지표가 명확히 정의되지 않았음.",
+                  "hypothesis": "종양 용적(GTV), 종양에 의해 침범된 정상 간 비율, 정상 간 및 위·소장 피폭 선량이 SBRT 후 생존기간(OST), 독성 중증도 및 간효소 상승과 유의한 상관관계를 보일 것이라 가정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "미국 Colorado State University(FACC) 단일 기관 후향적 코호트 연구(2012년 12월–2023년 4월). 연구비 지원 없음, 이해충돌 없음, AI 미사용 명시. 독성 기준: VRTOG v2.0(GI·통증·피부) + VCOG-CTCAE v2(간·ALT·AST·T-Bili). 통계: Kaplan-Meier, Spearman 상관, Mann-Whitney 검정(Prism v10.4.1).",
+                  "inclusionExclusion": "근치적(definitive-intent) SBRT를 1회 이상 받은 개 12두(의도치료 분석). 다회 RT, 전이 의심(영상상 67%, 8/12 — 조직검사 미확진), 이전 치료, 동반 질환/타 종양 보유 개체 모두 제외하지 않음.",
+                  "baselineClinical": "중앙 연령 11.6세(10.1–13.1), 중앙 체중 10.3 kg(5–35.46), 암컷 중성화 8두(67%)·수컷 중성화 4두(33%). 진단: 세포학 5두(45%), 조직학 4두(36%), 병행 2두(18%), 영상 추정 1두(8%). 내원 시 임상 증상 50%(6/12), 동반질환 67%(8/12), 전원 전 치료 25%(3/12: 수술/TACE, 혈관 스텐트, 수술+Palladia). 전례(100%) 치료 전 ALT 상승.",
+                  "followUp": "프로토콜(총 14개 계획): 6 Gy×5 fx 일일(n=8), 25 Gy×1 fx(n=3), 13 Gy×1 fx(n=1), 비연속 추가 조사 2두(총 31 Gy·55 Gy). 92%(11두) 호흡정지 시행. 분석 시점 사망 10두(83%), 생존 1두(633일), 추적 소실 1두(84일)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "생존기간 & 종양 크기/침범 비율 상관",
+                              "value": "MST 301일 (26–658일)",
+                              "detail": "GTV vs OST(p=0.02), 간 침범 비율 vs OST(p=0.001). GTV >146.7 cm³ MST 214일 vs <146.7 cm³ 392일(p=0.04). 간 침범 >28.7% MST 182일 vs <28.7% 419일(p=0.009). 2두(17%)가 독성으로 지연/중단(6 Gy×4 fx 종료 등)."
+                        },
+                        {
+                              "label": "위·소장 선량지표 vs 급성 독성·생존",
+                              "value": "위 평균 BED10 <8.4 Gy10 기준",
+                              "detail": "위 평균 선량 vs 급성 GI 독성(p=0.0009), 위 평균 BED10 >8.4 Gy10 중앙 Grade 3 vs <8.4 Grade 2(p=0.02; 5회 분할 기준 위 평균 <7.5 Gy 상당). 소장 D2는 OST(p=0.04) 및 급성 GI 독성(p=0.01)과 유의 상관."
+                        },
+                        {
+                              "label": "정상 간 선량지표 vs ALT 상승",
+                              "value": "V7부터 유의 상승 (p≤0.05)",
+                              "detail": "정상 간 평균선량(p=0.02), V7(0.05), V10(0.05), V15(0.04), V17(0.04), V20(0.03), V21(0.02) 모두 ALT 상승과 유의 상관. AST·T-Bili는 유의 상관 없음. 권장 참고: V15 <36%, V17 <30%, BED8 <13.95 Gy8."
+                        },
+                        {
+                              "label": "급성·만성 독성 및 부검(n=4)",
+                              "value": "간 G4(HE) 1두 · G5(간부전) 1두",
+                              "detail": "급성 AE(≤90일): 11/12(92%, 시작 중앙 2일, 지속 28일) — GI G1(9%)·G2(55%)·G3(27%)·G4(9%). 만성 AE(n=10 평가): 7/10(70%, 중앙 125일) — GI G2(86%)·G3(14%). 부검 4두 모두 전이 미검출(생전 영상 전이 의심 3/4)."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 수술 가능 시에는 반드시 외과 절제(MST 1,460–1,836일)가 표준이며, 비절제성 HCC에서 SBRT를 선택할 때는 GTV <146.7 cm³ 및 간 침범 <30% 증례를 우선하고 위 평균 선량(5 fx 기준 <7.5 Gy)·소장 D2를 엄격히 제한해 중증 GI/간 독성을 예방해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 개 HCC SBRT에서 정상 간 V7–V21, 위 평균 BED10(<8.4 Gy10), 소장 D2 등 구체적 선량 제한(OAR constraint) 목표치를 처음으로 통계 분석해 제시함.",
+                        "핵심 한계(표본 크기·이질성): n=12 소규모 후향 연구에 5가지 서로 다른 RT 프로토콜, 추가 항암/수술, 다수 동반질환이 혼재되어 프로토콜 간 비교와 일반화가 제한적임.",
+                        "선량계산·추적 한계: 폐(71%)·소장(92%) 전체가 CT 시야에 포함되지 않았으며, 영상상 전이 의심 병변(67%)의 조직학적 확진이 없었음(실제 부검 4두는 전이 0건)."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (GTV·간 침범 비율 vs OST) · Figure 2 (Kaplan-Meier 생존곡선)",
+                  "caption": "CC BY-NC-ND 4.0 라이선스로 PMC 원문에서 GTV·간 침범 비율과 생존기간 상관 그래프(Figure 1), 전체 코호트 Kaplan-Meier 생존곡선(Figure 2, MST 301일) 및 개별 환자별 독성표(Table 5)를 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456606/",
+                  "otherFigures": "PMC13456606 본문 Figures 1–2 & Tables 1–5"
+            }
+      },
+      {
+            "id": "jvim_17301_kidney_biopsy_survival_2025",
+            "journal": "JVIM",
+            "system": "비뇨기",
+            "species": "개 (Canine)",
+            "badge": "JVIM Original Article 2025",
+            "evidenceLevel": "다국가 후향적 병리·생존 코호트 연구 (n=649 추적 / 총 1,439 생검 · IVRPS, 2008–2018)",
+            "titleKo": "개 신장 생검으로 확진된 진단 범주별 생존기간 분석: 649례 (IVRPS 2008–2018)",
+            "titleEn": "Analysis of survival among biopsy-determined categories of kidney disease in dogs",
+            "authors": "Devyn M Schultz, Carolina Rivera, Nicholas Jeffery, Rachel E Cianciolo, Jessica A Hokamp, Mary Anna Labato, Mary B Nabity",
+            "pubDate": "2025-02-10",
+            "citation": "J Vet Intern Med. 2025 Feb 10;39(2):e17301",
+            "doi": "10.1111/jvim.17301",
+            "pmcid": "PMC11808253",
+            "pmid": "39925194",
+            "license": "Open Access (CC BY-NC 4.0 · Wiley / JVIM)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808253/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808253/",
+            "cardTakeaway": "신장 생검 추적 649두 전체 중앙 생존기간(MST)은 608일이었으며, 다변량 분석에서 사구체 아밀로이드증(AMYL, MST 76일, HR 1.79, P<.01)만 FSGS(536일) 대비 사망 위험이 높았음. Podocytopathy·MGN·혼합 MGN·MPGN·혼합 MPGN은 사망 위험이 낮았으나 범주 내 개체 변이가 매우 큼.",
+            "kpis": [
+                  {
+                        "label": "추적 코호트 / 전체 MST",
+                        "value": "649두 / 608일",
+                        "sub": "IQR 109–1,475일 · 총 의뢰 1,439건 (한국 2건)"
+                  },
+                  {
+                        "label": "최단 vs 최장 MST 범주",
+                        "value": "AMYL 76일 vs 족세포병증 1,709일",
+                        "sub": "FSGS 536일 · MGN 1,211일 · 소아신병증 1,285일"
+                  },
+                  {
+                        "label": "다변량 사망 위험비 (기준 FSGS)",
+                        "value": "AMYL HR 1.79 (P<.01)",
+                        "sub": "MGN 0.51 · mixed MGN 0.51 · MPGN 0.63 · mixed MPGN 0.41"
+                  },
+                  {
+                        "label": "임상 지표별 사망 위험비",
+                        "value": "sCr HR 1.31 · sAlb ≥2.5 HR 0.78",
+                        "sub": "연령 HR 1.13 · UPCR HR 1.03 (모두 P≤.03)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "IRIS 개 만성신장병(CKD) 치료 가이드라인(2026, p.4)은 Stage 1–3 단백뇨성 신장병 개에서 기저 질환 감별을 위해 신장 생검(Stage 4 제외)을 고려하도록 권고함. 본 IVRPS 역대 최대 규모(1,439건 의뢰, 649두 추적) 연구는 광학·면역형광·전자현미경을 통합한 정확한 병리 범주가 생존과 독립적으로 연관됨을 입증하는 동시에, 동일 범주 내에서도 예후 편차가 매우 커 단정적 예후 예측을 경계해야 함을 보여줌.",
+                  "excerpts": [
+                        {
+                              "source": "IRIS_CKD_dog_2026.pdf (교과서 · IRIS 2026 Dog CKD Guidelines, p.4)",
+                              "note": "단백뇨성 CKD Stage 1–3 개에서 기저 질환 확인을 위한 신장 생검 권고",
+                              "quote": "Proteinuria: Dogs in Stage 1 with UP/C > 0.5 should be investigated for disease processes leading to proteinuria. ... 2. Consider kidney biopsy (for dogs in stages 1 to 3, not stage 4) as a means of identifying underlying disease (see Appendix 2 and/ or consult experts if unsure of indications for kidney biopsy)."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "개 CKD/단백소실성 신병증(PLN)은 면역복합체 사구체신염(ICGN), 국소분절사구체경화증(FSGS), 아밀로이드증(AMYL) 등 기저 병리에 따라 면역억제 vs 표준 신장보호 치료 전략이 달라짐.",
+                  "gap": "광학현미경·면역형광·투과전자현미경(TEM)을 모두 갖춘 포괄적 신장 생검 분류(26개 범주)와 장기 생존기간 간의 연관성을 대규모로 비교한 연구가 부족했으며, 과거 보고는 MST 28일 수준으로 오래되고 편차가 컸음.",
+                  "hypothesis": "IVRPS 포괄 신장 생검으로 확정된 진단 범주가 연령·sCr·UPCR·sAlb 보정 후에도 개 신장병 환축의 생존 위험도와 독립적으로 연관될 것이라 가정함."
+            },
+            "populationDesign": {
+                  "studyDesign": "국제수의신장병리서비스(IVRPS) 2008–2018년 의뢰 검체 대상 다국가 후향적 생존 분석. 이해충돌 없음, 연구비/추적 지원은 AKC Canine Health Foundation 등. 모든 생검은 광학현미경·면역형광·TEM 일괄 평가(WSAVA Renal Pathology Initiative 26개 범주). 통계: LASSO 변수 선택 후 다변량 Cox 비례위험모형(기준군 FSGS, Stata 18).",
+                  "inclusionExclusion": "전체 의뢰 1,439두(미국 85%, 영국 8%, 호주 3%, 캐나다 3%, 한국 2두) 중 추적 확보 654두(45%) → 생검 당일 사망/안락사 5두 제외 **649두** 분석. 다변량 회귀는 추적 ≥10두인 **14개 범주(n=607)** 대상.",
+                  "baselineClinical": "전체 의뢰 1,439두: 중앙 연령 7세(1개월–16세, >4세 78%), 순종 84%, 개인병원 62%·대학병원 38%. 최빈 진단: FSGS 18%(254), MPGN 10%(143), AMYL 10%(141), MGN 9%(127). ICGN 전체 38%(540). 추적 649두의 중앙 sCr 1.6 mg/dL(40%는 <1.4 mg/dL 비질소혈증), 중앙 UPCR 6.7(88%는 >2), 중앙 sAlb 2.3 g/dL(54%는 <2.5 g/dL).",
+                  "followUp": "대부분 생검 후 최소 5년 추적 조사. 사망 확인 380두(26%): 사망 확인군만의 MST는 207일(IQR 19–730일)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "sCr · UPCR · sAlb 구간별 생존기간",
+                              "value": "sCr <1.4: 937일 vs >5: 10일",
+                              "detail": "sCr 1.4–2.49(608일), 2.5–5(208일). UPCR 0.5–2(1,295일), 2.01–5(761일), 5.01–10(492일), 10.01–15(265일), >15(18일). sAlb ≥2.5(809일) vs <2.5(365일)."
+                        },
+                        {
+                              "label": "14개 범주별 MST (기준 FSGS 536일)",
+                              "value": "AMYL 76일 · mixed MPGN 266일 · MGN 1,211일",
+                              "detail": "신경화증/세동맥신경화증 237일, MPGN 694일, ATN 873일, 메산지움증식 GN 924일, mixed MGN 966일, GBM병증 1,069일, 간질신염 1,124일, 소아신병증 1,285일, Podocytopathy 1,709일."
+                        },
+                        {
+                              "label": "다변량 Cox 위험비 (연령·sCr·sAlb·UPCR 보정)",
+                              "value": "AMYL HR 1.79 (CI 1.22–2.65, P<.01)",
+                              "detail": "FSGS 대비 유의한 생존 우위: Podocytopathy HR 0.34(P=.02), mixed MPGN 0.41(P<.01), mixed MGN 0.51(P=.03), MGN 0.51(P=.01), MPGN 0.63(P=.04). 임상 변수: sCr HR 1.31(P<.01), 연령 HR 1.13(P<.01), UPCR HR 1.03(P<.01), sAlb ≥2.5 HR 0.78(P=.03)."
+                        },
+                        {
+                              "label": "UPCR 단독 감별 한계",
+                              "value": "사구체 93% UPCR >2 vs 세뇨관 63% <2",
+                              "detail": "사구체 병변 981/1,055두(93%)가 UPCR >2, 66%는 >5. 세뇨관 병변 24/38두(63%)가 UPCR <2이나 13%는 >5여서 UPCR 단독 컷오프 감별은 불가."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 과거 문헌(MST 28일)과 달리 현대 PLN 관리+조기 생검(비질소혈증 40%) 시 전체 MST는 608일에 달함. AMYL도 25%는 299일 이상 생존(최대 1,471일)하므로 병리 진단만으로 즉각적인 비관적 안락사 권고는 피해야 함."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 광학·면역형광·전자현미경 3종을 모두 갖춘 649두 추적이라는 역대 최대 규모 데이터로, 기존에 'ICGN' 하나로 뭉뚱그려졌던 MGN(1,211일)과 mixed MPGN(266일)의 예후 차이를 분리 입증함.",
+                        "핵심 한계(치료·동반질환 미보정): 후향적 의뢰 데이터베이스로 개별 치료(RAAS 억제제·항혈전제·면역억제제), 기저 감염/종양, 혈압, 사인이 기록되지 않아 치료 효과와 자연 경과를 분리할 수 없음.",
+                        "측정·생존 편향: 추적률이 45%이며 보호자 기억에 의존한 사망일 오류가 가능하고, 검사실 간 sCr/UPCR/sAlb 편차 및 선택적 안락사(특히 AMYL 예후 인식에 따른 조기 안락사) 교란이 존재함."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (WSAVA 26개 신장 병리 분류도) · Figure 2 (UPCR 분포)",
+                  "caption": "CC BY-NC 4.0 라이선스로 PMC 원문에서 신장병 병리 분류 도식(Figure 1), 병변 부위별 UPCR 분포(Figure 2) 및 26개 범주별 상세 생존표(Tables 1–5)를 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808253/",
+                  "otherFigures": "PMC11808253 본문 Figures 1–2 & Tables 1–5"
+            }
+      },
+      {
+            "id": "jvim_17291_ischemic_stroke_epilepsy_2025",
+            "journal": "JVIM",
+            "system": "신경",
+            "species": "개 (Canine)",
+            "badge": "JVIM Original Article 2025",
+            "evidenceLevel": "다기관 후향적 관찰 연구 (n=125 · 영국·덴마크 4개 리퍼럴 병원, 2000–2021)",
+            "titleKo": "개 허혈성 뇌졸중 125두의 동반질환·장기 예후·재발 및 뇌졸중 후 뇌전증 발생 분석",
+            "titleEn": "Comorbidities, long-term outcome and poststroke epilepsy associated with ischemic stroke – A multicenter observational study of 125 dogs",
+            "authors": "Cecilia-Gabriella Danciu, Rita Gonçalves, Carrete Jordina Caldero, Christoforos Posporis, Javier Espinosa, Steven de Decker, Hanne Gredal, Sophie Elizabeth Wyatt",
+            "pubDate": "2024-12-23",
+            "citation": "J Vet Intern Med. 2024 Dec 23;39(1):e17291",
+            "doi": "10.1111/jvim.17291",
+            "pmcid": "PMC11664234",
+            "pmid": "39711420",
+            "license": "Open Access (CC BY 4.0 · Wiley / JVIM)",
+            "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11664234/",
+            "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11664234/",
+            "cardTakeaway": "허혈성 뇌졸중 개 125두의 전체 중앙 생존기간은 708일이었고 동반질환(41.6%: 고혈압 20%·단백뇨 8%) 유무 간 생존 차이는 유의하지 않았음(482 vs 907일, P=.602). 뇌졸중 의심 재발은 19.2%, 뇌졸중 후 뇌전증(PSE)은 7.3%(8/109)로 드물었으며 원내 사망 8두(6.4%)는 전원 영역성(territorial) 경색이었음.",
+            "kpis": [
+                  {
+                        "label": "코호트 / 전체 MST",
+                        "value": "125두 / 708일",
+                        "sub": "범위 1–3,207일 · 원내 사망 8두(6.4%, 전원 영역성)"
+                  },
+                  {
+                        "label": "동반질환 유병률 & 생존",
+                        "value": "41.6% (52/125)",
+                        "sub": "고혈압 20% · 단백뇨 8% · 482 vs 907일 (P=.602)"
+                  },
+                  {
+                        "label": "재발률 / 뇌졸중 후 뇌전증",
+                        "value": "재발 19.2% · PSE 7.3%",
+                        "sub": "재발 24/125(중앙 453일) · PSE 8/109 (생존 영향 없음)"
+                  },
+                  {
+                        "label": "호발 부위 (MRI)",
+                        "value": "소뇌 53.6% · 시상 19.2%",
+                        "sub": "대뇌반구 16% · 뇌간 7.2% · 소뇌는 퇴원 생존 ↑ (P=.029)"
+                  }
+            ],
+            "textbook": {
+                  "connection": "초록 신경학 교과서(분할/초록 신경책 Ch.7, PDF p.38)는 뇌경색(특히 미측와/소뇌 부위)이 CT에서는 진단이 어려워 과소평가될 수 있으며 부신피질기능항진증 등 내분비·대사성 동반질환과 연관될 수 있음을 지적함. 본 2025년 JVIM 다기관 MRI 연구(n=125)는 실제로 소뇌 경색이 53.6%로 가장 흔하고 예후가 양호하며, 동반질환(41.6%)과 드문 뇌졸중 후 뇌전증(7.3%)의 장기 생존 영향을 대규모로 정량화함.",
+                  "excerpts": [
+                        {
+                              "source": "Neuro_Ch7_Encephalopathies.pdf (분할/초록 신경책 · Ch.7, PDF p.38)",
+                              "note": "뇌경색 특히 미측와(소뇌) 병변의 영상 진단 난이도 및 내분비 질환 연관성 정설",
+                              "quote": "eight dogs imaged (five CT, three MRI) had evidence of brain infarction. Since ischemic lesions (especially in the caudal fossa) are difficult to detect on CT imaging, it was suggested that the role of vascular infarction may have been underestimated in these dogs."
+                        }
+                  ]
+            },
+            "introBackground": {
+                  "context": "개 허혈성 뇌졸중은 MRI 보급과 함께 진단이 늘고 있으며, 과거 소규모 연구들에서 약 50%의 동반질환(CKD·부신피질기능항진증 등)과 최대 1/3의 재발이 보고되었음.",
+                  "gap": "인의에서는 뇌졸중 후 뇌전증(PSE, 8.7%)이 잘 확립되어 있으나, 개에서는 소규모 사례군에서만 발작이 최대 20%까지 보고되어 실제 장기 유병률·재발률·생존과의 관련성이 불명확했음.",
+                  "hypothesis": "대규모 다기관 MRI 확진 코호트에서 동반질환, 경색 범위/위치, 재발, 뇌졸중 후 뇌전증 발생과 장·단기 생존기간의 연관성을 규명하고자 함."
+            },
+            "populationDesign": {
+                  "studyDesign": "영국·덴마크 4개 리퍼럴 병원(RVC, Liverpool, Pride, Copenhagen) 다기관 후향적 관찰 연구(2000–2021년). 연구비 지원 없음, 이해충돌 없음. 통계: Chi-square, Mann-Whitney U, Kruskal-Wallis, Kaplan-Meier(SPSS v28.0).",
+                  "inclusionExclusion": "선별 219두 중 불완전 기록 47, 타 MRI 병변 24, 출혈성 경색 18, 기존 뇌전증 병력 5두 제외 → **125두** 포함. 급성(1–7일)/초급성(<24시간) 비진행성 신경 징후 + 뇌 MRI 허혈성 경색 기준 충족 + CBC·생화학·요검사 필수.",
+                  "baselineClinical": "중앙 연령 9.6세(2.1–15.8), 중앙 체중 17.7 kg(4.2–55.7), 수컷 56%(중성화 80%)·암컷 44%(중성화 87%). 최다 품종: 그레이하운드 14(11.2%), 믹스 14(11.2%), CKCS 13(10.4%). 초급성 발현 64%, 내원 시 비보행 31.2%(39두), 급성기 발작 호소 8.8%(11두). 추가 검사: 혈압 72.8%, UPC 68.8%, CSF 66.4%, T4/TSH 60%, TEG/VCM 36.8%, 부신기능 32%, 심초음파 27.2%.",
+                  "followUp": "입원 기간 중앙 2일. 장기 추적: 생존 확인 29두(중앙 추적 906일, QOL 설문 13두 응답), 사망 84두(67.2%), 추적 소실 4두(3.2%)."
+            },
+            "outcomes": {
+                  "metrics": [
+                        {
+                              "label": "단기 퇴원 생존 & MRI 경색 범위",
+                              "value": "원내 사망 8/125 (6.4%) — 전원 영역성",
+                              "detail": "소뇌 경색(53.6%)은 퇴원 생존율 유의하게 높음(P=.029). 영역성(territorial) 경색은 원내 사망과 유의 연관(P=.020). 비보행 상태(P=.255)나 동반질환(P=.116)은 단기 생존과 무관."
+                        },
+                        {
+                              "label": "동반질환 및 심장질환 유병률",
+                              "value": "동반질환 52/125 (41.6%)",
+                              "detail": "고혈압 25두(20%: 원발 16, CKD 7, HAC 2), 단백뇨 10두(8%), CKD 7두(5.6%), 종양 의심/확진 7두(5.6%), 과응고 7두(5.6%), 갑상선기능저하 3두(2.4%), HAC 2두(1.6%). 심장질환 27두(21.6%, MMVD 85%) — 생존 영향 없음(P=.295)."
+                        },
+                        {
+                              "label": "장기 생존 & 의심 재발",
+                              "value": "전체 MST 708일 · 재발 24/125 (19.2%)",
+                              "detail": "동반질환 유 482일 vs 무 907일(P=.602). 재발 확인 2두(HAC 1, VCM 과응고 1)·의심 22두(중앙 453일, 14–2,780일) — 생존 차이 없음(P=.812). 생존자 QOL 설문(n=13): 76.9% 정상 활동·5/5점, 61% 완전 회복."
+                        },
+                        {
+                              "label": "뇌졸중 후 뇌전증 (PSE)",
+                              "value": "8/109두 (7.3%) · 생존 영향 없음",
+                              "detail": "급성기 발작 11두 중 1두만 재발성 뇌전증 진행, 나머지 7두는 신규 발현(9일–4년). 전신 발작 6두(75%), 초점 발작 2두(25%). 항발작약(LEV 등) 3/8두 투약. 생존 차이 없음(P=.487), 위치(P=.407)·범위(P=.772)·동반질환(P=.215) 연관 없음."
+                        }
+                  ],
+                  "dosingHighlight": "임상 포인트: 허혈성 뇌졸중 개의 장기 예후(MST 708일)는 전반적으로 양호하며, 영역성 경색이 아니면 초기 퇴원 가능성이 높음. 동반질환 유무가 통계적 생존 차이를 보이지 않았더라도 이는 적극적 기저질환 진단·치료 효과일 가능성이 크므로, 혈압(≥160 mmHg 연속 평가)·UPC·응고·갑상선/부신 평가는 필수임."
+            },
+            "appraisal": {
+                  "bullets": [
+                        "강점: 4개 병원 21년치 MRI 확진 125두로 개 허혈성 뇌졸중 연구 중 최대 규모이며, 뇌졸중 후 뇌전증(PSE 7.3%)이 인의(8.7%)와 유사한 수준으로 드물다는 근거를 제시함.",
+                        "핵심 한계(후향적·검사 비표준화): 21년간 MRI 프로토콜(일부 DWI 미시행)이 상이해 교종 등 오진 가능성(최대 12%)을 완전히 배제하지 못했으며, 재발(22/24)과 PSE 발작이 모두 영상·EEG 없이 보호자 진술로 추정됨.",
+                        "윤리·회상 편향: 윤리 규정상 생존 환축 보호자에게만 QOL 설문을 실시하여 기능 회복률이 과대평가됐을 가능성이 높고, 부검 확인 증례가 2두뿐임. 또한 동반질환 생존 차이 미도출은 표본 수 부족(제2종 오류) 가능성이 있음."
+                  ]
+            },
+            "figure": {
+                  "label": "Figure 1 (동반질환 유무별 Kaplan-Meier 생존곡선)",
+                  "caption": "CC BY 4.0 라이선스로 PMC 원문에서 동반질환 유무에 따른 장기 생존곡선(Figure 1: 482 vs 907일, P=.602), MRI 혈관 영역별 분포(Table 1), 보호자 QOL 설문 결과(Table 3)를 확인할 수 있음.",
+                  "imgSrc": "",
+                  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11664234/",
+                  "otherFigures": "PMC11664234 본문 Figure 1 & Tables 1–3"
             }
       }
     ]
