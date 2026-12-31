@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2026-12-31 10:45 KST",
+  "updatedAt": "2027-01-01 01:30 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 40,
-    "completed": 40,
-    "htmlReady": 40,
-    "audioReady": 40
+    "total": 41,
+    "completed": 41,
+    "htmlReady": 41,
+    "audioReady": 41
   },
   "topics": [
+    {
+      "id": "20261231-pm-42",
+      "date": "2026-12-31 (오후)",
+      "dateKey": "20261231",
+      "session": "오후",
+      "system": "혈액·면역",
+      "title": "Transfusion Medicine",
+      "displayTitle": "Transfusion Medicine",
+      "originalTitle": "Transfusion Medicine",
+      "status": "완료",
+      "references": "13 Hematology.pdf (Nelson & Couto 6e Ch.82); 124_-_Bleeding_Crisis.pdf (Ettinger 9e Ch.124); AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf; AVHTM_Transfusion 2. Prevention and monitoring.pdf; AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf; Transfusion_Reactions.pdf [전원 10 MB 이하 직접 열람]",
+      "htmlPath": "./topics/topic_20261231pm_1UeHyQcQ.html",
+      "htmlFileName": "topic_20261231pm_1UeHyQcQ.html",
+      "htmlDriveId": "1UeHyQcQ2wiFo7f3F6MB9aU6dwBhBJtKS",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1UeHyQcQ2wiFo7f3F6MB9aU6dwBhBJtKS/view",
+      "audioPath": "./audio/audio_20261231pm_1F02YeNt.mp3",
+      "audioFileName": "audio_20261231pm_1F02YeNt.mp3",
+      "audioDriveId": "1F02YeNtSZFq0P5wpbfS5tFx0HEOlcmQ3",
+      "audioDriveUrl": "https://drive.google.com/file/d/1F02YeNtSZFq0P5wpbfS5tFx0HEOlcmQ3/view",
+      "audioDuration": "09:49",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261231-am-41",
       "date": "2026-12-31 (오전)",
