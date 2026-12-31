@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2026-12-31 02:08 KST",
+  "updatedAt": "2026-12-31 10:45 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 39,
-    "completed": 39,
-    "htmlReady": 39,
-    "audioReady": 39
+    "total": 40,
+    "completed": 40,
+    "htmlReady": 40,
+    "audioReady": 40
   },
   "topics": [
+    {
+      "id": "20261231-am-41",
+      "date": "2026-12-31 (오전)",
+      "dateKey": "20261231",
+      "session": "오전",
+      "system": "신경",
+      "title": "Vestibular Disease",
+      "displayTitle": "Vestibular Disease",
+      "originalTitle": "Vestibular Disease",
+      "status": "완료",
+      "references": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248); Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63); Vestibular disease_Peripheral or Central (WSAVA 2012).pdf; Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA); Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf; Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf",
+      "htmlPath": "./topics/topic_20261231_1SdfLujC.html",
+      "htmlFileName": "topic_20261231_1SdfLujC.html",
+      "htmlDriveId": "1SdfLujCHU3wmWzWmimX2wqAakKBw7vSF",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1SdfLujCHU3wmWzWmimX2wqAakKBw7vSF/view",
+      "audioPath": "./audio/audio_20261231_1aEJ9PS1.mp3",
+      "audioFileName": "audio_20261231_1aEJ9PS1.mp3",
+      "audioDriveId": "1aEJ9PS1mSXVCuFdty0T8z9RxsWyBd9oU",
+      "audioDriveUrl": "https://drive.google.com/file/d/1aEJ9PS1mSXVCuFdty0T8z9RxsWyBd9oU/view",
+      "audioDuration": "",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261230-pm-40",
       "date": "2026-12-30 (오후)",

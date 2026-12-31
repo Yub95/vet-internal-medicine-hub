@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vestibular Disease | 내과 데일리 스터디</title>
+<style>
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2f7;
+  --text: #182230;
+  --text-muted: #526071;
+  --border: #d8e0ea;
+  --primary: #1d4ed8;
+  --primary-soft: #e8efff;
+  --accent: #0f766e;
+  --accent-soft: #e6f7f5;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --font-scale: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #273449;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-soft: rgba(59,130,246,0.18);
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45,212,191,0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251,191,36,0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248,113,113,0.18);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #273449;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: rgba(59,130,246,0.18);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45,212,191,0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251,191,36,0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248,113,113,0.18);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { font-size: calc(16px * var(--font-scale)); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  padding-bottom: 86px;
+}
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container, .bottom-nav-inner { max-width: 760px; margin: 0 auto; }
+}
+@media (min-width: 1024px) {
+  .container, .bottom-nav-inner { max-width: 980px; margin: 0 auto; }
+}
+header.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.top-inner {
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+@media (min-width: 768px) and (max-width: 1023px) { .top-inner { max-width: 760px; margin: 0 auto; } }
+@media (min-width: 1024px) { .top-inner { max-width: 980px; margin: 0 auto; } }
+.title-wrap h1 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+.title-wrap .sub { font-size: 0.78rem; color: var(--text-muted); }
+.controls { display: flex; align-items: center; gap: 6px; }
+.font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.ctrl-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: none;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctrl-btn.active { background: var(--primary); color: #fff; }
+.theme-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Badges */
+.badge-sp {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Cards Tab */
+.deck-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.84rem; color: var(--text-muted); }
+.progress-bar { width: 100%; height: 6px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+.progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+.card-stage { perspective: 1200px; min-height: 290px; }
+.flashcard { display: none; cursor: pointer; }
+.flashcard.active { display: block; }
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+.flashcard.flipped .card-inner { transform: rotateY(180deg); }
+.card-face {
+  position: relative;
+  min-height: 290px;
+  backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.card-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  background: var(--surface);
+  border-color: var(--accent);
+}
+.card-meta { display: flex; justify-content: space-between; align-items: center; }
+.card-num { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+.card-q { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+.card-a { font-size: 0.96rem; line-height: 1.62; }
+.card-hint { margin-top: auto; font-size: 0.8rem; color: var(--primary); text-align: center; font-weight: 600; padding-top: 10px; border-top: 1px dashed var(--border); }
+.card-src-note { margin-top: auto; font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.act-btn { padding: 12px; border-radius: 12px; border: 1px solid var(--border); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+.act-retry { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.act-know { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.card-nav { display: flex; justify-content: space-between; margin-top: 10px; }
+.nav-mini { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; }
+
+/* Summary Tab */
+.accordion-toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.tool-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+details.sec {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details.sec > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+}
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--primary);
+  transition: transform 0.2s;
+}
+details.sec[open] > summary::before { transform: rotate(90deg); }
+details.sec[open] > summary { border-bottom: 1px solid var(--border); }
+.sec-body { padding: 14px 16px; font-size: 0.92rem; }
+.sec-body h4 { margin: 14px 0 6px; font-size: 0.93rem; color: var(--primary); }
+.sec-body h4:first-child { margin-top: 0; }
+.sec-body ul { margin: 4px 0 10px; padding-left: 20px; }
+.sec-body li { margin-bottom: 5px; }
+.callout {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 0.88rem;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+}
+.callout.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+table.dt th, table.dt td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+table.dt th { background: var(--surface-alt); font-weight: 700; }
+.src-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Slides Tab */
+.slides-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+.slide-card {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 768px) { .slide-card { flex: 0 0 47%; } }
+@media (min-width: 1024px) { .slide-card { flex: 0 0 38%; } }
+.slide-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.slide-tag { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+.slide-title { margin: 0 0 10px; font-size: 1.02rem; color: var(--primary); }
+.slide-body { flex: 1; overflow-y: auto; font-size: 0.88rem; }
+.slide-body ul { margin: 0; padding-left: 18px; }
+.slide-body li { margin-bottom: 7px; }
+.slide-footer { text-align: right; font-size: 0.76rem; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); }
+
+/* Infographic */
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+/* Modal */
+dialog#srcModal {
+  max-width: 560px;
+  width: 92%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+dialog#srcModal::backdrop { background: rgba(15,23,42,0.55); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 800; }
+.modal-close { background: transparent; border: none; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+.modal-body { padding: 14px 16px; font-size: 0.88rem; }
+.modal-item { padding: 10px 12px; background: var(--surface-alt); border-radius: 10px; margin-bottom: 10px; }
+.modal-src { font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+.modal-loc { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
+.modal-quote { font-style: italic; font-size: 0.84rem; line-height: 1.5; }
+
+/* Scroll top button */
+#toTopBtn {
+  position: fixed;
+  right: 14px;
+  bottom: 76px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  z-index: 45;
+  display: none;
+}
+
+/* Bottom Nav */
+nav.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 60;
+}
+.bottom-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.nav-tab {
+  background: transparent;
+  border: none;
+  padding: 9px 4px 11px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.nav-tab .emo { font-size: 1.15rem; }
+.nav-tab.active { color: var(--primary); }
+
+
+/* === Permanent 4-tab fixed bottom bar === */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 60;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav-inner {
+  display: contents;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-btn {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  padding: 9px 4px 10px;
+}
+/* Ensure accordions summary arrow + title stay horizontal */
+.accordion > summary {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+/* Flashcard top alignment with bottom hint */
+.card-face {
+  justify-content: flex-start;
+  gap: 14px;
+}
+.card-face .card-hint {
+  margin-top: auto;
+}
+/* Responsive container without fixed 390px clamp */
+.app-shell, main.content, header.app-header .header-inner {
+  width: 100%;
+  margin: 0 auto;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-shell, main.content, header.app-header .header-inner { max-width: 760px; }
+}
+@media (min-width: 1024px) {
+  .app-shell, main.content, header.app-header .header-inner { max-width: 980px; }
+}
+/* Subtle clinical accent overrides */
+.species-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  margin-right: 4px;
+  vertical-align: middle;
+}
+[data-theme="dark"] .species-badge {
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.35);
+}
+.warn-box {
+  background: rgba(217, 119, 6, 0.08);
+  border-left: 3px solid #d97706;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+.svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 620px;
+}
+.source-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+.source-list-table th, .source-list-table td {
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.source-list-table th {
+  background: rgba(15, 118, 110, 0.08);
+  font-weight: 700;
+}
+
+
+/* Dedicated v14 Component Styles (Vestibular Disease) */
+:root { --surface-2: #f1f5f9; }
+[data-theme="dark"] { --surface-2: #1e293b; }
+.eyebrow { font-size: 0.72rem; font-weight: 700; color: var(--accent, #2563eb); letter-spacing: 0.02em; }
+.main-content { padding: 14px 14px 86px; }
+.font-btn, .theme-btn { cursor: pointer; }
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+.fc-progress { font-weight: 700; font-size: 0.95rem; }
+.fc-stats { display: flex; gap: 6px; }
+.pill { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.pill.ok { color: #059669; border-color: rgba(16,185,129,0.35); }
+.pill.warn { color: #d97706; border-color: rgba(245,158,11,0.35); }
+.fc-stage { perspective: 1000px; margin: 10px 0 14px; }
+.flashcard { cursor: pointer; }
+.card-inner { position: relative; transition: transform 0.45s ease; transform-style: preserve-3d; }
+.flashcard.flipped .card-inner { transform: rotateY(180deg); }
+.card-front { z-index: 2; }
+.card-back { position: absolute; inset: 0; transform: rotateY(180deg); background: var(--surface-2); overflow-y: auto; }
+.card-tag { font-size: 0.74rem; font-weight: 700; color: #2563eb; background: rgba(37,99,235,0.1); padding: 3px 9px; border-radius: 999px; width: fit-content; }
+.card-q { font-size: 1.08rem; font-weight: 700; line-height: 1.5; }
+.card-a { font-size: 1.02rem; font-weight: 700; line-height: 1.5; color: var(--text); }
+.card-sub { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+.fc-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.btn-secondary, .btn-ok, .btn-warn { border-radius: 10px; padding: 10px 8px; font-weight: 600; font-size: 0.84rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.btn-ok { background: #10b981; color: #fff; border-color: #10b981; }
+.btn-warn { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+.fc-reset-wrap { text-align: center; margin-top: 10px; }
+.link-btn { background: none; border: none; color: var(--text-muted); font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
+.summary-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.sum-lead { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+details.acc { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
+details.acc summary { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 13px 16px; cursor: pointer; list-style: none; font-weight: 700; font-size: 0.96rem; }
+details.acc summary::-webkit-details-marker { display: none; }
+.acc-arrow { display: inline-block; transition: transform 0.2s ease; color: #2563eb; flex-shrink: 0; }
+details.acc[open] .acc-arrow { transform: rotate(90deg); }
+.acc-title { flex: 1; min-width: 0; }
+.acc-body { padding: 0 16px 16px; border-top: 1px solid var(--border); font-size: 0.92rem; line-height: 1.65; }
+.acc-body p { margin: 10px 0; }
+.acc-body ul, .acc-body ol { margin: 8px 0; padding-left: 20px; }
+.acc-body li { margin: 5px 0; }
+.tag-common, .tag-dog, .tag-cat { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+.tag-common { background: rgba(37,99,235,0.12); color: #2563eb; }
+.tag-dog { background: rgba(16,185,129,0.14); color: #047857; }
+.tag-cat { background: rgba(168,85,247,0.14); color: #7e22ce; }
+[data-theme="dark"] .tag-dog { color: #34d399; }
+[data-theme="dark"] .tag-cat { color: #c084fc; }
+.tbl-wrap { overflow-x: auto; margin: 10px 0; }
+.tbl-wrap table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 520px; }
+.tbl-wrap th, .tbl-wrap td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.tbl-wrap th { background: var(--surface-2); font-weight: 700; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+@media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sub-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.sub-card h3 { margin: 0 0 8px; font-size: 0.92rem; }
+.ref-list code { font-size: 0.8rem; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+.slide-counter { text-align: center; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; color: var(--text-muted); }
+.slide-viewport { position: relative; }
+.slide-card { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); height: 360px; overflow-y: auto; }
+.slide-card.active { display: block; }
+.sl-num { font-size: 0.72rem; font-weight: 700; color: #2563eb; margin-bottom: 6px; letter-spacing: 0.04em; }
+.slide-card h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.slide-card ul { padding-left: 20px; line-height: 1.7; }
+.slide-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.slide-nav button { flex: 1; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.info-card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.info-sub { margin: 0 0 12px; font-size: 0.84rem; color: var(--text-muted); }
+.svg-wrap { width: 100%; overflow-x: auto; }
+.nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: none; background: transparent; color: var(--text-muted); padding: 8px 4px; cursor: pointer; font-size: 0.74rem; font-weight: 600; }
+.nav-btn.active { color: #2563eb; }
+.nav-ico { font-size: 1.15rem; line-height: 1; }
+.nav-lbl { font-size: 0.72rem; line-height: 1.2; }
+.scroll-top-btn { position: fixed; right: 16px; bottom: 72px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 1.1rem; font-weight: 700; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 55; }
+.scroll-top-btn.show { opacity: 1; pointer-events: auto; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+.modal-backdrop[hidden] { display: none; }
+.modal-dialog { background: var(--surface); color: var(--text); border-radius: 16px; border: 1px solid var(--border); max-width: 560px; width: 100%; max-height: 82vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.modal-head h3 { margin: 0; font-size: 1rem; }
+.modal-body { padding: 14px 16px; }
+.src-item { margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+.src-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 0.82rem; }
+.src-badge { font-size: 0.7rem; font-weight: 700; color: #2563eb; background: rgba(37,99,235,0.12); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.src-quote { margin: 0; font-size: 0.82rem; line-height: 1.5; color: var(--text-muted); }
+
+</style>
+<style id="vet-study-responsive-v14">
+  /* 1) 플래시카드 앞·뒷면 정렬 통일: 배지와 본문 사이 과도한 빈 공간 제거 */
+  .card-face,
+  .card-face.front,
+  .card-face.back,
+  .card-front,
+  .card-back,
+  .fc-face,
+  .fc-front,
+  .fc-back,
+  .flashcard-front,
+  .flashcard-back {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+  }
+  .card-face > *,
+  .card-front > *,
+  .card-back > * {
+    margin-top: 0;
+  }
+  .card-hint,
+  .fc-hint,
+  .flip-hint,
+  .tap-hint,
+  .card-face .hint {
+    margin-top: auto !important;
+    padding-top: 10px;
+  }
+  .section-intro {
+    padding-top: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-panel {
+    scroll-margin-top: 12px;
+  }
+
+  /* 2) 모바일 기본 (< 768px): 전체 폭 100% + 터치 친화적 여백 */
+  .app-shell,
+  .container,
+  .study-shell,
+  .study-container,
+  .page-wrap,
+  .main-wrap,
+  .content-wrap,
+  main.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-nav,
+  .tab-bar,
+  .bottom-tabs,
+  .vh-bottom-nav,
+  nav[role="tablist"] {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3) 태블릿 (768px ~ 1023px): max-width 760px 중앙 정렬 */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 20px 22px 28px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 22px !important;
+      padding-right: 22px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 22px 24px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(16px, calc((100vw - 760px) / 2)) !important;
+      padding-right: max(16px, calc((100vw - 760px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 760px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+
+  /* 4) 데스크톱 (>= 1024px): max-width 980px 중앙 정렬 (390px/430px 모바일 고정 폭 해제) */
+  @media (min-width: 1024px) {
+    .app-shell,
+    .container,
+    .study-shell,
+    .study-container,
+    .page-wrap,
+    .main-wrap,
+    .content-wrap,
+    main.content,
+    .app,
+    .wrap,
+    .wrapper {
+      width: 100% !important;
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .tab-panel {
+      padding: 24px 28px 34px !important;
+    }
+    .card,
+    .summary-card,
+    .info-card,
+    .slide-card,
+    .section-card,
+    .infographic-card {
+      padding-left: 26px !important;
+      padding-right: 26px !important;
+    }
+    .card-face,
+    .card-front,
+    .card-back {
+      padding: 26px 30px !important;
+    }
+    .bottom-nav,
+    .tab-bar,
+    .bottom-tabs,
+    .vh-bottom-nav {
+      padding-left: max(20px, calc((100vw - 980px) / 2)) !important;
+      padding-right: max(20px, calc((100vw - 980px) / 2)) !important;
+    }
+    .bottom-nav-inner,
+    .tab-bar-inner,
+    .vh-tab-grid {
+      max-width: 980px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+  /* 5) 아코디언 <summary> 화살표(▼) 줄바꿈 깨짐 방지 — 한 줄 가로 정렬 */
+  details.accordion > summary,
+  details > summary {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    list-style: none !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    line-height: 1.45 !important;
+    flex-wrap: nowrap !important;
+  }
+  details > summary::-webkit-details-marker,
+  details > summary::marker {
+    display: none !important;
+    content: "" !important;
+  }
+  details > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    content: "▸";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9em;
+    line-height: 1;
+    opacity: 0.85;
+    transition: transform 0.2s ease;
+  }
+  details[open] > summary:not(:has(.acc-arrow)):not(:has(.acc-chevron)):not(:has(.vh-acc-chev))::before {
+    transform: rotate(90deg);
+  }
+  details > summary > .acc-num,
+  details > summary .acc-num {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  details > summary .acc-arrow,
+  details > summary .acc-chevron,
+  details > summary .vh-acc-chev {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-left: auto !important;
+  }
+  /* 6) 원본 모두 펼치기/접기 버튼이 있는 경우 중복 .vh-acc-bar 숨김 (JS 이중 안전장치 포함) */
+  .summary-hint-row .toggle-all-btn,
+  .summary-controls .toggle-all-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+</style>
+<script id="vet-study-dedup-acc-v14">
+(function () {
+  function dedupAccBars() {
+    var bars = document.querySelectorAll('.vh-acc-bar');
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      var panel = bar.closest('.tab-panel, [role="tabpanel"], section') || document.body;
+      var nativeBtn = panel.querySelector('#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]');
+      if (!nativeBtn) {
+        var btns = panel.querySelectorAll('button');
+        for (var j = 0; j < btns.length; j++) {
+          if (btns[j].closest('.vh-acc-bar')) continue;
+          var t = (btns[j].textContent || '').trim();
+          if (/^모두\s*(펼치기|접기)$/.test(t)) { nativeBtn = btns[j]; break; }
+        }
+      }
+      if (nativeBtn) {
+        bar.remove();
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', dedupAccBars);
+  } else {
+    dedupAccBars();
+  }
+  setTimeout(dedupAccBars, 120);
+})();
+</script>
+
+</head>
+<body>
+<header class="top-bar">
+  <div class="container top-inner">
+    <div class="title-wrap">
+      <div class="eyebrow">신경 · 내과 데일리 스터디 · 2026-12-31 (오전)</div>
+      <h1>Vestibular Disease</h1>
+    </div>
+    <div class="controls" aria-label="화면 설정">
+      <div class="font-group" role="group" aria-label="글자 크기">
+        <button type="button" class="ctrl-btn font-btn" data-scale="0.9">90%</button>
+        <button type="button" class="ctrl-btn font-btn active" data-scale="1">100%</button>
+        <button type="button" class="ctrl-btn font-btn" data-scale="1.15">115%</button>
+        <button type="button" class="ctrl-btn font-btn" data-scale="1.3">130%</button>
+      </div>
+      <button type="button" class="ctrl-btn theme-btn" id="themeToggle" aria-label="테마 전환">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container main-content">
+  <!-- TAB 1: FLASHCARDS -->
+  <section id="tab-cards" class="tab-panel active" role="tabpanel" aria-label="플래시카드">
+    <div class="fc-toolbar">
+      <div class="fc-progress"><span id="fcCurrent">1</span> / <span id="fcTotal">8</span></div>
+      <div class="fc-stats">
+        <span class="pill ok">알고 있음 <b id="fcKnown">0</b></span>
+        <span class="pill warn">다시 보기 <b id="fcReview">0</b></span>
+      </div>
+    </div>
+    <div class="fc-stage">
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="카드 뒤집기">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-tag" id="fcTag">국소화</div>
+            <div class="card-q" id="fcQuestion"></div>
+            <div class="card-hint">터치하여 정답 확인</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-tag" id="fcTagBack">핵심 정답</div>
+            <div class="card-a" id="fcAnswer"></div>
+            <div class="card-sub" id="fcSub"></div>
+            <div class="card-hint">터치하여 문제로 돌아가기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button type="button" class="btn-secondary" id="fcPrev">← 이전</button>
+      <button type="button" class="btn-warn" id="btnReview">다시 보기</button>
+      <button type="button" class="btn-ok" id="btnKnown">알고 있음</button>
+      <button type="button" class="btn-secondary" id="fcNext">다음 →</button>
+    </div>
+    <div class="fc-reset-wrap">
+      <button type="button" class="link-btn" id="fcReset">진행률 초기화</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: SUMMARY -->
+  <section id="tab-summary" class="tab-panel" role="tabpanel" aria-label="핵심 요약">
+    <div class="summary-toolbar">
+      <div class="sum-lead">개·고양이 전정질환 종합 요약 (Nelson · Ettinger · WSAVA · JAVMA · VIN)</div>
+      <button type="button" class="ctrl-btn" id="toggleAllAcc">모두 펼치기</button>
+    </div>
+
+    <!-- ① 정의·신경해부·병태생리 -->
+    <details class="acc" open>
+      <summary>
+        <span class="acc-arrow">▸</span>
+        <span class="acc-title">① 정의 · 신경해부 · 병태생리</span>
+        <span class="tag-common">개·고양이 공통</span>
+      </summary>
+      <div class="acc-body">
+        <p>전정계(vestibular system)는 중력에 대한 자세와 평형, 머리 움직임과 안구 위치의 협응을 담당하는 특수 고유수용 감각계다. 주요 임상 징후인 <strong>머리 기울임(head tilt)</strong>과 <strong>안진(nystagmus)</strong>은 말초성·중추성 병변 모두에서 나타나므로 병변의 국소화가 진단·예후 설정의 첫 단계다.</p>
+        <ul>
+          <li><strong>말초 전정계 (Peripheral):</strong> 측두골 바위부분(petrous temporal bone) 내이 막미로(반고리관·타원주머니·둥근주머니) 수용체와 제8뇌신경(CN VIII) 전정신경절·신경섬유로 구성. 내이 바로 인접해 안면신경(CN VII)과 안구 교감신경이 주행하므로 중·내이 병변 시 동측 안면신경 마비·호르너 증후군이 동반될 수 있다.</li>
+          <li><strong>중추 전정계 (Central):</strong> 뇌간(교뇌·연수 등쪽)의 양측 4개 전정핵(caudal, lateral, medial, rostral vestibular nuclei)과 소뇌의 타래결절엽(flocculonodular lobe)·꼭지핵(fastigial nuclei)으로 구성. 소뇌는 전정핵에 주로 억제 신호를 보내 과도한 신전근 긴장을 조절한다.</li>
+          <li><strong>주요 투사 경로:</strong>
+            <ul>
+              <li><em>전정척수로(vestibulospinal tract):</em> 동측 신전근 촉진·굴근 억제, 반대측 신전근 억제 → 편측 손상 시 동측 항중력 근긴장 저하로 <strong>병변 쪽 머리 기울임·기울어짐·쓰러짐·구름</strong> 발생.</li>
+              <li><em>내측세로다발(MLF):</em> CN III·IV·VI 운동핵과 연결해 생리적 안진(전정안구반사) 조절.</li>
+              <li><em>그물체(reticular formation)·구토중추:</em> 오심·구토·유연 유발.</li>
+            </ul>
+          </li>
+          <li><strong>안진(Nystagmus) 방향 규칙:</strong> 급속기(fast phase) 방향으로 명명하며, 말초성 단측 병변에서는 <strong>“느리게 병변 쪽으로 걷고, 빠르게 병변 반대쪽으로 달린다”</strong>(고속기가 병변 반대측). 선천성 진자 안진(pendular nystagmus; Siamese·Birman·Himalayan·Belgian Shepherd)은 전정질환과 무관하다.</li>
+        </ul>
+        <button type="button" class="src-btn" data-sources='[{&quot;name&quot;: &quot;248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;The peripheral vestibular system is composed of the vestibular portion of CN VIII and its receptors located in the inner ear... The central vestibular system is composed of four vestibular nuclei on each side of the rostral part of the brainstem, and the flocculonodular lobes and fastigial nuclei of the cerebellum.&quot;}, {&quot;name&quot;: &quot;Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf&quot;, &quot;type&quot;: &quot;VIN&quot;, &quot;quote&quot;: &quot;Remember that the eyes 'walk' cautiously toward and 'run' quickly away from the problem.&quot;}, {&quot;name&quot;: &quot;Vestibular disease_Peripheral or Central (WSAVA 2012).pdf&quot;, &quot;type&quot;: &quot;학회&quot;, &quot;quote&quot;: &quot;The vestibulo-ocular (or oculo-cephalic) reflex... slow phase opposite to head movement, corrective fast phase same direction of head turning.&quot;}]'>출처 및 원문 발췌</button>
+      </div>
+    </details>
+
+    <!-- ② 국소화 비교 & 신경검사 함정 -->
+    <details class="acc">
+      <summary>
+        <span class="acc-arrow">▸</span>
+        <span class="acc-title">② 말초성 vs 중추성 vs 역설적 국소화 &amp; MRI 불일치</span>
+        <span class="tag-dog">개 데이터 포함</span>
+      </summary>
+      <div class="acc-body">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>임상 징후</th><th>말초성 (Peripheral)</th><th>중추성 (Central)</th><th>역설적 (Paradoxical)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>머리 기울임</td><td>병변 동측</td><td>동측 또는 반대측</td><td><strong>병변 반대측</strong></td></tr>
+              <tr><td>자발/두위 안진</td><td>수평·회전형 (고속기 병변 반대, 방향 고정)</td><td>수평·회전·<strong>수직형</strong> (자세에 따라 방향 변화 가능)</td><td>수평·회전·수직 (고속기 병변 측)</td></tr>
+              <tr><td>의식 상태</td><td>정상 (어지럼으로 인한 혼란 감별)</td><td>저하·혼미·혼수 가능</td><td>정상 또는 저하</td></tr>
+              <tr><td>고유수용성/자세반응</td><td><strong>정상</strong></td><td><strong>병변 동측 저하/소실 (최강 단서)</strong></td><td><strong>병변 동측 저하/소실</strong></td></tr>
+              <tr><td>부전마비 (Paresis)</td><td>없음</td><td>동측 경직성 편측부전마비 가능</td><td>없거나 경미</td></tr>
+              <tr><td>뇌신경 결손</td><td>CN VII 단독 가능</td><td>CN V, VI, VII, IX, X, XII 다발 가능</td><td>드묾 (CN VII 등 가능)</td></tr>
+              <tr><td>호르너 증후군</td><td>동측 흔함 (중·내이염/용종)</td><td>매우 드묾 (중증 뇌간 병변)</td><td>없음</td></tr>
+              <tr><td>소뇌 징후</td><td>없음</td><td>과대측정·의도진전 가능</td><td>동측 과대측정·체간 동요 흔함</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn-box">
+          <strong>핵심 주의 — 신경검사와 MRI의 괴리 <span class="tag-dog">개 전용</span>:</strong> Boudreau 등(JAVMA 2018, <strong>n=496 두부 MRI 시행 개</strong>) 연구에서 전정 징후 개는 37%(185/496)였고, MRI 이상 개(151두) 중 <strong>중추 병변 73%(110/151), 말초 병변 19%(29/151)</strong>였다. 3명의 관찰자 간 신경검사 일치도는 양호(κ = 0.72)했으나, <strong>말초 전정질환으로 임상 합의된 24두 중 실제 MRI 말초 병변은 29%(7/24)뿐</strong>이었고, <strong>21%(5/24)는 두개내 종괴, 12%(3/24)는 수막뇌염</strong>이었다. 전체 신경검사 vs MRI 일치도는 κ = 0.21에 불과했다. 따라서 <strong>전형적 중추 징후가 없더라도 중추 병변을 완전히 배제할 수 없다.</strong>
+        </div>
+        <ul>
+          <li><strong>말초 안진 빈도 단서:</strong> Ettinger 9e에 따르면 자발 안진이 <strong>분당 66회 초과(&gt;66/min)</strong>일 때 말초 병변에 대한 특이도 95%, 민감도 85%다.</li>
+          <li><strong>고위험 품종 <span class="tag-dog">개 전용</span>:</strong> Boudreau 다변량 분석에서 <strong>Yorkshire Terrier (OR 10.50, 95% CI 1.29–85.60, P=0.03)</strong>, <strong>Chihuahua (OR 5.28, 95% CI 1.10–25.50, P=0.04)</strong>는 중추 전정 병변 오즈가 유의하게 높았고, <strong>CN IX/X 이상</strong>도 중추 병변과 유의하게 연관되었다(P=0.02).</li>
+          <li><strong>감별 함정:</strong> <strong>head tilt</strong>(귀 높이 비대칭, 전정계) vs <strong>head turn</strong>(코만 옆으로, 양 귀 수평, 동측 전뇌 병변). <strong>양측 말초 전정질환</strong>은 머리 기울임·자발 안진 없이 낮은 웅크림 자세, 머리를 좌우로 크게 흔드는 양상(wide head excursions), 생리적 안진 소실을 보인다.</li>
+        </ul>
+        <button type="button" class="src-btn" data-sources='[{&quot;name&quot;: &quot;Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA)&quot;, &quot;type&quot;: &quot;논문&quot;, &quot;quote&quot;: &quot;Only 29% (7/24) of dogs with a consensus clinical interpretation of peripheral vestibular dysfunction had MRI-identified peripheral lesions... 5 (21%) had intracranial masses, and 3 (12%) had meningoencephalitis.&quot;}, {&quot;name&quot;: &quot;248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;Spontaneous nystagmus occurring at >66/minute has 95% specificity and 85% sensitivity for a peripheral vestibular lesion.&quot;}, {&quot;name&quot;: &quot;Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;자세반사의 소실이 나타나는 경우 모두 같은 방향의 중추 병변을 의미하기 때문에, 병변의 국소화(좌/우)에 사용될 수 있는 가장 신뢰되는 임상 특징이다.&quot;}]'>출처 및 원문 발췌</button>
+      </div>
+    </details>
+
+    <!-- ③ 감별진단 & 종별 특성 -->
+    <details class="acc">
+      <summary>
+        <span class="acc-arrow">▸</span>
+        <span class="acc-title">③ 감별진단 (VITAMIN D) &amp; 개·고양이 종별 특성</span>
+        <span class="tag-common">개·고양이 공통</span>
+      </summary>
+      <div class="acc-body">
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>말초성 주요 원인</h3>
+            <ul>
+              <li><strong>중·내이염 (OM/OI):</strong> 개·고양이 모두 가장 흔한 말초 원인. 동측 안면신경 마비·호르너 증후군 동반 가능. 미처치 시 뇌간 상행 감염 위험.</li>
+              <li><strong>특발성 전정 증후군 (IVD):</strong>
+                <ul>
+                  <li><span class="tag-dog">개 전용</span> 주로 5세 이상, 평균 <strong>12.5세 노령견</strong>(geriatric vestibular disease). 최근 연구에서 안면신경 이상 동반 사례도 보고됨.</li>
+                  <li><span class="tag-cat">고양이 전용</span> <strong>전 연령</strong> 발병 가능, 미국 북동부 등에서는 <strong>여름~초가을</strong> 호발(Cuterebra 유충 이행 가설). 드물게 양측성 발생.</li>
+                </ul>
+              </li>
+              <li><strong>비인두 용종 <span class="tag-cat">고양이 전용</span>:</strong> 주로 <strong>1~5세(대부분 3세 미만)</strong> 어린 고양이의 유스타키오관·고실에서 기원. 협착음·재채기·연하곤란 동반 가능.</li>
+              <li><strong>갑상선기능저하증 <span class="tag-dog">개 전용</span>:</strong> 중·노령견 말초(또는 죽상경화증 경색에 의한 중추) 전정 징후·안면마비. 탈모·체중증가 등 전신 징후가 없을 수도 있다.</li>
+              <li><strong>이독성:</strong> Aminoglycoside(고용량·&gt;14일·신부전 시 위험), Chlorhexidine·DOSS 등 고막 파열 시 귀 세정제 금기.</li>
+              <li><strong>선천성:</strong> 3~12주령 발현(고양이 3~4주). 개(GSD, Doberman[<em>PTPRQ</em> 변이], Akita, Beagle, English Cocker Spaniel, Smooth Fox Terrier) · 고양이(Siamese, Burmese, Tonkinese). 청각 손실 동반 시 영구적.</li>
+              <li><strong>중·내이 종양:</strong> 편평상피세포암(SCC)·귀지선암종·림프종·골육종 등.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h3>중추성 주요 원인</h3>
+            <ul>
+              <li><strong>종양 (Neoplasia):</strong> 개에서는 제4뇌실 맥락총 유두종·뇌수막종·CN V 신경초종; 고양이에서는 <strong>뇌수막종·림프종</strong> 최다.</li>
+              <li><strong>염증/감염:</strong> 개 <strong>MUO/MUE</strong>(GME, NLE, NME), 디스템퍼(CDV), Neospora/Toxoplasma; 고양이 <strong>FIP</strong>(뇌실확장·뇌막/뇌실막 조영증강), 톡소플라즈마, 진균(Cryptococcus 등).</li>
+              <li><strong>혈관성:</strong> 뇌경색·출혈(특히 개 앞소뇌동맥 경색 → 역설적 전정증후군 가능; CKCS·Spaniel·갑상선기능저하증 Labrador 소인).</li>
+              <li><strong>대사/중독:</strong>
+                <ul>
+                  <li><strong>Metronidazole 독성:</strong> 보통 &gt;60 mg/kg/일 3~14일(드물게 30 mg/kg/일). 개는 급성 양측 중추 전정·수직 안진·<em>bucking gait</em>; <strong>고양이는 경련·실명 등 전뇌 증상 우세</strong>.</li>
+                  <li><strong>Thiamine 결핍:</strong> 고양이가 개보다 민감. 식욕부진·날생선(thiaminase) 섭취 병력, 양측 전정 징후·<strong>목 배측굴곡(ventroflexion)</strong>·산동·발작.</li>
+                </ul>
+              </li>
+              <li><strong>기형·외상·퇴행:</strong> Chiari-like 기형, 사구체상 지주막 낭종, 두부 외상, 리소좀 축적병.</li>
+            </ul>
+          </div>
+        </div>
+        <button type="button" class="src-btn" data-sources='[{&quot;name&quot;: &quot;248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;Doses of 60 mg/kg/day for 3-14 days are reported to cause toxicosis, although doses as low as 30 mg/kg/day have been incriminated... Cats tend to show forebrain disturbances such as seizures, blindness and ataxia instead of vestibular signs.&quot;}, {&quot;name&quot;: &quot;Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;발병하는 평균 나이는 12.5년령... 고양이에서 특발성 전정계 증후군은... 어느 연령에서나 발병 가능하다.&quot;}, {&quot;name&quot;: &quot;Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf&quot;, &quot;type&quot;: &quot;VIN&quot;, &quot;quote&quot;: &quot;Nasopharyngeal polyps usually occur in cats <3 years of age. Idiopathic disease occurs in all ages of cat, and is diagnosed most often in the summer.&quot;}]'>출처 및 원문 발췌</button>
+      </div>
+    </details>
+
+    <!-- ④ 단계별 진단 알고리즘 -->
+    <details class="acc">
+      <summary>
+        <span class="acc-arrow">▸</span>
+        <span class="acc-title">④ 단계별 진단 알고리즘 &amp; 검사 해석</span>
+        <span class="tag-common">개·고양이 공통</span>
+      </summary>
+      <div class="acc-body">
+        <ol>
+          <li><strong>기본 전신 선별검사 (모든 환자 공통):</strong> CBC, 혈청화학, 요검사, <strong>혈압 측정</strong>, <strong>갑상선 패널(개: TT4, fT4, TSH)</strong>, 필요 시 흉부 방사선(오연성 폐렴·전이 스크리닝).</li>
+          <li><strong>말초성 의심 시 1차 평가:</strong> 진정/마취 하 <strong>검이경 검사</strong>(고양이 인두 검진 필수: 비인두 용종 확인). 고막 정상이어도 중·내이염을 배제할 수 없음. 외이도·고실 내 액체 의심 시 <strong>고막절개술(myringotomy)</strong>: 외이도를 따뜻한 0.9% 생리식염수로 세척 후 <strong>22G 3.5인치 척수침으로 망치뼈 뒤쪽 6시 방향</strong> 고막 배측을 천자·흡인해 세포학·호기/혐기 배양 의뢰.</li>
+          <li><strong>영상 진단 (CT vs MRI vs 단순 방사선):</strong>
+            <ul>
+              <li><em>두개골/고실 방사선(oblique &amp; rostrocaudal open-mouth view):</em> 접근성 우수하나 민감도가 낮음.</li>
+              <li><em>CT:</em> 고실뼈(골융해·경화·비후) 및 외상 골절 평가에 최적. 후두개와/뇌간 인공음영으로 연부조직 평가 열세.</li>
+              <li><em>MRI (Gold Standard):</em> 뇌간·소뇌·중내이 연부조직 평가 최우수. 중·내이염은 T2 고신호·T1 등신호·조영 후 고실 내벽 고리형 증강. 특발성 전정질환은 전통적으로 정상이나 고자장 MRI에서 미세한 내이 비대칭 보고.</li>
+            </ul>
+          </li>
+          <li><strong>뇌척수액(CSF) 분석 &amp; BAEP:</strong> 중추 병변 또는 호전 없는 말초 전정질환 시 MRI 후 시행. 특발성·혈관성은 <em>알부민-세포 해리(단백 상승, 정상 세포수)</em> 가능. 단, Boudreau 2018에서 CSF와 MRI 일치도는 <strong>59%(κ = 0.38)</strong>에 불과하므로 반드시 영상과 함께 해석한다. BAEP로 CN VIII 청각 경로·뇌간 평가.</li>
+        </ol>
+        <button type="button" class="src-btn" data-sources='[{&quot;name&quot;: &quot;Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;22 게이지, 3.5 인치의 척수침을 6 mL 실린지에 적용하여 망치뼈(malleus)의 뒤쪽의 6 시 방향에서 고막의 배쪽을 천자하고, 부드럽게 중이의 액체를 흡인한다.&quot;}, {&quot;name&quot;: &quot;Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA)&quot;, &quot;type&quot;: &quot;논문&quot;, &quot;quote&quot;: &quot;The percentage for which CSF findings matched MRI findings... was only 59% (κ = 0.38).&quot;}, {&quot;name&quot;: &quot;248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;In case the clinician is in doubt about lesion localization or if the signs of peripheral vestibular disease do not improve despite treatment, the patient should undergo brain imaging with MRI and CSF analysis.&quot;}]'>출처 및 원문 발췌</button>
+      </div>
+    </details>
+
+    <!-- ⑤ 치료·약물 용량·간호 관리 -->
+    <details class="acc">
+      <summary>
+        <span class="acc-arrow">▸</span>
+        <span class="acc-title">⑤ 치료 · 약물 용량 · 대증/간호 관리</span>
+        <span class="tag-common">개·고양이 공통</span>
+      </summary>
+      <div class="acc-body">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>질환 / 목적</th><th>약물 / 처치</th><th>용량 · 기간</th><th>종 / 주의사항</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>오심·구토<br>(IVD 대증)</td><td>Maropitant (NK-1 길항제)<br>Ondansetron (5-HT3)<br>Meclizine (항히스타민)</td><td>개: 1 mg/kg IV q24h 또는 2 mg/kg PO q24h (최대 5일; 멀미 고용량 8 mg/kg PO q24h 2일)<br>고양이: 1 mg/kg SC q24h (최대 5일)<br>Meclizine (개): 12.5–25 mg PO q24h</td><td>8 mg/kg 고용량은 유연·구토·진정·근떨림 주의; Meclizine 졸음 가능</td></tr>
+              <tr><td>구토/멀미<br>(Nelson 대안)</td><td>Diphenhydramine<br>Chlorpromazine</td><td>Diphenhydramine: 2–4 mg/kg SC q8h<br>Chlorpromazine: 1–2 mg/kg PO q12h (2–3일간)</td><td><span class="tag-dog">개 전용</span> 심한 구토 시 단기 투여</td></tr>
+              <tr><td>세균성 OM/OI<br>(배양 대기 경험적)</td><td>Cephalexin<br>Amoxicillin-clavulanate<br>Enrofloxacin</td><td>Cephalexin: 22 mg/kg PO q8h<br>Clavamox: 12.5–25 mg/kg PO q8h<br>Enrofloxacin: 5 mg/kg PO q12h (<strong>4–8주</strong>)</td><td>배양·감수성 결과 따라 조정; 만성 골변화·불응 시 VBO/TECA 수술</td></tr>
+              <tr><td>Metronidazole 독성</td><td>약물 즉시 중단 + <strong>Diazepam</strong></td><td>0.5 mg/kg IV(또는 IM) 1회 후 0.5 mg/kg PO q8h × 3일</td><td>회복 기간을 <strong>2–3주 → 1–3일</strong>로 단축(GABA 수용체 작용)</td></tr>
+              <tr><td>Thiamine 결핍</td><td>Thiamine (Vitamin B1)</td><td>Ettinger: 12.5–50 mg/일 IM·SC·PO<br>Nelson (고양이): 12.5–30 mg/cat IM·SC q24h</td><td>적정 티아민 식이 전환 병행</td></tr>
+              <tr><td>비인두 용종</td><td>견인 절제술 / VBO</td><td>수술 후 Prednisolone 2–4주 보조</td><td><span class="tag-cat">고양이 전용</span> 고실 내 잔존 시 VBO 필요</td></tr>
+              <tr><td>뇌종양 완화</td><td>Prednisone</td><td>0.5–1 mg/kg/일 PO</td><td>일시적 부종·증상 완화</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>간호 · 재활 프로토콜:</strong> 기립 불가 환자는 <strong>4–6시간마다 체위 변경</strong>, 욕창·뇨피부염 예방, 미끄럼·계단·높은 가구·물가 차단. 시각 보상이 사라진 어두운 환경은 증상을 악화시키므로 <strong>충분한 조명</strong>을 유지한다. 식이·음수 시 오연 방지를 위해 상체를 세운 자세를 유지하고, 탈수 시 SC/IV 수액을 공급한다. 조기 물리재활(체성감각 피드백)이 중추 보상·신경가소성 회복을 촉진한다.</li>
+        </ul>
+        <button type="button" class="src-btn" data-sources='[{&quot;name&quot;: &quot;248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;Diazepam administration (0.5 mg/kg IV, then 0.5 mg/kg PO q8h for 3 days) shortens the recovery time to 1-3 days (versus 2-3 weeks) due to its effect on GABA receptors.&quot;}, {&quot;name&quot;: &quot;Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf&quot;, &quot;type&quot;: &quot;VIN&quot;, &quot;quote&quot;: &quot;Change the animal's position or side of recumbency q 4-6 hrs... Darkness may exacerbate signs if visual accommodation is lost, so a well-lit space is helpful.&quot;}, {&quot;name&quot;: &quot;Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)&quot;, &quot;type&quot;: &quot;교과서&quot;, &quot;quote&quot;: &quot;세균성 중내이염에 걸린 개와 고양이는 4~8주간 광범위 항생제로 내과적 치료를 하며... 배양과 항생제 감수성 검사 결과에 따라 항생제를 선택한다.&quot;}]'>출처 및 원문 발췌</button>
+      </div>
+    </details>
+
+    <!-- ⑥ 예후 · 재발률 & 참고 문헌 -->
+    <details class="acc">
+      <summary>
+        <span class="acc-arrow">▸</span>
+        <span class="acc-title">⑥ 예후 · 재발률 &amp; 참고 출처 (6종)</span>
+        <span class="tag-common">개·고양이 공통</span>
+      </summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>특발성 전정질환 (IVD):</strong> 예후 매우 우수. 대개 <strong>2–3일 내 호전 시작</strong>, <strong>2–4주 내 자연 회복</strong>. 단, 일부 환자에서 <strong>영구적 잔존 머리 기울임</strong>이 남을 수 있다. <span class="tag-dog">개 전용</span> VIN 기준 재발률은 <strong>17%</strong>로 비교적 드물다. 수일~1주 내 호전이 없거나 증상이 진행되면 반드시 MRI·CSF 정밀 검사를 진행해야 한다.</li>
+          <li><strong>중·내이염 (OM/OI):</strong> 조기 진단 및 4–8주 적절한 항생제 치료 시 예후 양호하나, 동반된 안면신경 마비는 영구 잔존 가능. 방치 시 뇌간 상행 감염으로 중추 전정 징후·사망 위험.</li>
+          <li><strong>갑상선기능저하증:</strong> 호르몬 보충 후 신경 증상 호전까지 보통 <strong>약 2개월</strong> 소요(중추 뇌경색 동반 시 반응 제한적).</li>
+          <li><strong>이독성:</strong> 원인 약물 즉시 중단 시 전정 증상은 수일~수주 내 호전되나, 청각 손실은 영구적일 수 있다.</li>
+          <li><strong>중추 전정질환:</strong> 말초성보다 예후 불량(종양·염증·출혈 등 기저 원인에 따라 결정).</li>
+        </ul>
+        <h3>본 자료 열람·종합 출처 (총 6개 파일, 모두 10 MB 이하 분할·원문 PDF)</h3>
+        <ol class="ref-list">
+          <li><code>248_-_Vestibular_Disease.pdf</code> — Ettinger &amp; Feldman 9e, Ch. 248 Vestibular Disease (Veronika M. Stein)</li>
+          <li><code>Nelson소동물내과학 2_part32_p407-419.pdf</code> — Nelson &amp; Couto 소동물내과학, Ch. 63 머리 기울임</li>
+          <li><code>Vestibular disease_Peripheral or Central (WSAVA 2012).pdf</code> — WSAVA/FECAVA/BSAVA World Congress 2012 (Daisuke Ito)</li>
+          <li><code>Vestibular disease_Neurological examination vs MRI (2018).pdf</code> — Boudreau CE et al., JAVMA 2018;252(7):830–838 (n=496 dogs)</li>
+          <li><code>Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf</code> — VINcyclopedia Canine Idiopathic (rev. Dec 2020)</li>
+          <li><code>Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf</code> — VINcyclopedia Feline General (rev. Nov 2020)</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- TAB 3: SLIDES -->
+  <section id="tab-slides" class="tab-panel" role="tabpanel" aria-label="슬라이드">
+    <div class="slide-counter"><span id="slideIdx">1</span> / <span id="slideTotal">10</span></div>
+    <div class="slide-viewport">
+      <div class="slide-card active">
+        <div class="sl-num">SLIDE 01 · OVERVIEW</div>
+        <h2>Vestibular Disease 핵심 한 장</h2>
+        <p>머리 기울임(Head tilt)과 안진(Nystagmus)은 편측 전정계 손상의 대표 징후입니다.</p>
+        <ul>
+          <li><strong>1단계:</strong> 말초 vs 중추 vs 역설적 병변 국소화</li>
+          <li><strong>2단계:</strong> 임상검사의 한계 인지 (Boudreau 2018)</li>
+          <li><strong>3단계:</strong> 검이경/혈압/갑상선 → CT/MRI → CSF 단계별 진단</li>
+          <li><strong>4단계:</strong> 대증 지지 + 원인 특이 치료</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 02 · NEUROANATOMY</div>
+        <h2>말초 vs 중추 신경해부 &amp; 투사 경로</h2>
+        <ul>
+          <li><strong>말초:</strong> 내이 막미로(반고리관·타원/둥근주머니) + CN VIII 전정신경</li>
+          <li><strong>인접 구조:</strong> CN VII(안면신경) + 안구 교감신경 → 동측 마비·호르너</li>
+          <li><strong>중추:</strong> 뇌간 4개 전정핵 + 소뇌 타래결절엽·꼭지핵</li>
+          <li><strong>고속기 법칙:</strong> “느리게 병변 쪽으로 걷고, 빠르게 반대쪽으로 달린다”</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 03 · LOCALIZATION</div>
+        <h2>말초 vs 중추 핵심 감별표</h2>
+        <ul>
+          <li><strong>자세반응(고유수용성):</strong> 말초 <em>정상</em> vs 중추 <em>동측 저하/소실 (최강 단서)</em></li>
+          <li><strong>의식 변화:</strong> 말초 <em>정상</em> vs 중추 <em>둔화·혼미·혼수</em></li>
+          <li><strong>수직 안진 / 방향 변화:</strong> 말초 <em>없음</em> vs 중추 <em>특징적</em></li>
+          <li><strong>자발 안진 &gt;66회/분:</strong> 말초 병변 특이도 95%, 민감도 85%</li>
+          <li><strong>다발 CN 결손(V, VI, IX, X, XII):</strong> 중추 병변 시사</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 04 · PARADOXICAL &amp; BILATERAL</div>
+        <h2>역설적 · 양측성 전정 증후군</h2>
+        <ul>
+          <li><strong>역설적(Paradoxical):</strong> 소뇌 타래결절엽·꼬리쪽 소뇌다리·꼭지핵 병변 → 억제 소실로 <em>머리 기울임은 반대측</em>, 그러나 <em>자세반응 결손과 과대측정은 병변 동측!</em></li>
+          <li><strong>양측성(Bilateral):</strong> 머리 기울임과 자발 안진 <em>소실</em>. 낮은 웅크림 자세 + 머리를 좌우로 크게 흔듦 + 생리적 안진 소실.</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 05 · EVIDENCE CHECK</div>
+        <h2>Boudreau 2018 (JAVMA, 개 n=496) 경고</h2>
+        <ul>
+          <li>MRI 이상 전정 개 중 <strong>중추 73% vs 말초 19%</strong></li>
+          <li>임상 말초 합의(n=24) 중 실제 MRI 말초 병변은 <strong>29%(7/24)</strong>뿐!</li>
+          <li>나머지: <strong>두개내 종괴 21%(5/24)</strong>, <strong>수막뇌염 12%(3/24)</strong></li>
+          <li>신경검사 vs MRI 일치도 <strong>κ = 0.21</strong> (Yorkshire Terrier OR 10.50, Chihuahua OR 5.28)</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 06 · SPECIES CONTRAST</div>
+        <h2>개 vs 고양이 특발성·용종 비교</h2>
+        <ul>
+          <li><strong>개 IVD:</strong> 평균 12.5세 노령견, 급성 비진행성, 재발률 17%</li>
+          <li><strong>고양이 IVD:</strong> 전 연령 발생, 여름~초가을 호발, 드물게 양측성</li>
+          <li><strong>고양이 비인두 용종:</strong> 대부분 3세 미만(1–5세), 협착음·재채기 동반, 고실 내 용종은 VBO 필요</li>
+          <li><strong>선천성:</strong> 3–12주(고양이 3–4주), Doberman <em>PTPRQ</em> 변이 등</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 07 · TOXINS &amp; METABOLIC</div>
+        <h2>놓치기 쉬운 대사·독성 원인</h2>
+        <ul>
+          <li><strong>Metronidazole 독성:</strong> &gt;60 mg/kg/일(드물게 30 mg/kg/일). 개=양측 중추 전정·수직 안진 / 고양이=경련·실명 등 전뇌 증상 우세. <em>Diazepam으로 회복 2–3주 → 1–3일 단축!</em></li>
+          <li><strong>Thiamine 결핍:</strong> 고양이 민감, 날생선/식욕부진, 양측 전정+목 배측굴곡+산동</li>
+          <li><strong>갑상선기능저하증(개):</strong> 말초/중추 모두 가능, 전신 징후 없을 수 있음</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 08 · DIAGNOSTICS</div>
+        <h2>단계별 진단 핵심</h2>
+        <ul>
+          <li><strong>1차:</strong> CBC·화학·요검사·혈압·갑상선 패널(개)·흉부 X-ray</li>
+          <li><strong>검이경 &amp; 고막절개:</strong> 22G 3.5&quot; 척수침, 망치뼈 뒤 6시 방향 배측 천자 → 세포학·호기/혐기 배양</li>
+          <li><strong>CT vs MRI:</strong> 골/고실벽=CT, 뇌간/소뇌/연부조직=MRI</li>
+          <li><strong>CSF 주의:</strong> MRI와의 일치도 59%(κ=0.38) → 반드시 영상과 병행 해석</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 09 · THERAPY</div>
+        <h2>치료·간호 핵심 포인트</h2>
+        <ul>
+          <li><strong>OM/OI:</strong> 배양 기반 광범위 항생제 <strong>4–8주</strong> (Cephalexin / Clavamox / Enrofloxacin), 불응 시 VBO/TECA</li>
+          <li><strong>항구토제:</strong> Maropitant (개 1 IV/2 PO, 고양이 1 SC q24h), Ondansetron, Meclizine (개)</li>
+          <li><strong>간호:</strong> 4–6시간 체위 변경, 밝은 조명 유지, 상체 세워 급여(오연 방지), 조기 물리재활</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="sl-num">SLIDE 10 · PROGNOSIS</div>
+        <h2>예후와 재검사 기준</h2>
+        <ul>
+          <li><strong>IVD:</strong> 2–3일 내 호전 시작 → 2–4주 회복 (영구 머리 기울임 잔존 가능)</li>
+          <li><strong>OM/OI:</strong> 조기 치료 시 양호 (방치 시 뇌간 상행 감염 위험)</li>
+          <li><strong>이독성:</strong> 전정 증상 회복 가능, 청력 손실은 영구 가능</li>
+          <li><strong>MRI 전환 기준:</strong> 국소화 불확실, 호전 없음, 또는 증상 진행 시 즉시 시행</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-nav">
+      <button type="button" class="btn-secondary" id="slPrev">← 이전 슬라이드</button>
+      <button type="button" class="btn-secondary" id="slNext">다음 슬라이드 →</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: INFOGRAPHIC -->
+  <section id="tab-info" class="tab-panel" role="tabpanel" aria-label="인포그래픽">
+    <div class="info-card">
+      <h2>📊 Boudreau 2018 (JAVMA, n=496 개): 신경검사 vs MRI</h2>
+      <p class="info-sub">말초 전정질환으로 임상 합의된 환자에서도 중추 병변이 다수 숨어 있을 수 있음을 보여주는 핵심 근거</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 680 260" width="100%" role="img" aria-label="Boudreau 2018 신경검사와 MRI 비교 막대 그래프">
+          <rect x="0" y="0" width="680" height="260" rx="14" fill="var(--surface-2)"/>
+          <text x="24" y="32" font-size="14" font-weight="700" fill="var(--text)">A. MRI 이상 전정 개(n=151) 병변 분포</text>
+          <text x="24" y="64" font-size="12" fill="var(--text-muted)">중추 전정 병변 (110/151)</text>
+          <rect x="200" y="50" width="360" height="22" rx="6" fill="var(--border)"/>
+          <rect x="200" y="50" width="263" height="22" rx="6" fill="#2563eb"/>
+          <text x="472" y="66" font-size="12" font-weight="700" fill="var(--text)">73%</text>
+
+          <text x="24" y="96" font-size="12" fill="var(--text-muted)">말초 전정 병변 (29/151)</text>
+          <rect x="200" y="82" width="360" height="22" rx="6" fill="var(--border)"/>
+          <rect x="200" y="82" width="68" height="22" rx="6" fill="#10b981"/>
+          <text x="278" y="98" font-size="12" font-weight="700" fill="var(--text)">19%</text>
+
+          <line x1="24" y1="124" x2="656" y2="124" stroke="var(--border)" stroke-width="1"/>
+          <text x="24" y="150" font-size="14" font-weight="700" fill="var(--text)">B. 임상 말초 합의군(n=24)의 실제 MRI 결과</text>
+
+          <text x="24" y="182" font-size="12" fill="var(--text-muted)">실제 말초 병변 (7/24)</text>
+          <rect x="200" y="168" width="360" height="20" rx="6" fill="var(--border)"/>
+          <rect x="200" y="168" width="104" height="20" rx="6" fill="#10b981"/>
+          <text x="314" y="183" font-size="12" font-weight="700" fill="var(--text)">29%</text>
+
+          <text x="24" y="210" font-size="12" fill="var(--text-muted)">두개내 종괴 (5/24)</text>
+          <rect x="200" y="196" width="360" height="20" rx="6" fill="var(--border)"/>
+          <rect x="200" y="196" width="76" height="20" rx="6" fill="#ef4444"/>
+          <text x="286" y="211" font-size="12" font-weight="700" fill="var(--text)">21%</text>
+
+          <text x="24" y="238" font-size="12" fill="var(--text-muted)">수막뇌염 (3/24)</text>
+          <rect x="200" y="224" width="360" height="20" rx="6" fill="var(--border)"/>
+          <rect x="200" y="224" width="43" height="20" rx="6" fill="#f59e0b"/>
+          <text x="253" y="239" font-size="12" font-weight="700" fill="var(--text)">12%</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>🧭 전정질환 국소화 의사결정 흐름도</h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 680 310" width="100%" role="img" aria-label="전정질환 말초성 중추성 역설적 국소화 흐름도">
+          <rect x="0" y="0" width="680" height="310" rx="14" fill="var(--surface-2)"/>
+          <!-- Root -->
+          <rect x="190" y="18" width="300" height="44" rx="10" fill="#1e3a8a"/>
+          <text x="340" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">전정 징후 (머리 기울임 · 안진 · 운동실조)</text>
+          <!-- Branches -->
+          <line x1="340" y1="62" x2="340" y2="88" stroke="#64748b" stroke-width="2"/>
+          <rect x="150" y="88" width="380" height="42" rx="10" fill="var(--surface)" stroke="#2563eb" stroke-width="2"/>
+          <text x="340" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">의식 저하 · 자세반응 결손 · 수직 안진 · CN V/IX/X/XII 결손?</text>
+
+          <!-- Yes -> Central / Paradoxical -->
+          <line x1="250" y1="130" x2="170" y2="168" stroke="#ef4444" stroke-width="2"/>
+          <text x="192" y="149" font-size="11" font-weight="700" fill="#ef4444">YES</text>
+          <rect x="26" y="168" width="290" height="122" rx="10" fill="var(--surface)" stroke="#ef4444" stroke-width="2"/>
+          <text x="171" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#ef4444">중추 전정질환 (Central)</text>
+          <text x="42" y="216" font-size="11.5" fill="var(--text)">• 머리 기울임 ↔ 결손 같은 쪽: 뇌간/소뇌</text>
+          <text x="42" y="236" font-size="11.5" fill="var(--text)">• 머리 기울임 ↔ 결손 반대 쪽: 역설적 (소뇌)</text>
+          <text x="42" y="256" font-size="11.5" fill="var(--text)">• 주요 검사: 뇌 MRI + CSF + 혈압/감염검사</text>
+          <text x="42" y="276" font-size="11.5" fill="var(--text-muted)">* Metronidazole · Thiamine 결핍 선별 필수</text>
+
+          <!-- No -> Peripheral -->
+          <line x1="430" y1="130" x2="510" y2="168" stroke="#10b981" stroke-width="2"/>
+          <text x="466" y="149" font-size="11" font-weight="700" fill="#10b981">NO</text>
+          <rect x="364" y="168" width="290" height="122" rx="10" fill="var(--surface)" stroke="#10b981" stroke-width="2"/>
+          <text x="509" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">말초 전정질환 의심 (Peripheral)</text>
+          <text x="380" y="216" font-size="11.5" fill="var(--text)">• 안진 &gt;66회/분 → 특이도 95% 말초 단서</text>
+          <text x="380" y="236" font-size="11.5" fill="var(--text)">• 1차: 검이경/인두검진 + 갑상선(개) + 혈압</text>
+          <text x="380" y="256" font-size="11.5" fill="var(--text)">• OM/OI 의심: 고막절개(22G 6시) + CT/MRI</text>
+          <text x="380" y="276" font-size="11.5" fill="#d97706">⚠ 수일 내 미호전/악화 시 즉시 MRI 전환</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Fixed 4-Tab Bar -->
+<nav class="bottom-nav" role="tablist" aria-label="스터디 탭">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-btn active" data-tab="tab-cards" role="tab" aria-selected="true">
+      <span class="nav-ico">🗂️</span><span class="nav-lbl">카드</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-summary" role="tab" aria-selected="false">
+      <span class="nav-ico">📄</span><span class="nav-lbl">요약</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-slides" role="tab" aria-selected="false">
+      <span class="nav-ico">🎞️</span><span class="nav-lbl">슬라이드</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tab-info" role="tab" aria-selected="false">
+      <span class="nav-ico">📊</span><span class="nav-lbl">인포그래픽</span>
+    </button>
+  </div>
+</nav>
+
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="맨 위로">↑</button>
+
+<!-- Source Modal -->
+<div class="modal-backdrop" id="srcModal" hidden>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="srcModalTitle">
+    <div class="modal-head">
+      <h3 id="srcModalTitle">출처 및 원문 발췌</h3>
+      <button type="button" class="ctrl-btn" id="closeSrcModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="srcModalBody"></div>
+  </div>
+</div>
+
+<script id="flashcard-data" type="application/json">[{"tag": "국소화 · 핵심", "q": "편측 말초 전정질환에서 자발 안진의 고속기(fast phase)와 머리 기울임(head tilt)의 방향은 각각 어느 쪽인가요?", "a": "머리 기울임은 병변 동측, 안진의 고속기는 병변 반대측입니다.", "sub": "“눈은 병변 쪽으로 조심히 걷고(저속기), 반대쪽으로 빠르게 달린다(고속기).” (VIN · Ettinger 9e · WSAVA 2012)"}, {"tag": "국소화 · 최강 단서", "q": "말초성 vs 중추성 전정질환을 구분하는 가장 강력한 단일 신경학적 검사 소견은 무엇인가요?", "a": "병변 동측의 의식적 고유수용성/자세반응(발등 놓기·도약반응) 결손입니다.", "sub": "단, 단순 운동실조를 고유수용성 결손으로 오판하지 않도록 주의해야 합니다. (WSAVA 2012 · Ettinger 9e · Nelson Ch.63)"}, {"tag": "근거 중심 · JAVMA 2018", "q": "Boudreau 2018(n=496 개) 연구에서 임상적으로 말초 전정질환으로 합의된 24두 중 실제 MRI 말초 병변 비율과 숨어 있던 중추 병변은?", "a": "실제 말초 병변은 29%(7/24)뿐이었고, 두개내 종괴 21%(5/24), 수막뇌염 12%(3/24)가 확인되었습니다.", "sub": "신경검사 vs MRI 전체 일치도 κ = 0.21 → 말초처럼 보여도 호전 없으면 반드시 MRI 평가!"}, {"tag": "역설적 전정증후군", "q": "역설적(Paradoxical) 전정증후군에서 실제 병변의 좌/우는 머리 기울임과 자세반응 중 무엇을 따라가나요?", "a": "자세반응(고유수용성) 결손 및 소뇌 징후(과대측정)가 나타나는 쪽이 실제 병변 측입니다.", "sub": "머리 기울임은 소뇌 억제 소실로 반대측을 향합니다(타래결절엽·꼬리쪽 소뇌다리 병변). (Nelson · Ettinger 9e)"}, {"tag": "말초 감별 · 안진 빈도", "q": "Ettinger 9e에 따르면 자발 안진 빈도가 몇 회/분 초과일 때 말초 병변의 특이도가 95%에 달하나요?", "a": "분당 66회 초과(>66/min) — 말초 병변 특이도 95%, 민감도 85%.", "sub": "반면 수직 안진이나 자세에 따라 방향이 바뀌는 안진은 중추 병변을 시사합니다."}, {"tag": "종별 비교 · 특발성", "q": "개 vs 고양이 특발성 전정질환(IVD)의 호발 연령·계절·재발률 차이는?", "a": "개: 평균 12.5세 노령견, 재발률 17% / 고양이: 전 연령 발생, 여름~초가을 호발.", "sub": "두 종 모두 대개 2–3일 내 호전 시작, 2–4주 내 회복되며 잔존 머리 기울임이 남을 수 있습니다. (Nelson · VIN)"}, {"tag": "독성 응급 · Metronidazole", "q": "Metronidazole 독성 시 개와 고양이의 임상 증상 차이 및 회복 기간을 극적으로 단축하는 약물은?", "a": "개=양측 중추 전정·수직 안진 / 고양이=경련·실명 등 전뇌 증상 우세. 회복 단축 약물은 Diazepam!", "sub": "Diazepam 0.5 mg/kg IV(또는 IM) 후 0.5 mg/kg PO q8h × 3일 → 회복 2–3주에서 1–3일로 단축. (Ettinger · Nelson)"}, {"tag": "진단 술기 · 고막절개", "q": "중·내이염이 의심되나 고막이 온전할 때, Nelson이 권고하는 고막절개술(myringotomy) 천자 위치와 기구는?", "a": "22G 3.5인치 척수침(6 mL 실린지)으로 망치뼈 뒤쪽 6시 방향의 고막 배측을 천자합니다.", "sub": "흡인 전 따뜻한 0.9% 생리식염수로 외이도를 깨끗이 세척 후 세포학·호기/혐기 배양 의뢰. (Nelson Ch.63)"}]</script>
+<script>
+(function() {
+  const FONT_KEY = 'vet-hub-font-scale';
+  const THEME_KEY = 'vet-hub-theme';
+
+  // Font Scale
+  function applyScale(val) {
+    const num = String(val);
+    document.documentElement.style.setProperty('--font-scale', num);
+    document.documentElement.style.fontSize = (parseFloat(num) * 100) + '%';
+    document.querySelectorAll('.font-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.scale === num);
+    });
+    try { localStorage.setItem(FONT_KEY, num); } catch (e) {}
+  }
+  document.querySelectorAll('.font-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      applyScale(b.dataset.scale);
+      try { window.parent.postMessage({ type: 'vet-hub-font-scale', scale: b.dataset.scale }, '*'); } catch (e) {}
+    });
+  });
+  try {
+    const savedScale = localStorage.getItem(FONT_KEY);
+    if (savedScale) applyScale(savedScale);
+  } catch (e) {}
+
+  // Theme Toggle
+  const themeBtn = document.getElementById('themeToggle');
+  function applyTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    if (themeBtn) themeBtn.textContent = mode === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+  }
+  let initTheme = 'light';
+  try {
+    initTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+  applyTheme(initTheme);
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { window.parent.postMessage({ type: 'vet-hub-theme', theme: next }, '*'); } catch (e) {}
+    });
+  }
+  window.addEventListener('message', (ev) => {
+    const d = ev.data || {};
+    if (d.type === 'vet-hub-font-scale' && d.scale) applyScale(d.scale);
+    if (d.type === 'vet-hub-theme' && d.theme) applyTheme(d.theme);
+  });
+
+  // 4-Tab Navigation
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      navBtns.forEach(b => {
+        const active = b.dataset.tab === target;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(p => p.classList.toggle('active', p.id === target));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Flashcards
+  const fcDataEl = document.getElementById('flashcard-data');
+  const cards = fcDataEl ? JSON.parse(fcDataEl.textContent) : [];
+  let fcIndex = 0;
+  const knownSet = new Set();
+  const reviewSet = new Set();
+  const fcEl = document.getElementById('flashcard');
+  const fcTag = document.getElementById('fcTag');
+  const fcQ = document.getElementById('fcQuestion');
+  const fcA = document.getElementById('fcAnswer');
+  const fcSub = document.getElementById('fcSub');
+  const fcCur = document.getElementById('fcCurrent');
+  const fcTot = document.getElementById('fcTotal');
+  const fcKnown = document.getElementById('fcKnown');
+  const fcReview = document.getElementById('fcReview');
+
+  function renderCard() {
+    if (!cards.length) return;
+    const c = cards[fcIndex];
+    fcEl.classList.remove('flipped');
+    fcTag.textContent = c.tag;
+    fcQ.textContent = c.q;
+    fcA.textContent = c.a;
+    fcSub.textContent = c.sub;
+    fcCur.textContent = String(fcIndex + 1);
+    fcTot.textContent = String(cards.length);
+    fcKnown.textContent = String(knownSet.size);
+    fcReview.textContent = String(reviewSet.size);
+  }
+  if (fcEl) {
+    fcEl.addEventListener('click', () => fcEl.classList.toggle('flipped'));
+    fcEl.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fcEl.classList.toggle('flipped'); }
+    });
+  }
+  document.getElementById('fcPrev').addEventListener('click', () => {
+    fcIndex = (fcIndex - 1 + cards.length) % cards.length;
+    renderCard();
+  });
+  document.getElementById('fcNext').addEventListener('click', () => {
+    fcIndex = (fcIndex + 1) % cards.length;
+    renderCard();
+  });
+  document.getElementById('btnKnown').addEventListener('click', () => {
+    knownSet.add(fcIndex);
+    reviewSet.delete(fcIndex);
+    fcIndex = (fcIndex + 1) % cards.length;
+    renderCard();
+  });
+  document.getElementById('btnReview').addEventListener('click', () => {
+    reviewSet.add(fcIndex);
+    knownSet.delete(fcIndex);
+    fcIndex = (fcIndex + 1) % cards.length;
+    renderCard();
+  });
+  document.getElementById('fcReset').addEventListener('click', () => {
+    knownSet.clear();
+    reviewSet.clear();
+    fcIndex = 0;
+    renderCard();
+  });
+  renderCard();
+
+  // Accordions Expand/Collapse All
+  const toggleAllBtn = document.getElementById('toggleAllAcc');
+  const accList = document.querySelectorAll('details.acc');
+  let allExpanded = false;
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      accList.forEach(d => { d.open = allExpanded; });
+      toggleAllBtn.textContent = allExpanded ? '모두 접기' : '모두 펼치기';
+    });
+  }
+
+  // Slides
+  const slideCards = document.querySelectorAll('.slide-card');
+  const slideIdxEl = document.getElementById('slideIdx');
+  const slideTotEl = document.getElementById('slideTotal');
+  let sIdx = 0;
+  function renderSlide() {
+    slideCards.forEach((sc, i) => sc.classList.toggle('active', i === sIdx));
+    if (slideIdxEl) slideIdxEl.textContent = String(sIdx + 1);
+    if (slideTotEl) slideTotEl.textContent = String(slideCards.length);
+  }
+  document.getElementById('slPrev').addEventListener('click', () => {
+    sIdx = (sIdx - 1 + slideCards.length) % slideCards.length;
+    renderSlide();
+  });
+  document.getElementById('slNext').addEventListener('click', () => {
+    sIdx = (sIdx + 1) % slideCards.length;
+    renderSlide();
+  });
+  renderSlide();
+
+  // Source Modal
+  const srcModal = document.getElementById('srcModal');
+  const srcModalBody = document.getElementById('srcModalBody');
+  const closeSrcModal = document.getElementById('closeSrcModal');
+  document.querySelectorAll('.src-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      let items = [];
+      try { items = JSON.parse(btn.dataset.sources || '[]'); } catch (e) {}
+      srcModalBody.innerHTML = '';
+      items.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'src-item';
+        const head = document.createElement('div');
+        head.className = 'src-item-head';
+        const name = document.createElement('strong');
+        name.textContent = it.name || '';
+        const type = document.createElement('span');
+        type.className = 'src-badge';
+        type.textContent = it.type || '';
+        head.appendChild(name);
+        head.appendChild(type);
+        const q = document.createElement('p');
+        q.className = 'src-quote';
+        q.textContent = it.quote || '';
+        div.appendChild(head);
+        div.appendChild(q);
+        srcModalBody.appendChild(div);
+      });
+      srcModal.hidden = false;
+    });
+  });
+  if (closeSrcModal) closeSrcModal.addEventListener('click', () => { srcModal.hidden = true; });
+  if (srcModal) srcModal.addEventListener('click', (e) => { if (e.target === srcModal) srcModal.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && srcModal && !srcModal.hidden) srcModal.hidden = true; });
+
+  // Scroll to top button
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    window.addEventListener('scroll', () => {
+      topBtn.classList.toggle('show', window.scrollY > 220);
+    }, { passive: true });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+})();
+</script>
+
+<!-- vet-hub-ui-v12 -->
+<style data-vh-v7>
+  /* 1) 하단 탭바 4탭 균등 정렬 (카드 · 요약 · 슬라이드 · 인포그래픽) */
+  .vh-tabbar-outer {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 980px !important;
+    margin: 0 auto !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .vh-tabbar-4 > button,
+  .vh-tabbar-4 > .tab-btn,
+  .vh-tabbar-4 > .nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+  }
+  .vh-tab-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .vh-tab-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  .vh-acc-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 6px 0 12px;
+  }
+  .vh-acc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .vh-acc-btn:active { transform: scale(0.97); }
+  .vh-acc-head {
+    cursor: pointer;
+    user-select: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vh-acc-chev {
+    font-size: 13px;
+    color: #64748b;
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .vh-acc-item.vh-acc-collapsed > .vh-acc-body {
+    display: none !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-chev {
+    transform: rotate(-90deg);
+  }
+  .vh-acc-item.vh-acc-collapsed .vh-acc-head {
+    margin-bottom: 0 !important;
+  }
+  .vh-acc-item.vh-acc-collapsed .section-kicker {
+    margin-bottom: 4px !important;
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 아이콘만) */
+  .vh-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vh-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vh-top-btn:active { transform: scale(0.94); }
+
+  /* 4) 슬라이드 뷰어 스타일·고정 높이 통일 + 내부 스크롤 */
+  .slide-card,
+  .slide-shell {
+    height: 500px !important;
+    max-height: 62vh !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  .slide-wrap .slide {
+    height: 500px !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 수평 캐러셀(.slide-track) 내부 슬라이드: 나란히 배치 유지 */
+  .slide-track > .slide-item,
+  .slide-track > .slide,
+  .slides-track > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  /* 단일 활성(.active) 토글형 슬라이드: 비활성 슬라이드는 display:none 보존 (1페이지 고정 버그 수정) */
+  .slide-viewport > .slide-item,
+  .slide-viewport > .slide {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .slide-viewport > .slide-item:not(.active) {
+    display: none !important;
+  }
+  .slide-viewport > .slide-item.active {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .slide-card > .slide-body,
+  .slide-shell > .slide-body,
+  .slide-item > .slide-body,
+  .slide > .slide-content,
+  .slide > .slide-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-card > .slide-head,
+  .slide-card > .slide-foot,
+  .slide-shell > .slide-top,
+  .slide-shell > .slide-takeaway,
+  .slide-item > .slide-head,
+  .slide-item > .slide-foot {
+    flex: 0 0 auto !important;
+  }
+  .slide-controls,
+  .slide-ctrl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  /* 4-1) <summary> 헤더 내부 em/i/strong 인라인 줄바꿈·우측 잘림 방지 */
+  .vh-sum-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    white-space: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .vh-sum-text em,
+  .vh-sum-text i,
+  .vh-sum-text strong,
+  .vh-sum-text b {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  details > summary > .badge,
+  details > summary > .vh-cite-btn {
+    flex-shrink: 0 !important;
+    margin-left: 6px !important;
+  }
+
+  /* 5) 출처 팝업 버튼 & 바텀시트 모달 (최대 3개) */
+  .vh-cite-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vh-cite-btn:active { transform: scale(0.96); }
+  .vh-cite-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99999;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(2px);
+  }
+  .vh-cite-backdrop.open { display: flex; }
+  .vh-cite-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-cite-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .vh-cite-sheet-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .vh-cite-close {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .vh-cite-sheet-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vh-cite-card {
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0d9488;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .vh-cite-src {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  .vh-cite-excerpt {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: keep-all;
+  }
+</style>
+<script data-vh-v7>
+(function () {
+  var TAB_SPECS = [
+    { key: "card",   match: /flash|quiz|fc|카드|자가|퀴즈|플래시/i, icon: "🗂️", label: "카드" },
+    { key: "report", match: /report|summary|요약/i,               icon: "📄", label: "요약" },
+    { key: "slides", match: /slide|슬라이드/i,                     icon: "🎞️", label: "슬라이드" },
+    { key: "info",   match: /info|infographic|인포/i,              icon: "📊", label: "인포그래픽" }
+  ];
+
+  function findReportPanel() {
+    return (
+      document.getElementById("tab-report") ||
+      document.getElementById("tab-summary") ||
+      document.getElementById("panel-report") ||
+      document.getElementById("panel-summary") ||
+      document.querySelector('[id*="report"].tab-panel, [id*="summary"].tab-panel, [id*="report"].tab-view, [id*="summary"].tab-view')
+    );
+  }
+
+  /* 1) 하단 탭바 4탭 통일 & 오디오 탭 제거 */
+  function unifyTabBar() {
+    var nav = document.querySelector("nav.bottom-nav, nav.tabbar, nav.bottom-tabs, nav.tab-bar");
+    if (!nav) {
+      var allNavs = document.querySelectorAll("nav");
+      for (var i = 0; i < allNavs.length; i++) {
+        if (allNavs[i].querySelectorAll("button").length >= 4) {
+          nav = allNavs[i];
+          break;
+        }
+      }
+    }
+    if (!nav) return;
+
+    var btns = Array.prototype.slice.call(nav.querySelectorAll("button"));
+    if (btns.length < 4) return;
+
+    var audioWasActive = false;
+    var kept = [];
+
+    btns.forEach(function (btn) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var isAudio = /audio/.test(dt) || /오디오/.test(txt);
+      if (isAudio) {
+        if (btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true") {
+          audioWasActive = true;
+        }
+        btn.remove();
+        return;
+      }
+      kept.push(btn);
+    });
+
+    // 오디오 패널 숨김 및 정지
+    document.querySelectorAll('#tab-audio, #panel-audio, [id*="audio"].tab-panel, [id*="audio"].tab-view').forEach(function (panel) {
+      panel.querySelectorAll("audio").forEach(function (a) {
+        try { a.pause(); } catch (e) {}
+      });
+      panel.style.display = "none";
+      panel.classList.remove("active");
+    });
+
+    // 4개 버튼 아이콘+라벨 통일 (기존 onclick / data-tab / 이벤트 리스너 유지)
+    kept.forEach(function (btn, idx) {
+      var dt = (btn.getAttribute("data-tab") || btn.getAttribute("data-target") || "").toLowerCase();
+      var txt = (btn.textContent || "").trim();
+      var hay = dt + " " + txt;
+      var spec = null;
+      for (var j = 0; j < TAB_SPECS.length; j++) {
+        if (TAB_SPECS[j].match.test(hay)) { spec = TAB_SPECS[j]; break; }
+      }
+      if (!spec && idx < TAB_SPECS.length) spec = TAB_SPECS[idx];
+      if (!spec) return;
+      btn.innerHTML =
+        '<span class="vh-tab-ico" aria-hidden="true">' + spec.icon + '</span>' +
+        '<span class="vh-tab-lbl">' + spec.label + '</span>';
+    });
+
+    if (kept.length === 4) {
+      var btnParent = kept[0].parentElement || nav;
+      if (btnParent !== nav) {
+        nav.classList.add("vh-tabbar-outer");
+        nav.classList.remove("vh-tabbar-4");
+      }
+      btnParent.classList.add("vh-tabbar-4");
+    }
+
+    if (audioWasActive && kept.length > 0) {
+      kept[0].click();
+    }
+  }
+
+  /* 2) 요약 보고서 아코디언 + 모두 펼치기 / 모두 접기 */
+  function hasNativeAccToggle(panel) {
+    if (panel.querySelector("#toggleAllAcc, .toggle-all-btn, [data-acc-toggle-all]")) return true;
+    var btns = panel.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].closest(".vh-acc-bar")) continue;
+      var t = (btns[i].textContent || "").trim();
+      if (/^모두\s*(펼치기|접기)$/.test(t)) return true;
+    }
+    return false;
+  }
+
+  function insertAccToolbar(panel, expandAll, collapseAll) {
+    if (panel.querySelector(".vh-acc-bar") || hasNativeAccToggle(panel)) return;
+    var bar = document.createElement("div");
+    bar.className = "vh-acc-bar";
+    var bOpen = document.createElement("button");
+    bOpen.type = "button";
+    bOpen.className = "vh-acc-btn";
+    bOpen.textContent = "모두 펼치기";
+    bOpen.addEventListener("click", expandAll);
+    var bClose = document.createElement("button");
+    bClose.type = "button";
+    bClose.className = "vh-acc-btn";
+    bClose.textContent = "모두 접기";
+    bClose.addEventListener("click", collapseAll);
+    bar.appendChild(bOpen);
+    bar.appendChild(bClose);
+    panel.insertBefore(bar, panel.firstChild);
+  }
+
+  function initAccordion() {
+    var panel = findReportPanel();
+    if (!panel) return;
+
+    // 2a) 이미 자체 .sec-card button.sec-head 아코디언이 있는 경우 (예: 림프종)
+    var nativeCards = panel.querySelectorAll(".sec-card .sec-body");
+    if (nativeCards.length > 0 && panel.querySelector(".sec-card button.sec-head")) {
+      var wrapCards = Array.prototype.slice.call(panel.querySelectorAll(".sec-card"));
+      wrapCards.forEach(function (c, i) {
+        if (i === 0) c.classList.add("open");
+        else c.classList.remove("open");
+      });
+      insertAccToolbar(
+        panel,
+        function () { wrapCards.forEach(function (c) { c.classList.add("open"); }); },
+        function () { wrapCards.forEach(function (c) { c.classList.remove("open"); }); }
+      );
+      return;
+    }
+
+    // 2b) article.card / section.card / div.sec-card / div.card 섹션 우선 변환
+    var rawCards = Array.prototype.slice.call(
+      panel.querySelectorAll("article.card, article.sec-card, section.card, div.sec-card, div.card")
+    );
+    // 중첩된 하위 .card 제외, 제목(h2/h3/.sec-head/.card-title) 포함 카드만 선택
+    var cards = rawCards.filter(function (c) {
+      if (c.classList.contains("vh-acc-item")) return false;
+      var parentCard = c.parentElement && c.parentElement.closest("article.card, article.sec-card, section.card, div.sec-card, div.card");
+      if (parentCard && panel.contains(parentCard)) return false;
+      return Boolean(c.querySelector(":scope > .sec-head, :scope > .card-title, :scope > h2, :scope > h3, .sec-head, h2, h3"));
+    });
+
+    if (cards.length >= 2) {
+      var items = [];
+      cards.forEach(function (card, idx) {
+        var head = card.querySelector(":scope > .sec-head") ||
+                   card.querySelector(":scope > .card-title") ||
+                   card.querySelector(":scope > h2") ||
+                   card.querySelector(":scope > h3") ||
+                   card.querySelector(".sec-head, h2, h3");
+        if (!head) return;
+
+        var kicker = card.querySelector(":scope > .section-kicker");
+        var body = document.createElement("div");
+        body.className = "vh-acc-body";
+
+        var nodesToMove = [];
+        Array.prototype.forEach.call(card.childNodes, function (node) {
+          if (node === head || node === kicker) return;
+          nodesToMove.push(node);
+        });
+        nodesToMove.forEach(function (n) { body.appendChild(n); });
+        card.appendChild(body);
+
+        head.classList.add("vh-acc-head");
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        if (!head.querySelector(".vh-acc-chev")) {
+          var chev = document.createElement("span");
+          chev.className = "vh-acc-chev";
+          chev.setAttribute("aria-hidden", "true");
+          chev.textContent = "▾";
+          head.appendChild(chev);
+        }
+
+        card.classList.add("vh-acc-item");
+        var collapsed = idx !== 0; // 기본값: 1번 섹션만 열림
+        if (collapsed) card.classList.add("vh-acc-collapsed");
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+        function toggle() {
+          var isCollapsed = card.classList.toggle("vh-acc-collapsed");
+          head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        }
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+        if (kicker) {
+          kicker.style.cursor = "pointer";
+          kicker.addEventListener("click", toggle);
+        }
+        items.push({ card: card, head: head });
+      });
+
+      insertAccToolbar(
+        panel,
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.remove("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "true");
+          });
+        },
+        function () {
+          items.forEach(function (it) {
+            it.card.classList.add("vh-acc-collapsed");
+            it.head.setAttribute("aria-expanded", "false");
+          });
+        }
+      );
+
+      // 목차/점프 링크 클릭 시 해당 섹션 자동 펼침
+      panel.querySelectorAll('[data-jump], a[href^="#"]').forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var targetId = chip.getAttribute("data-jump") || (chip.getAttribute("href") || "").replace(/^#/, "");
+          if (!targetId) return;
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          var accItem = target.classList.contains("vh-acc-item") ? target : target.closest(".vh-acc-item");
+          if (accItem) {
+            accItem.classList.remove("vh-acc-collapsed");
+            var h = accItem.querySelector(".vh-acc-head");
+            if (h) h.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+      return;
+    }
+
+    // 2c) 폴백: 섹션 카드가 없는 <details> 기반 문서
+    var detailsList = Array.prototype.slice.call(panel.querySelectorAll("details"));
+    if (detailsList.length > 0) {
+      detailsList.forEach(function (d, i) { d.open = i === 0; });
+      insertAccToolbar(
+        panel,
+        function () { detailsList.forEach(function (d) { d.open = true; }); },
+        function () { detailsList.forEach(function (d) { d.open = false; }); }
+      );
+    }
+  }
+
+  /* 2-1) <summary> 내부 텍스트/<em> 인라인 흐름 정리 (flex 분할·잘림 방지) */
+  function fixSummaryHeaders() {
+    document.querySelectorAll("details > summary").forEach(function (sum) {
+      if (sum.querySelector(".vh-sum-text")) return;
+      var nodes = Array.prototype.slice.call(sum.childNodes);
+      if (!nodes.length) return;
+      var textWrap = document.createElement("span");
+      textWrap.className = "vh-sum-text";
+      var tailNodes = [];
+      nodes.forEach(function (n) {
+        if (n.nodeType === 1 && (n.classList.contains("badge") || n.classList.contains("vh-cite-btn") || n.classList.contains("vh-acc-chev"))) {
+          tailNodes.push(n);
+        } else {
+          textWrap.appendChild(n);
+        }
+      });
+      if (!textWrap.textContent.trim()) return;
+      sum.innerHTML = "";
+      sum.appendChild(textWrap);
+      tailNodes.forEach(function (t) { sum.appendChild(t); });
+    });
+  }
+
+  /* 3) 요약 탭 우측 하단 '맨 위로 가기' 플로팅 버튼 (SVG 화살표만) */
+  function initBackToTop() {
+    var existingTops = Array.prototype.slice.call(
+      document.querySelectorAll('#vhTopBtn, #topFab, .top-fab, #backToTop, .back-to-top, .scroll-top, .to-top, button[aria-label*="맨 위"], button[aria-label*="위로"]')
+    );
+    if (existingTops.length > 0) {
+      // 이미 원본 HTML에 ↑ 버튼이 있으면 중복 제거 후 1개만 유지
+      for (var k = 1; k < existingTops.length; k++) {
+        existingTops[k].remove();
+      }
+      return;
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhTopBtn";
+    btn.type = "button";
+    btn.className = "vh-top-btn";
+    btn.setAttribute("aria-label", "맨 위로 이동");
+    btn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      var style = window.getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && panel.offsetParent !== null;
+    }
+
+    function updateVisibility() {
+      var panel = findReportPanel();
+      if (!isPanelVisible(panel)) {
+        btn.classList.remove("visible");
+        return;
+      }
+      var scrollTop = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        panel.scrollTop || 0
+      );
+      if (scrollTop > 160) btn.classList.add("visible");
+      else btn.classList.remove("visible");
+    }
+
+    btn.addEventListener("click", function () {
+      var panel = findReportPanel();
+      if (panel && panel.scrollTop > 0) {
+        panel.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    var panel = findReportPanel();
+    if (panel) panel.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", function () {
+      setTimeout(updateVisibility, 60);
+    }, true);
+    updateVisibility();
+  }
+
+  /* 4) 출처 팝업 모달 (원본 '출처 및 원문 발췌' 모달이 있으면 중복 생성/바인딩 금지) */
+  function hasNativeCiteModal() {
+    var nodes = document.querySelectorAll('.modal-sheet, .modal-title, [role="dialog"], .cite-modal, #sourceModal, #citeModal');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].closest("#vhCiteBackdrop")) continue;
+      var txt = nodes[i].textContent || "";
+      if (/출처\s*및\s*원문\s*발췌|원문\s*발췌/.test(txt)) return true;
+    }
+    return false;
+  }
+
+  function initCiteModal() {
+    if (hasNativeCiteModal()) {
+      var old = document.getElementById("vhCiteBackdrop");
+      if (old) old.remove();
+      return;
+    }
+    if (document.getElementById("vhCiteBackdrop")) return;
+    var backdrop = document.createElement("div");
+    backdrop.id = "vhCiteBackdrop";
+    backdrop.className = "vh-cite-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "근거 출처");
+    backdrop.innerHTML =
+      '<div class="vh-cite-sheet">' +
+        '<div class="vh-cite-sheet-head">' +
+          '<div class="vh-cite-sheet-title" id="vhCiteTitle">근거 출처</div>' +
+          '<button type="button" class="vh-cite-close" id="vhCiteClose" aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="vh-cite-sheet-body" id="vhCiteBody"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    function close() { backdrop.classList.remove("open"); }
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+    document.getElementById("vhCiteClose").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    window.vhOpenCiteModal = function (title, items) {
+      var list = (items || []).slice(0, 3);
+      var titleEl = document.getElementById("vhCiteTitle");
+      var bodyEl = document.getElementById("vhCiteBody");
+      titleEl.textContent = title || ("근거 출처 (" + list.length + "건)");
+      bodyEl.innerHTML = "";
+      if (!list.length) {
+        bodyEl.innerHTML = '<div class="vh-cite-card"><div class="vh-cite-excerpt">표시할 출처 정보가 없습니다.</div></div>';
+      } else {
+        list.forEach(function (it, idx) {
+          var card = document.createElement("div");
+          card.className = "vh-cite-card";
+          var s = document.createElement("div");
+          s.className = "vh-cite-src";
+          s.textContent = "[" + (idx + 1) + "] " + (it.name || it.source || "참고 문헌");
+          var ex = document.createElement("div");
+          ex.className = "vh-cite-excerpt";
+          ex.textContent = it.excerpt || it.quote || it.text || "";
+          card.appendChild(s);
+          if (ex.textContent) card.appendChild(ex);
+          bodyEl.appendChild(card);
+        });
+      }
+      backdrop.classList.add("open");
+    };
+  }
+
+  function extractDocSources() {
+    var results = [];
+    var headings = document.querySelectorAll("h2, h3, summary");
+    var refContainer = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)|출처/.test(t)) {
+        refContainer = headings[i].closest("section, .section, .card, details, article") || headings[i].parentElement;
+        break;
+      }
+    }
+    if (refContainer) {
+      var items = refContainer.querySelectorAll("li");
+      for (var j = 0; j < items.length && results.length < 3; j++) {
+        var raw = (items[j].textContent || "").replace(/\s+/g, " ").trim();
+        if (!raw || raw.length < 5) continue;
+        var parts = raw.split(/\s*[:—–]\s*/);
+        results.push({
+          name: parts[0].slice(0, 80),
+          excerpt: parts.length > 1 ? parts.slice(1).join(" : ").slice(0, 260) : raw.slice(0, 260)
+        });
+      }
+    }
+    return results.slice(0, 3);
+  }
+
+  function attachCiteButtons() {
+    if (hasNativeCiteModal()) return;
+    document.querySelectorAll("[data-sources]").forEach(function (el) {
+      if (el.dataset.vhCiteBound === "1") return;
+      el.dataset.vhCiteBound = "1";
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        try {
+          var parsed = JSON.parse(el.getAttribute("data-sources") || "[]");
+          if (Array.isArray(parsed) && parsed.length) {
+            window.vhOpenCiteModal(el.getAttribute("data-cite-title") || "근거 출처", parsed.slice(0, 3));
+          }
+        } catch (err) {}
+      });
+    });
+
+    var fallbackSources = extractDocSources();
+    if (!fallbackSources.length) return;
+    var targets = document.querySelectorAll(
+      "#tab-report h2, #tab-summary h2, #report h2, .report-section h2, section.card h2, #tab-report .card > h3"
+    );
+    if (!targets.length) targets = document.querySelectorAll("h2");
+    var added = 0;
+    targets.forEach(function (h) {
+      if (added >= 8) return;
+      if (h.closest(".slide-card, .slide-shell, .slide-item, .slide-viewport, .slide-wrap")) return;
+      if (h.querySelector(".vh-cite-btn")) return;
+      var txt = (h.textContent || "").trim();
+      if (/참고\s*(교과서|문헌|가이드라인)/.test(txt)) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vh-cite-btn";
+      btn.textContent = "출처 " + fallbackSources.length;
+      btn.setAttribute("aria-label", "근거 출처 보기");
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        window.vhOpenCiteModal("근거 출처 (" + fallbackSources.length + "개)", fallbackSources);
+      });
+      var chev = h.querySelector(".vh-acc-chev");
+      if (chev) h.insertBefore(btn, chev);
+      else h.appendChild(btn);
+      added++;
+    });
+  }
+
+  function run() {
+    unifyTabBar();
+    initAccordion();
+    fixSummaryHeaders();
+    initBackToTop();
+    initCiteModal();
+    attachCiteButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+<!-- /vet-hub-ui-v12 -->
+
+
+<!-- vet-study-font-scale-v1 -->
+<style data-vh-font>
+  :root { --font-scale: 1; }
+  html {
+    font-size: calc(100% * var(--font-scale, 1));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  /* 카드 · 요약 · 슬라이드 본문 비례 확대 (390px 모바일 가로 넘침 방지) */
+  body.vh-scaled .card p,
+  body.vh-scaled .card li,
+  body.vh-scaled .card td,
+  body.vh-scaled .card th,
+  body.vh-scaled .sec-card p,
+  body.vh-scaled .sec-card li,
+  body.vh-scaled .sec-card td,
+  body.vh-scaled .sec-card th,
+  body.vh-scaled .flashcard .q,
+  body.vh-scaled .flashcard .a,
+  body.vh-scaled .fc-q,
+  body.vh-scaled .fc-a,
+  body.vh-scaled .slide-body,
+  body.vh-scaled .slide-content,
+  body.vh-scaled .slide-list,
+  body.vh-scaled .slide-list li,
+  body.vh-scaled .slide-points li,
+  body.vh-scaled .slide-bullets li,
+  body.vh-scaled .bullet-list li,
+  body.vh-scaled .bullet-list p {
+    font-size: calc(14px * var(--font-scale, 1)) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+  body.vh-scaled .card h2,
+  body.vh-scaled .card h3,
+  body.vh-scaled .sec-card .sec-head {
+    font-size: calc(16px * var(--font-scale, 1)) !important;
+  }
+  body.vh-scaled .slide-title {
+    font-size: calc(17px * var(--font-scale, 1)) !important;
+  }
+
+  /* 단독 열람 시 우측 상단 컴팩트 글자 크기 조절 버튼 (버튼 크기는 고정) */
+  .vh-font-ctrl {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9992;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  .vh-font-ctrl button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    height: 26px;
+    min-width: 26px;
+    padding: 0 5px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .vh-font-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vh-font-ctrl .vh-font-val {
+    color: #0f766e;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 허브 iframe 내부에서는 상단 허브 바의 글자 크기 컨트롤을 사용하므로 페이지 내 중복 컨트롤 숨김 */
+  body.vh-in-iframe .font-controls,
+  body.vh-in-iframe .font-ctrl,
+  body.vh-in-iframe .font-size-ctrl,
+  body.vh-in-iframe .vh-font-ctrl {
+    display: none !important;
+  }
+</style>
+<script data-vh-font>
+(function () {
+  var KEY = "vet-hub-font-scale";
+  var STEPS = [0.9, 1.0, 1.15, 1.3];
+  var curScale = 1.0;
+
+  function clampStep(val) {
+    var num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 1.0;
+    var best = STEPS[1];
+    var minDiff = Infinity;
+    for (var i = 0; i < STEPS.length; i++) {
+      var d = Math.abs(STEPS[i] - num);
+      if (d < minDiff) { minDiff = d; best = STEPS[i]; }
+    }
+    return best;
+  }
+
+  function applyScale(val, save) {
+    var scale = clampStep(val);
+    curScale = scale;
+    document.documentElement.style.setProperty("--font-scale", String(scale));
+    document.documentElement.style.setProperty("font-size", Math.round(scale * 100) + "%");
+    if (document.body) {
+      if (Math.abs(scale - 1.0) > 0.01) document.body.classList.add("vh-scaled");
+      else document.body.classList.remove("vh-scaled");
+    }
+    if (save) {
+      try { localStorage.setItem(KEY, String(scale)); } catch (e) {}
+    }
+    updateStandaloneCtrl();
+  }
+
+  function stepIndex(scale) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (Math.abs(STEPS[i] - scale) < 0.01) return i;
+    }
+    return 1;
+  }
+
+  function updateStandaloneCtrl() {
+    var ctrl = document.getElementById("vhFontCtrl");
+    if (!ctrl) return;
+    var idx = stepIndex(curScale);
+    var dec = ctrl.querySelector("[data-vh-dec]");
+    var inc = ctrl.querySelector("[data-vh-inc]");
+    var rst = ctrl.querySelector("[data-vh-rst]");
+    if (dec) dec.disabled = idx === 0;
+    if (inc) inc.disabled = idx === STEPS.length - 1;
+    if (rst) rst.textContent = Math.round(curScale * 100) + "%";
+  }
+
+  function mountStandaloneCtrl() {
+    // 허브 iframe 안에서는 허브 상단 바 버튼을 사용하므로 중복 삽입하지 않음
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDecBtn") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl, .font-size-ctrl, [aria-label*=\"글자 크기\"]")) return;
+    var box = document.createElement("div");
+    box.id = "vhFontCtrl";
+    box.className = "vh-font-ctrl";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "글자 크기 조절");
+    box.innerHTML =
+      '<button type="button" data-vh-dec aria-label="글자 작게">가-</button>' +
+      '<button type="button" data-vh-rst class="vh-font-val" aria-label="보통 크기">100%</button>' +
+      '<button type="button" data-vh-inc aria-label="글자 크게">가+</button>';
+    box.querySelector("[data-vh-dec]").addEventListener("click", function () {
+      var i = Math.max(0, stepIndex(curScale) - 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-inc]").addEventListener("click", function () {
+      var i = Math.min(STEPS.length - 1, stepIndex(curScale) + 1);
+      applyScale(STEPS[i], true);
+    });
+    box.querySelector("[data-vh-rst]").addEventListener("click", function () {
+      applyScale(1.0, true);
+    });
+    document.body.appendChild(box);
+    updateStandaloneCtrl();
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-font-scale" && Number.isFinite(Number(d.scale))) {
+      applyScale(Number(d.scale), true);
+    }
+  });
+
+  function init() {
+    if (window.self !== window.top && document.body) {
+      document.body.classList.add("vh-in-iframe");
+    }
+    var saved = 1.0;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) saved = Number(raw) || 1.0;
+    } catch (e) {}
+    applyScale(saved, false);
+    mountStandaloneCtrl();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-font-scale-v1 -->
+
+
+<!-- vet-study-theme-v11 -->
+<style data-vh-theme>
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    /* 공통 CSS 변수 일괄 오버라이드 (신규·구버전 테마 변수 대응) */
+    --bg: #0b1117;
+    --bg-elevated: #141c24;
+    --bg-subtle: #1e293b;
+    --surface: #162033;
+    --surface-alt: #1e293b;
+    --card: #162033;
+    --card-bg: #162033;
+    --panel: #162033;
+    --border: #2c3b4f;
+    --line: #2c3b4f;
+    --text: #f1f5f9;
+    --ink: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-soft: #94a3b8;
+    --muted: #94a3b8;
+    --vh-dk-bg: #0b1117;
+    --vh-dk-surface: #162033;
+    --vh-dk-subtle: #1e293b;
+    --vh-dk-border: #2c3b4f;
+    --vh-dk-text: #f1f5f9;
+    --vh-dk-muted: #a6b2c2;
+    --vh-dk-accent: #2dd4bf;
+    --vh-dk-accent-soft: rgba(45, 212, 191, 0.16);
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: var(--vh-dk-bg) !important;
+    color: var(--vh-dk-text) !important;
+  }
+
+  /* 카드 · 플래시카드 앞/뒷면 · 아코디언 · 슬라이드 · 인포그래픽 · 모달 */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .card-face,
+  html[data-theme="dark"] .card-face.front,
+  html[data-theme="dark"] .card-face.back,
+  html[data-theme="dark"] .flashcard-face,
+  html[data-theme="dark"] .fc-face,
+  html[data-theme="dark"] .sec-card,
+  html[data-theme="dark"] article.card,
+  html[data-theme="dark"] section.card,
+  html[data-theme="dark"] details.acc,
+  html[data-theme="dark"] .accordion,
+  html[data-theme="dark"] .vh-acc-item,
+  html[data-theme="dark"] .flashcard,
+  html[data-theme="dark"] .fc-card,
+  html[data-theme="dark"] .fc-front,
+  html[data-theme="dark"] .fc-back,
+  html[data-theme="dark"] .slide-frame,
+  html[data-theme="dark"] .slide-card,
+  html[data-theme="dark"] .slide-shell,
+  html[data-theme="dark"] .slide-viewport,
+  html[data-theme="dark"] .slide-item,
+  html[data-theme="dark"] .slide-wrap .slide,
+  html[data-theme="dark"] .info-card,
+  html[data-theme="dark"] .modal-sheet,
+  html[data-theme="dark"] .vh-cite-sheet,
+  html[data-theme="dark"] .quiz-box {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .card-face.back {
+    background: #132132 !important;
+    border-top-color: #2dd4bf !important;
+  }
+
+  /* 헤더 · 아코디언 헤더 · 슬라이드 상/하단 · 모달 헤더 */
+  html[data-theme="dark"] details.acc summary,
+  html[data-theme="dark"] .acc-head,
+  html[data-theme="dark"] .acc-body,
+  html[data-theme="dark"] .vh-acc-head,
+  html[data-theme="dark"] .sec-head,
+  html[data-theme="dark"] .slide-head,
+  html[data-theme="dark"] .slide-foot,
+  html[data-theme="dark"] .slide-top,
+  html[data-theme="dark"] .vh-cite-sheet-head {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .acc-body {
+    background: var(--vh-dk-surface) !important;
+  }
+
+  /* 보조 박스 · 표 · 출처 카드 · 카드 번호 배지 */
+  html[data-theme="dark"] .kpi-tile,
+  html[data-theme="dark"] .info-box,
+  html[data-theme="dark"] .sub-box,
+  html[data-theme="dark"] .callout,
+  html[data-theme="dark"] .note-box,
+  html[data-theme="dark"] .card-num,
+  html[data-theme="dark"] .src-item,
+  html[data-theme="dark"] .vh-cite-card,
+  html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .svg-wrap,
+  html[data-theme="dark"] th {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .progress-track {
+    background: #2c3b4f !important;
+  }
+  html[data-theme="dark"] td,
+  html[data-theme="dark"] tr,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] li,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] strong,
+  html[data-theme="dark"] summary,
+  html[data-theme="dark"] .card-q,
+  html[data-theme="dark"] .card-a {
+    color: var(--vh-dk-text);
+    border-color: var(--vh-dk-border);
+  }
+  html[data-theme="dark"] .header-sub,
+  html[data-theme="dark"] .section-kicker,
+  html[data-theme="dark"] .vh-acc-chev,
+  html[data-theme="dark"] .vh-cite-excerpt,
+  html[data-theme="dark"] .card-hint,
+  html[data-theme="dark"] .info-sub,
+  html[data-theme="dark"] .kpi-tile .l {
+    color: var(--vh-dk-muted) !important;
+  }
+
+  /* 버튼 · 카드 번호 원형 버튼(.dot-btn) · 출처 버튼 */
+  html[data-theme="dark"] .dot-btn {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .dot-btn.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #14b8a6 !important;
+  }
+  html[data-theme="dark"] .nav-btn,
+  html[data-theme="dark"] .toggle-all-btn,
+  html[data-theme="dark"] .quiz-toggle,
+  html[data-theme="dark"] .modal-close,
+  html[data-theme="dark"] .src-btn,
+  html[data-theme="dark"] .vh-acc-btn,
+  html[data-theme="dark"] .vh-cite-close,
+  html[data-theme="dark"] .slide-controls button,
+  html[data-theme="dark"] .slide-ctrl button,
+  html[data-theme="dark"] .btn {
+    background: var(--vh-dk-subtle) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: #334155 !important;
+  }
+  html[data-theme="dark"] .btn-primary,
+  html[data-theme="dark"] .nav-btn.primary {
+    background: #0f766e !important;
+    border-color: #14b8a6 !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .vh-cite-btn {
+    background: var(--vh-dk-accent-soft) !important;
+    border-color: rgba(45, 212, 191, 0.35) !important;
+    color: #5eead4 !important;
+  }
+  html[data-theme="dark"] .vh-cite-src {
+    color: #5eead4 !important;
+  }
+
+  /* 하단 4탭바 */
+  html[data-theme="dark"] nav.tabbar,
+  html[data-theme="dark"] nav.bottom-nav,
+  html[data-theme="dark"] nav.bottom-tabs,
+  html[data-theme="dark"] nav.tab-bar {
+    background: rgba(20, 28, 36, 0.96) !important;
+    border-top-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button,
+  html[data-theme="dark"] nav.bottom-nav button,
+  html[data-theme="dark"] nav.bottom-tabs button,
+  html[data-theme="dark"] nav.tab-bar button {
+    color: var(--vh-dk-muted) !important;
+  }
+  html[data-theme="dark"] nav.tabbar button.active,
+  html[data-theme="dark"] nav.bottom-nav button.active,
+  html[data-theme="dark"] nav.bottom-tabs button.active,
+  html[data-theme="dark"] nav.tab-bar button.active {
+    color: #5eead4 !important;
+    background: var(--vh-dk-accent-soft) !important;
+  }
+
+  /* JS 밝은 배경 자동 감지 보정 대상 */
+  html[data-theme="dark"] [data-vh-dk-bg="surface"] {
+    background: #162033 !important;
+    color: #f1f5f9 !important;
+    border-color: #2c3b4f !important;
+  }
+  html[data-theme="dark"] [data-vh-dk-bg="subtle"] {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+
+  /* 하드코딩된 밝은 인라인 배경색 안전 오버라이드 */
+  html[data-theme="dark"] [style*="background:#fff"],
+  html[data-theme="dark"] [style*="background: #fff"],
+  html[data-theme="dark"] [style*="background:#ffffff"],
+  html[data-theme="dark"] [style*="background: #ffffff"],
+  html[data-theme="dark"] [style*="background:#f8fafc"],
+  html[data-theme="dark"] [style*="background: #f8fafc"],
+  html[data-theme="dark"] [style*="background:#f8fffe"],
+  html[data-theme="dark"] [style*="background: #f8fffe"],
+  html[data-theme="dark"] [style*="background:#fcfdff"],
+  html[data-theme="dark"] [style*="background: #fcfdff"],
+  html[data-theme="dark"] [style*="background:#f1f5f9"],
+  html[data-theme="dark"] [style*="background: #f1f5f9"],
+  html[data-theme="dark"] [style*="background:white"],
+  html[data-theme="dark"] [style*="background: white"] {
+    background: var(--vh-dk-surface) !important;
+    color: var(--vh-dk-text) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+
+  /* SVG 인포그래픽 내부 흰 배경 / 진한 글자 가독성 보정 */
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#fff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#ffffff"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#FFFFFF"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fafc"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f1f5f9"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="#f8fffe"],
+  html[data-theme="dark"] .svg-wrap svg rect[fill="white"] {
+    fill: #1e293b !important;
+    stroke: #334155 !important;
+  }
+  html[data-theme="dark"] .svg-wrap svg text[fill="#0f172a"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#111827"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#1e293b"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#334155"],
+  html[data-theme="dark"] .svg-wrap svg text[fill="#475569"] {
+    fill: #e2e8f0 !important;
+  }
+
+  /* 글자 크기 컨트롤 다크 톤 */
+  html[data-theme="dark"] .vh-font-ctrl,
+  html[data-theme="dark"] .font-ctrl,
+  html[data-theme="dark"] .font-controls {
+    background: rgba(20, 28, 36, 0.94) !important;
+    border-color: var(--vh-dk-border) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl button,
+  html[data-theme="dark"] .font-ctrl button,
+  html[data-theme="dark"] .font-controls button {
+    color: var(--vh-dk-text) !important;
+  }
+  html[data-theme="dark"] .vh-font-ctrl .vh-font-val {
+    color: #5eead4 !important;
+  }
+
+  /* 단독 열람 시 컴팩트 다크 모드 토글 버튼 */
+  .vh-theme-btn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 9993;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .vh-theme-btn:active { transform: scale(0.94); }
+  html[data-theme="dark"] .vh-theme-btn {
+    background: rgba(20, 28, 36, 0.94);
+    border-color: #2c3b4f;
+    color: #f1f5f9;
+  }
+  body.vh-has-font-ctrl .vh-theme-btn {
+    right: 112px;
+  }
+</style>
+<script data-vh-theme>
+(function () {
+  var THEME_KEY = "vet-hub-theme";
+
+  function parseRgb(str) {
+    if (!str) return null;
+    var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return {
+      r: Number(m[1]),
+      g: Number(m[2]),
+      b: Number(m[3]),
+      a: m[4] === undefined ? 1 : Number(m[4])
+    };
+  }
+
+  function isVeryLight(rgb) {
+    if (!rgb || rgb.a < 0.5) return false;
+    var lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    return lum >= 0.80;
+  }
+
+  function fixBrightDarkSurfaces() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (!isDark) {
+      document.querySelectorAll("[data-vh-dk-bg]").forEach(function (el) {
+        el.removeAttribute("data-vh-dk-bg");
+      });
+      return;
+    }
+    var sel = "div, section, article, aside, main, details, summary, button, table, thead, tbody, tr, th, td";
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.hasAttribute("data-vh-dk-bg")) continue;
+      if (el.closest(".vh-theme-btn, .vh-font-ctrl, .top-header, .top-fab, .vh-top-btn")) continue;
+      if (el.classList.contains("sp-badge") || el.classList.contains("badge") || el.classList.contains("meta-chip")) continue;
+      var st = window.getComputedStyle(el);
+      var bg = parseRgb(st.backgroundColor);
+      if (isVeryLight(bg)) {
+        var isSmallBtn = el.tagName === "BUTTON" || el.tagName === "TH" || el.classList.contains("dot-btn");
+        el.setAttribute("data-vh-dk-bg", isSmallBtn ? "subtle" : "surface");
+      }
+    }
+  }
+
+  function getInitialTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function applyTheme(theme, save, notifyParent) {
+    var norm = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", norm);
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, norm); } catch (e) {}
+    }
+    var btn = document.getElementById("vhThemeBtn");
+    if (btn) btn.textContent = norm === "dark" ? "☀️" : "🌙";
+    if (notifyParent && window.self !== window.top) {
+      try { window.parent.postMessage({ type: "vet-hub-theme", theme: norm }, "*"); } catch (e) {}
+    }
+    setTimeout(fixBrightDarkSurfaces, 40);
+  }
+
+  function mountStandaloneThemeBtn() {
+    if (window.self !== window.top) return;
+    if (document.getElementById("vhThemeBtn") || document.getElementById("themeBtn")) return;
+    if (document.getElementById("vhFontCtrl") || document.getElementById("fontDec") || document.querySelector(".font-controls, .font-ctrl")) {
+      document.body.classList.add("vh-has-font-ctrl");
+    }
+    var btn = document.createElement("button");
+    btn.id = "vhThemeBtn";
+    btn.type = "button";
+    btn.className = "vh-theme-btn";
+    btn.setAttribute("aria-label", "다크/라이트 테마 전환");
+    btn.title = "다크/라이트 테마 전환";
+    var cur = document.documentElement.getAttribute("data-theme") || "light";
+    btn.textContent = cur === "dark" ? "☀️" : "🌙";
+    btn.addEventListener("click", function () {
+      var next = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark";
+      applyTheme(next, true, true);
+    });
+    document.body.appendChild(btn);
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (d && d.type === "vet-hub-theme" && (d.theme === "dark" || d.theme === "light")) {
+      applyTheme(d.theme, true, false);
+    }
+  });
+
+  applyTheme(getInitialTheme(), false, false);
+
+  function init() {
+    applyTheme(getInitialTheme(), false, false);
+    mountStandaloneThemeBtn();
+    // 탭 전환·카드 뒤집기 등으로 동적으로 생기는 밝은 배경도 안전 보정
+    document.addEventListener("click", function () {
+      if (document.documentElement.getAttribute("data-theme") === "dark") {
+        setTimeout(fixBrightDarkSurfaces, 80);
+      }
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- /vet-study-theme-v11 -->
+
+</body>
+</html>
