@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hemangiosarcoma (HSA) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Hemangiosarcoma (HSA)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Hemangiosarcoma (HSA)", "subtitle": "Nelson & Couto Ch. 81 (Part 12 Oncology, 9.73 MB); 325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325, 1.64 MB); Where Are We Now? Updates on a Prospective Multi-Center Study of over 400 Dogs with Hemangiosarcoma (ePUSH) (2025).pdf (ACVIM 2025, 5.06 MB); HSA_Diagnosis, Prognosis, Treatment (2023).pdf (ABROVET Consensus, 2.89 MB); Hemangiosarcoma (HSA).md (58 KB) [※ 10 MB 초과 미열람 고지: Hemangiosarcoma.pdf (67.95 MB)]", "date": "2026-12-27 (오전)", "session": "오전", "system": "종양", "species": "", "rowNum": 33, "references": "Nelson & Couto Ch. 81 (Part 12 Oncology, 9.73 MB); 325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325, 1.64 MB); Where Are We Now? Updates on a Prospective Multi-Center Study of over 400 Dogs with Hemangiosarcoma (ePUSH) (2025).pdf (ACVIM 2025, 5.06 MB); HSA_Diagnosis, Prognosis, Treatment (2023).pdf (ABROVET Consensus, 2.89 MB); Hemangiosarcoma (HSA).md (58 KB) [※ 10 MB 초과 미열람 고지: Hemangiosarcoma.pdf (67.95 MB)]", "cards": [{"tag": "", "q": "비장 종괴 파열로 혈복강(hemoabdomen)이 발생한 노령 대형견에서 전통적 ‘double 2/3 rule’과 ACVIM 2025 ePUSH 전향 연구의 실제 양성 비율 차이는?", "qHtml": "<div>비장 종괴 파열로 혈복강(hemoabdomen)이 발생한 노령 대형견에서 전통적 ‘double 2/3 rule’과 ACVIM 2025 ePUSH 전향 연구의 실제 양성 비율 차이는?<\/div>", "a": "전통적 규칙은 악성 2/3, 그중 HSA 2/3로 보지만, ePUSH 2025 전향 연구(n=345) 에서는 양성 병변이 36%, HSA가 56% 로 양성이 과거 보고보다 훨씬 높았습니다. 또한 양성 비장 종괴 절제 후 재출혈률은 3.6% 에 불과하고 70% 이상 장기 생존했습니다. 영상 소견만으로 안락사를 권고해서는 안 됩니다.", "aHtml": "<div>전통적 규칙은 악성 2/3, 그중 HSA 2/3로 보지만, <strong>ePUSH 2025 전향 연구(n=345)<\/strong>에서는 <strong>양성 병변이 36%, HSA가 56%<\/strong>로 양성이 과거 보고보다 훨씬 높았습니다. 또한 양성 비장 종괴 절제 후 재출혈률은 <strong>3.6%<\/strong>에 불과하고 70% 이상 장기 생존했습니다. 영상 소견만으로 안락사를 권고해서는 안 됩니다.<\/div>", "sub": "", "sources": [{"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2271", "quote": "Multi-parameter flow cytometry demonstrated that canine HSA originates from a hematopoietic precursor with commitment to the endothelial lineage, refuting the belief that HSA arises from mature peripheral endothelial cells."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "Ruffoni et al. 2025 / Fourthman 2025", "quote": "First 345 dogs with nontraumatic hemoabdomen: benign tumors 36% vs HSA 56% vs other malignancy 8%. Rebleeding post-splenectomy for benign splenic masses: only 3/83 (3.6%) at 40, 68, 385 days; >70% alive at follow-up."}]}, {"tag": "", "q": "HSA의 기원 세포에 대한 최신 패러다임 변화와 ePUSH 2025에서 주목한 핵심 전사 신호 경로는?", "qHtml": "<div>HSA의 기원 세포에 대한 최신 패러다임 변화와 ePUSH 2025에서 주목한 핵심 전사 신호 경로는?<\/div>", "a": "과거의 성숙 말초 혈관내피세포 악성 변환설과 달리, 다중 매개변수 유세포분석은 내피계통으로 분화할 수 있는 조혈 전구세포(hematopoietic endothelial precursor) 기원을 입증했습니다. ePUSH 2025는 서로 다른 변이(TP53, PIK3CA, NRAS 등)에도 공통 침윤성·혈관신생 전사 프로그램 및 MAPK/ERK 경로 가 핵심 구동자임을 보였습니다.", "aHtml": "<div>과거의 성숙 말초 혈관내피세포 악성 변환설과 달리, 다중 매개변수 유세포분석은 <strong>내피계통으로 분화할 수 있는 조혈 전구세포(hematopoietic endothelial precursor)<\/strong> 기원을 입증했습니다. ePUSH 2025는 서로 다른 변이(TP53, PIK3CA, NRAS 등)에도 <strong>공통 침윤성·혈관신생 전사 프로그램 및 MAPK/ERK 경로<\/strong>가 핵심 구동자임을 보였습니다.<\/div>", "sub": "", "sources": [{"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2271", "quote": "Multi-parameter flow cytometry demonstrated that canine HSA originates from a hematopoietic precursor with commitment to the endothelial lineage, refuting the belief that HSA arises from mature peripheral endothelial cells."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "p. 2-4", "quote": "Conserved angiogenic/invasive transcriptional signature driven by MAPK/ERK pathway; trametinib suppresses proliferation in 3D model. Active 4-arm trial: DOX control, DOX+rapamycin, DOX+sorafenib, oral paclitaxel."}]}, {"tag": "", "q": "Nelson & Couto 기준 개 HSA의 원발 부위 분포(%)와 Greyhound에서 특징적인 호발 부위는?", "qHtml": "<div>Nelson &amp; Couto 기준 개 HSA의 원발 부위 분포(%)와 Greyhound에서 특징적인 호발 부위는?<\/div>", "a": "원발 부위는 비장 약 50%, 우심방(우심방귀) 약 25%, 피하조직 약 13%, 간 약 5% , 간-비장-우심방 동시 약 5%, 기타(신장·방광·뼈 등) 1~2%입니다. Greyhound 는 뒷다리 근육(이두근·대퇴사두근 등) 기원 근육내(IM) HSA 가 특징적입니다.", "aHtml": "<div>원발 부위는 <strong>비장 약 50%, 우심방(우심방귀) 약 25%, 피하조직 약 13%, 간 약 5%<\/strong>, 간-비장-우심방 동시 약 5%, 기타(신장·방광·뼈 등) 1~2%입니다. <strong>Greyhound<\/strong>는 뒷다리 근육(이두근·대퇴사두근 등) 기원 <strong>근육내(IM) HSA<\/strong>가 특징적입니다.<\/div>", "sub": "", "sources": [{"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1322", "quote": "Approximately 50% of the tumors originate in the spleen, 25% in the right atrium, 13% in subcutaneous tissue, 5% in the liver, 5% in the liver-spleen-right atrium, and 1% to 2% simultaneously in other organs."}]}, {"tag": "", "q": "혈복강·심낭 삼출액 세포검사의 HSA 진단율과 육안 간 결절·초음파 판정의 한계는?", "qHtml": "<div>혈복강·심낭 삼출액 세포검사의 HSA 진단율과 육안 간 결절·초음파 판정의 한계는?<\/div>", "a": "삼출액 세포검사로 HSA를 진단할 확률은 25% 미만 이며 반응성 중피세포가 위양성을 유발합니다. 수술 중 육안으로 이상해 보이는 간 결절도 실제 전이는 40~50% 에 불과합니다(나머지는 재생성 과형성 등 양성). 복부 초음파와 수술 소견 일치율은 53% (전문의 60%) 수준이므로 반드시 조직검사(vWF 약 90%, CD31 ~100% 양성) 로 확진합니다.", "aHtml": "<div>삼출액 세포검사로 HSA를 진단할 확률은 <strong>25% 미만<\/strong>이며 반응성 중피세포가 위양성을 유발합니다. 수술 중 육안으로 이상해 보이는 간 결절도 <strong>실제 전이는 40~50%<\/strong>에 불과합니다(나머지는 재생성 과형성 등 양성). 복부 초음파와 수술 소견 일치율은 <strong>53%<\/strong>(전문의 60%) 수준이므로 <strong>반드시 조직검사(vWF 약 90%, CD31 ~100% 양성)<\/strong>로 확진합니다.<\/div>", "sub": "", "sources": [{"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1323", "quote": "The probability of establishing a cytologic diagnosis of HSA after evaluating effusions is less than 25%. Histochemically, HSA cells are positive for von Willebrand factor antigen in approximately 90% of the cases, and CD31 is positive in up to 100% of HSA cells."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2273-2275", "quote": "Only 50% of grossly abnormal livers had HSA metastasis (59% benign lesions also appeared grossly abnormal). Thoracic radiograph sensitivity 78%, NPV 74%. Cardiac troponin I for cardiac HSA in pericardial effusion: sensitivity 81%, specificity 100%."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "Quinn et al. / Pate et al. / Ramirez 2024", "quote": "Prospective analysis of stage II splenic HSA: only 1/49 (2%) had cardiac lesion on pre-op imaging (not found on necropsy). AUS findings matched surgery 84/159 (53%). Only 40% of gross liver nodules were metastatic (Ramirez 2024)."}]}, {"tag": "", "q": "비장 파열 Stage II HSA에서 진단 시 동반 심장 병변의 빈도(후향 vs ePUSH 2025 전향)와 cTnI의 진단 가치는?", "qHtml": "<div>비장 파열 Stage II HSA에서 진단 시 동반 심장 병변의 빈도(후향 vs ePUSH 2025 전향)와 cTnI의 진단 가치는?<\/div>", "a": "과거 부검·후향 연구는 8.7~24% 동반으로 보고했으나, ePUSH 2025 전향 분석 에서는 수술 전 심장 영상에서 2%(1/49) 만 확인되었고 이마저 부검에서 없었습니다(무증상 선별 저효율). 반면 심낭수 환자에서 심장 HSA 감별 시 혈장 cTnI는 민감도 81%, 특이도 100% 로 유용합니다.", "aHtml": "<div>과거 부검·후향 연구는 8.7~24% 동반으로 보고했으나, <strong>ePUSH 2025 전향 분석<\/strong>에서는 수술 전 심장 영상에서 <strong>2%(1/49)<\/strong>만 확인되었고 이마저 부검에서 없었습니다(무증상 선별 저효율). 반면 심낭수 환자에서 심장 HSA 감별 시 혈장 <strong>cTnI는 민감도 81%, 특이도 100%<\/strong>로 유용합니다.<\/div>", "sub": "", "sources": [{"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1323", "quote": "The probability of establishing a cytologic diagnosis of HSA after evaluating effusions is less than 25%. Histochemically, HSA cells are positive for von Willebrand factor antigen in approximately 90% of the cases, and CD31 is positive in up to 100% of HSA cells."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2273-2275", "quote": "Only 50% of grossly abnormal livers had HSA metastasis (59% benign lesions also appeared grossly abnormal). Thoracic radiograph sensitivity 78%, NPV 74%. Cardiac troponin I for cardiac HSA in pericardial effusion: sensitivity 81%, specificity 100%."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "Quinn et al. / Pate et al. / Ramirez 2024", "quote": "Prospective analysis of stage II splenic HSA: only 1/49 (2%) had cardiac lesion on pre-op imaging (not found on necropsy). AUS findings matched surgery 84/159 (53%). Only 40% of gross liver nodules were metastatic (Ramirez 2024)."}]}, {"tag": "", "q": "내장형 HSA 환자에서 자주 동반되는 혈액학·지혈 이상과 DIC 사망 위험은?", "qHtml": "<div>내장형 HSA 환자에서 자주 동반되는 혈액학·지혈 이상과 DIC 사망 위험은?<\/div>", "a": "내원 환자의 80% 이상 이 지혈 이상을 보이며, 혈소판감소증 최대 75%, DIC 진단 기준 충족 약 50% , 지혈 이상 관련 사망률 약 25% 입니다. 혈액도말에서 분열적혈구(schistocyte)·가시적혈구(acanthocyte)·유핵적혈구(nRBC) 가 빈번하며, 비장절제 후 단핵구 증가 지속은 불량한 예후 인자입니다.", "aHtml": "<div>내원 환자의 <strong>80% 이상<\/strong>이 지혈 이상을 보이며, <strong>혈소판감소증 최대 75%, DIC 진단 기준 충족 약 50%<\/strong>, 지혈 이상 관련 사망률 약 <strong>25%<\/strong>입니다. 혈액도말에서 <strong>분열적혈구(schistocyte)·가시적혈구(acanthocyte)·유핵적혈구(nRBC)<\/strong>가 빈번하며, 비장절제 후 단핵구 증가 지속은 불량한 예후 인자입니다.<\/div>", "sub": "", "sources": [{"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1322", "quote": "The pretreatment hemostasis profiles are normal in less than 20% of the dogs; most dogs have thrombocytopenia. Approximately half of the hemostasis profiles may meet three or more criteria for diagnosis of DIC. Approximately 25% of these dogs can die as a result of their hemostatic abnormalities."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2273-2275", "quote": "Only 50% of grossly abnormal livers had HSA metastasis (59% benign lesions also appeared grossly abnormal). Thoracic radiograph sensitivity 78%, NPV 74%. Cardiac troponin I for cardiac HSA in pericardial effusion: sensitivity 81%, specificity 100%."}]}, {"tag": "", "q": "비장 HSA 수술 단독 vs 보조 항암 치료의 생존기간(MST)과 Stage III에서의 VAC 프로토콜 근거는?", "qHtml": "<div>비장 HSA 수술 단독 vs 보조 항암 치료의 생존기간(MST)과 Stage III에서의 VAC 프로토콜 근거는?<\/div>", "a": "수술 단독 MST는 19~86일 (1년 생존율 <10%)이나, Doxorubicin(DOX) 기반 보조 항암 병행 시 4.5~8개월 로 연장됩니다. VAC 프로토콜 후향 연구(Alvarez 2013)에서 Stage III MST가 6.5개월(195일) 로 Stage I/II( 4.5개월, 189일 ; P=0.97)와 유사해 전이성이라도 치료에서 배제하지 말아야 합니다. 심장 질환으로 DOX 금기 시 Carboplatin(160 vs 139일) 또는 Epirubicin(144일, GI 부작용↑) 을 고려합니다.", "aHtml": "<div>수술 단독 MST는 <strong>19~86일<\/strong>(1년 생존율 &lt;10%)이나, Doxorubicin(DOX) 기반 보조 항암 병행 시 <strong>4.5~8개월<\/strong>로 연장됩니다. <strong>VAC 프로토콜<\/strong> 후향 연구(Alvarez 2013)에서 Stage III MST가 <strong>6.5개월(195일)<\/strong>로 Stage I/II(<strong>4.5개월, 189일<\/strong>; P=0.97)와 유사해 <strong>전이성이라도 치료에서 배제하지 말아야<\/strong> 합니다. 심장 질환으로 DOX 금기 시 <strong>Carboplatin(160 vs 139일) 또는 Epirubicin(144일, GI 부작용↑)<\/strong>을 고려합니다.<\/div>", "sub": "", "sources": [{"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1324", "quote": "Dose-intensified doxorubicin protocol (5 doses q2wk): MST 8.5 mo (stage I), 7 mo (stage II), 3.5 mo (stage III). VAC protocol: stage III MST 6.5 mo (195 days) vs stage I/II 4.5 mo (189 days, P=0.97)."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2276-2277", "quote": "Splenectomy alone MST 19-86 days; adjuvant DOX-based protocols 5-7 mo. Epirubicin MST 144 days (more GI toxicity); carboplatin vs DOX MST 160 vs 139 days (p=0.82). Cardiac HSA: surgery alone 42 days vs adjuvant chemo 175 days; DOX alone MST 116 days vs untreated 12 days."}]}, {"tag": "", "q": "진피형 vs 피하/근육형 HSA, 고양이 내장형 HSA, 그리고 Yunnan Baiyao/PSP의 최신 근거는?", "qHtml": "<div>진피형 vs 피하/근육형 HSA, 고양이 내장형 HSA, 그리고 Yunnan Baiyao/PSP의 최신 근거는?<\/div>", "a": "개 진피형(자외선 관련) 은 수술만으로 MST 780~987일 (국소 재발 77%)인 반면 피하형 172일, 근육형 307일입니다. 고양이 는 드물지만 내장형에서 다발성 77%, 폐전이 33%, 개복술 후 MST 77일 (피부형은 9개월~4년)입니다. Yunnan Baiyao 및 운지버섯 PSP(I'm-Yunity®) 는 최신 임상 연구에서 출혈 억제·생존 연장 효과가 입증되지 않았습니다.", "aHtml": "<div><strong>개 진피형(자외선 관련)<\/strong>은 수술만으로 MST <strong>780~987일<\/strong>(국소 재발 77%)인 반면 피하형 172일, 근육형 307일입니다. <strong>고양이<\/strong>는 드물지만 내장형에서 다발성 77%, 폐전이 33%, 개복술 후 MST <strong>77일<\/strong>(피부형은 9개월~4년)입니다. <strong>Yunnan Baiyao 및 운지버섯 PSP(I'm-Yunity®)<\/strong>는 최신 임상 연구에서 출혈 억제·생존 연장 효과가 입증되지 않았습니다.<\/div>", "sub": "", "sources": [{"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2270-2271", "quote": "A study of spontaneous hemoperitoneum in 65 cats noted that 46% had abdominal neoplasia, 60% of which were HSA with the spleen the most common site of origin. Visceral HSA in cats: pulmonary metastasis 33%, multifocal disease 77%; MST 77 days after laparotomy."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2275", "quote": "Dermal HSA: MST 780-987 days after excision (77% locoregional recurrence). SQ HSA: MST 172 days; IM HSA: MST 307 days. Feline cutaneous HSA: MST ~9 months to 4 years."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2277", "quote": "Yunnan Baiyao + EACA in presumed cardiac HSA showed no bleeding or survival benefit. Prospective study of Coriolus versicolor PSP (I'm-Yunity) showed no survival benefit alone or with DOX; single-agent PSP had inferior outcomes vs DOX."}]}], "summary": [{"title": "① 질환 개요 · 역학 · 병태생리", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> <strong>Hemangiosarcoma(HSA)<\/strong>는 혈관내피 계통으로 분화하는 조혈 전구세포(hematopoietic endothelial precursor)에서 기원하는 고악성도 종양입니다. 과거의 성숙 말초 내피세포 악성 변환설과 달리 유세포분석과 단일세포 전사체 분석으로 미성숙 내피 전구세포 기원 및 <strong>MAPK/ERK 경로<\/strong> 중심의 침윤성·혈관신생 전사 프로그램이 규명되었습니다. <\/p>\n<table>\n<thead><tr><th>구분<\/th><th>[개 전용]<\/th><th>[고양이 전용]<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>발생 빈도<\/td><td>전체 개 종양의 ~2% (비장 악성 45~51%)<\/td><td>개보다 훨씬 드묾 (자발성 혈복강 46% 종양 중 60% HSA)<\/td><\/tr>\n<tr><td>연령 · 성별<\/td><td>평균 10세(8~10세), 수컷 약간 우세/편향 적음<\/td><td>노령묘, 성별 편향 없음, 단모종(DSH) 흔함<\/td><\/tr>\n<tr><td>호발 품종<\/td><td>German Shepherd, Golden Retriever, Labrador, Boxer, Greyhound(근육형)<\/td><td>국내 단모종(DSH) 중심<\/td><\/tr>\n<tr><td>원발 부위<\/td><td>비장 ~50%, 우심방 ~25%, 피하 ~13%, 간 ~5%, 동시/기타 ~7%<\/td><td>비장, 간, 소화기(GI), 피부/피하, 장간막<\/td><\/tr>\n<tr><td>특이 요인<\/td><td>진피형은 자외선 노출(단모·연색소 품종) 연관<\/td><td>내장형 진단 시 다발성 77%, 폐전이 33%<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p><strong>ePUSH 2025 전향 연구 핵심(n=345):<\/strong> 비외상성 혈복강을 동반한 비장 종괴에서 양성 병변이 <strong>36%<\/strong>, HSA가 <strong>56%<\/strong>, 기타 악성이 8%였습니다. 양성 비장 절제 후 재출혈은 <strong>3.6%(3/83)<\/strong>에 불과하고 70% 이상 장기 생존하므로, 초음파 소견만으로 안락사를 권하지 말아야 합니다. <\/p>\n<\/div>", "sources": [{"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2271", "quote": "Multi-parameter flow cytometry demonstrated that canine HSA originates from a hematopoietic precursor with commitment to the endothelial lineage, refuting the belief that HSA arises from mature peripheral endothelial cells."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "p. 2-4", "quote": "Conserved angiogenic/invasive transcriptional signature driven by MAPK/ERK pathway; trametinib suppresses proliferation in 3D model. Active 4-arm trial: DOX control, DOX+rapamycin, DOX+sorafenib, oral paclitaxel."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "Ruffoni et al. 2025 / Fourthman 2025", "quote": "First 345 dogs with nontraumatic hemoabdomen: benign tumors 36% vs HSA 56% vs other malignancy 8%. Rebleeding post-splenectomy for benign splenic masses: only 3/83 (3.6%) at 40, 68, 385 days; >70% alive at follow-up."}]}, {"title": "② 임상 증상 · 혈액학 · 지혈 이상", "bodyHtml": "<div>\n<ul>\n<li><strong>내장형(비장·간·심장):<\/strong> 절반 이상이 파열·내부 출혈에 의한 급성 허약, 허탈, 창백으로 내원합니다. 출혈 일시 중단 후 복강 혈액 재흡수(자가 수혈)로 일시 호전되는 병력이 흔합니다.<\/li>\n<li><strong>심장 HSA(우심방/귀):<\/strong> 심낭 삼출 → <strong>심장 압전<\/strong>, 심음 감소, 기이맥(pulsus paradoxus), 심실성 부정맥, 우심부전(복수). <\/li>\n<li><strong>피부·피하·근육형:<\/strong> 진피형은 작고 경계 명확한 blood blister 양상이며, 피하/근육형은 크고 멍을 동반해 파행·부종을 유발합니다(Greyhound 뒷다리 호발).<\/li>\n<li><strong>혈액·지혈 이상(원발 부위 무관):<\/strong> 재생성 빈혈, <strong>schistocyte·acanthocyte·nRBC<\/strong>, 혈소판감소증 최대 <strong>75%<\/strong>, DIC 기준 충족 <strong>~50%<\/strong>(정상 지혈 프로필 &lt;20%, 지혈 이상 사망 ~25%). 술후 단핵구 지속 증가는 불량한 예후 인자입니다. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1322", "quote": "Approximately 50% of the tumors originate in the spleen, 25% in the right atrium, 13% in subcutaneous tissue, 5% in the liver, 5% in the liver-spleen-right atrium, and 1% to 2% simultaneously in other organs."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2271", "quote": "Multi-parameter flow cytometry demonstrated that canine HSA originates from a hematopoietic precursor with commitment to the endothelial lineage, refuting the belief that HSA arises from mature peripheral endothelial cells."}, {"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1322", "quote": "The pretreatment hemostasis profiles are normal in less than 20% of the dogs; most dogs have thrombocytopenia. Approximately half of the hemostasis profiles may meet three or more criteria for diagnosis of DIC. Approximately 25% of these dogs can die as a result of their hemostatic abnormalities."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2273-2275", "quote": "Only 50% of grossly abnormal livers had HSA metastasis (59% benign lesions also appeared grossly abnormal). Thoracic radiograph sensitivity 78%, NPV 74%. Cardiac troponin I for cardiac HSA in pericardial effusion: sensitivity 81%, specificity 100%."}]}, {"title": "③ 진단 · 영상 · 바이오마커 & 병기", "bodyHtml": "<div>\n<table>\n<thead><tr><th>검사 항목<\/th><th>핵심 소견 및 진단 성능<\/th><th>임상적 함정 / 주의점<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>삼출액 세포검사<\/td><td>진단율 <strong>&lt;25%<\/strong><\/td><td>혈액 오염·반응성 중피세포 위양성 위험<\/td><\/tr>\n<tr><td>조직검사 · IHC<\/td><td><strong>vWF ~90%, CD31 ~100%<\/strong>, KIT 94.4%<\/td><td>비장은 전체 제출 권장; 다부위 샘플링 필수<\/td><\/tr>\n<tr><td>육안 간 결절<\/td><td>실제 전이율 <strong>40~50%<\/strong> (Ramirez 2024: 40%)<\/td><td>양성 재생성 과형성이 흔함 → 조직 생검 필수<\/td><\/tr>\n<tr><td>흉부 방사선 3-view<\/td><td>폐전이 민감도 <strong>78%<\/strong>, NPV 74%<\/td><td>cannonball보다 미만성/융합성 miliary 패턴<\/td><\/tr>\n<tr><td>복부 초음파(AUS)<\/td><td>수술 소견 일치율 <strong>53%<\/strong> (전문의 60%)<\/td><td>낭포성 혼합 에코는 혈종과 구분 불가<\/td><\/tr>\n<tr><td>심초음파(동반병변)<\/td><td>ePUSH 2025: <strong>2%(1/49)<\/strong> 동반<\/td><td>무증상 선별은 저효율; 단 DOX 전 심기능 확인 필수<\/td><\/tr>\n<tr><td>혈장 cTnI<\/td><td>심낭수 심장 HSA: 민감도 <strong>81%<\/strong>, 특이도 <strong>100%<\/strong><\/td><td>다른 종양/비종양성 심낭수 감별에 가장 유용<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p><strong>단순화 내장형 병기 (ABROVET 2023):<\/strong> Stage I (T0/T1, N0, M0) · Stage II (파열 T2 또는 림프절 N1, M0) · Stage III (원격 전이 M1 또는 동반 우심방 종괴). <\/p>\n<\/div>", "sources": [{"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1323", "quote": "The probability of establishing a cytologic diagnosis of HSA after evaluating effusions is less than 25%. Histochemically, HSA cells are positive for von Willebrand factor antigen in approximately 90% of the cases, and CD31 is positive in up to 100% of HSA cells."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2273-2275", "quote": "Only 50% of grossly abnormal livers had HSA metastasis (59% benign lesions also appeared grossly abnormal). Thoracic radiograph sensitivity 78%, NPV 74%. Cardiac troponin I for cardiac HSA in pericardial effusion: sensitivity 81%, specificity 100%."}, {"src": "HSA_Diagnosis, Prognosis, Treatment (2023).pdf", "loc": "ABROVET Consensus, Table 5 & 6", "quote": "Simplified visceral HSA staging: I (T0/T1,N0,M0), II (T1N1M0 or T2N0M0), III (M1). Splenic HSA MST range across 6 studies: Stage I 160-345 days, Stage II 60-186 days, Stage III 23-87 days."}]}, {"title": "④ 치료 전략 (수술 · 항암 · 보조제 비교)", "bodyHtml": "<div>\n<p><strong>수술:<\/strong> <strong>[개 전용]<\/strong> 진피형은 광범위 절제로 완치 기대(MST 780~987일, 국소 재발 77%). 피하/근육형은 광범위 절제(또는 단족) ± 방사선·항암. 비장절제술은 파열·DIC·급사 방지용 고식 수술(수술 단독 MST 19~86일)이며 반드시 보조 항암을 병행합니다. <\/p>\n<table>\n<thead><tr><th>프로토콜 / 약제<\/th><th>핵심 기전 · 특징<\/th><th>보고된 MST<\/th><th>비고<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>Dose-intensified DOX<\/td><td>2주 간격 5회 (표준 1차)<\/td><td>I기 8.5개월 / II기 7개월 / III기 3.5개월<\/td><td>투여 전 심초음파 필수<\/td><\/tr>\n<tr><td>VAC 프로토콜<\/td><td>Vincristine + DOX + Cyclophosphamide<\/td><td>III기 <strong>195일<\/strong> vs I/II기 189일<\/td><td>P=0.97; 전이성도 고려<\/td><\/tr>\n<tr><td>Carboplatin<\/td><td>DOX 금기(심장 질환) 시 대체<\/td><td>160일 (vs DOX 139일, p=0.82)<\/td><td>소규모 후향 연구<\/td><\/tr>\n<tr><td>Epirubicin<\/td><td>심독성↓ DOX 이성질체<\/td><td>144일<\/td><td>GI 부작용 입원율↑<\/td><\/tr>\n<tr><td>Metronomic (저용량 지속)<\/td><td>혈관신생·Treg 억제<\/td><td>연구별 상충 (178일~이득 없음)<\/td><td>단독/유지 근거 혼재<\/td><\/tr>\n<tr><td>Yunnan Baiyao / PSP<\/td><td>한방/운지버섯 추출물<\/td><td>최신 대조 연구 <strong>유의한 이득 없음<\/strong><\/td><td>PSP 단독은 DOX 대비 열등<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p><strong>안전 원칙:<\/strong> 항암제 구체 용량·간격은 환자 체표면적(BSA), 심기능(FS%/부정맥), 골수/신장 수치에 따라 종양 전문의 확인 후 개별 결정합니다. 심장 HSA는 절제 가능 시 42일→175일, DOX 단독 시 무치료 12일→116일로 연장됩니다. <\/p>\n<\/div>", "sources": [{"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2275", "quote": "Dermal HSA: MST 780-987 days after excision (77% locoregional recurrence). SQ HSA: MST 172 days; IM HSA: MST 307 days. Feline cutaneous HSA: MST ~9 months to 4 years."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2276-2277", "quote": "Splenectomy alone MST 19-86 days; adjuvant DOX-based protocols 5-7 mo. Epirubicin MST 144 days (more GI toxicity); carboplatin vs DOX MST 160 vs 139 days (p=0.82). Cardiac HSA: surgery alone 42 days vs adjuvant chemo 175 days; DOX alone MST 116 days vs untreated 12 days."}, {"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1324", "quote": "Dose-intensified doxorubicin protocol (5 doses q2wk): MST 8.5 mo (stage I), 7 mo (stage II), 3.5 mo (stage III). VAC protocol: stage III MST 6.5 mo (195 days) vs stage I/II 4.5 mo (189 days, P=0.97)."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2277", "quote": "Yunnan Baiyao + EACA in presumed cardiac HSA showed no bleeding or survival benefit. Prospective study of Coriolus versicolor PSP (I'm-Yunity) showed no survival benefit alone or with DOX; single-agent PSP had inferior outcomes vs DOX."}]}, {"title": "⑤ 예후 비교 & 보호자 상담 포인트", "bodyHtml": "<div>\n<table>\n<thead><tr><th>종 · 해부학적 유형<\/th><th>치료 방식<\/th><th>보고된 중앙 생존기간(MST)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>[개] 진피형 (Dermal)<\/td><td>수술 단독<\/td><td><strong>780~987일<\/strong> (국소 재발 77%)<\/td><\/tr>\n<tr><td>[개] 피하(SQ) / 근육(IM)<\/td><td>수술 ± 항암/RT<\/td><td>172일 / 307일 (일부 비전이 SQ 1189일 보고)<\/td><\/tr>\n<tr><td>[개] 비장 HSA<\/td><td>수술 단독 vs 수술+DOX<\/td><td>19~86일 vs <strong>4.5~8개월<\/strong><\/td><\/tr>\n<tr><td>[개] 심장 HSA (우심방)<\/td><td>무치료 / DOX / 절제+항암<\/td><td>12일 / 116일 / 175일<\/td><\/tr>\n<tr><td>[개] 신장 HSA (파열 없음)<\/td><td>수술 단독<\/td><td>286일 (14두 중 10두 결국 HSA 사망)<\/td><\/tr>\n<tr><td>[고양이] 피부형<\/td><td>수술 단독<\/td><td><strong>~9개월~4년<\/strong><\/td><\/tr>\n<tr><td>[고양이] 내장형<\/td><td>개복술<\/td><td><strong>77일<\/strong> (다발성 77%, 폐전이 33%)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p><strong>ABROVET 2023 비장 병기별 MST 범위 (6개 연구 종합):<\/strong> Stage I 160~345일 · Stage II 60~186일 · Stage III 23~87일. <strong>보호자 상담 핵심:<\/strong> 혈복강만으로 안락사를 서두르지 말 것(36% 양성, 재출혈 3.6%), 심낭수/부정맥 및 DIC 사망 위험(~25%) 사전 고지, ePUSH 2025 정밀의학 임상(rapamycin/sorafenib/oral paclitaxel) 등 최신 연구 동향 공유. <\/p>\n<\/div>", "sources": [{"src": "HSA_Diagnosis, Prognosis, Treatment (2023).pdf", "loc": "ABROVET Consensus, Table 5 & 6", "quote": "Simplified visceral HSA staging: I (T0/T1,N0,M0), II (T1N1M0 or T2N0M0), III (M1). Splenic HSA MST range across 6 studies: Stage I 160-345 days, Stage II 60-186 days, Stage III 23-87 days."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "Ruffoni et al. 2025 / Fourthman 2025", "quote": "First 345 dogs with nontraumatic hemoabdomen: benign tumors 36% vs HSA 56% vs other malignancy 8%. Rebleeding post-splenectomy for benign splenic masses: only 3/83 (3.6%) at 40, 68, 385 days; >70% alive at follow-up."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "p. 2-4", "quote": "Conserved angiogenic/invasive transcriptional signature driven by MAPK/ERK pathway; trametinib suppresses proliferation in 3D model. Active 4-arm trial: DOX control, DOX+rapamycin, DOX+sorafenib, oral paclitaxel."}]}, {"title": "⑥ 참고 출처 및 미열람 파일 고지", "bodyHtml": "<div>\n<ul>\n<li><strong>[최우선] Nelson &amp; Couto<\/strong> — <em>Small Animal Internal Medicine<\/em> Part 12 Oncology, Ch. 81 (Hemangiosarcoma in Dogs, pp. 1322–1324, 9.73 MB 열람 완료)<\/li>\n<li><strong>[최우선] Ettinger 9e (2024)<\/strong> — <code>325_-Hemangiosarcoma.pdf<\/code> (Mullin &amp; Clifford, Ch. 325, pp. 2270–2279, 1.64 MB 열람 완료)<\/li>\n<li><strong>[최신 전향] ACVIM 2025 ePUSH<\/strong> — <code>Where Are We Now? Updates on a Prospective Multi-Center Study of over 400 Dogs with Hemangiosarcoma (ePUSH) (2025).pdf<\/code> (Wilson-Robles &amp; Cawley, 5.06 MB 열람 완료)<\/li>\n<li><strong>[합의문] ABROVET 2023<\/strong> — <code>HSA_Diagnosis, Prognosis, Treatment (2023).pdf<\/code> (De Nardi et al., <em>Cancers<\/em> 2023, 15, 2025, 2.89 MB 열람 완료)<\/li>\n<li><strong>[보조 노트]<\/strong> <code>Hemangiosarcoma (HSA).md<\/code> (58 KB)<\/li>\n<li><strong>[미열람 투명 고지 · 10 MB 초과]<\/strong> <code>Hemangiosarcoma.pdf<\/code> (67.95 MB) — 단일 파일 크기 한도 초과로 미열람<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Hemangiosarcoma 핵심 수치 및 의사결정 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 820 500\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"var(--card-bg)\" height=\"500\" rx=\"16\" stroke=\"var(--border)\" stroke-width=\"1.5\" width=\"820\" x=\"0\" y=\"0\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"18\" font-weight=\"700\" x=\"28\" y=\"38\">Hemangiosarcoma (HSA) — 핵심 근거 한눈에 보기<\/text>\n<text fill=\"var(--muted)\" font-size=\"12\" x=\"28\" y=\"60\">Nelson &amp; Couto Ch.81 · Ettinger 9e Ch.325 · ACVIM 2025 ePUSH · ABROVET 2023<\/text>\n<!-- Panel 1: ePUSH 2025 Hemoabdomen Breakdown -->\n<rect fill=\"var(--bg)\" height=\"190\" rx=\"12\" stroke=\"var(--border)\" width=\"376\" x=\"24\" y=\"80\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"13.5\" font-weight=\"700\" x=\"42\" y=\"106\">1. 비장 파열 혈복강 실제 진단 (ePUSH 2025, n=345)<\/text>\n<!-- Stacked bar -->\n<rect fill=\"#dc2626\" height=\"34\" rx=\"6\" width=\"190\" x=\"42\" y=\"124\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"137\" y=\"146\">HSA 56%<\/text>\n<rect fill=\"#16a34a\" height=\"34\" rx=\"6\" width=\"122\" x=\"234\" y=\"124\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"295\" y=\"146\">양성 36%<\/text>\n<rect fill=\"#64748b\" height=\"34\" rx=\"4\" width=\"26\" x=\"358\" y=\"124\"><\/rect>\n<text fill=\"var(--muted)\" font-size=\"10.5\" text-anchor=\"end\" x=\"371\" y=\"176\">기타 악성 8%<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" x=\"42\" y=\"200\">• 양성 절제 후 재출혈률: <tspan fill=\"#16a34a\" font-weight=\"700\">3.6%<\/tspan> (3/83두)<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" x=\"42\" y=\"222\">• 양성 추적 생존율: <tspan fill=\"#16a34a\" font-weight=\"700\">&gt;70%<\/tspan> (중앙 생존 미도달)<\/text>\n<text fill=\"#dc2626\" font-size=\"11.5\" font-weight=\"600\" x=\"42\" y=\"246\">→ 초음파만으로 안락사 권고 절대 금지!<\/text>\n<!-- Panel 2: Canine Primary Sites -->\n<rect fill=\"var(--bg)\" height=\"190\" rx=\"12\" stroke=\"var(--border)\" width=\"376\" x=\"420\" y=\"80\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"13.5\" font-weight=\"700\" x=\"438\" y=\"106\">2. [개 전용] 원발 부위 분포 (Nelson Ch.81)<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" x=\"438\" y=\"138\">비장 (Spleen)<\/text>\n<rect fill=\"#2563eb\" height=\"18\" rx=\"4\" width=\"180\" x=\"550\" y=\"125\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"738\" y=\"139\">50%<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" x=\"438\" y=\"168\">우심방 (RA)<\/text>\n<rect fill=\"#7c3aed\" height=\"18\" rx=\"4\" width=\"90\" x=\"550\" y=\"155\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"648\" y=\"169\">25%<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" x=\"438\" y=\"198\">피하 (Subcutis)<\/text>\n<rect fill=\"#0891b2\" height=\"18\" rx=\"4\" width=\"47\" x=\"550\" y=\"185\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"605\" y=\"199\">13%<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" x=\"438\" y=\"228\">간 / 동시발생 / 기타<\/text>\n<rect fill=\"#64748b\" height=\"18\" rx=\"4\" width=\"43\" x=\"550\" y=\"215\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"601\" y=\"229\">12%<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" x=\"438\" y=\"254\">※ 동반 심장 병변: ePUSH 전향 2% vs 후향 8.7~24%<\/text>\n<!-- Panel 3: Diagnostic Traps -->\n<rect fill=\"var(--bg)\" height=\"186\" rx=\"12\" stroke=\"var(--border)\" width=\"376\" x=\"24\" y=\"288\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"13.5\" font-weight=\"700\" x=\"42\" y=\"314\">3. 핵심 진단 수치 &amp; 함정<\/text>\n<rect fill=\"var(--card-bg)\" height=\"58\" rx=\"8\" stroke=\"var(--border)\" width=\"160\" x=\"42\" y=\"330\"><\/rect>\n<text fill=\"#dc2626\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" x=\"122\" y=\"354\">&lt;25%<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"122\" y=\"376\">삼출액 세포검사 진단율<\/text>\n<rect fill=\"var(--card-bg)\" height=\"58\" rx=\"8\" stroke=\"var(--border)\" width=\"160\" x=\"218\" y=\"330\"><\/rect>\n<text fill=\"#d97706\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" x=\"298\" y=\"354\">40~50%<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"298\" y=\"376\">육안 간 결절 실제 전이율<\/text>\n<rect fill=\"var(--card-bg)\" height=\"58\" rx=\"8\" stroke=\"var(--border)\" width=\"160\" x=\"42\" y=\"400\"><\/rect>\n<text fill=\"#16a34a\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" x=\"122\" y=\"424\">81% / 100%<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"122\" y=\"446\">cTnI 민감도/특이도 (심장)<\/text>\n<rect fill=\"var(--card-bg)\" height=\"58\" rx=\"8\" stroke=\"var(--border)\" width=\"160\" x=\"218\" y=\"400\"><\/rect>\n<text fill=\"#2563eb\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" x=\"298\" y=\"424\">~90% / ~100%<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"298\" y=\"446\">IHC vWF / CD31 양성률<\/text>\n<!-- Panel 4: Survival Comparison -->\n<rect fill=\"var(--bg)\" height=\"186\" rx=\"12\" stroke=\"var(--border)\" width=\"376\" x=\"420\" y=\"288\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"13.5\" font-weight=\"700\" x=\"438\" y=\"314\">4. 부위·치료별 중앙 생존기간 (MST) 비교<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"438\" y=\"346\">[개] 진피형 수술<\/text>\n<rect fill=\"#16a34a\" height=\"16\" rx=\"4\" width=\"190\" x=\"572\" y=\"334\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"768\" y=\"346\">780-987일<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"438\" y=\"376\">[개] 비장 수술+DOX<\/text>\n<rect fill=\"#2563eb\" height=\"16\" rx=\"4\" width=\"60\" x=\"572\" y=\"364\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"640\" y=\"376\">4.5~8개월<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"438\" y=\"406\">[개] 비장 수술 단독<\/text>\n<rect fill=\"#f97316\" height=\"16\" rx=\"4\" width=\"22\" x=\"572\" y=\"394\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"602\" y=\"406\">19~86일<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"438\" y=\"436\">[고양이] 내장형 수술<\/text>\n<rect fill=\"#dc2626\" height=\"16\" rx=\"4\" width=\"20\" x=\"572\" y=\"424\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"600\" y=\"436\">~77일<\/text>\n<text fill=\"var(--muted)\" font-size=\"10.5\" x=\"438\" y=\"460\">※ VAC 프로토콜: Stage III(195일) ≈ I/II기(189일), P=0.97<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2271", "quote": "Multi-parameter flow cytometry demonstrated that canine HSA originates from a hematopoietic precursor with commitment to the endothelial lineage, refuting the belief that HSA arises from mature peripheral endothelial cells."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "p. 2-4", "quote": "Conserved angiogenic/invasive transcriptional signature driven by MAPK/ERK pathway; trametinib suppresses proliferation in 3D model. Active 4-arm trial: DOX control, DOX+rapamycin, DOX+sorafenib, oral paclitaxel."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "Ruffoni et al. 2025 / Fourthman 2025", "quote": "First 345 dogs with nontraumatic hemoabdomen: benign tumors 36% vs HSA 56% vs other malignancy 8%. Rebleeding post-splenectomy for benign splenic masses: only 3/83 (3.6%) at 40, 68, 385 days; >70% alive at follow-up."}, {"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1322", "quote": "Approximately 50% of the tumors originate in the spleen, 25% in the right atrium, 13% in subcutaneous tissue, 5% in the liver, 5% in the liver-spleen-right atrium, and 1% to 2% simultaneously in other organs."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2271", "quote": "Multi-parameter flow cytometry demonstrated that canine HSA originates from a hematopoietic precursor with commitment to the endothelial lineage, refuting the belief that HSA arises from mature peripheral endothelial cells."}, {"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1322", "quote": "The pretreatment hemostasis profiles are normal in less than 20% of the dogs; most dogs have thrombocytopenia. Approximately half of the hemostasis profiles may meet three or more criteria for diagnosis of DIC. Approximately 25% of these dogs can die as a result of their hemostatic abnormalities."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2273-2275", "quote": "Only 50% of grossly abnormal livers had HSA metastasis (59% benign lesions also appeared grossly abnormal). Thoracic radiograph sensitivity 78%, NPV 74%. Cardiac troponin I for cardiac HSA in pericardial effusion: sensitivity 81%, specificity 100%."}, {"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1323", "quote": "The probability of establishing a cytologic diagnosis of HSA after evaluating effusions is less than 25%. Histochemically, HSA cells are positive for von Willebrand factor antigen in approximately 90% of the cases, and CD31 is positive in up to 100% of HSA cells."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2273-2275", "quote": "Only 50% of grossly abnormal livers had HSA metastasis (59% benign lesions also appeared grossly abnormal). Thoracic radiograph sensitivity 78%, NPV 74%. Cardiac troponin I for cardiac HSA in pericardial effusion: sensitivity 81%, specificity 100%."}, {"src": "HSA_Diagnosis, Prognosis, Treatment (2023).pdf", "loc": "ABROVET Consensus, Table 5 & 6", "quote": "Simplified visceral HSA staging: I (T0/T1,N0,M0), II (T1N1M0 or T2N0M0), III (M1). Splenic HSA MST range across 6 studies: Stage I 160-345 days, Stage II 60-186 days, Stage III 23-87 days."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2275", "quote": "Dermal HSA: MST 780-987 days after excision (77% locoregional recurrence). SQ HSA: MST 172 days; IM HSA: MST 307 days. Feline cutaneous HSA: MST ~9 months to 4 years."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2276-2277", "quote": "Splenectomy alone MST 19-86 days; adjuvant DOX-based protocols 5-7 mo. Epirubicin MST 144 days (more GI toxicity); carboplatin vs DOX MST 160 vs 139 days (p=0.82). Cardiac HSA: surgery alone 42 days vs adjuvant chemo 175 days; DOX alone MST 116 days vs untreated 12 days."}, {"src": "Nelson & Couto Ch. 81 (Part 12 Oncology)", "loc": "p. 1324", "quote": "Dose-intensified doxorubicin protocol (5 doses q2wk): MST 8.5 mo (stage I), 7 mo (stage II), 3.5 mo (stage III). VAC protocol: stage III MST 6.5 mo (195 days) vs stage I/II 4.5 mo (189 days, P=0.97)."}, {"src": "325_-Hemangiosarcoma.pdf (Ettinger 9e Ch. 325)", "loc": "p. 2277", "quote": "Yunnan Baiyao + EACA in presumed cardiac HSA showed no bleeding or survival benefit. Prospective study of Coriolus versicolor PSP (I'm-Yunity) showed no survival benefit alone or with DOX; single-agent PSP had inferior outcomes vs DOX."}, {"src": "HSA_Diagnosis, Prognosis, Treatment (2023).pdf", "loc": "ABROVET Consensus, Table 5 & 6", "quote": "Simplified visceral HSA staging: I (T0/T1,N0,M0), II (T1N1M0 or T2N0M0), III (M1). Splenic HSA MST range across 6 studies: Stage I 160-345 days, Stage II 60-186 days, Stage III 23-87 days."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "Ruffoni et al. 2025 / Fourthman 2025", "quote": "First 345 dogs with nontraumatic hemoabdomen: benign tumors 36% vs HSA 56% vs other malignancy 8%. Rebleeding post-splenectomy for benign splenic masses: only 3/83 (3.6%) at 40, 68, 385 days; >70% alive at follow-up."}, {"src": "ePUSH (ACVIM 2025).pdf", "loc": "p. 2-4", "quote": "Conserved angiogenic/invasive transcriptional signature driven by MAPK/ERK pathway; trametinib suppresses proliferation in 3D model. Active 4-arm trial: DOX control, DOX+rapamycin, DOX+sorafenib, oral paclitaxel."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

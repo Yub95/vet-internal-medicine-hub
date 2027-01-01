@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Immune Thrombocytopenia (ITP) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Immune Thrombocytopenia (ITP)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Immune Thrombocytopenia (ITP)", "subtitle": "Nelson & Couto (nelson_13_hematology.txt, nelson_11_immune.txt); Ettinger 9e (175_-_Immune_Thrombocytopenia_von_Willebrand_Disease_and_Other_Platelet_Disorders.pdf, 59_-_Thrombocytopenia_Thrombocytosis.pdf); ACVIM_ITP Diagnosis (2024).pdf; ACVIM_ITP Treatment (2024).pdf; ITP_Bone marrow cytology (2007).pdf; The Cat Ch. 28 (the_cat_28_hematology.txt); VIN Canine IMT (rev. 7/12/2025) & Feline IMT (rev. 6/11/2021) | [10MB 초과 미열람 고지: ITP_Bleeding score DOGiBAT (2017).pdf 24.7MB; Thrombocytopenia_Immune-Mediated.pdf 67.8MB]", "date": "2026-12-26 (오전)", "session": "오전", "system": "혈액·면역", "species": "", "rowNum": 31, "references": "Nelson & Couto (nelson_13_hematology.txt, nelson_11_immune.txt); Ettinger 9e (175_-_Immune_Thrombocytopenia_von_Willebrand_Disease_and_Other_Platelet_Disorders.pdf, 59_-_Thrombocytopenia_Thrombocytosis.pdf); ACVIM_ITP Diagnosis (2024).pdf; ACVIM_ITP Treatment (2024).pdf; ITP_Bone marrow cytology (2007).pdf; The Cat Ch. 28 (the_cat_28_hematology.txt); VIN Canine IMT (rev. 7/12/2025) & Feline IMT (rev. 6/11/2021) | [10MB 초과 미열람 고지: ITP_Bleeding score DOGiBAT (2017).pdf 24.7MB; Thrombocytopenia_Immune-Mediated.pdf 67.8MB]", "cards": [{"tag": "", "q": "ACVIM 2024 진단 합의문에서 ITP 진단 알고리즘의 첫 번째 필수 확인 기준과 개에서 ITP를 강하게 지지하는 혈소판 수치는?", "qHtml": "<div>ACVIM 2024 진단 합의문에서 ITP 진단 알고리즘의 첫 번째 필수 확인 기준과 개에서 ITP를 강하게 지지하는 혈소판 수치는?<\/div>", "a": "혈액도말 검사로 확인된 혈소판 수 <100,000/μL (위양성·응집 배제 필수)가 첫 단계입니다. 개에서는 <20,000/μL 가 ITP를 지지하나 단독 확진은 불가하며, 배제 진단이 원칙입니다.", "aHtml": "<div>혈액도말 검사로 확인된 혈소판 수 <b>&lt;100,000/μL<\/b>(위양성·응집 배제 필수)가 첫 단계입니다. 개에서는 <b>&lt;20,000/μL<\/b>가 ITP를 지지하나 단독 확진은 불가하며, 배제 진단이 원칙입니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "혈액도말에서 혈소판 수치를 간이 추정하는 공식(ACVIM 2024)은?", "qHtml": "<div>혈액도말에서 혈소판 수치를 간이 추정하는 공식(ACVIM 2024)은?<\/div>", "a": "단층(monolayer) 부위에서 유침 렌즈(×100) 10시야 평균 혈소판 수 × 15,000~20,000 = /μL 추정치입니다. 반드시 저배율로 슬라이드 body와 feathered edge의 혈소판 응집(clump) 을 먼저 확인합니다.", "aHtml": "<div>단층(monolayer) 부위에서 유침 렌즈(×100) <b>10시야 평균 혈소판 수 × 15,000~20,000<\/b> = /μL 추정치입니다. 반드시 저배율로 슬라이드 body와 feathered edge의 <b>혈소판 응집(clump)<\/b>을 먼저 확인합니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "개에서 임상적으로 유의미한 출혈이 동반된 pITP의 1차 응급 보조치료제와 주의 품종·상호작용은?", "qHtml": "<div>개에서 임상적으로 유의미한 출혈이 동반된 pITP의 1차 응급 보조치료제와 주의 품종·상호작용은?<\/div>", "a": "Vincristine 0.02 mg/kg IV 단회 (25 kg 초과 시 최대 0.5 mg/m²)를 스테로이드와 병용합니다. ABCB1 (MDR1) 변이 호발 품종(콜리, 셰틀랜드 쉽독 등)은 주의·회피하고, Cyclosporine 병용 시 호중구 감소증 위험이 있어 며칠 지연 투여 및 호중구 모니터링이 필수입니다.", "aHtml": "<div><b>Vincristine 0.02 mg/kg IV 단회<\/b>(25 kg 초과 시 최대 0.5 mg/m²)를 스테로이드와 병용합니다. <b>ABCB1 (MDR1) 변이<\/b> 호발 품종(콜리, 셰틀랜드 쉽독 등)은 주의·회피하고, <b>Cyclosporine<\/b> 병용 시 호중구 감소증 위험이 있어 며칠 지연 투여 및 호중구 모니터링이 필수입니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "고양이 ITP에서 vincristine vs hIVIg 중 ACVIM 2024가 우선 고려하도록 제안하는 응급 보조치료는?", "qHtml": "<div>고양이 ITP에서 vincristine vs hIVIg 중 ACVIM 2024가 우선 고려하도록 제안하는 응급 보조치료는?<\/div>", "a": "고양이에서는 vincristine의 혈소판 상승 효과가 미미하거나 근거가 불충분하므로, 임상 출혈·난치성 pITP에서는 hIVIg (0.5~1.0 g/kg IV 단회, 6~12시간 주입) 를 vincristine보다 우선 고려합니다.", "aHtml": "<div>고양이에서는 vincristine의 혈소판 상승 효과가 미미하거나 근거가 불충분하므로, 임상 출혈·난치성 pITP에서는 <b>hIVIg (0.5~1.0 g/kg IV 단회, 6~12시간 주입)<\/b>를 vincristine보다 우선 고려합니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "고양이 혈소판감소증에서 원발성 ITP 진단 전 반드시 배제해야 하는 2대 주요 원인과 비율(The Cat Ch. 28)은?", "qHtml": "<div>고양이 혈소판감소증에서 원발성 ITP 진단 전 반드시 배제해야 하는 2대 주요 원인과 비율(The Cat Ch. 28)은?<\/div>", "a": "고양이 원발성 IMTP는 드물며 대부분 이차성입니다. 혈소판감소증 고양이 41마리 연구에서 감염성 질환 46% (FeLV 양성 30%), 종양 39% 가 원인이었습니다. 이차성 원인 배제 전 모든 환자에게 면역억제 스테로이드를 투여해서는 안 됩니다.", "aHtml": "<div>고양이 원발성 IMTP는 드물며 대부분 이차성입니다. 혈소판감소증 고양이 41마리 연구에서 <b>감염성 질환 46%<\/b>(FeLV 양성 30%), <b>종양 39%<\/b>가 원인이었습니다. 이차성 원인 배제 전 모든 환자에게 면역억제 스테로이드를 투여해서는 안 됩니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "고립성 중증 혈소판감소증(<20,000/μL) 개에서 골수 세포검사(cytology)의 진단적 효용성은?", "qHtml": "<div>고립성 중증 혈소판감소증(&lt;20,000/μL) 개에서 골수 세포검사(cytology)의 진단적 효용성은?<\/div>", "a": "Miller & Lunn (2007) 연구에서 중증 고립성 혈소판감소증 개 36마리 중 0마리 에서 골수 세포검사가 비거핵구계 이상이나 확정 진단을 제공했습니다(경증~중등도 19마리 중 4마리만 이상). 따라서 다른 혈구 감소가 없는 단순 중증 사례에서는 통상적 골수 검사의 진단적 가치가 낮습니다.", "aHtml": "<div>Miller &amp; Lunn (2007) 연구에서 중증 고립성 혈소판감소증 개 <b>36마리 중 0마리<\/b>에서 골수 세포검사가 비거핵구계 이상이나 확정 진단을 제공했습니다(경증~중등도 19마리 중 4마리만 이상). 따라서 다른 혈구 감소가 없는 단순 중증 사례에서는 통상적 골수 검사의 진단적 가치가 낮습니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "ACVIM 2024에서 2차 면역억제제(azathioprine, cyclosporine, MMF, leflunomide 등) 추가가 권고되는 4가지 상황은?", "qHtml": "<div>ACVIM 2024에서 2차 면역억제제(azathioprine, cyclosporine, MMF, leflunomide 등) 추가가 권고되는 4가지 상황은?<\/div>", "a": "① 스테로이드 시작 5~7일 내 무반응 , ② 관해 후 감량 중 재발 , ③ 심각한 스테로이드 부작용 발생·예상, ④ 25 kg 초과 대형견 (조기 감량 유도). 3제 병용이 결과를 개선한다는 근거는 없습니다.", "aHtml": "<div>① 스테로이드 시작 <b>5~7일 내 무반응<\/b>, ② 관해 후 <b>감량 중 재발<\/b>, ③ 심각한 스테로이드 부작용 발생·예상, ④ <b>25 kg 초과 대형견<\/b>(조기 감량 유도). 3제 병용이 결과를 개선한다는 근거는 없습니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "ACVIM 2024 기준 관해(remission) 도달 후 글루코코르티코이드 감량 원칙과 모니터링 주기는?", "qHtml": "<div>ACVIM 2024 기준 관해(remission) 도달 후 글루코코르티코이드 감량 원칙과 모니터링 주기는?<\/div>", "a": "혈소판 안정 확인 직후 2~4주마다 약 25%씩 점진 감량 합니다. 관해 후에는 최소 3개월간 월 1회 병력·신체검사·CBC로 추적하고, 이후 점진적으로 간격을 연장합니다. 감량 직전마다 혈액도말 확인이 권장됩니다.", "aHtml": "<div>혈소판 안정 확인 직후 <b>2~4주마다 약 25%씩 점진 감량<\/b>합니다. 관해 후에는 <b>최소 3개월간 월 1회<\/b> 병력·신체검사·CBC로 추적하고, 이후 점진적으로 간격을 연장합니다. 감량 직전마다 혈액도말 확인이 권장됩니다.<\/div>", "sub": "", "sources": []}, {"tag": "", "q": "ITP 환자의 위장관 보호제(gastroprotectants) 및 혈소판 수혈 적응증(ACVIM 2024)은?", "qHtml": "<div>ITP 환자의 위장관 보호제(gastroprotectants) 및 혈소판 수혈 적응증(ACVIM 2024)은?<\/div>", "a": "위장관 보호제는 흑색변(melena)이 관찰되거나 의심되는 경우 고려합니다. 혈소판 제제 수혈은 말초 파괴로 효과가 매우 짧아 중증 또는 생명 위협 출혈 이 있을 때에만 제한적으로 고려합니다.", "aHtml": "<div>위장관 보호제는 <b>흑색변(melena)이 관찰되거나 의심되는 경우<\/b> 고려합니다. 혈소판 제제 수혈은 말초 파괴로 효과가 매우 짧아 <b>중증 또는 생명 위협 출혈<\/b>이 있을 때에만 제한적으로 고려합니다.<\/div>", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 정의 · 종별 역학 [개·고양이 공통]", "bodyHtml": "<div>\n<p><strong>면역매개 혈소판감소증(ITP)<\/strong>은 제2형 과민반응(Type II hypersensitivity)에 기반한 자가면역 질환으로, <strong>말초 혈소판 파괴 증가<\/strong>와 <strong>골수 거핵구(megakaryocyte) 성숙·생산 억제<\/strong>가 동시에 작용합니다. <\/p>\n<ul>\n<li><strong>표적 항원<\/strong>: 개에서 혈소판 피브리노겐 수용체인 <code>GPIIb/IIIa<\/code>(integrin αIIbβ3) 에피토프에 대한 항체가 확인되며, 항체 매개 제거·보체 활성화·세포독성 T세포 파괴가 복합 작용합니다. <\/li>\n<li><strong>원발성(pITP, non-associative)<\/strong> vs <strong>이차성(sITP, associative)<\/strong>: 감염·종양·약물 등 기저 트리거가 확인되지 않으면 pITP, 존재하면 sITP로 분류합니다. <\/li>\n<li><strong>[개 전용]<\/strong> 가장 흔한 후천성 1차 지혈 장애이며 사망률은 최대 27%까지 보고됩니다. 호발 품종은 Cocker Spaniel, Poodle(전 크기), German Shepherd Dog, Old English Sheepdog입니다. <\/li>\n<li><strong>[고양이 전용]<\/strong> 원발성 ITP는 드물고 대부분 이차성입니다. 성별·연령·품종 소인은 확립되어 있지 않으며, 개에 비해 자발성 출혈은 덜 흔하고 잇몸 출혈이 자주 관찰됩니다. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Nelson & Couto Ch. 70 (Immune)", "loc": "nelson_11_immune.txt", "quote": "Immune-mediated thrombocytopenia is a Type II hypersensitivity mechanism with tissue-specific autoantibodies. Breed predispositions in dogs include Cocker Spaniel, Poodle, German Shepherd Dog, and Old English Sheepdog."}, {"src": "175_-_Immune_Thrombocytopenia...pdf", "loc": "Ettinger Ch. 175 (Callan & Catalfamo)", "quote": "ITP involves both peripheral platelet destruction and impaired megakaryocyte maturation/production via humoral (anti-GPIIb/IIIa) and cell-mediated attacks. Mucosal bleeding (epistaxis, melena, hematuria) and life-threatening CNS/pulmonary hemorrhage may occur."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Non-PICO 1 / PICO 1", "quote": "We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs >25 kg. Use with caution in ABCB1 (MDR1) mutation breeds."}, {"src": "ACVIM_ITP Diagnosis (2024).pdf", "loc": "LeVine et al., JVIM 2024", "quote": "The first step of the diagnostic algorithms, 'Platelet count <100 000/μL confirmed by blood smear examination,' warrants further emphasis. We suggest that a platelet count <20 000/μL supports a diagnosis of ITP in dogs but is insufficient to independently make such a diagnosis."}, {"src": "The Cat Ch. 28 (Hematology)", "loc": "the_cat_28_hematology.txt", "quote": "Primary IMTP is rare in cats. In 41 thrombocytopenic cats, infectious disease accounted for 46% (FeLV positive in 30%) and malignancy for 39%. Do not administer immunosuppressive glucocorticoids to all thrombocytopenic cats before excluding secondary causes."}, {"src": "Immune-Mediated Thrombocytopenia (Feline).pdf", "loc": "VINcyclopedia (rev. 6/11/2021)", "quote": "IMT is rare in the cat and most cases are secondary to other diseases. No sex, age, or breed predisposition is documented. Spontaneous hemorrhage is less common in cats than in dogs; gingival bleeding is a frequent sign."}]}, {"title": "② 진단 알고리즘 · 감별 · 골수 검사 [개·고양이 공통]", "bodyHtml": "<div>\n<div><strong>ACVIM 2024 1단계 원칙:<\/strong> 반드시 <strong>혈소판 수 &lt;100,000/μL + 혈액도말 확인<\/strong>으로 시작합니다. 저배율에서 슬라이드 body와 feathered edge의 응집(clump)을 먼저 확인해 위혈소판감소증을 배제하고, 단층 부위 유침(×100) 10시야 평균 × 15,000~20,000으로 수치를 추정합니다. <\/div>\n<ul>\n<li><strong>정상 혈소판 참고치<\/strong>: 대략 200,000~500,000/μL (Cornell Advia 2120: 개 186~545k/μL, 고양이 195~624k/μL). 응고장애·혈관결함이 없으면 30,000/μL 이상에서 중증 자발 출혈은 드뭅니다. <\/li>\n<li><strong>[개] 수치가 주는 단서<\/strong>: ITP는 <strong>&lt;20,000~25,000/μL<\/strong>가 흔하지만 단독 확진은 불가합니다. 에를리히증·아나플라즈마증·비장 침범 림프종·살서제 중독은 50,000~75,000/μL 범위가 더 흔합니다. <\/li>\n<li><strong>약물력 확인 최우선<\/strong>: 복용 약물이 있다면 증명될 때까지 약물 유발로 간주하고, 가능 시 중단 후 <strong>2~6일 내 혈소판 회복<\/strong>을 평가합니다. <\/li>\n<li><strong>[고양이 필수 배제]<\/strong> 혈소판감소증 고양이 41마리 연구에서 <strong>감염 46%<\/strong>(FeLV 양성 30%), <strong>종양 39%<\/strong>가 원인이었습니다. 이차성 배제 전 일괄적 면역억제 스테로이드 투여는 금기입니다. <\/li>\n<li><strong>골수 세포검사의 제한적 효용<\/strong>: Miller &amp; Lunn (2007) 연구에서 고립성 중증 혈소판감소증(&lt;20,000/μL) 개 <strong>36마리 중 0마리<\/strong>에서 골수 세포검사가 비거핵구계 이상이나 확정 진단을 주었습니다(경증~중등도 19마리 중 4마리만 이상). <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_ITP Diagnosis (2024).pdf", "loc": "LeVine et al., JVIM 2024", "quote": "The first step of the diagnostic algorithms, 'Platelet count <100 000/μL confirmed by blood smear examination,' warrants further emphasis. We suggest that a platelet count <20 000/μL supports a diagnosis of ITP in dogs but is insufficient to independently make such a diagnosis."}, {"src": "59_-_Thrombocytopenia_Thrombocytosis.pdf", "loc": "Ettinger Ch. 59 (Brooks)", "quote": "Healthy platelet count: ~200,000 to 500,000/μL (Cornell Advia 2120: Canine 186–545k, Feline 195–624k). Severe spontaneous hemorrhage is uncommon above 30,000/μL unless concurrent coagulopathy or vascular defect exists."}, {"src": "Nelson & Couto Ch. 82/87 (Hematology)", "loc": "nelson_13_hematology.txt", "quote": "Platelet counts of <25,000/μL are common in dogs with IMT, whereas counts of 50,000 to 75,000/μL are more common in ehrlichiosis, anaplasmosis, lymphoma with splenic involvement, or rodenticide toxicity. Always obtain a complete drug history first."}, {"src": "The Cat Ch. 28 (Hematology)", "loc": "the_cat_28_hematology.txt", "quote": "Primary IMTP is rare in cats. In 41 thrombocytopenic cats, infectious disease accounted for 46% (FeLV positive in 30%) and malignancy for 39%. Do not administer immunosuppressive glucocorticoids to all thrombocytopenic cats before excluding secondary causes."}, {"src": "ITP_Bone marrow cytology (2007).pdf", "loc": "Miller & Lunn, JAVMA 2007;231:1540-1544", "quote": "In 36 dogs with severe isolated thrombocytopenia (<20,000/μL), bone marrow cytology did not reveal substantial nonmegakaryocytic abnormalities or yield a definitive diagnosis in any dog, whereas 4/19 dogs with mild-to-moderate thrombocytopenia had abnormalities."}]}, {"title": "③ 1차 치료 · 응급 보조치료 (종별 비교) [개·고양이 구분]", "bodyHtml": "<div>\n<p><strong>1차 표준 치료<\/strong>는 면역억제 용량의 글루코코르티코이드(prednisone/prednisolone 등)입니다. 최소/무출혈 환자는 스테로이드 단독으로 관리하며, 폐·CNS·명백한 위장관 출혈 등 임상적으로 유의미한 출혈이 있을 때 응급 보조치료를 병용합니다. <\/p>\n<div>\n<table>\n<thead><tr><th>약제<\/th><th>개 [개 전용]<\/th><th>고양이 [고양이 전용]<\/th><th>핵심 주의사항<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>Vincristine<\/strong><\/td><td>0.02 mg/kg IV 단회 (25 kg↑ 최대 0.5 mg/m²) — 1차 응급 보조치료 권고<\/td><td>근거 부족·효과 미미 (비우선)<\/td><td>ABCB1(MDR1) 변이 품종 주의; Cyclosporine 병용 시 지연 투여·호중구 추적<\/td><\/tr>\n<tr><td><strong>hIVIg<\/strong><\/td><td>0.5~1.0 g/kg IV 단회 (6~12h) — vincristine 금기/위험 시 대안<\/td><td><strong>vincristine보다 우선 고려<\/strong> (0.5~1.0 g/kg IV 단회)<\/td><td>반복 투여 비권장(근거 부족); 초기 회복 가속 목적<\/td><\/tr>\n<tr><td><strong>2차 면역억제제<\/strong><\/td><td>Azathioprine, mCyclosporine, MMF, Leflunomide<\/td><td>mCyclosporine, Leflunomide 등<\/td><td>5~7일 무반응·감량 중 재발·부작용·25 kg↑ 대형견에서 고려<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div><strong>3제 병용 경고:<\/strong> ACVIM 2024는 3번째 면역억제제 추가가 임상 결과를 개선한다는 근거가 없으며 부작용만 증가시킬 수 있음을 명시합니다. <\/div>\n<ul>\n<li><strong>Vincristine 효과 수치(개)<\/strong>: ≥40,000/μL 도달 시간 4.9±1.1일 vs 단독 6.8±4.5일, 입원 기간 5.4±0.3일 vs 7.3±0.5일 단축(후속 RCT 2.5일). 생존율 차이는 없음(양 군 95%). <\/li>\n<li><strong>hIVIg 비교(개)<\/strong>: 단기 회복 가속 효과는 강하나 퇴원 생존율·수혈 요구량·장기 생존율에는 유의한 차이 없음. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Non-PICO 1 / PICO 1", "quote": "We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs >25 kg. Use with caution in ABCB1 (MDR1) mutation breeds."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "PICO 3 / PICO 4", "quote": "2nd immunosuppressive drug is suggested when there is no response within 5-7 days of glucocorticoids, relapse during tapering, severe adverse effects, or in dogs >25 kg to enable more rapid glucocorticoid tapering. No evidence adding a 3rd drug improves outcomes."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "PICO 2 / Cats", "quote": "We suggest a hIVIg dosage of 0.5-1.0 g/kg IV given once over 6-12 hours. In cats, hIVIg should be considered in preference to vincristine as an adjunctive emergency treatment option in cats with pITP."}]}, {"title": "④ 수혈 · 위장관 보호 · 난치성 구제치료 [개·고양이 공통]", "bodyHtml": "<div>\n<ul>\n<li><strong>혈소판 제제 수혈<\/strong>: 말초 파괴로 수혈 혈소판이 즉시 제거되므로 <strong>중증 또는 생명 위협 출혈<\/strong> 시에만 제한적으로 고려합니다. <\/li>\n<li><strong>적혈구 수혈<\/strong>: 임상적으로 유의한 빈혈 또는 출혈성 저혈량증 교정을 위해 사용합니다. <\/li>\n<li><strong>위장관 보호제<\/strong>: 흑색변(melena)이 관찰되거나 의심되는 경우 고려합니다. <\/li>\n<li><strong>난치성 ITP 구제 옵션 [개 전용]<\/strong>: <strong>Romiplostim<\/strong>(TPO 수용체 작용제, 안전·유효 가능하나 매우 높은 비용이 제한), <strong>치료적 혈장교환술(TPE)<\/strong>(표준 불응 중증례), <strong>비장절제술(Splenectomy)<\/strong>(반복 재발 시 잠복 감염 배제 후 고려). <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Gastroprotectants / Transfusion", "quote": "We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding."}, {"src": "Nelson & Couto Ch. 82/87 (Hematology)", "loc": "nelson_13_hematology.txt", "quote": "Platelet counts of <25,000/μL are common in dogs with IMT, whereas counts of 50,000 to 75,000/μL are more common in ehrlichiosis, anaplasmosis, lymphoma with splenic involvement, or rodenticide toxicity. Always obtain a complete drug history first."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Romiplostim / TPE", "quote": "In dogs with refractory ITP with substantial risk for clinical bleeding, romiplostim may be considered, though very high cost limits routine use. TPE can be considered in severely affected refractory dogs."}]}, {"title": "⑤ 감량 · 모니터링 · 재발 관리 · 백신 [개·고양이 공통]", "bodyHtml": "<div>\n<ul>\n<li><strong>스테로이드 감량 규칙<\/strong>: 혈소판 안정 확인 직후 <strong>2~4주마다 약 25%씩<\/strong> 점진 감량합니다. 감량 직전마다 신체검사 + CBC + 혈액도말 확인, 감량 후 <strong>1~3주 내<\/strong> 재평가합니다. <\/li>\n<li><strong>관해 후 모니터링<\/strong>: 최소 <strong>3개월간 월 1회<\/strong> 병력·신체검사·CBC로 추적한 뒤 점진적으로 간격을 연장합니다. <\/li>\n<li><strong>재발 시 대응<\/strong>: 반드시 진단을 재확인(새 이차성 원인·약물·여행력 조사)하고, 감량 중 재발이면 용량을 재상승시킨 뒤 <strong>더 완만한 감량 속도<\/strong>(간격 2배 또는 감량폭 축소)로 전환합니다. <\/li>\n<li><strong>예방접종 안전성<\/strong>: 면역억제제 완전 중단 ≥1개월 후 접종한 12마리에서 재발 0건이 보고되었습니다. 스테로이드 저용량 지속 투여 중 접종 시 접종 후 <strong>2주 및 5주<\/strong>에 혈소판 확인을 고려합니다. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Non-PICO 14 & 16", "quote": "We suggest decreasing the glucocorticoid dosage by approximately 25% every 2-4 weeks provided platelet count is stable and confirmed immediately before each dosage reduction. Patients in remission should be monitored monthly with CBC for 3 months."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Gastroprotectants / Transfusion", "quote": "We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding."}]}, {"title": "⑥ 참고 출처 및 미열람 파일 안내", "bodyHtml": "<div>\n<h4>열람·교차 검증 출처 (총 9건)<\/h4>\n<ul>\n<li><strong>Nelson &amp; Couto<\/strong> <em>Small Animal Internal Medicine<\/em> — <code>nelson_13_hematology.txt<\/code> (Ch. 82/87 Hematology)<\/li>\n<li><strong>Nelson &amp; Couto<\/strong> <em>Small Animal Internal Medicine<\/em> — <code>nelson_11_immune.txt<\/code> (Ch. 70 Immune-Mediated Disorders)<\/li>\n<li><strong>Ettinger<\/strong> <em>Textbook of Veterinary Internal Medicine<\/em> — <code>175_-_Immune_Thrombocytopenia_von_Willebrand_Disease_and_Other_Platelet_Disorders.pdf<\/code> (Ch. 175, Callan &amp; Catalfamo)<\/li>\n<li><strong>Ettinger<\/strong> <em>Textbook of Veterinary Internal Medicine<\/em> — <code>59_-_Thrombocytopenia_Thrombocytosis.pdf<\/code> (Ch. 59, Brooks)<\/li>\n<li><strong>ACVIM Consensus (Diagnosis)<\/strong> — <code>ACVIM_ITP Diagnosis (2024).pdf<\/code> (LeVine et al., <em>JVIM<\/em> 2024;1–24)<\/li>\n<li><strong>ACVIM Consensus (Treatment)<\/strong> — <code>ACVIM_ITP Treatment (2024).pdf<\/code> (LeVine et al., <em>JVIM<\/em> 2024;1–26)<\/li>\n<li><strong>Miller &amp; Lunn (2007)<\/strong> — <code>ITP_Bone marrow cytology (2007).pdf<\/code> (<em>JAVMA<\/em> 2007;231:1540–1544)<\/li>\n<li><strong>The Cat<\/strong> — <code>the_cat_28_hematology.txt<\/code> (Ch. 28 Hematology)<\/li>\n<li><strong>VINcyclopedia of Diseases<\/strong> — <code>Immune-Mediated Thrombocytopenia - VIN.pdf<\/code> (Canine, rev. 7/12/2025) &amp; <code>Immune-Mediated Thrombocytopenia (Feline).pdf<\/code> (rev. 6/11/2021)<\/li>\n<\/ul>\n<h4>10 MB 초과 미열람 파일 투명 고지<\/h4>\n<ul>\n<li><code>ITP_Bleeding score DOGiBAT (2017).pdf<\/code> — <strong>24.7 MB<\/strong> (용량 제한으로 직접 미열람; DOGiBAT 개념은 ACVIM 2024 본문 인용 범위 내 기술)<\/li>\n<li><code>Thrombocytopenia_Immune-Mediated.pdf<\/code> — <strong>67.8 MB<\/strong> (용량 제한으로 직접 미열람)<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 11", "title": "ITP의 정의와 2중 기전", "bodyHtml": "<div>\n<div><span>01 · 개요 &amp; 병태생리<\/span><span>[개·고양이 공통]<\/span><\/div>\n<div><ul><li><b>Type II 과민반응<\/b> (Nelson &amp; Couto Ch. 70): 항혈소판 자가항체(GPIIb/IIIa 등)에 의한 말초 파괴<\/li><li><b>골수 생성 억제<\/b> (Ettinger Ch. 175): 항체 및 세포독성 T세포가 거핵구(megakaryocyte) 성숙까지 저해<\/li><li>개: 가장 흔한 후천성 1차 지혈 장애, 사망률 최대 27%<\/li><li>고양이: 원발성 pITP는 매우 드묾(대부분 이차성)<\/li><\/ul><\/div>\n<div>1 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 2 / 11", "title": "품종 소인과 임상 양상 차이", "bodyHtml": "<div>\n<div><span>02 · 종별 역학 &amp; 소인<\/span><span>[개 전용] vs [고양이 전용]<\/span><\/div>\n<div><ul><li><b>[개 전용]<\/b> 호발 품종(Nelson &amp; Couto): Cocker Spaniel, Poodle, German Shepherd Dog, Old English Sheepdog<\/li><li><b>[개 전용]<\/b> 자발성 출혈이 더 흔함(점상출혈, 반상출혈, 비출혈, 흑색변, 혈뇨, CNS/폐 출혈)<\/li><li><b>[고양이 전용]<\/b> 성별·연령·품종 소인 없음. 자발성 출혈은 개보다 적고 잇몸 출혈이 흔한 징후<\/li><li>정상 혈소판 참고치(Ettinger Ch. 59): 개 186~545k/μL, 고양이 195~624k/μL<\/li><\/ul><\/div>\n<div>2 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 3 / 11", "title": "도말 확인 & 감별 혈소판 수치", "bodyHtml": "<div>\n<div><span>03 · 진단 원칙 (1)<\/span><span>[개·고양이 공통]<\/span><\/div>\n<div><ul><li>첫 단계: <b>&lt;100,000/μL + 혈액도말 확인<\/b>(저배율 응집 배제 → 유침 10시야 평균 × 15,000~20,000)<\/li><li><b>[개]<\/b> ITP는 흔히 <b>&lt;20,000~25,000/μL<\/b><\/li><li><b>[개]<\/b> 에를리히증·아나플라즈마·림프종·살서제 중독은 <b>50,000~75,000/μL<\/b>가 더 흔함(Nelson &amp; Couto)<\/li><li>약물력 최우선 확인: 의심 약물 중단 후 <b>2~6일 내 회복<\/b> 평가<\/li><\/ul><\/div>\n<div>3 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 4 / 11", "title": "골수 검사 & 이차성 원인 배제", "bodyHtml": "<div>\n<div><span>04 · 진단 원칙 (2)<\/span><span>[개·고양이 공통]<\/span><\/div>\n<div><ul><li><b>골수 세포검사(Miller &amp; Lunn 2007)<\/b>: 고립성 중증(&lt;20k) 36마리 중 확정 진단 0건 → 다른 혈구 감소가 없으면 진단 가치 낮음<\/li><li>경증~중등도(20k~200k) 19마리 중 4마리에서 비거핵구계 이상 확인<\/li><li><b>[고양이 필수 배제]<\/b> 감염 46%(FeLV 양성 30%), 종양 39%(The Cat Ch. 28)<\/li><li>DIC 감별: PT/aPTT/D-dimer/antithrombin/fibrinogen 중 ≥2 이상 동반 여부<\/li><\/ul><\/div>\n<div>4 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 5 / 11", "title": "글루코코르티코이드 & 중증도 개별화", "bodyHtml": "<div>\n<div><span>05 · 1차 표준 치료<\/span><span>[개·고양이 공통]<\/span><\/div>\n<div><ul><li>면역억제 용량 스테로이드가 모든 pITP의 1차 치료제(prednisone/prednisolone 등)<\/li><li>최소/무출혈 환자: 스테로이드 단독 관리 고려(부작용 취약 시 조기 2차제)<\/li><li>대부분의 개는 스테로이드 시작 후 <b>7일 이내<\/b> 50,000~100,000/μL 도달<\/li><li>출혈 중증도 평가 도구(<b>DOGiBAT<\/b>)로 입원 중 출혈 진행 모니터링<\/li><\/ul><\/div>\n<div>5 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 6 / 11", "title": "Vincristine vs hIVIg", "bodyHtml": "<div>\n<div><span>06 · 응급 보조치료 (개)<\/span><span>[개 전용]<\/span><\/div>\n<div><ul><li><b>Vincristine 0.02 mg/kg IV 단회<\/b>(25 kg↑ 최대 0.5 mg/m²): 회복 기간 4.9일 vs 6.8일, 입원 5.4일 vs 7.3일<\/li><li><b>주의<\/b>: ABCB1(MDR1) 변이 호발 품종 회피·주의<\/li><li><b>상호작용<\/b>: Cyclosporine 동시 투여 시 호중구 감소증 위험 → 며칠 지연 투여 + 호중구 추적<\/li><li><b>hIVIg 0.5~1.0 g/kg IV 단회<\/b>(6~12시간): vincristine 금기·위험 시 대체(반복 투여 비권장)<\/li><\/ul><\/div>\n<div>6 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 7 / 11", "title": "고양이는 hIVIg 우선 고려", "bodyHtml": "<div>\n<div><span>07 · 응급 보조치료 (고양이)<\/span><span>[고양이 전용]<\/span><\/div>\n<div><ul><li>고양이에서 vincristine(0.02~0.025 mg/kg, 0.4 mg/m²)은 효과 미미하거나 근거 불충분<\/li><li>ACVIM 2024 제안: 임상 출혈·난치성 pITP 고양이에서 <b>hIVIg를 vincristine보다 우선 고려<\/b><\/li><li>스테로이드 단독으로 회복이 느릴 수 있으므로 심각한 출혈 시 조기 2차 면역억제제 고려<\/li><li>반드시 FeLV/FIV·종양·약물 이차성 원인 배제 후 면역억제 진행<\/li><\/ul><\/div>\n<div>7 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 8 / 11", "title": "추가 적응증과 약물 선택 원칙", "bodyHtml": "<div>\n<div><span>08 · 2차 면역억제제<\/span><span>[개·고양이 공통]<\/span><\/div>\n<div><ul><li>적응증: ① <b>5~7일 내 무반응<\/b>, ② 감량 중 재발, ③ 스테로이드 중증 부작용, ④ <b>25 kg 초과 대형견<\/b><\/li><li>선택지(알파벳순): Azathioprine(개), Modified Cyclosporine, Leflunomide, Mycophenolate Mofetil(MMF)<\/li><li><b>3제 병용 금지 권고<\/b>: 효과 개선 근거 없이 감염·독성 위험만 증가<\/li><li>감량 시 스테로이드 우선 감량 또는 교대 감량(전원 합의 미도달, 수개월 소요)<\/li><\/ul><\/div>\n<div>8 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 9 / 11", "title": "혈소판 수혈, 적혈구 수혈, 위장관 보호제", "bodyHtml": "<div>\n<div><span>09 · 수혈 &amp; 지지치료<\/span><span>[개·고양이 공통]<\/span><\/div>\n<div><ul><li><b>혈소판 제제 수혈<\/b>: 말초 파괴로 수명이 매우 짧음 → <b>중증·생명 위협 출혈 시에만<\/b> 제한적 고려<\/li><li><b>적혈구 수혈<\/b>: 임상적으로 유의한 빈혈·출혈성 저혈량증 교정 목적<\/li><li><b>위장관 보호제<\/b>: 흑색변(melena) 관찰 또는 의심 시 고려<\/li><li>예방접종: 관해 후 약물 중단 ≥1개월 시 재발 위험 낮음(12마리 재발 0건). 지속 투여 중이면 접종 후 2주·5주 혈소판 확인<\/li><\/ul><\/div>\n<div>9 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 10 / 11", "title": "Romiplostim · TPE · 비장절제술", "bodyHtml": "<div>\n<div><span>10 · 난치성 &amp; 구제치료<\/span><span>[개 전용]<\/span><\/div>\n<div><ul><li><b>Romiplostim<\/b> (TPO 수용체 작용제): 난치성·스테로이드 금기 개에서 안전·유효 가능하나 <b>매우 높은 비용<\/b>이 한계<\/li><li><b>치료적 혈장교환술(TPE)<\/b>: 표준 치료 불응 중증 개에서 고려(비용·위험 저울질)<\/li><li><b>비장절제술(Splenectomy)<\/b>: 반복 재발·장기 면역억제 필요 시 고려(잠복 감염 배제 선행)<\/li><\/ul><\/div>\n<div>10 / 11<\/div>\n<\/div>"}, {"kicker": "SLIDE 11 / 11", "title": "재발 방지 25% 감량 규칙", "bodyHtml": "<div>\n<div><span>11 · 감량 &amp; 장기 모니터링<\/span><span>[개·고양이 공통]<\/span><\/div>\n<div><ul><li><b>감량 속도<\/b>: 혈소판 안정 확인 직후 <b>2~4주마다 약 25%씩<\/b> 점진 감량<\/li><li>감량 직전마다 신체검사 + CBC + 혈액도말 확인, 감량 후 <b>1~3주 내<\/b> 재평가<\/li><li><b>관해 후 추적<\/b>: 최소 <b>3개월간 월 1회<\/b> CBC 후 점진 연장<\/li><li>재발 시: 반드시 <b>진단 재확인<\/b> → 용량 재상승 후 더 느린 속도로 감량(간격 2배 또는 감량폭 축소)<\/li><\/ul><\/div>\n<div>11 / 11<\/div>\n<\/div>"}], "infographics": [{"title": "ITP 진단·치료 의사결정 알고리즘 (ACVIM 2024 · Nelson & Couto · Ettinger 종합)", "html": "<svg aria-label=\"ITP 진단 및 치료 플로우차트\" height=\"auto\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 820 500\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<marker id=\"arr\" markerheight=\"6\" markerwidth=\"6\" orient=\"auto-start-reverse\" refx=\"8\" refy=\"5\" viewbox=\"0 0 10 10\">\n<path d=\"M0,1 L10,5 L0,9 z\" fill=\"#64748b\"><\/path>\n<\/marker>\n<\/defs>\n<!-- Step 1 -->\n<rect fill=\"#e8efff\" height=\"58\" rx=\"12\" stroke=\"#1d4ed8\" stroke-width=\"2\" width=\"400\" x=\"210\" y=\"14\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" x=\"410\" y=\"39\">1단계: 혈소판 &lt;100,000/μL + 혈액도말 확인<\/text>\n<text fill=\"#1e40af\" font-size=\"11.5\" text-anchor=\"middle\" x=\"410\" y=\"59\">저배율 응집(clump) 배제 · ×100 10시야 평균 × 15,000~20,000<\/text>\n<line marker-end=\"url(#arr)\" stroke=\"#64748b\" stroke-width=\"2\" x1=\"410\" x2=\"410\" y1=\"72\" y2=\"102\"><\/line>\n<!-- Step 2 -->\n<rect fill=\"#fef3c7\" height=\"62\" rx=\"12\" stroke=\"#d97706\" stroke-width=\"2\" width=\"440\" x=\"190\" y=\"104\"><\/rect>\n<text fill=\"#92400e\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"410\" y=\"129\">2단계: 이차성 원인(sITP) · 약물력 · DIC 배제<\/text>\n<text fill=\"#78350f\" font-size=\"11.5\" text-anchor=\"middle\" x=\"410\" y=\"149\">개: &lt;20~25k 시사 / 고양이: 감염 46%(FeLV 30%)·종양 39% 필수 배제<\/text>\n<line marker-end=\"url(#arr)\" stroke=\"#64748b\" stroke-width=\"2\" x1=\"290\" x2=\"180\" y1=\"166\" y2=\"206\"><\/line>\n<line marker-end=\"url(#arr)\" stroke=\"#64748b\" stroke-width=\"2\" x1=\"530\" x2=\"640\" y1=\"166\" y2=\"206\"><\/line>\n<!-- Branch Left: Mild / No bleeding -->\n<rect fill=\"#e6f7f5\" height=\"66\" rx=\"12\" stroke=\"#0f766e\" stroke-width=\"2\" width=\"300\" x=\"30\" y=\"208\"><\/rect>\n<text fill=\"#115e59\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"233\">최소 출혈 / 무출혈 pITP<\/text>\n<text fill=\"#134e4a\" font-size=\"11.5\" text-anchor=\"middle\" x=\"180\" y=\"253\">글루코코르티코이드 단독 1차 치료<\/text>\n<text fill=\"#0f766e\" font-size=\"10.5\" text-anchor=\"middle\" x=\"180\" y=\"267\">(25 kg↑ 대형견·부작용 취약 시 조기 2차제)<\/text>\n<!-- Branch Right: Significant bleeding -->\n<rect fill=\"#fee2e2\" height=\"66\" rx=\"12\" stroke=\"#b91c1c\" stroke-width=\"2\" width=\"300\" x=\"490\" y=\"208\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"640\" y=\"233\">임상적 유의 출혈 (CNS·폐·GI)<\/text>\n<text fill=\"#7f1d1d\" font-size=\"11.5\" text-anchor=\"middle\" x=\"640\" y=\"253\">스테로이드 + 응급 보조치료 병용<\/text>\n<text fill=\"#991b1b\" font-size=\"10.5\" text-anchor=\"middle\" x=\"640\" y=\"267\">개: Vincristine 우선 · 고양이: hIVIg 우선<\/text>\n<!-- Merge arrows to Step 3 -->\n<line marker-end=\"url(#arr)\" stroke=\"#64748b\" stroke-width=\"2\" x1=\"180\" x2=\"340\" y1=\"274\" y2=\"314\"><\/line>\n<line marker-end=\"url(#arr)\" stroke=\"#64748b\" stroke-width=\"2\" x1=\"640\" x2=\"480\" y1=\"274\" y2=\"314\"><\/line>\n<!-- Step 3: 5-7d Response -->\n<rect fill=\"#f1f5f9\" height=\"64\" rx=\"12\" stroke=\"#475569\" stroke-width=\"2\" width=\"520\" x=\"150\" y=\"316\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"410\" y=\"341\">3단계: 5~7일 반응 평가 및 2차 면역억제제<\/text>\n<text fill=\"#334155\" font-size=\"11.5\" text-anchor=\"middle\" x=\"410\" y=\"361\">무반응 · 감량 재발 · 중증 부작용 · 25 kg↑ → 2차제 추가 (3제 병용 근거 없음)<\/text>\n<!-- Arrows to Step 4 -->\n<line marker-end=\"url(#arr)\" stroke=\"#64748b\" stroke-width=\"2\" x1=\"290\" x2=\"210\" y1=\"380\" y2=\"416\"><\/line>\n<line marker-end=\"url(#arr)\" stroke=\"#64748b\" stroke-width=\"2\" x1=\"530\" x2=\"610\" y1=\"380\" y2=\"416\"><\/line>\n<!-- Step 4 Left: Remission -->\n<rect fill=\"#e6f7f5\" height=\"64\" rx=\"12\" stroke=\"#0f766e\" stroke-width=\"2\" width=\"360\" x=\"30\" y=\"418\"><\/rect>\n<text fill=\"#115e59\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"210\" y=\"443\">관해(Remission) 유지 및 감량<\/text>\n<text fill=\"#134e4a\" font-size=\"11.5\" text-anchor=\"middle\" x=\"210\" y=\"463\">2~4주마다 약 25% 감량 · 3개월간 월 1회 CBC<\/text>\n<!-- Step 4 Right: Refractory -->\n<rect fill=\"#e8efff\" height=\"64\" rx=\"12\" stroke=\"#1d4ed8\" stroke-width=\"2\" width=\"360\" x=\"430\" y=\"418\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"610\" y=\"443\">난치성 · 생명 위협 출혈 구제<\/text>\n<text fill=\"#1e40af\" font-size=\"11.5\" text-anchor=\"middle\" x=\"610\" y=\"463\">혈소판 수혈(위협 시만) · Romiplostim · TPE · 비장절제술<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "Nelson & Couto Ch. 70 (Immune)", "loc": "nelson_11_immune.txt", "quote": "Immune-mediated thrombocytopenia is a Type II hypersensitivity mechanism with tissue-specific autoantibodies. Breed predispositions in dogs include Cocker Spaniel, Poodle, German Shepherd Dog, and Old English Sheepdog."}, {"src": "175_-_Immune_Thrombocytopenia...pdf", "loc": "Ettinger Ch. 175 (Callan & Catalfamo)", "quote": "ITP involves both peripheral platelet destruction and impaired megakaryocyte maturation/production via humoral (anti-GPIIb/IIIa) and cell-mediated attacks. Mucosal bleeding (epistaxis, melena, hematuria) and life-threatening CNS/pulmonary hemorrhage may occur."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Non-PICO 1 / PICO 1", "quote": "We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs >25 kg. Use with caution in ABCB1 (MDR1) mutation breeds."}, {"src": "ACVIM_ITP Diagnosis (2024).pdf", "loc": "LeVine et al., JVIM 2024", "quote": "The first step of the diagnostic algorithms, 'Platelet count <100 000/μL confirmed by blood smear examination,' warrants further emphasis. We suggest that a platelet count <20 000/μL supports a diagnosis of ITP in dogs but is insufficient to independently make such a diagnosis."}, {"src": "The Cat Ch. 28 (Hematology)", "loc": "the_cat_28_hematology.txt", "quote": "Primary IMTP is rare in cats. In 41 thrombocytopenic cats, infectious disease accounted for 46% (FeLV positive in 30%) and malignancy for 39%. Do not administer immunosuppressive glucocorticoids to all thrombocytopenic cats before excluding secondary causes."}, {"src": "Immune-Mediated Thrombocytopenia (Feline).pdf", "loc": "VINcyclopedia (rev. 6/11/2021)", "quote": "IMT is rare in the cat and most cases are secondary to other diseases. No sex, age, or breed predisposition is documented. Spontaneous hemorrhage is less common in cats than in dogs; gingival bleeding is a frequent sign."}, {"src": "ACVIM_ITP Diagnosis (2024).pdf", "loc": "LeVine et al., JVIM 2024", "quote": "The first step of the diagnostic algorithms, 'Platelet count <100 000/μL confirmed by blood smear examination,' warrants further emphasis. We suggest that a platelet count <20 000/μL supports a diagnosis of ITP in dogs but is insufficient to independently make such a diagnosis."}, {"src": "59_-_Thrombocytopenia_Thrombocytosis.pdf", "loc": "Ettinger Ch. 59 (Brooks)", "quote": "Healthy platelet count: ~200,000 to 500,000/μL (Cornell Advia 2120: Canine 186–545k, Feline 195–624k). Severe spontaneous hemorrhage is uncommon above 30,000/μL unless concurrent coagulopathy or vascular defect exists."}, {"src": "Nelson & Couto Ch. 82/87 (Hematology)", "loc": "nelson_13_hematology.txt", "quote": "Platelet counts of <25,000/μL are common in dogs with IMT, whereas counts of 50,000 to 75,000/μL are more common in ehrlichiosis, anaplasmosis, lymphoma with splenic involvement, or rodenticide toxicity. Always obtain a complete drug history first."}, {"src": "The Cat Ch. 28 (Hematology)", "loc": "the_cat_28_hematology.txt", "quote": "Primary IMTP is rare in cats. In 41 thrombocytopenic cats, infectious disease accounted for 46% (FeLV positive in 30%) and malignancy for 39%. Do not administer immunosuppressive glucocorticoids to all thrombocytopenic cats before excluding secondary causes."}, {"src": "ITP_Bone marrow cytology (2007).pdf", "loc": "Miller & Lunn, JAVMA 2007;231:1540-1544", "quote": "In 36 dogs with severe isolated thrombocytopenia (<20,000/μL), bone marrow cytology did not reveal substantial nonmegakaryocytic abnormalities or yield a definitive diagnosis in any dog, whereas 4/19 dogs with mild-to-moderate thrombocytopenia had abnormalities."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Non-PICO 1 / PICO 1", "quote": "We recommend vincristine as a first line emergency adjunctive treatment for dogs with ITP and clinically relevant bleeding. Dosage: 0.02 mg/kg IV given once, with a maximum dosage of 0.5 mg/m2 for dogs >25 kg. Use with caution in ABCB1 (MDR1) mutation breeds."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "PICO 3 / PICO 4", "quote": "2nd immunosuppressive drug is suggested when there is no response within 5-7 days of glucocorticoids, relapse during tapering, severe adverse effects, or in dogs >25 kg to enable more rapid glucocorticoid tapering. No evidence adding a 3rd drug improves outcomes."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "PICO 2 / Cats", "quote": "We suggest a hIVIg dosage of 0.5-1.0 g/kg IV given once over 6-12 hours. In cats, hIVIg should be considered in preference to vincristine as an adjunctive emergency treatment option in cats with pITP."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Gastroprotectants / Transfusion", "quote": "We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding."}, {"src": "Nelson & Couto Ch. 82/87 (Hematology)", "loc": "nelson_13_hematology.txt", "quote": "Platelet counts of <25,000/μL are common in dogs with IMT, whereas counts of 50,000 to 75,000/μL are more common in ehrlichiosis, anaplasmosis, lymphoma with splenic involvement, or rodenticide toxicity. Always obtain a complete drug history first."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Romiplostim / TPE", "quote": "In dogs with refractory ITP with substantial risk for clinical bleeding, romiplostim may be considered, though very high cost limits routine use. TPE can be considered in severely affected refractory dogs."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Non-PICO 14 & 16", "quote": "We suggest decreasing the glucocorticoid dosage by approximately 25% every 2-4 weeks provided platelet count is stable and confirmed immediately before each dosage reduction. Patients in remission should be monitored monthly with CBC for 3 months."}, {"src": "ACVIM_ITP Treatment (2024).pdf", "loc": "Gastroprotectants / Transfusion", "quote": "We suggest gastroprotectants be considered in the presence of observed or suspected melena. Platelet-containing products should be considered only for severe or life-threatening bleeding."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

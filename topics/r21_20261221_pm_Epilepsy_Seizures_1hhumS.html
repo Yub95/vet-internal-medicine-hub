@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Epilepsy &amp; Seizures — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Epilepsy &amp; Seizures</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Epilepsy & Seizures", "subtitle": "Nelson 6e Ch 62(발작·항경련제) · Ettinger 9e Ch 247 · ACVIM 2015 · IVETF 2015 통합판", "date": "2026-12-21 (오후)", "session": "오후", "system": "신경", "species": "", "rowNum": 21, "references": "Nelson & Couto 6e (Ch 62 Seizures and Other Paroxysmal Events pp. 1093-1108); Ettinger 9e (Ch 247 Epilepsy); ACVIM 2015; IVETF 2015; Feline Epilepsy 2017/2018; JAVMA 1996", "cards": [{"tag": "", "q": "ACVIM/IVETF 2015 기준 항경련제(ASD) 장기 투여 시작 기준 4가지는?", "qHtml": "<p>ACVIM/IVETF 2015 기준 항경련제(ASD) 장기 투여 시작 기준 4가지는?<\/p>", "a": "① 확인된 구조적 뇌병변 ② 24시간 내 군발발작(CS) 또는 간질지속상태(SE) ③ 6개월 내 ≥2회 발작 ④ 장기간·중증 발작 후 증상.", "aHtml": "<p>① 확인된 구조적 뇌병변 ② 24시간 내 군발발작(CS) 또는 간질지속상태(SE) ③ <strong>6개월 내 ≥2회 발작<\/strong> ④ 장기간·중증 발작 후 증상.<\/p>", "sub": "", "sources": [{"src": "ACVIM 2015", "loc": "", "quote": ""}, {"src": "IVETF 2015", "loc": "", "quote": ""}]}, {"tag": "", "q": "첫 발작 내원 시 군발발작(CS)/SE가 보이면 특발성 간질(IE) 가능성은?", "qHtml": "<p>첫 발작 내원 시 군발발작(CS)/SE가 보이면 특발성 간질(IE) 가능성은?<\/p>", "a": "Nelson 6e Ch 62는 첫 내원에서 CS 또는 SE로 발현하거나 급속히 진행하면 IE 가능성이 낮다 고 명시하며, 전신 및 두개내 정밀 평가를 권고합니다.", "aHtml": "<p>Nelson 6e Ch 62는 <strong>첫 내원에서 CS 또는 SE로 발현하거나 급속히 진행하면 IE 가능성이 낮다<\/strong>고 명시하며, 전신 및 두개내 정밀 평가를 권고합니다.<\/p>", "sub": "", "sources": [{"src": "Nelson 6e Ch 62", "loc": "", "quote": ""}]}, {"tag": "", "q": "고양이 발작에서 특발성 간질(IE)과 CSF 단독 검사에 대한 원칙은?", "qHtml": "<p>고양이 발작에서 특발성 간질(IE)과 CSF 단독 검사에 대한 원칙은?<\/p>", "a": "Nelson 6e는 고양이에서 IE는 비교적 드물다 고 강조합니다. 또한 Feline Epilepsy 2017 기준상 MRI 없이 CSF 단독 검사를 권장하지 않습니다 .", "aHtml": "<p>Nelson 6e는 고양이에서 <strong>IE는 비교적 드물다<\/strong>고 강조합니다. 또한 Feline Epilepsy 2017 기준상 <strong>MRI 없이 CSF 단독 검사를 권장하지 않습니다<\/strong>.<\/p>", "sub": "", "sources": [{"src": "Nelson 6e Ch 62", "loc": "", "quote": ""}, {"src": "Feline Epilepsy 2017", "loc": "", "quote": ""}]}, {"tag": "", "q": "Ettinger 9e Ch 247 기준 ASD 안전성 순위는?", "qHtml": "<p>Ettinger 9e Ch 247 기준 ASD 안전성 순위는?<\/p>", "a": "Levetiracetam > Imepitoin > Phenobarbital · Bromide 순입니다.", "aHtml": "<p><strong>Levetiracetam &gt; Imepitoin &gt; Phenobarbital · Bromide<\/strong> 순입니다.<\/p>", "sub": "", "sources": [{"src": "Ettinger 9e Ch 247", "loc": "", "quote": ""}]}, {"tag": "", "q": "Nelson 6e Ch 62의 브로마이드(KBr) 추가 용량 및 목표 농도는?", "qHtml": "<p>Nelson 6e Ch 62의 브로마이드(KBr) 추가 용량 및 목표 농도는?<\/p>", "a": "PB 적정 농도에서도 조절 부족 시 KBr 15 mg/kg PO q12h(식사 병행) 추가, 필요 시 20 mg/kg PO q12h 증량. 3~4개월 후 혈중 농도 측정(목표 1–2 mg/mL = 10–20 mmol/L ).", "aHtml": "<p>PB 적정 농도에서도 조절 부족 시 <strong>KBr 15 mg/kg PO q12h(식사 병행)<\/strong> 추가, 필요 시 <strong>20 mg/kg PO q12h<\/strong> 증량. <strong>3~4개월 후<\/strong> 혈중 농도 측정(목표 <strong>1–2 mg/mL = 10–20 mmol/L<\/strong>).<\/p>", "sub": "", "sources": [{"src": "Nelson 6e Ch 62", "loc": "", "quote": ""}]}, {"tag": "", "q": "Nelson 6e Ch 62의 Zonisamide · Gabapentin 용량과 목표 농도는?", "qHtml": "<p>Nelson 6e Ch 62의 Zonisamide · Gabapentin 용량과 목표 농도는?<\/p>", "a": "Zonisamide: 단독 5 mg/kg q12h / PB 병용 10 mg/kg q12h (목표 10–40 µg/mL). Gabapentin: 10–20 mg/kg q8h (목표 4–16 mg/L).", "aHtml": "<p><strong>Zonisamide:<\/strong> 단독 5 mg/kg q12h / PB 병용 <strong>10 mg/kg q12h<\/strong> (목표 10–40 µg/mL). <strong>Gabapentin:<\/strong> 10–20 mg/kg q8h (목표 4–16 mg/L).<\/p>", "sub": "", "sources": [{"src": "Nelson 6e Ch 62", "loc": "", "quote": ""}]}, {"tag": "", "q": "고양이에서 경구 diazepam 장기 사용을 피해야 하는 이유는?", "qHtml": "<p>고양이에서 경구 diazepam 장기 사용을 피해야 하는 이유는?<\/p>", "a": "경구 diazepam을 투여한 고양이 11두에서 전격성 간부전(fulminant hepatic failure) 이 보고되었습니다(JAVMA 1996).", "aHtml": "<p>경구 diazepam을 투여한 고양이 11두에서 <strong>전격성 간부전(fulminant hepatic failure)<\/strong>이 보고되었습니다(JAVMA 1996).<\/p>", "sub": "", "sources": [{"src": "JAVMA 1996", "loc": "", "quote": ""}, {"src": "Feline Epilepsy 2017", "loc": "", "quote": ""}]}, {"tag": "", "q": "SE/군발발작 시 diazepam IV 용량과 PB 급성 로딩 기준은?", "qHtml": "<p>SE/군발발작 시 diazepam IV 용량과 PB 급성 로딩 기준은?<\/p>", "a": "Diazepam IV: 개 0.5–1.0 mg/kg, 고양이 0.5 mg/kg(직장 투여 발현 약 15분). PB 급성 로딩: 15–20 mg/kg을 3–5 mg/kg씩 24–48시간 분할 투여(IVETF 2015).", "aHtml": "<p><strong>Diazepam IV:<\/strong> 개 0.5–1.0 mg/kg, 고양이 0.5 mg/kg(직장 투여 발현 약 15분). <strong>PB 급성 로딩:<\/strong> 15–20 mg/kg을 3–5 mg/kg씩 24–48시간 분할 투여(IVETF 2015).<\/p>", "sub": "", "sources": [{"src": "IVETF 2015", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch 247", "loc": "", "quote": ""}]}], "summary": [], "slides": [], "infographics": [{"title": "Epilepsy & Seizures 개·고양이 통합 관리 알고리즘", "html": "<svg aria-label=\"Epilepsy &amp; Seizures 종별 핵심 의사결정\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 900 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arr\" markerheight=\"6\" markerwidth=\"6\" orient=\"auto-start-reverse\" refx=\"8\" refy=\"5\" viewbox=\"0 0 10 10\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"currentColor\"><\/path><\/marker><\/defs><rect fill=\"var(--surface-2)\" height=\"340\" rx=\"14\" stroke=\"var(--border)\" width=\"900\" x=\"0\" y=\"0\"><\/rect><text fill=\"#4338ca\" font-size=\"16\" font-weight=\"800\" x=\"28\" y=\"34\">Epilepsy &amp; Seizures 종별 핵심 의사결정<\/text><rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"#4338ca\" stroke-width=\"2\" width=\"250\" x=\"30\" y=\"58\"><\/rect><text fill=\"#4338ca\" font-size=\"13\" font-weight=\"800\" x=\"44\" y=\"84\">1. 발작 확인 · 개시 기준<\/text><text fill=\"var(--text)\" font-size=\"12\" font-weight=\"600\" x=\"44\" y=\"106\">구조적 · CS/SE · 6개월 ≥2회<\/text><text fill=\"var(--muted)\" font-size=\"11\" x=\"44\" y=\"126\">첫 CS/SE → IE 가능성↓<\/text><line marker-end=\"url(#arr)\" stroke=\"#4338ca\" stroke-width=\"2\" x1=\"280\" x2=\"323\" y1=\"102.0\" y2=\"102.0\"><\/line><rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"#4338ca\" stroke-width=\"2\" width=\"250\" x=\"325\" y=\"58\"><\/rect><text fill=\"#4338ca\" font-size=\"13\" font-weight=\"800\" x=\"339\" y=\"84\">2. 개 전용 1차/추가<\/text><text fill=\"var(--text)\" font-size=\"12\" font-weight=\"600\" x=\"339\" y=\"106\">PB 2.5 q12h (15–35 µg/mL)<\/text><text fill=\"var(--muted)\" font-size=\"11\" x=\"339\" y=\"126\">KBr 15→20 q12h (1–2 mg/mL)<\/text><line marker-end=\"url(#arr)\" stroke=\"#4338ca\" stroke-width=\"2\" x1=\"575\" x2=\"618\" y1=\"102.0\" y2=\"102.0\"><\/line><rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"#4338ca\" stroke-width=\"2\" width=\"250\" x=\"620\" y=\"58\"><\/rect><text fill=\"#4338ca\" font-size=\"13\" font-weight=\"800\" x=\"634\" y=\"84\">3. 고양이 특화 주의<\/text><text fill=\"var(--text)\" font-size=\"12\" font-weight=\"600\" x=\"634\" y=\"106\">MRI 없이 단독 CSF 금지<\/text><text fill=\"var(--muted)\" font-size=\"11\" x=\"634\" y=\"126\">PO Diazepam 간부전 주의<\/text><rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"var(--border)\" stroke-width=\"2\" width=\"250\" x=\"30\" y=\"188\"><\/rect><text fill=\"#4338ca\" font-size=\"13\" font-weight=\"800\" x=\"44\" y=\"214\">4. 병용·대체 (Nelson)<\/text><text fill=\"var(--text)\" font-size=\"12\" font-weight=\"600\" x=\"44\" y=\"236\">ZNS 5/10 q12h (10–40 µg/mL)<\/text><text fill=\"var(--muted)\" font-size=\"11\" x=\"44\" y=\"256\">LEV 20 q8h · GBP 10–20 q8h<\/text><line marker-end=\"url(#arr)\" stroke=\"#4338ca\" stroke-width=\"2\" x1=\"280\" x2=\"323\" y1=\"232.0\" y2=\"232.0\"><\/line><rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"var(--border)\" stroke-width=\"2\" width=\"250\" x=\"325\" y=\"188\"><\/rect><text fill=\"#4338ca\" font-size=\"13\" font-weight=\"800\" x=\"339\" y=\"214\">5. SE 응급 처치<\/text><text fill=\"var(--text)\" font-size=\"12\" font-weight=\"600\" x=\"339\" y=\"236\">DZ IV 개 0.5–1.0 / 고양이 0.5<\/text><text fill=\"var(--muted)\" font-size=\"11\" x=\"339\" y=\"256\">PB 로딩 15–20 mg/kg 분할<\/text><line marker-end=\"url(#arr)\" stroke=\"#4338ca\" stroke-width=\"2\" x1=\"575\" x2=\"618\" y1=\"232.0\" y2=\"232.0\"><\/line><rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"var(--border)\" stroke-width=\"2\" width=\"250\" x=\"620\" y=\"188\"><\/rect><text fill=\"#4338ca\" font-size=\"13\" font-weight=\"800\" x=\"634\" y=\"214\">6. 정기 모니터링<\/text><text fill=\"var(--text)\" font-size=\"12\" font-weight=\"600\" x=\"634\" y=\"236\">PB: 2주 · 6주 · 6개월<\/text><text fill=\"var(--muted)\" font-size=\"11\" x=\"634\" y=\"256\">KBr: 3–4개월 · 간/혈구 점검<\/text><line marker-end=\"url(#arr)\" stroke=\"#4338ca\" stroke-width=\"2\" x1=\"780\" x2=\"780\" y1=\"146\" y2=\"186\"><\/line><rect fill=\"var(--surface)\" height=\"30\" rx=\"8\" stroke=\"var(--border)\" width=\"840\" x=\"30\" y=\"294\"><\/rect><text fill=\"var(--text)\" font-size=\"11.5\" font-weight=\"700\" x=\"46\" y=\"314\">핵심 원칙: 고양이 특발성 간질(IE)은 드물며, 갑작스러운 항경련제 중단은 반동 발작·SE를 유발할 수 있음<\/text><\/svg>", "caption": "근거: Nelson & Couto 6e Ch 62, Ettinger 9e Ch 247, ACVIM/IVETF 2015, Feline Epilepsy 2017"}], "sources": []};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

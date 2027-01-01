@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bacterial UTI (ISCAID 2019) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Bacterial UTI (ISCAID 2019)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Bacterial UTI (ISCAID 2019)", "subtitle": "넬슨·에팅거·가이드라인 종합판 (6종 교차 검증) · 2026-12-21", "date": "2026-12-20 (오후)", "session": "오후", "system": "비뇨기", "species": "", "rowNum": 19, "references": "Nelson & Couto 6e (05 Urinary Tract Disorders.pdf, Ch. 42), Ettinger 9e (21 Lower Urinary Tract Disease.pdf, Ch. 307), ISCAID_UTI (2019).pdf, AAHA_Antimicrobial (2022).pdf, ACVIM_Urinary Incontinence (2024).pdf, Small Animal Medical Differential Diagnosis 4e", "cards": [{"tag": "", "q": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "qHtml": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "a": "고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다. ISCAID 2019 & SA Diff Dx 4e: 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.", "aHtml": "<ul><li>고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다.<\/li><li><strong>ISCAID 2019 &amp; SA Diff Dx 4e:<\/strong> 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "qHtml": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "a": "고양이 당뇨병 , 개 쿠싱병 에서 요로감염 취약성이 높다. 요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 무증상 세균뇨 와 진성 감염을 구별할 수 없다.", "aHtml": "<ul><li><span>고양이<\/span> <strong>당뇨병<\/strong>, <span>개<\/span> <strong>쿠싱병<\/strong>에서 요로감염 취약성이 높다.<\/li><li>요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 <strong>무증상 세균뇨<\/strong>와 진성 감염을 구별할 수 없다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "qHtml": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "a": "산발성 방광염: 7–10일 → 3–5일 (증상 소실 시 재요배양 비권고) 신우신염: 4–6주 → 10–14일 (종료 1–2주 후 크레아티닌·요배양 재검)", "aHtml": "<ul><li><strong>산발성 방광염:<\/strong> 7–10일 → <strong>3–5일<\/strong> (증상 소실 시 재요배양 비권고)<\/li><li><strong>신우신염:<\/strong> 4–6주 → <strong>10–14일<\/strong> (종료 1–2주 후 크레아티닌·요배양 재검)<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "qHtml": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "a": "하부 UTI: 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상. 신우신염: PU/PD·발열·신장통· 세포/과립 원주 ·신우 확장(만성 시 사구체신염 유발 가능). 전립선염(개): 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.", "aHtml": "<ul><li><strong>하부 UTI:<\/strong> 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상.<\/li><li><strong>신우신염:<\/strong> PU/PD·발열·신장통·<strong>세포/과립 원주<\/strong>·신우 확장(만성 시 사구체신염 유발 가능).<\/li><li><strong>전립선염(개):<\/strong> 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "qHtml": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "a": "경구 시프로플록사신은 개에서 생체이용률이 예측 불가능하고 전립선 침투가 낮다. 수의용 FQ 또는 TMS 사용. 급성 4주, 만성 4–6주 (+ 비번식견 중성화 권고).", "aHtml": "<ul><li>경구 시프로플록사신은 개에서 <strong>생체이용률이 예측 불가능하고 전립선 침투가 낮다.<\/strong><\/li><li>수의용 FQ 또는 TMS 사용. <strong>급성 4주, 만성 4–6주<\/strong> (+ 비번식견 중성화 권고).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "qHtml": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "a": "엔로플록사신: 망막변성 위험 → 가급적 지양, 불가피 시 ≤5 mg/kg/day 엄수. 포스포마이신: 고양이 사용 금지 (개 MDR 보류 약제).", "aHtml": "<ul><li><strong>엔로플록사신:<\/strong> 망막변성 위험 → 가급적 지양, 불가피 시 <strong>≤5 mg/kg/day<\/strong> 엄수.<\/li><li><strong>포스포마이신:<\/strong> <strong>고양이 사용 금지<\/strong>(개 MDR 보류 약제).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "qHtml": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "a": "ISCAID 2019: 시작 ≤60분 전 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단. ACVIM UI 2024 (AUS/중재술): 마취 유도 20분 이내 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.", "aHtml": "<ul><li><strong>ISCAID 2019:<\/strong> 시작 <strong>≤60분 전<\/strong> 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단.<\/li><li><strong>ACVIM UI 2024 (AUS/중재술):<\/strong> 마취 유도 <strong>20분 이내<\/strong> 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "qHtml": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "a": "팁 집락화율이 42–56% 에 달하며 방광염을 예측하지 못한다. 감염 의심 시 기존 카테터 제거 → 방광천자 (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).", "aHtml": "<ul><li>팁 집락화율이 <strong>42–56%<\/strong>에 달하며 방광염을 예측하지 못한다.<\/li><li>감염 의심 시 기존 카테터 제거 → <strong>방광천자<\/strong> (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).<\/li><\/ul>", "sub": "", "sources": []}], "summary": [{"title": "① 정의·병태생리 · 내분비 소인 · 종별 차이", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 세균성 요로감염(UTI)은 임상 증상 유무에 따라 <strong>무증상 세균뇨<\/strong>와 감별해야 한다. <strong>AAFP/AAHA 2022<\/strong> 지침과 <strong>ISCAID 2019<\/strong>는 모두 <strong>요 농축능 저하(hyposthenuria/isosthenuria)<\/strong>를 세균뇨의 주요 위험 인자로 제시하며, 요배양 없이 경험적 항생제를 남용하지 않는 것을 핵심 원칙으로 삼는다.\n          \n<\/p>\n<h4>내분비 질환과 요로감염 소인 (AAHA 2022 교차 확인)<\/h4>\n<ul>\n<li><span>고양이 전용<\/span> <strong>당뇨병 고양이<\/strong>는 요로·피부·구강 감염 취약성이 증가한다. 단, 임상 증상이 없다면 <strong>무증상 세균뇨 치료 금지 원칙<\/strong>은 그대로 적용한다.<\/li>\n<li><span>개 전용<\/span> <strong>부신피질기능항진증(쿠싱병) 개<\/strong>는 피부 및 요로감염 취약성이 높다.<\/li>\n<\/ul>\n<div>\n<strong>종별 초기 접근 핵심 차이<\/strong>\n\n<ul>\n<li><span>고양이 전용<\/span> 젊은 고양이 LUTS 대부분은 비세균성(FIC·요석증)이다. <strong>모든 고양이에서 호기성 요배양 확진<\/strong>이 필요하며 중증이 아니면 결과 확인 시까지 항생제 보류가 합리적이다.<\/li>\n<li><span>개 전용<\/span> 산발성 방광염 의심 개는 배양 대기 중 경험적 치료가 정당화될 수 있다. 단, <strong>미중성화 수컷 개<\/strong>는 단순 방광염이 드물므로 반드시 <strong>세균성 전립선염<\/strong>을 감별한다.<\/li>\n<\/ul>\n<\/div>\n<div>\n<strong>넬슨(Nelson &amp; Couto 6e) · 에팅거(Ettinger 9e) 핵심 보강<\/strong><br/>\n<strong>Nelson &amp; Couto Ch. 42<\/strong>는 세균성 방광염의 대표 소인으로 암컷(female sex), 고령(older age), 저체중을 지목하며, 자연배뇨(voided) 검체에서만 혈뇨가 확인되고 방광천자(cystocentesis) 검체에는 없다면 요도·생식기계 출혈을 의심하도록 감별한다. <strong>Ettinger 9e Ch. 307<\/strong>은 정상 방광 방어기전이 무너진 환자에서 집락화가 방광염으로 진행하며, 무증상 세균뇨(SCB)와 임상적 UTI의 구분 및 정량적 집락수 해석의 중요성을 강조한다.\n          \n<\/div>\n<\/div>", "sources": [{"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "Aerobic bacterial urine culture is preferred for all cases of suspected bacterial cystitis but empirical therapy in lieu of culture can be justified in dogs with suspected sporadic cystitis,"}, {"src": "AAHA_Antimicrobial (2022).pdf", "loc": "", "quote": "Poor urine concentrating ability is a risk factor for bacteriuria. Urine culture coupled with the presence of lower urinary tract signs may be the only way to identify infection in such cases."}, {"src": "AAHA_Antimicrobial (2022).pdf", "loc": "", "quote": "The presence of bacteriuria, in the absence of lower urinary tract signs, does not necessarily indicate a UTI"}, {"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "To avoid unnecessary antimicrobial use in cats, withholding antimicrobial treatment pending the result of aerobic urine culture is reasonable."}, {"src": "Small Animal Medical Differential Diagnosis 4e (p.307)", "loc": "", "quote": "Bacterial cystitis (less common in cats than in dogs)"}, {"src": "Nelson & Couto 6e (05 Urinary Tract Disorders.pdf, Ch. 42)", "loc": "", "quote": "Risk factors to bacterial cystitis are female sex, older age, and lower body weight... Identification of hematuria in a voided urine sample but not in a sample collected by cystocentesis suggests the urethra or genital tract as the source."}, {"src": "Ettinger 9e (21 Lower Urinary Tract Disease.pdf, Ch. 307)", "loc": "", "quote": "Subclinical bacteriuria... colonization that is not producing symptoms or clinical signs... It is those bladders with compromised defenses that are predisposed to colonization and cystitis."}]}, {"title": "② 임상증상 · 감별진단 (SA Diff Dx 4e & ACVIM UI 2024)", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 해부학적 위치에 따른 임상 소견 차이를 정확히 구분한다 (<em>Small Animal Medical Differential Diagnosis 4e<\/em> p.294, 296, 305–307 교차 정리).<\/p>\n<div>\n<table>\n<thead>\n<tr><th>분류<\/th><th>핵심 임상 증상 · 요검사<\/th><th>감별 포인트<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>하부 UTI<\/strong><br/>(방광염)<\/td>\n<td>배뇨곤란(dysuria), 빈뇨, 급박성 요실금, 배뇨 말기 혈뇨, 혼탁/악취뇨, 소형·압통 방광<\/td>\n<td>CBC 정상. <span>고양이<\/span> 수직면 마킹 vs 수평면 부적절 배뇨 감별(행동학적)<\/td>\n<\/tr>\n<tr>\n<td><strong>상부 UTI<\/strong><br/>(신우신염)<\/td>\n<td>PU/PD, 발열, 복통/신장통, 식욕부진·기력저하, 백혈구증가증, <strong>세포/과립 원주(casts)<\/strong>, 저비중뇨<\/td>\n<td>초음파: 신우 확장, 게실 비대칭, 요관 확장. 재발성 하부 UTI와 동반 흔함<\/td>\n<\/tr>\n<tr>\n<td><strong>급성 전립선염 / 농양<\/strong><br/><span>개<\/span><\/td>\n<td>배뇨와 무관한 요도 분비물, 발열, 전립선/복부 압통, 이급후증(tenesmus), 요실금<\/td>\n<td>직장수지검사·전립선 초음파(비대칭·광물화·농양) + 세포학/배양<\/td>\n<\/tr>\n<tr>\n<td><strong>만성 전립선염<\/strong><br/><span>개<\/span><\/td>\n<td>재발성 UTI, 배뇨와 무관한 요도 분비물, CBC 정상, 전립선 비대/비대칭<\/td>\n<td>양성전립선비대증(BPH)·전립선 낭종·선암종/TCC 감별 필수<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h4>요실금·행동학적 부적절 배뇨 감별<\/h4>\n<ul>\n<li><span>개 전용<\/span> <strong>ACVIM Urinary Incontinence (2024):<\/strong> 모든 요실금(UI) 초진 및 재발 개에서 요침사·적정 채취 요배양(ABUC)을 평가한다. 단, 무증상 세균뇨는 중재적 비뇨기 시술 전을 제외하고 항생제를 투여하지 않는다.\n            \n<\/li>\n<li><span>개 전용<\/span> 하부요로 감별진단(LUTD): 요석(struvite, CaOx, urate, cystine), 요도 폐색(결석·혈전·협착·TCC/전립선 선암종·증식성 요도염), 외상(방광 파열·요도 열상), 비감염성 염증(폴립성 방광염 등).<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_Urinary Incontinence (2024).pdf", "loc": "", "quote": "The ISCAID working group recommends that most dogs with subclinical bacteriuria not be given antimicrobials except before interventional urinary procedures or diagnostic testing."}, {"src": "Small Animal Medical Differential Diagnosis 4e (p.289)", "loc": "", "quote": "Urine Marking: Generally vertical surfaces (can be horizontal) ... Inappropriate Elimination: Horizontal surfaces (rarely vertical)"}]}, {"title": "③ 진단 기준 · 검체 채취 · 영상·배양 알고리즘", "bodyHtml": "<div>\n<ul>\n<li><span>개·고양이 공통<\/span> <strong>표준 검체:<\/strong> 방광천자(cystocentesis) 후 냉장 보관, 24시간 이내 배양 처리. AAHA 2022 역시 오염과 진성 세균뇨를 감별하려면 방광천자가 필수적이나 <strong>임상 증상 없이는 무증상 세균뇨와 진성 감염을 구분할 수 없다<\/strong>고 강조한다.<\/li>\n<li><span>개·고양이 공통<\/span> <strong>자연배뇨 검체:<\/strong> 방광천자 금기 시에만 제한 사용하며 정량 배양에서 <strong>≥100,000 CFU/mL 단일 요로병원균 순수 배양<\/strong>만 유의하게 해석한다.<\/li>\n<li><span>개·고양이 공통<\/span> <strong>신우신염 확진 보완:<\/strong> 방광천자 음성/불가 시 초음파 유도 <strong>신우천자(pyelocentesis)<\/strong> 또는 방광 멸균 세척 후 요관뇨 배양을 고려한다(<em>SA Diff Dx 4e<\/em> p.296 &amp; <em>ISCAID 2019<\/em>). <span>개<\/span> 발열·면역억제 시 혈액배양, 배양 음성 시 렙토스피라 PCR/혈청검사.<\/li>\n<li><span>개 전용<\/span> <strong>전립선 진단 영상 &amp; 검체:<\/strong> 직장수지검사(대칭·평활·무통) + <strong>전립선 초음파(가장 실용적)<\/strong>로 크기·실질 균일성·광물화·농양 평가 후 FNA/생검·정액/전립선 세척액으로 확진(<em>SA Diff Dx 4e<\/em> p.294). <em>Brucella canis<\/em>는 배양 대신 <strong>혈청검사<\/strong> 권장.<\/li>\n<\/ul>\n<\/div>", "sources": []}, {"title": "④ 치료 프로토콜 · 항생제 종별 용량 · 시술 예방", "bodyHtml": "<div>\n<h4>질환별 표준 기간 &amp; 1차 선택<\/h4>\n<ul>\n<li><strong>산발성 방광염(&lt;3회/12개월):<\/strong> Amoxicillin(1차, <em>Klebsiella<\/em> 내성) · TMS(&gt;7일 시 기저 STT). 기간 <strong>3–5일<\/strong>(2011년 7–10일에서 단축). 증상 소실 시 재요배양 비권고. 48시간 무반응 시 약물 교체 금지 → 기저 질환 재평가.\n            \n<\/li>\n<li><strong>재발성 방광염(≥3회/12개월, ≥2회/6개월, 3개월 내 재발):<\/strong> 재감염(다른 균주) <strong>3–5일<\/strong>, 지속/재발(동일 균주) <strong>7–14일<\/strong>. 장기 저용량 예방 항생제·크랜베리·메테나민 비권고.<\/li>\n<li><strong>신우신염:<\/strong> <strong>혈청(조직) 브레이크포인트 필수<\/strong>(아목시실린·니트로푸란토인 사용 불가). 수의용 FQ 또는 세프포독심(개). 기간 <strong>10–14일<\/strong>(2011년 4–6주에서 단축). 종료 1–2주 후 재검.<\/li>\n<li><strong>세균성 전립선염(개):<\/strong> 수의용 FQ 또는 TMS. 경구 <strong>시프로플록사신 금지<\/strong>(생체이용률 예측 불가·낮은 전립선 침투). 급성 <strong>4주<\/strong>, 만성 <strong>4–6주<\/strong>. 농양 배농·비번식견 중성화 권고.<\/li>\n<\/ul>\n<h4>주요 항생제 종별 용량 &amp; 안전 상한선 (ISCAID 2019 Table 3)<\/h4>\n<div>\n<table>\n<thead>\n<tr><th>약제<\/th><th>개 (Canine)<\/th><th>고양이 (Feline)<\/th><th>핵심 주의<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Amoxicillin<\/strong><\/td><td>11–15 mg/kg PO q8–12h<\/td><td>11–15 mg/kg PO q8–12h<\/td><td>방광염 1차 · 조직 감염 불가<\/td><\/tr>\n<tr><td><strong>TMS<\/strong><\/td><td>15–30 mg/kg PO q12h<\/td><td>15–30 mg/kg PO q12h<\/td><td>&gt;7일 시 기저 STT 검사<\/td><\/tr>\n<tr><td><strong>Enrofloxacin<\/strong><\/td><td>5–20 mg/kg q24h<\/td><td><strong>지양 · ≤5 mg/kg/day<\/strong><\/td><td>고양이 망막변성 위험<\/td><\/tr>\n<tr><td><strong>Pradofloxacin<\/strong><\/td><td>3–5 mg/kg PO q24h<\/td><td>정제 3–5 / 현탁 5–7.5 mg/kg q24h<\/td><td>고양이 망막 독성 낮음<\/td><\/tr>\n<tr><td><strong>Fosfomycin<\/strong><\/td><td>40 mg/kg PO q12h (조직 q8h)<\/td><td><strong>사용 금지<\/strong><\/td><td>개 MDR 보류 약제<\/td><\/tr>\n<tr><td><strong>Chloramphenicol<\/strong><\/td><td>40–50 mg/kg PO q8h<\/td><td>12.5–20 mg/kg (최대 50 mg/묘) q12h<\/td><td>골수억제 · 전립선 60%<\/td><\/tr>\n<tr><td><strong>Amikacin<\/strong><\/td><td>15–30 mg/kg q24h<\/td><td>10–14 mg/kg q24h<\/td><td>신독성 · NSAIDs 병용 주의<\/td><\/tr>\n<tr><td><strong>Meropenem<\/strong><\/td><td>8.5 mg/kg SC q12h / IV q8h<\/td><td>10 mg/kg IV/SC/IM q12h<\/td><td>MDR 최후 보류<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h4>수술·시술 예방적 항생제 (ISCAID 2019 &amp; ACVIM UI 2024 비교)<\/h4>\n<div>\n<strong>합의문 간 미세 타이밍 차이 교차 확인<\/strong>\n\n<ul>\n<li><strong>ISCAID 2019 (일반 요로계 진입 수술·스텐트·SUB):<\/strong> 시작 <strong>≤60분 전<\/strong> 1/2세대 세파 IV → 2반감기마다 재투여 → 수술 후 <strong>24시간 내 중단<\/strong>.<\/li>\n<li><strong>ACVIM UI 2024 (AUS 인공괄약근 등 중재술):<\/strong> 마취 유도 <strong>20분 이내<\/strong> 1세대 세파 IV, 사전 감염 없으면 술 후 항생제 근거 없음.<\/li>\n<li><strong>단순 방광경:<\/strong> 사전 세균뇨 없으면 예방적 항생제 비권고.<\/li>\n<\/ul>\n<\/div>\n<\/div>", "sources": [{"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "Treatment with short course (3–5 days duration) therapy"}, {"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "Prophylactic antimicrobial therapy for dogs and cats is not recommended."}, {"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "a 1st or 2nd generation cephalosporin should be administered IV no more than 60 min before the start of the procedure, repeated every two drug half-lives (as needed), and not continued more than 24 h following the procedure."}, {"src": "ACVIM_Urinary Incontinence (2024).pdf", "loc": "", "quote": "group recommends IV administration of a first-generation cephalosporin within 20 minutes of induction of anesthesia. There is no evidence to support postoperative antimicrobial administration"}]}, {"title": "⑤ 합병증 · 예후 · 카테터·요석 임상 포인트", "bodyHtml": "<div>\n<ul>\n<li><span>개·고양이 공통<\/span> <strong>무증상 세균뇨 예후:<\/strong> 고령 고양이에서 항생제를 보류해도 생존율 악화가 없었다(ISCAID 2019 인용 White et al., 2016). 당뇨·쿠싱·MDR 균주 분리 시에도 무증상이면 치료하지 않는다.<\/li>\n<li><span>개·고양이 공통<\/span> <strong>사구체신염·만성 합병증(SA Diff Dx 4e p.290):<\/strong> 만성 세균성 <strong>신우신염<\/strong>은 개에서 <strong>이차성 사구체 질환(면역복합체)<\/strong>의 감염성 원인 중 하나이므로 조기 진단과 1–2주 후 재검이 중요하다.<\/li>\n<li><span>개·고양이 공통<\/span> <strong>유치 도뇨관(카테터):<\/strong> 세균뇨 10–55%. 무균 삽입·폐쇄형 시스템·매일 제거 평가. <strong>카테터 팁 배양 금지(집락화 42–56%)<\/strong>, 수집백 배양 금지.<\/li>\n<li><span>개 전용<\/span> / <span>고양이 전용<\/span> <strong>스트루바이트 요석:<\/strong> 개는 대부분 감염성(<em>S. pseudintermedius<\/em>, <em>Proteus<\/em>), 고양이는 대부분 무균성. 요배양이 음성인데 개에서 대형/폐색성 요석을 적출했다면 <strong>요석 자체 배양<\/strong> 필수.<\/li>\n<\/ul>\n<\/div>", "sources": []}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 (교차 검증 완료 목록)", "bodyHtml": "<div>\n<p>본 자료는 아래 <strong>4종의 서로 다른 가이드라인·교과서<\/strong>를 직접 교차 검증해 작성했습니다.<\/p>\n<ol>\n<li><strong>Nelson &amp; Couto 6e (분할)<\/strong> — <code>05 Urinary Tract Disorders.pdf<\/code> (Ch. 42: Bacterial Cystitis, Pyelonephritis, and Prostatitis in the Dog and Cat)<\/li>\n<li><strong>Ettinger 9e (분할)<\/strong> — <code>21 Lower Urinary Tract Disease.pdf<\/code> (Ch. 307: Lower Urinary Tract Infections, Michael Wood)<\/li>\n<li><strong>ISCAID_UTI (2019).pdf<\/strong> — Weese JS et al., <em>ISCAID Guidelines for the Diagnosis and Management of Bacterial Urinary Tract Infections in Dogs and Cats<\/em>, The Veterinary Journal 247 (2019) 8–25 (DOI: 10.1016/j.tvjl.2019.02.008).<\/li>\n<li><strong>AAHA_Antimicrobial (2022).pdf<\/strong> — <em>2022 AAFP/AAHA Antimicrobial Stewardship Guidelines<\/em> (내분비 소인, 저비중뇨 위험 인자, 방광천자·무증상 세균뇨 원칙, 수술 무균 원칙).<\/li>\n<li><strong>Small Animal Medical Differential Diagnosis A Book of Lists, 4th Edition (VetBooks.ir).pdf<\/strong> — p.289–307 (고양이 마킹 vs 부적절 배뇨, 사구체신염 감염성 원인, 전립선 질환 진단·감별, 신우신염 임상 소견, 하부/상부 UTI·전립선염·LUTD 감별목록).<\/li>\n<li><strong>ACVIM_Urinary Incontinence (2024).pdf<\/strong> — <em>ACVIM Consensus Statement on Diagnosis and Management of Urinary Incontinence in Dogs<\/em> (요실금 환자 UTI·ABUC 평가, AUS/중재술 전 무증상 세균뇨 예외 및 술 전 20분 이내 1세대 세파 IV 예방 원칙).<\/li>\n<\/ol>\n<div>\n<strong>추가 관련 교과서 현황 (파일 크기 &gt;10 MB로 직접 다운로드 미포함):<\/strong> <code>BSAVA Nephrology and Urology (2017).pdf<\/code> (17 MB), <code>iCat_FLUTD (2025).pdf<\/code> (14 MB), <code>Antimicrobial Therapy in Veterinary Medicine, 6th Edition<\/code> (22 MB), <code>Ettinger's Textbook 9e<\/code> (196 MB), <code>Nelson &amp; Couto 6e<\/code> (148 MB), <code>The Cat 2e<\/code> (379 MB), <code>소동물 신장학 (현창백, 2012)<\/code> (153 MB).\n        <\/div>\n<\/div>", "sources": []}], "slides": [], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Bacterial UTI 다중 출처 종합 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 1000\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<lineargradient id=\"hdrGrad2\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\">\n<stop offset=\"0%\" stop-color=\"#0d6e6e\"><\/stop>\n<stop offset=\"100%\" stop-color=\"#134e5e\"><\/stop>\n<\/lineargradient>\n<\/defs>\n<rect fill=\"#f8fbfc\" height=\"1000\" rx=\"18\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<rect fill=\"url(#hdrGrad2)\" height=\"100\" rx=\"16\" width=\"640\" x=\"20\" y=\"20\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"25\" font-weight=\"800\" x=\"44\" y=\"60\">Bacterial UTI (ISCAID 2019)<\/text>\n<text fill=\"#cdeeee\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"600\" x=\"44\" y=\"90\">4종 교차 검증: ISCAID 2019 · AAHA 2022 · SA Diff Dx 4e · ACVIM UI 2024<\/text>\n<rect fill=\"#ffffff\" height=\"162\" rx=\"14\" stroke=\"#d6e0e9\" stroke-width=\"1.5\" width=\"632\" x=\"24\" y=\"140\"><\/rect>\n<rect fill=\"#e4f3f3\" height=\"24\" rx=\"12\" width=\"150\" x=\"40\" y=\"156\"><\/rect>\n<text fill=\"#0d6e6e\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"115\" y=\"172\">1. 종별 초기 접근 &amp; 소인<\/text>\n<rect fill=\"#f7eaf7\" height=\"92\" rx=\"10\" stroke=\"#e4c2e4\" width=\"290\" x=\"40\" y=\"192\"><\/rect>\n<text fill=\"#7a297a\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"800\" x=\"56\" y=\"218\">[고양이 전용]<\/text>\n<text fill=\"#2d1a2d\" font-family=\"sans-serif\" font-size=\"13\" x=\"56\" y=\"242\">• 대부분 비세균성(FIC·요석) / 마킹 감별<\/text>\n<text fill=\"#2d1a2d\" font-family=\"sans-serif\" font-size=\"13\" x=\"56\" y=\"264\">• 당뇨 취약↑ · 요배양 확진 필수<\/text>\n<rect fill=\"#e7f0fb\" height=\"92\" rx=\"10\" stroke=\"#bfd6f0\" width=\"290\" x=\"350\" y=\"192\"><\/rect>\n<text fill=\"#18518a\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"800\" x=\"366\" y=\"218\">[개 전용]<\/text>\n<text fill=\"#16293d\" font-family=\"sans-serif\" font-size=\"13\" x=\"366\" y=\"242\">• 쿠싱·저비중뇨 취약↑ · UI 초진 ABUC<\/text>\n<text fill=\"#16293d\" font-family=\"sans-serif\" font-size=\"13\" x=\"366\" y=\"264\">• 미중성화 수컷 = 전립선염 감별<\/text>\n<rect fill=\"#ffffff\" height=\"214\" rx=\"14\" stroke=\"#d6e0e9\" stroke-width=\"1.5\" width=\"632\" x=\"24\" y=\"322\"><\/rect>\n<rect fill=\"#fdf0e8\" height=\"24\" rx=\"12\" width=\"176\" x=\"40\" y=\"338\"><\/rect>\n<text fill=\"#d96b27\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"128\" y=\"354\">2. 치료 기간 단축 (2011 → 2019)<\/text>\n<text fill=\"#18232d\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" x=\"44\" y=\"392\">산발성 방광염<\/text>\n<rect fill=\"#d6e0e9\" height=\"20\" rx=\"6\" width=\"200\" x=\"190\" y=\"377\"><\/rect>\n<text fill=\"#526475\" font-family=\"sans-serif\" font-size=\"12.5\" x=\"400\" y=\"392\">2011: 7–10일<\/text>\n<rect fill=\"#0d6e6e\" height=\"20\" rx=\"6\" width=\"96\" x=\"190\" y=\"401\"><\/rect>\n<text fill=\"#0d6e6e\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" x=\"296\" y=\"416\">2019: 3–5일<\/text>\n<text fill=\"#18232d\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" x=\"44\" y=\"456\">신우신염 (상부)<\/text>\n<rect fill=\"#d6e0e9\" height=\"20\" rx=\"6\" width=\"320\" x=\"190\" y=\"441\"><\/rect>\n<text fill=\"#526475\" font-family=\"sans-serif\" font-size=\"12.5\" x=\"520\" y=\"456\">2011: 4–6주<\/text>\n<rect fill=\"#d96b27\" height=\"20\" rx=\"6\" width=\"136\" x=\"190\" y=\"465\"><\/rect>\n<text fill=\"#d96b27\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" x=\"336\" y=\"480\">2019: 10–14일<\/text>\n<text fill=\"#526475\" font-family=\"sans-serif\" font-size=\"12.8\" font-weight=\"700\" x=\"44\" y=\"514\">※ 전립선염(개): 급성 4주 · 만성 4–6주 / 재발성 방광염: 재감염 3–5일 · 지속 7–14일<\/text>\n<rect fill=\"#ffffff\" height=\"176\" rx=\"14\" stroke=\"#d6e0e9\" stroke-width=\"1.5\" width=\"632\" x=\"24\" y=\"556\"><\/rect>\n<rect fill=\"#e6f4ee\" height=\"24\" rx=\"12\" width=\"186\" x=\"40\" y=\"572\"><\/rect>\n<text fill=\"#166547\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"133\" y=\"588\">3. 수술 예방 타이밍 · 종별 금기<\/text>\n<rect fill=\"#f4f7f9\" height=\"104\" rx=\"10\" stroke=\"#d6e0e9\" width=\"194\" x=\"40\" y=\"608\"><\/rect>\n<text fill=\"#0d6e6e\" font-family=\"sans-serif\" font-size=\"13.5\" font-weight=\"800\" x=\"54\" y=\"632\">예방적 세파 IV<\/text>\n<text fill=\"#18232d\" font-family=\"sans-serif\" font-size=\"12\" x=\"54\" y=\"655\">ISCAID: ≤60분 전 (24h↓)<\/text>\n<text fill=\"#18232d\" font-family=\"sans-serif\" font-size=\"12\" x=\"54\" y=\"675\">ACVIM UI: 유도 ≤20분<\/text>\n<text fill=\"#b83232\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" x=\"54\" y=\"696\">단순 방광경: 비권고<\/text>\n<rect fill=\"#fbeaea\" height=\"104\" rx=\"10\" stroke=\"#ebc2c2\" width=\"194\" x=\"244\" y=\"608\"><\/rect>\n<text fill=\"#b83232\" font-family=\"sans-serif\" font-size=\"13.5\" font-weight=\"800\" x=\"258\" y=\"632\">고양이 안전 상한선<\/text>\n<text fill=\"#18232d\" font-family=\"sans-serif\" font-size=\"12\" x=\"258\" y=\"655\">Enrofloxacin: 망막독성<\/text>\n<text fill=\"#b83232\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" x=\"258\" y=\"675\">≤ 5 mg/kg/day 엄수<\/text>\n<text fill=\"#b83232\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" x=\"258\" y=\"696\">Fosfomycin: 절대 금기<\/text>\n<rect fill=\"#fdf0e8\" height=\"104\" rx=\"10\" stroke=\"#f1cfb8\" width=\"192\" x=\"448\" y=\"608\"><\/rect>\n<text fill=\"#d96b27\" font-family=\"sans-serif\" font-size=\"13.5\" font-weight=\"800\" x=\"462\" y=\"632\">개 전립선염 주의<\/text>\n<text fill=\"#18232d\" font-family=\"sans-serif\" font-size=\"12\" x=\"462\" y=\"655\">Ciprofloxacin 금지<\/text>\n<text fill=\"#18232d\" font-family=\"sans-serif\" font-size=\"12\" x=\"462\" y=\"675\">(흡수 불균일·침투↓)<\/text>\n<text fill=\"#0d6e6e\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" x=\"462\" y=\"696\">Brucella 혈청검사<\/text>\n<rect fill=\"#fbeaea\" height=\"180\" rx=\"14\" stroke=\"#e6bebe\" stroke-width=\"1.5\" width=\"632\" x=\"24\" y=\"752\"><\/rect>\n<text fill=\"#b83232\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"800\" x=\"44\" y=\"786\">4. 하지 말아야 할 4가지 (Antimicrobial Stewardship)<\/text>\n<text fill=\"#2b1414\" font-family=\"sans-serif\" font-size=\"14\" x=\"48\" y=\"818\">✕  무증상 세균뇨에 대한 일상적 요배양·항생제 치료 (당뇨·쿠싱·MDR 포함)<\/text>\n<text fill=\"#2b1414\" font-family=\"sans-serif\" font-size=\"14\" x=\"48\" y=\"846\">✕  유치 도뇨관 제거 시 카테터 팁 배양 (단순 집락화율 42–56%)<\/text>\n<text fill=\"#2b1414\" font-family=\"sans-serif\" font-size=\"14\" x=\"48\" y=\"874\">✕  산발성 방광염 증상 완전 소실 후 재요배양 · 48h 무반응 시 맹목적 교체<\/text>\n<text fill=\"#2b1414\" font-family=\"sans-serif\" font-size=\"14\" x=\"48\" y=\"902\">✕  재발 예방 목적 장기 항생제 · 크랜베리 추출물 · 메테나민 처방<\/text>\n<text fill=\"#64748b\" font-family=\"sans-serif\" font-size=\"11.2\" text-anchor=\"middle\" x=\"340\" y=\"966\">ISCAID_UTI (2019) · AAHA_Antimicrobial (2022) · Small Animal Medical Differential Diagnosis 4e · ACVIM_Urinary Incontinence (2024)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "Aerobic bacterial urine culture is preferred for all cases of suspected bacterial cystitis but empirical therapy in lieu of culture can be justified in dogs with suspected sporadic cystitis,"}, {"src": "AAHA_Antimicrobial (2022).pdf", "loc": "", "quote": "Poor urine concentrating ability is a risk factor for bacteriuria. Urine culture coupled with the presence of lower urinary tract signs may be the only way to identify infection in such cases."}, {"src": "AAHA_Antimicrobial (2022).pdf", "loc": "", "quote": "The presence of bacteriuria, in the absence of lower urinary tract signs, does not necessarily indicate a UTI"}, {"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "To avoid unnecessary antimicrobial use in cats, withholding antimicrobial treatment pending the result of aerobic urine culture is reasonable."}, {"src": "Small Animal Medical Differential Diagnosis 4e (p.307)", "loc": "", "quote": "Bacterial cystitis (less common in cats than in dogs)"}, {"src": "Nelson & Couto 6e (05 Urinary Tract Disorders.pdf, Ch. 42)", "loc": "", "quote": "Risk factors to bacterial cystitis are female sex, older age, and lower body weight... Identification of hematuria in a voided urine sample but not in a sample collected by cystocentesis suggests the urethra or genital tract as the source."}, {"src": "Ettinger 9e (21 Lower Urinary Tract Disease.pdf, Ch. 307)", "loc": "", "quote": "Subclinical bacteriuria... colonization that is not producing symptoms or clinical signs... It is those bladders with compromised defenses that are predisposed to colonization and cystitis."}, {"src": "ACVIM_Urinary Incontinence (2024).pdf", "loc": "", "quote": "The ISCAID working group recommends that most dogs with subclinical bacteriuria not be given antimicrobials except before interventional urinary procedures or diagnostic testing."}, {"src": "Small Animal Medical Differential Diagnosis 4e (p.289)", "loc": "", "quote": "Urine Marking: Generally vertical surfaces (can be horizontal) ... Inappropriate Elimination: Horizontal surfaces (rarely vertical)"}, {"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "Treatment with short course (3–5 days duration) therapy"}, {"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "Prophylactic antimicrobial therapy for dogs and cats is not recommended."}, {"src": "ISCAID_UTI (2019).pdf", "loc": "", "quote": "a 1st or 2nd generation cephalosporin should be administered IV no more than 60 min before the start of the procedure, repeated every two drug half-lives (as needed), and not continued more than 24 h following the procedure."}, {"src": "ACVIM_Urinary Incontinence (2024).pdf", "loc": "", "quote": "group recommends IV administration of a first-generation cephalosporin within 20 minutes of induction of anesthesia. There is no evidence to support postoperative antimicrobial administration"}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

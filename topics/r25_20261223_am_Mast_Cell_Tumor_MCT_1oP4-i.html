@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mast Cell Tumor (MCT) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Mast Cell Tumor (MCT)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Mast Cell Tumor (MCT)", "subtitle": "Nelson & Couto 6e · Ettinger 9e · Withrow 6e · OPWG 2019 · SLN 2023/2024 교차 검증", "date": "2026-12-23", "session": "", "system": "종양", "species": "", "rowNum": 25, "references": "Nelson & Couto 6e (12 Oncology.pdf, Ch. 81); Ettinger 9e (327_-Mast_Cell_Disease.pdf, 320_-Molecular_Targeted_Therapy.pdf); Withrow & MacEwen 6e (21 - Mast Cell Tumors.pdf); OPWG Consensus (Thamm et al., Vet Comp Oncol 2019); Stefanello et al. (JVIM 2024;38:1675-1685); Annoni et al. (Vet Comp Oncol 2023, PRILI); VINcyclopedia Canine & Feline MCT (2024); Côté Clinical Veterinary Advisor Dog & Cat | [v14 보강 완료: _auto_split Withrow & MacEwen 6e Ch. 19·21 (pp. 353, 384–390), BVAVA Oncology (part20, pp. 200–210)]", "cards": [{"tag": "개·고양이 공통", "q": "사람 vs 개 인슐린종의 악성도와 진단 시 전이율의 차이는?", "qHtml": "사람 vs 개 인슐린종의 악성도와 진단 시 전이율의 차이는?", "a": "사람은 90% 양성 이나, 개는 대부분 악성 이며 진단 시 45–64% 에서 전이가 확인됩니다 (주 전이: 국소 림프절·간·장간막; 폐 전이 드묾).", "aHtml": "사람은 <strong>90% 양성<\/strong>이나, <strong>개는 대부분 악성<\/strong>이며 진단 시 <strong>45–64%<\/strong>에서 전이가 확인됩니다 (주 전이: 국소 림프절·간·장간막; 폐 전이 드묾).", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "휴대용 혈당계(PBGM) 저혈당과 지연 혈청 분리가 왜 위험한가요?", "qHtml": "휴대용 혈당계(PBGM) 저혈당과 지연 혈청 분리가 왜 위험한가요?", "a": "PBGM 오차 및 30분 이상 분리 지연 에 따른 혈구 당 소비로 위저혈당 발생 가능. 반드시 기준 검사실/분석기 재확인 및 즉시 분리 또는 불화나트륨(NaF) 튜브 사용.", "aHtml": "PBGM 오차 및 <strong>30분 이상 분리 지연<\/strong>에 따른 혈구 당 소비로 <strong>위저혈당<\/strong> 발생 가능. 반드시 기준 검사실/분석기 재확인 및 즉시 분리 또는 <strong>불화나트륨(NaF) 튜브<\/strong> 사용.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "Whipple 삼징후와 인슐린/혈당 비율(I:G, Amended I:G)의 진단 한계는?", "qHtml": "Whipple 삼징후와 인슐린/혈당 비율(I:G, Amended I:G)의 진단 한계는?", "a": "Whipple 삼징후는 모든 저혈당 원인 에서 나타나 비특이적. I:G 비율 은 민감도가 낮아 미권장, 포도당/글루카곤 자극검사 는 치명적 저혈당 위험으로 금기.", "aHtml": "Whipple 삼징후는 <strong>모든 저혈당 원인<\/strong>에서 나타나 비특이적. <strong>I:G 비율<\/strong>은 민감도가 낮아 미권장, 포도당/글루카곤 <strong>자극검사<\/strong>는 치명적 저혈당 위험으로 금기.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "인슐린종 생화학적 확진을 위한 동시 인슐린 측정 해석 원칙은?", "qHtml": "인슐린종 생화학적 확진을 위한 동시 인슐린 측정 해석 원칙은?", "a": "혈당 <60 mg/dL (이상적 <50) 시점 동일 혈청 측정. 정상은 억제되어야 하므로 참고치 초과/상단 = 가능성 높음(1회 76%, 2회 91%), 참고치 미만 = 배제 쪽.", "aHtml": "혈당 <strong>&lt;60 mg/dL<\/strong>(이상적 &lt;50) 시점 동일 혈청 측정. 정상은 억제되어야 하므로 <strong>참고치 초과/상단<\/strong> = 가능성 높음(1회 76%, 2회 91%), <strong>참고치 미만<\/strong> = 배제 쪽.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "복부 초음파 대비 이중 시기 CT 혈관조영술(Dual-phase CTA)의 장점은?", "qHtml": "복부 초음파 대비 이중 시기 CT 혈관조영술(Dual-phase CTA)의 장점은?", "a": "복부 초음파는 원발 종괴 검출률이 약 56% 에 그침. 인슐린종은 혈관이 풍부해 동맥기 에 강하게 조영 증강되므로 Dual-phase CTA가 작은 종괴 검출에 훨씬 유리.", "aHtml": "복부 초음파는 원발 종괴 검출률이 <strong>약 56%<\/strong>에 그침. 인슐린종은 혈관이 풍부해 <strong>동맥기<\/strong>에 강하게 조영 증강되므로 Dual-phase CTA가 작은 종괴 검출에 훨씬 유리.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "급성 저혈당 위기에서 과도한 포도당(Dextrose) 투여를 피해야 하는 이유는?", "qHtml": "급성 저혈당 위기에서 과도한 포도당(Dextrose) 투여를 피해야 하는 이유는?", "a": "종양이 포도당 자극에 반응해 인슐린을 과잉 분비 → 반동성 저혈당 악순환 유발. 증상 해소 최소량의 2.5–5% CRI만 유지, 회복 후 소량 식사 필수. 불응 시 Glucagon CRI 고려.", "aHtml": "종양이 포도당 자극에 반응해 <strong>인슐린을 과잉 분비 → 반동성 저혈당 악순환<\/strong> 유발. 증상 해소 최소량의 2.5–5% CRI만 유지, 회복 후 소량 식사 필수. 불응 시 <strong>Glucagon CRI<\/strong> 고려.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "부분 췌장절제술 후 반드시 감시해야 할 2대 합병증은?", "qHtml": "부분 췌장절제술 후 반드시 감시해야 할 2대 합병증은?", "a": "① 급성 췌장염 (가장 흔함, 드물게 치명적), ② 일과성 고혈당/당뇨병 (억제된 정상 베타세포 회복 지연; 개 약 10% 일시 인슐린 필요, 고양이도 필수 감시).", "aHtml": "① <strong>급성 췌장염<\/strong>(가장 흔함, 드물게 치명적), ② <strong>일과성 고혈당/당뇨병<\/strong>(억제된 정상 베타세포 회복 지연; 개 약 <strong>10%<\/strong> 일시 인슐린 필요, 고양이도 필수 감시).", "sub": "", "sources": []}, {"tag": "개 전용", "q": "Diazoxide와 Streptozocin의 기전 및 핵심 주의사항은?", "qHtml": "Diazoxide와 Streptozocin의 기전 및 핵심 주의사항은?", "a": "Diazoxide: K+ 채널 개방 유지로 인슐린 분비 억제(약 70% 반응). Streptozocin: 베타세포 선택 파괴 항암제, 신독성 방지 대량 식염수 이뇨 필수 (당뇨 유발 빈번).", "aHtml": "<strong>Diazoxide:<\/strong> K+ 채널 개방 유지로 인슐린 분비 억제(약 70% 반응).<br/><strong>Streptozocin:<\/strong> 베타세포 선택 파괴 항암제, <strong>신독성 방지 대량 식염수 이뇨 필수<\/strong>(당뇨 유발 빈번).", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 인슐린종의 역학과 수술 불가 시 내과 치료 선택은?", "qHtml": "고양이 인슐린종의 역학과 수술 불가 시 내과 치료 선택은?", "a": "영문 문헌 상세 보고 약 10건의 희귀 종양 (9–17세). 수술이 1차 선택(일부 32개월 생존 보고)이며, 불가 시 소량 빈번 급여 + Prednisolone (0.5 mg/kg q12h) 권장.", "aHtml": "영문 문헌 상세 보고 약 10건의 <strong>희귀 종양<\/strong>(9–17세). 수술이 1차 선택(일부 32개월 생존 보고)이며, 불가 시 소량 빈번 급여 + <strong>Prednisolone<\/strong>(0.5 mg/kg q12h) 권장.", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 탈과립 · 종별 역학", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 비만세포종(MCT)은 세포질 내 헤파린·히스타민·류코트리엔·사이토카인 과립을 함유한 비만세포 기원 종양입니다. 종양 조작·외상 후 홍반과 팽진이 생기는 <strong>Darier sign<\/strong>이 특징적이며, 히스타민이 위 벽세포 H2 수용체를 자극해 위산 과분비·구토·흑색변·위장관 궤양, 심한 경우 저혈압성 쇼크를 유발합니다.<\/p>\n<ul>\n<li><span>[개 전용]<\/span> 개 피부 악성 종양 중 최다(전체 피부 종양의 <strong>16~25%<\/strong>). 단두종(Boxer, Boston Terrier, Bulldog), Golden Retriever, Shar-Pei 호발(평균 연령 약 8.5세). <strong>10~15%<\/strong>는 임상적으로 피하 지방종과 구분되지 않음.<\/li>\n<li><span>[고양이 전용]<\/span> 피부 종양의 약 <strong>20%<\/strong>(2위). 샴·오리엔탈 품종 호발. 한 연구에서 피부·비장 MCT의 <strong>67%<\/strong>가 <i>c-kit<\/i> 활성화 변이 보유. 개와 달리 <strong>피부형 · 비장/내장형 · 위장관형<\/strong> 3대 독립 증후군으로 구분됨.<\/li>\n<\/ul>\n\n<ul>\n<li><strong>고양이 피부종양 역학 (Withrow &amp; MacEwen 6e Ch. 19·21):<\/strong> 전체 피부종양 1,225건 중 <strong>MCT 202건(16.49%)<\/strong>으로 기저세포종(23.02%)·섬유육종(17.88%)에 이어 3위를 차지합니다.<\/li>\n<li><strong>위장관 궤양 병태생리:<\/strong> 부검 연구에서 <strong>35–83%<\/strong>가 위장관 궤양을 동반하며, 히스타민이 벽세포 H<sub>2<\/sub> 수용체를 자극해 위산 분비를 증가시키고 혈장 가스트린 음성 피드백을 저하시킵니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Nelson & Couto 6e Ch. 81 (p. 1328)", "loc": "", "quote": "MCTs constitute approximately 20% to 25% of the skin tumors seen by practicing veterinarians... Approximately 10% to 15% of all MCTs in dogs are clinically indistinguishable from the common subcutaneous lipomas."}, {"src": "Ettinger 9e Ch. 327 (pp. 2288-2289)", "loc": "", "quote": "Mast cell tumors (MCTs) represent the most common cutaneous malignancy in the dog, accounting for 16-21% of all cutaneous tumors... Histamine, released intermittently and unpredictably from MCT granules, is thought to act on gastric parietal cells via histamine H2 receptors."}, {"src": "Ettinger 9e Ch. 327 (p. 2292)", "loc": "", "quote": "In 1 study, 67% of cutaneous and splenic/visceral MCTs had c-kit activating mutations."}]}, {"title": "② 진단 · 세포검사 함정 · 병기(SLN/PRILI) & Weishaar HN 등급", "bodyHtml": "<div>\n<ul>\n<li><span>[개·고양이 공통]<\/span> <strong>FNA 세포검사<\/strong>가 1차 필수 검사. 약 <strong>25~33%<\/strong>는 Diff-Quik에서 과립이 염색되지 않으므로, 무과립 둥근 세포 관찰 시 <strong>Wright-Giemsa / toluidine blue<\/strong> 특수염색 또는 <strong>CD117(KIT) IHC<\/strong>로 감별.<\/li>\n<li><span>[개 전용]<\/span> <strong>감시 림프절(SLN) 매핑<\/strong>: 림프절 크기로 전이를 배제할 수 없고 스킵 전이가 가능하므로 정상 크기 배액 림프절도 흡인 필수. <strong>PRILI(2023)<\/strong> 138건 연구에서 <strong>95%(131/138)<\/strong> 검출 성공(단회 주입 98%). <strong>Stefanello(2024)<\/strong> 94두 연구에서 HN0 27두, HN1 19두, HN2 37두, HN3 11두 분포였고, 저위험·정상 크기 SLN 절제 시 HN 등급과 무관하게 <strong>림프절 재발 0건<\/strong>.<\/li>\n<li><span>[개 전용]<\/span> <strong>버피 코트 도말 검사 지양<\/strong>: 말초 비만세포증은 염증성 질환·재생성 빈혈·외상에서 더 흔해 임상적 유용성 낮음. CBC 이상(혈구감소증 등) 시에만 골수 흡인 고려.<\/li>\n<li><span>[개 전용]<\/span> <strong>복부 초음파 + 간·비장 FNA<\/strong>: 고등급 의심, 국소 림프절 비대, 고위험 부위(원위 사지·회음부·음낭·포피·입주변·점막), 궤양/급속 성장, 전신 증상, 품종 소인(Shih Tzu, Rottweiler 등) 시 강력 권고.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Nelson & Couto 6e Ch. 81 (p. 1330-1331)", "loc": "", "quote": "In approximately one fourth to one third of MCTs, the granules do not stain with Diff-Quik... Buffy coat smears to search for circulating mast cells are not clinically useful."}, {"src": "Annoni et al., Vet Comp Oncol 2023", "loc": "", "quote": "One single injection of IO was effective to highlight the SLN/SLNs in 128 of 131 (98%) MCTs... PRILI was ineffective in 7 of 138 cases (5%)."}, {"src": "Stefanello et al., JVIM 2024;38:1675-1685", "loc": "", "quote": "Twenty-seven dogs had HN0, 19 HN1, 37 HN2, and 11 HN3 SLN... No nodal relapse was registered... Low grade/low-risk MCT with nonpalpable and normal sized SLN have a favorable outcome independently from the HN."}]}, {"title": "③ 조직학적 등급(Patnaik vs Kiupel) · 세포학적 등급 · c-kit / KIT", "bodyHtml": "<div>\n<div>\n<table>\n<thead><tr><th>구분<\/th><th>핵심 기준 / 지표<\/th><th>임상 의의<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><span>[개 전용]<\/span><br/><strong>Patnaik 3-tier<\/strong><\/td><td>Grade I(고분화) · II(중등도) · III(저분화)<\/td><td>병리학자 간 일치도 60~75% 한계. Ettinger·Withrow 모두 Kiupel과 <strong>병기 표기 권장<\/strong>.<\/td><\/tr>\n<tr><td><span>[개 전용]<\/span><br/><strong>Kiupel 2-tier<\/strong><\/td><td>① 유사분열 ≥7/10 HPF ② 다핵세포 ≥3/10 HPF ③ 기괴한 핵 ≥3/10 HPF ④ 핵비대 중 <strong>≥1개 → High-grade<\/strong><\/td><td>일치도 <strong>98.6%<\/strong>. MST: Low-grade <strong>23개월<\/strong> vs High-grade <strong>약 4개월<\/strong>.<\/td><\/tr>\n<tr><td><span>[개 전용]<\/span><br/><strong>Camus 세포 등급<\/strong><\/td><td>과립 결핍 또는 4개 지표(유사분열·다핵·핵다형성·&gt;50% 대소부동) 중 ≥2개<\/td><td>조직검사 대비 <strong>민감도 88% · 특이도 94%<\/strong>. 수술 계획 보조용(조직검사 대체 불가).<\/td><\/tr>\n<tr><td><span>[개 전용]<\/span><br/><strong>피하(SQ) MCT<\/strong><\/td><td>Patnaik/Kiupel 적용 불가<\/td><td>대부분 양호하나 침윤성 성장·다핵·높은 MI 시 재발·전이 주의.<\/td><\/tr>\n<tr><td><span>[개 전용]<\/span><br/><strong><i>c-kit<\/i> / KIT<\/strong><\/td><td>exon 11 ITD 최다(20~30%), exon 8·9(드물게 17)<\/td><td>OPWG 2019: 단독 100% 예측 인자 없음. Grade·MI와 통합 해석 필수.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<div>\n<strong>유사분열지수(MI / 10 HPF) 기반 생존 예측 (Withrow &amp; MacEwen 6e)<\/strong>\n<p>특수염색(AgNOR/Ki-67) 전 H&amp;E 검경만으로 확인 가능한 핵심 인자로, <strong>MI &lt;5<\/strong>의 중앙생존기간(MST)은 <strong>80개월<\/strong>인 반면 <strong>MI &gt;5<\/strong>는 <strong>3개월<\/strong>에 불과합니다.<\/p>\n<\/div>\n<\/div>", "sources": [{"src": "Nelson & Couto 6e Ch. 81 (p. 1329-1330)", "loc": "", "quote": "Using the newer two-tier grading system, there was a 98.6% consistency among six pathologists... MST for dogs with low-grade tumors was 23 months, compared with approximately 4 months for dogs with high-grade tumors. Camus et al., 2016: 88% sensitivity and 94% specificity."}, {"src": "Withrow & MacEwen 6e Ch. 21", "loc": "", "quote": "tumors were classified as high grade if they possessed (1) at least 7 mitotic figures/10 HPF, (2) at least 3 multinucleated cells/10 HPF, (3) at least 3 bizarre nuclei/10 HPF, or (4) karyomegaly."}, {"src": "OPWG Consensus (Thamm et al., Vet Comp Oncol 2019)", "loc": "", "quote": "In summary, no prognostic marker can be considered to have 100% positive and negative predictive values... ITDs in exon 11 are the most commonly characterized c-kit gene mutations, plus exons 8, 9, and rarely 17."}]}, {"title": "④ 치료 전략 (외과 마진 · 방사선 · Tigilanol Tiglate · 항암/TKI · 보조약물)", "bodyHtml": "<div>\n<ul>\n<li><span>[개 전용]<\/span> <strong>외과 절제<\/strong>: 작고 저등급인 피부 MCT는 <strong>측면 1~2 cm<\/strong>(또는 종양 직경 비례 마진) + <strong>하부 근막 1층<\/strong>. 불완전 절제 시 ① 재절제 ② <strong>방사선 치료(RT, 저·중등급 2년 제어율 85~95%)<\/strong> ③ 보조 항암 중 선택(장기 생존율 약 80%).<\/li>\n<li><span>[개 전용]<\/span> <strong>Tigilanol tiglate (Stelfonta®)<\/strong>: 비전이성 피부 MCT 및 팔꿈치·발목 이하 피하 MCT(<strong>&lt;10 cm³<\/strong>). PKC 활성화를 통한 종양 괴사·혈관 파괴. <strong>CR 75%(1회)/88%(2회)<\/strong>, 12개월 무재발률 89%. 3~14일 내 괴사 궤양(4~6주 치유). <strong>주입 2주 이내 절개 생검 금지<\/strong>.<\/li>\n<li><span>[개 전용]<\/span> <strong>세포독성 항암<\/strong>: 고등급, 고위험 부위, 림프절/원격 전이 시 <strong>Vinblastine + Lomustine(CCNU) + Prednisone 교대 프로토콜<\/strong>(반응률 <strong>50~70%<\/strong>, CCNU 단독 3주 간격 대비 간독성 완화). Grade II·저 MI·국소 림프절(+) 절제 후 교대 항암 시 <strong>MST 45개월<\/strong>(Lejeune 2015).<\/li>\n<li><span>[개 전용]<\/span> <strong>TKI 표적치료<\/strong>: <strong>Toceranib<\/strong>(KIT·VEGFR2·PDGFRβ 억제; 허가 용량 부작용 감소 위해 실전에서는 저용량 2.4~2.75 mg/kg q48h/MWF 흔히 사용) 및 <strong>Masitinib<\/strong>(PLN·단백뇨 모니터링). 최신 대규모 연구상 <i>c-kit<\/i> 변이 양성이 장기 PFS/OS 우위를 보장하지 않으며, 야생형도 반응 가능.<\/li>\n<li><span>[개·고양이 공통]<\/span> <strong>보조 약물(탈과립 예방)<\/strong>: 큰 종양·조작 예상·전신 증상 시 H1 차단제(diphenhydramine; 고양이는 <strong>cyproheptadine<\/strong> 선호) + H2 차단제(famotidine) 또는 <strong>PPI(omeprazole)<\/strong>. 항종양 효과는 없음.<\/li>\n<\/ul>\n\n<p><strong>예방적 림프절 방사선조사(PNI) 적응증 (Withrow &amp; MacEwen 6e):<\/strong> 저·중등급 MCT에서는 이득이 불분명해 권장되지 않으며, 불완전 절제 시 2차 광범위 절제(scar re-excision)를 우선합니다. 고위험 전이성 MCT에 한해 국소 방사선치료 대비 예후 개선 가능성을 고려할 수 있습니다.<\/p>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch. 327 (p. 2291-2292)", "loc": "", "quote": "recent evidence has suggested 1-2 cm lateral margins and 1 uninvolved fascial plane are sufficient... Two-year control rates of 85-95% are reported following RT for incompletely resected MCTs... TT CR rate 75% after 1 injection and 88% after a second injection."}, {"src": "Nelson & Couto 6e Ch. 81 (p. 1332-1333)", "loc": "", "quote": "alternating chemotherapy protocol including vinblastine, lomustine, and prednisone... 50% to 70% response rate... In a study of 21 dogs (grade 2, low-MI, regional LN+), MST was 45 months."}, {"src": "Ettinger 9e Ch. 320 (p. 2227)", "loc": "", "quote": "TOC is an orally administered small molecule drug designated a multikinase inhibitor... KIT, VEGFR2, and PDGFR beta."}]}, {"title": "⑤ 고양이 비만세포종 3대 증후군 (피부 · 비장/내장 · 위장관/경화성)", "bodyHtml": "<div>\n<div>\n<table>\n<thead><tr><th>유형<\/th><th>특징 · 호발<\/th><th>권장 치료 · 예후<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><span>[고양이 전용]<\/span><br/><strong>피부 비만세포형<br/>(Mastocytic)<\/strong><\/td><td>가장 흔함(&gt;4세). 두경부 0.5~3 cm 단단한 결절. Compact(양호, 50~90%) vs Diffuse/anaplastic. 다발성 시 비장 병변 동반 확인 필수.<\/td><td>외과 절제(재발 ≤24%, 전이 0~22%). 불완전 고위험 시 RT/CCNU/toceranib(ORR 약 70% 보고).<\/td><\/tr>\n<tr><td><span>[고양이 전용]<\/span><br/><strong>피부 조직구형<br/>(Histiocytic)<\/strong><\/td><td>드묾. <strong>4세 미만 젊은 샴 고양이<\/strong> 다발성 결절.<\/td><td>양성 경과. <strong>4~24개월 자연 퇴축<\/strong> 가능 → 확진 후 보존적 절제/경과 관찰.<\/td><\/tr>\n<tr><td><span>[고양이 전용]<\/span><br/><strong>비장·내장형<br/>(Splenic/Visceral)<\/strong><\/td><td>고양이 비장 질환 최다 원인(15%). 말초혈액 비만세포증 흔함(최대 32,000/mcL).<\/td><td>타 장기·혈액 침범 있어도 <strong>비장절제술 최선<\/strong>. <strong>MST 12~19개월(4~28개월)<\/strong>.<\/td><\/tr>\n<tr><td><span>[고양이 전용]<\/span><br/><strong>위장관형 &amp; 경화성<br/>(GI / Sclerosing)<\/strong><\/td><td>고양이 원발 장 종양 3위. 진단 시 장간막 림프절·간·비장 전이 흔함.<\/td><td><strong>5~10 cm 광범위 장 절제<\/strong> + 보조 항암 고려. <strong>경화성 변이<\/strong>: 23/25마리 진단 후 <strong>2개월 내 사망/안락사<\/strong>(최불량).<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch. 327 (p. 2292-2293)", "loc": "", "quote": "MCTs are the second most common cutaneous tumor in cats (~20%)... histiocytic MCT may regress spontaneously over 4 to 24 months... Splenectomy is the treatment of choice for cats with splenic MCT, even if other organ involvement is noted; MST 12 to 19 months."}, {"src": "Withrow & MacEwen 6e Ch. 21", "loc": "", "quote": "feline intestinal sclerosing MCT in 50 cats: metastatic disease to LN and/or liver in 23/36; 23 of 25 with follow-up died or were euthanized within 2 months of diagnosis."}, {"src": "Côté Clinical Veterinary Advisor (Cat / Dog)", "loc": "", "quote": "Consider cyproheptadine 2 mg/CAT PO q12-24h... recommended for feline MCT due to its antiserotonin properties and ease of administration. Solitary splenic MCT MST after splenectomy ≈4-28 months."}]}, {"title": "⑥ 출처 목록 및 교차 검증 출처", "bodyHtml": "<div>\n<p><strong>직접 열람·교차 검증 완료 출처 (9종 · 11파일)<\/strong><\/p>\n<ul>\n<li><strong>Nelson &amp; Couto 6e<\/strong> — <code>12 Oncology.pdf<\/code> (Ch. 81 Selected Neoplasms, 9.73 MB)<\/li>\n<li><strong>Ettinger 9e<\/strong> — <code>327_-Mast_Cell_Disease.pdf<\/code> (1.34 MB) · <code>320_-Molecular_Targeted_Therapy.pdf<\/code> (1.00 MB)<\/li>\n<li><strong>Withrow &amp; MacEwen 6e<\/strong> — <code>21 - Mast Cell Tumors.pdf<\/code> (942 KB)<\/li>\n<li><strong>OPWG Consensus (2019)<\/strong> — Thamm et al., <i>Vet Comp Oncol<\/i> 2019 (<code>MCT_c-kit gene mutation prognosis (2019).pdf<\/code>, 688 KB)<\/li>\n<li><strong>Stefanello et al. (2024)<\/strong> — Weishaar HN SLN 94두, <i>JVIM<\/i> 2024;38:1675–1685 (733 KB)<\/li>\n<li><strong>Annoni et al. (2023)<\/strong> — PRILI 감시 림프절 매핑 138건 (<code>MCT_Sentinel LN mapping (2023).pdf<\/code>, 3.00 MB)<\/li>\n<li><strong>VINcyclopedia of Diseases (2024)<\/strong> — Canine (1.03 MB) &amp; Feline (903 KB) MCT<\/li>\n<li><strong>Côté's Clinical Veterinary Advisor<\/strong> — Mast Cell Tumors Dog (2.30 MB) &amp; Cat (1.54 MB)<\/li>\n<\/ul>\n<p><strong>10 MB 초과로 직접 열람하지 못한 전체본 파일 (투명 고지)<\/strong><\/p>\n<ul>\n<li><code>BVAVA Oncology.pdf<\/code> (22.97 MB)<\/li>\n<li><code>6_Lymphoma MCT (2025 10).pdf<\/code> (29.39 MB)<\/li>\n<li><code>Withrow and MacEwen's Small Animal Clinical Oncology, 6th Edition.pdf<\/code> (29.26 MB — 분할본 Ch. 21 직접 열람으로 보완)<\/li>\n<li><code>Therapeutic Strategies in Veterinary Oncology.pdf<\/code> (14.31 MB)<\/li>\n<li><code>Small Animal Oncology_Veterinary Clinics of North America (2024).pdf<\/code> (67.21 MB)<\/li>\n<\/ul>\n<ul>\n<li><strong>Withrow &amp; MacEwen's Small Animal Clinical Oncology 6e (Ch. 19·21, pp. 353, 384–390):<\/strong> 고양이 피부종양 빈도, GI 궤양 병태생리, MI 생존기간, PNI 적응증.<\/li>\n<li><strong>BVAVA Oncology:<\/strong> 구강·피부 감별 및 종양학 원칙 교차 검증.<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 12", "title": "1. 인슐린종 개요 & 병태생리", "bodyHtml": "<ul><li>췌장 베타세포의 기능성 종양 (정상: 혈당 &lt;80 mg/dL 시 인슐린 억제)<\/li><li>저혈당에도 자율적·과잉 분비 + <strong>포도당/식이 자극 시 반동성 저혈당<\/strong><\/li><li>GH/IGF-1 등 다호르몬 발현 가능<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 12", "title": "2. 악성도 · 전이 · 병기 분류", "bodyHtml": "<ul><li>사람 90% 양성 vs <strong>개 대부분 악성<\/strong> (진단 시 <strong>45–64%<\/strong> 전이)<\/li><li>주 전이 부위: 국소 림프절 · 간 · 장간막 (폐 전이 드묾)<\/li><li>Stage I(췌장 국한) / II(림프절) / III(원격 전이)<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 12", "title": "3. 임상 증상 (신경당결핍 + 교감신경)", "bodyHtml": "<ul><li><strong>신경당결핍:<\/strong> 쇠약·운동실조·방향감각 상실·시력장애·발작<\/li><li><strong>교감신경 자극:<\/strong> 떨림·불안·빈맥<\/li><li>운동·흥분·공복뿐 아니라 <strong>식사 직후<\/strong>에도 유발 가능<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 12", "title": "4. 가짜 저혈당 배제 & 검체 주의", "bodyHtml": "<ul><li>PBGM 오차 주의 → <strong>기준 검사실/생화학 분석기<\/strong> 재확인 필수<\/li><li>혈청 분리 &gt;30분 지연 시 혈구 당 소비(위저혈당)<\/li><li>즉시 원심분리 또는 <strong>불화나트륨(NaF) 튜브<\/strong> 사용<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 12", "title": "5. 공복 저혈당 감별 & Whipple 삼징후", "bodyHtml": "<ul><li>감별: 패혈증 · 간부전/PSS · Addison · 비 베타세포 종양 · 자일리톨/인슐린 과다<\/li><li>Whipple 삼징후(증상 + 혈당 &lt;50 + 당 투여 호전): <strong>비특이적<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 6 / 12", "title": "6. 동시 혈당-인슐린 측정 & 금지 검사", "bodyHtml": "<ul><li>혈당 <strong>&lt;60 mg/dL<\/strong>(이상적 &lt;50) 시점 동일 혈청 인슐린 측정<\/li><li>참고치 초과/상단 = 가능성 높음 (1회 76%, 2회 91%) / 미만 = 배제<\/li><li><strong>I:G 비율 미권장 · 자극검사 금기<\/strong> (치명적 저혈당 위험)<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 12", "title": "7. 영상 진단 (US vs Dual-Phase CTA)", "bodyHtml": "<ul><li>복부 US: 원발 <strong>56%<\/strong>, 전이 <strong>19%<\/strong> (위음성 주의)<\/li><li><strong>Dual-phase CTA:<\/strong> 동맥기 강한 조영 증강 → 미세 종괴 검출 우수<\/li><li>최종 확진은 조직검사 및 면역조직화학 염색<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 12", "title": "8. 급성 저혈당 위기 대응", "bodyHtml": "<ul><li>가정: 섭취 가능 시 소량 식사 / 불가 시 시럽 잇몸 도포(<strong>오연 주의<\/strong>)<\/li><li>병원: 50% dextrose 희석 볼러스 후 <strong>2.5–5% 최소 CRI<\/strong><\/li><li>불응 시 <strong>Glucagon CRI<\/strong>(5–13 ng/kg/min), Dexa, Octreotide<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 12", "title": "9. 외과 절제 & 술후 합병증", "bodyHtml": "<ul><li>1차 치료: 부분 췌장절제술 + 육안 전이 병소 감량 절제<\/li><li>합병증: <strong>급성 췌장염<\/strong>(최다), <strong>일과성 고혈당/당뇨병<\/strong>(개 약 10%)<\/li><li>고양이도 수술 후 일과성 당뇨 모니터링 필수<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 12", "title": "10. 장기 내과 관리 (식이 · 스테로이드 · Diazoxide)", "bodyHtml": "<ul><li>식이: 단백질·지방·복합탄수화물 <strong>q4–6h<\/strong> (단순당 금지)<\/li><li>Prednisolone/Prednisone: 초기 ~0.5 mg/kg/일 (고양이 Prednisolone)<\/li><li><strong>Diazoxide:<\/strong> K+ 채널 개방 유지 → 개 약 <strong>70%<\/strong> 반응<\/li><\/ul>"}, {"kicker": "SLIDE 11 / 12", "title": "11. Octreotide · Streptozocin · Toceranib", "bodyHtml": "<ul><li><strong>Octreotide:<\/strong> 인슐린 억제 (단, 글루카곤/GH 억제로 저혈당 악화 주의)<\/li><li><strong>Streptozocin:<\/strong> 500 mg/m² IV, <strong>대량 식염수 이뇨 필수<\/strong>(당뇨 유발 빈번)<\/li><li><strong>Toceranib:<\/strong> 표적치료 옵션(2.5–2.75 mg/kg q48h/MWF, 근거 제한적)<\/li><\/ul>"}, {"kicker": "SLIDE 12 / 12", "title": "12. 예후 요약 (수술 vs 내과)", "bodyHtml": "<ul><li>개 수술 MST: <strong>12–14개월<\/strong> (최근 조기·병합 785–1,316일 보고)<\/li><li>개 내과 단독 MST: <strong>2–6.5개월<\/strong><\/li><li>Stage I 14개월 정상혈당 <strong>~50% vs Stage II/III 20%<\/strong><\/li><li>고양이: 1일–18개월 (최근 2례 술후 <strong>32개월<\/strong> 생존)<\/li><\/ul>"}], "infographics": [{"title": "개·고양이 Mast Cell Tumor (MCT) 핵심 임상 의사결정 흐름", "html": "<svg aria-label=\"MCT Clinical Decision Flowchart\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 720 410\" width=\"100%\">\n<defs>\n<marker id=\"arr\" markerheight=\"6\" markerwidth=\"6\" orient=\"auto-start-reverse\" refx=\"8\" refy=\"5\" viewbox=\"0 0 10 10\">\n<path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#4f6b8a\"><\/path>\n<\/marker>\n<\/defs>\n<!-- Top box -->\n<rect fill=\"#1e3a5f\" height=\"52\" rx=\"12\" width=\"300\" x=\"210\" y=\"14\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"360\" y=\"37\">의심 종괴 → FNA 세포검사 (무조건 선행)<\/text>\n<text fill=\"#c7d9ee\" font-size=\"11\" text-anchor=\"middle\" x=\"360\" y=\"55\">무과립 25~33%: Wright-Giemsa / toluidine blue / CD117<\/text>\n<!-- Arrows down split -->\n<path d=\"M 280 66 L 185 102\" fill=\"none\" marker-end=\"url(#arr)\" stroke=\"#4f6b8a\" stroke-width=\"2\"><\/path>\n<path d=\"M 440 66 L 535 102\" fill=\"none\" marker-end=\"url(#arr)\" stroke=\"#4f6b8a\" stroke-width=\"2\"><\/path>\n<!-- Canine branch -->\n<rect fill=\"#2563eb\" height=\"36\" rx=\"8\" width=\"310\" x=\"30\" y=\"106\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"185\" y=\"129\">[개 전용] Cutaneous / SQ MCT<\/text>\n<rect fill=\"#eff6ff\" height=\"62\" rx=\"10\" stroke=\"#93c5fd\" stroke-width=\"1.5\" width=\"310\" x=\"30\" y=\"154\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"12\" font-weight=\"700\" x=\"46\" y=\"176\">1. 병기 &amp; 등급 평가<\/text>\n<text fill=\"#1e293b\" font-size=\"11\" x=\"46\" y=\"194\">• 정상 크기 배액/SLN 흡인 (PRILI 95% 검출)<\/text>\n<text fill=\"#1e293b\" font-size=\"11\" x=\"46\" y=\"209\">• Patnaik + Kiupel 병기 (일치도 98.6%)<\/text>\n<path d=\"M 185 216 L 185 236\" fill=\"none\" marker-end=\"url(#arr)\" stroke=\"#4f6b8a\" stroke-width=\"2\"><\/path>\n<rect fill=\"#f0fdf4\" height=\"82\" rx=\"10\" stroke=\"#86efac\" stroke-width=\"1.5\" width=\"148\" x=\"30\" y=\"240\"><\/rect>\n<text fill=\"#166534\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"104\" y=\"261\">저위험 · 국소<\/text>\n<text fill=\"#1e293b\" font-size=\"10.5\" text-anchor=\"middle\" x=\"104\" y=\"279\">외과 1~2 cm + 근막<\/text>\n<text fill=\"#1e293b\" font-size=\"10.5\" text-anchor=\"middle\" x=\"104\" y=\"295\">불완전 시 RT (85~95%)<\/text>\n<text fill=\"#1e293b\" font-size=\"10.5\" text-anchor=\"middle\" x=\"104\" y=\"311\">또는 Stelfonta® (CR 88%)<\/text>\n<rect fill=\"#fef2f2\" height=\"82\" rx=\"10\" stroke=\"#fca5a5\" stroke-width=\"1.5\" width=\"148\" x=\"192\" y=\"240\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"266\" y=\"261\">고등급 · 전이 · 고위험<\/text>\n<text fill=\"#1e293b\" font-size=\"10.5\" text-anchor=\"middle\" x=\"266\" y=\"279\">원발+SLN 절제 고려<\/text>\n<text fill=\"#1e293b\" font-size=\"10.5\" text-anchor=\"middle\" x=\"266\" y=\"295\">VBL+CCNU+Pred 교대<\/text>\n<text fill=\"#1e293b\" font-size=\"10.5\" text-anchor=\"middle\" x=\"266\" y=\"311\">또는 TKI (Toceranib)<\/text>\n<!-- Feline branch -->\n<rect fill=\"#7c3aed\" height=\"36\" rx=\"8\" width=\"310\" x=\"380\" y=\"106\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"535\" y=\"129\">[고양이 전용] 3대 독립 증후군<\/text>\n<rect fill=\"#f5f3ff\" height=\"52\" rx=\"10\" stroke=\"#c4b5fd\" stroke-width=\"1.5\" width=\"310\" x=\"380\" y=\"154\"><\/rect>\n<text fill=\"#5b21b6\" font-size=\"12\" font-weight=\"700\" x=\"396\" y=\"175\">피부형 (Cutaneous)<\/text>\n<text fill=\"#1e293b\" font-size=\"11\" x=\"396\" y=\"193\">비만세포형: 절제(다발성 시 복부 US 필수) · 조직구형: 자연 퇴축<\/text>\n<rect fill=\"#ecfdf5\" height=\"52\" rx=\"10\" stroke=\"#6ee7b7\" stroke-width=\"1.5\" width=\"310\" x=\"380\" y=\"214\"><\/rect>\n<text fill=\"#065f46\" font-size=\"12\" font-weight=\"700\" x=\"396\" y=\"235\">비장·내장형 (Splenic/Visceral)<\/text>\n<text fill=\"#1e293b\" font-size=\"11\" x=\"396\" y=\"253\">혈액·타 장기 침범 있어도 비장절제술 최선 (MST 12~19개월)<\/text>\n<rect fill=\"#fef2f2\" height=\"52\" rx=\"10\" stroke=\"#fca5a5\" stroke-width=\"1.5\" width=\"310\" x=\"380\" y=\"274\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"12\" font-weight=\"700\" x=\"396\" y=\"295\">위장관형 · 경화성 (GI / Sclerosing)<\/text>\n<text fill=\"#1e293b\" font-size=\"11\" x=\"396\" y=\"313\">5~10 cm 절제 + 항암 / 경화성 23/25마리 2개월 내 사망<\/text>\n<!-- Bottom bar -->\n<rect fill=\"#fefce8\" height=\"46\" rx=\"10\" stroke=\"#fde047\" stroke-width=\"1.5\" width=\"660\" x=\"30\" y=\"346\"><\/rect>\n<text fill=\"#854d0e\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"360\" y=\"367\">공통 보조 관리: 탈과립 예방 (H1 + H2 차단제 또는 PPI omeprazole)<\/text>\n<text fill=\"#713f12\" font-size=\"10.5\" text-anchor=\"middle\" x=\"360\" y=\"384\">고양이는 cyproheptadine 선호 · 항종양 효과는 없으며 위장관 궤양/출혈/쇼크 예방 목적<\/text>\n<\/svg>", "caption": "Nelson & Couto 6e · Ettinger 9e · Withrow 6e · OPWG 2019 · Stefanello 2024 교차 검증 요약"}], "sources": [{"src": "Nelson & Couto 6e Ch. 81 (p. 1328)", "loc": "", "quote": "MCTs constitute approximately 20% to 25% of the skin tumors seen by practicing veterinarians... Approximately 10% to 15% of all MCTs in dogs are clinically indistinguishable from the common subcutaneous lipomas."}, {"src": "Ettinger 9e Ch. 327 (pp. 2288-2289)", "loc": "", "quote": "Mast cell tumors (MCTs) represent the most common cutaneous malignancy in the dog, accounting for 16-21% of all cutaneous tumors... Histamine, released intermittently and unpredictably from MCT granules, is thought to act on gastric parietal cells via histamine H2 receptors."}, {"src": "Ettinger 9e Ch. 327 (p. 2292)", "loc": "", "quote": "In 1 study, 67% of cutaneous and splenic/visceral MCTs had c-kit activating mutations."}, {"src": "Nelson & Couto 6e Ch. 81 (p. 1330-1331)", "loc": "", "quote": "In approximately one fourth to one third of MCTs, the granules do not stain with Diff-Quik... Buffy coat smears to search for circulating mast cells are not clinically useful."}, {"src": "Annoni et al., Vet Comp Oncol 2023", "loc": "", "quote": "One single injection of IO was effective to highlight the SLN/SLNs in 128 of 131 (98%) MCTs... PRILI was ineffective in 7 of 138 cases (5%)."}, {"src": "Stefanello et al., JVIM 2024;38:1675-1685", "loc": "", "quote": "Twenty-seven dogs had HN0, 19 HN1, 37 HN2, and 11 HN3 SLN... No nodal relapse was registered... Low grade/low-risk MCT with nonpalpable and normal sized SLN have a favorable outcome independently from the HN."}, {"src": "Nelson & Couto 6e Ch. 81 (p. 1329-1330)", "loc": "", "quote": "Using the newer two-tier grading system, there was a 98.6% consistency among six pathologists... MST for dogs with low-grade tumors was 23 months, compared with approximately 4 months for dogs with high-grade tumors. Camus et al., 2016: 88% sensitivity and 94% specificity."}, {"src": "Withrow & MacEwen 6e Ch. 21", "loc": "", "quote": "tumors were classified as high grade if they possessed (1) at least 7 mitotic figures/10 HPF, (2) at least 3 multinucleated cells/10 HPF, (3) at least 3 bizarre nuclei/10 HPF, or (4) karyomegaly."}, {"src": "OPWG Consensus (Thamm et al., Vet Comp Oncol 2019)", "loc": "", "quote": "In summary, no prognostic marker can be considered to have 100% positive and negative predictive values... ITDs in exon 11 are the most commonly characterized c-kit gene mutations, plus exons 8, 9, and rarely 17."}, {"src": "Ettinger 9e Ch. 327 (p. 2291-2292)", "loc": "", "quote": "recent evidence has suggested 1-2 cm lateral margins and 1 uninvolved fascial plane are sufficient... Two-year control rates of 85-95% are reported following RT for incompletely resected MCTs... TT CR rate 75% after 1 injection and 88% after a second injection."}, {"src": "Nelson & Couto 6e Ch. 81 (p. 1332-1333)", "loc": "", "quote": "alternating chemotherapy protocol including vinblastine, lomustine, and prednisone... 50% to 70% response rate... In a study of 21 dogs (grade 2, low-MI, regional LN+), MST was 45 months."}, {"src": "Ettinger 9e Ch. 320 (p. 2227)", "loc": "", "quote": "TOC is an orally administered small molecule drug designated a multikinase inhibitor... KIT, VEGFR2, and PDGFR beta."}, {"src": "Ettinger 9e Ch. 327 (p. 2292-2293)", "loc": "", "quote": "MCTs are the second most common cutaneous tumor in cats (~20%)... histiocytic MCT may regress spontaneously over 4 to 24 months... Splenectomy is the treatment of choice for cats with splenic MCT, even if other organ involvement is noted; MST 12 to 19 months."}, {"src": "Withrow & MacEwen 6e Ch. 21", "loc": "", "quote": "feline intestinal sclerosing MCT in 50 cats: metastatic disease to LN and/or liver in 23/36; 23 of 25 with follow-up died or were euthanized within 2 months of diagnosis."}, {"src": "Côté Clinical Veterinary Advisor (Cat / Dog)", "loc": "", "quote": "Consider cyproheptadine 2 mg/CAT PO q12-24h... recommended for feline MCT due to its antiserotonin properties and ease of administration. Solitary splenic MCT MST after splenectomy ≈4-28 months."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Acute Hemorrhagic Diarrhea Syndrome (Canine) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Acute Hemorrhagic Diarrhea Syndrome (Canine)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Acute Hemorrhagic Diarrhea Syndrome (Canine)", "subtitle": "개 급성 출혈성 설사 증후군(AHDS) — Nelson 6e · Ettinger 9e Ch. 262 · Unterer & Busch 2021 · VIN 2020 · Shmalberg 2019 교차 검증판", "date": "2026-12-29 (오전)", "session": "오전", "system": "소화기", "species": "개 전용", "rowNum": 37, "references": "Nelson & Couto 6e Ch.30 pp.462-463 (03 Digestive System Disorders_part01_p1-123.pdf 직접 열람 반영); Ettinger 9e Ch.262; Unterer & Busch (2020/2021); VINcyclopedia of Diseases — AHDS (rev. 2020)", "cards": [{"tag": "개 전용 · 용어 변경 이유", "q": "과거 '출혈성 위장염(HGE)' 대신 'AHDS'라는 명칭을 사용하는 핵심 이유는?", "qHtml": "<div>과거 '출혈성 위장염(HGE)' 대신 'AHDS'라는 명칭을 사용하는 핵심 이유는?<\/div>", "a": "내시경 생검 및 병리 검사에서 급성 괴사성·호중구성 병변이 소장과 대장에 국한 되고, 위(stomach) 염증은 동반되지 않음 이 밝혀졌기 때문입니다. 현재까지 개에서만 보고 된 질환입니다.", "aHtml": "<div>내시경 생검 및 병리 검사에서 <strong>급성 괴사성·호중구성 병변이 소장과 대장에 국한<\/strong>되고, <strong>위(stomach) 염증은 동반되지 않음<\/strong>이 밝혀졌기 때문입니다. 현재까지 <strong>개에서만 보고<\/strong>된 질환입니다.<\/div>", "sub": "", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "Nelson & Couto 6e Ch. 30 (Disorders of the Stomach)", "loc": "pp. 462–463", "quote": "The name has been changed to AHDS recently because histologically the damage is in the intestines, not the stomach... These animals are typically hemoconcentrated (PCV ≥ 55%) with normal plasma total protein concentrations... Aggressive fluid therapy is initiated to treat or prevent shock, DIC, and renal failure."}]}, {"tag": "개 전용 · 핵심 병인", "q": "AHDS의 가장 유력한 병인 독소와 분변 PCR·배양 검사의 해석 한계는?", "qHtml": "<div>AHDS의 가장 유력한 병인 독소와 분변 PCR·배양 검사의 해석 한계는?<\/div>", "a": "Clostridium perfringens type A 가 생성하는 공극 형성 독소(pore-forming toxin) NetF (31.7 kDa)가 주요 병인 인자로 지목됩니다(NetE·NetF 양성률 48.1% vs 대조군 12.1%). 단, 정상 개에서도 드물게 검출되므로 단독 확진 검사가 아닌 배제 진단 보조 로만 해석합니다.", "aHtml": "<div><strong><em>Clostridium perfringens<\/em> type A<\/strong>가 생성하는 공극 형성 독소(pore-forming toxin) <strong>NetF<\/strong>(31.7 kDa)가 주요 병인 인자로 지목됩니다(NetE·NetF 양성률 48.1% vs 대조군 12.1%). 단, 정상 개에서도 드물게 검출되므로 <strong>단독 확진 검사가 아닌 배제 진단 보조<\/strong>로만 해석합니다.<\/div>", "sub": "", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}]}, {"tag": "개 전용 · PCV 기준 재정립", "q": "AHDS 진단 시 PCV >60%가 필수인가? 내원 시 빈혈이 있다면 무엇을 의심해야 하나?", "qHtml": "<div>AHDS 진단 시 PCV &gt;60%가 필수인가? 내원 시 빈혈이 있다면 무엇을 의심해야 하나?<\/div>", "a": "필수가 아닙니다. 108마리 연구에서 내원 시 중앙값 PCV는 57%(범위 33–76%) 였고, >60%는 31%에 불과했습니다. 반대로 내원 시 빈혈(참고범위 미만) 이 있다면 AHDS가 아닌 실제 장 출혈 (지혈장애·궤양·종양 등)을 우선 감별해야 합니다.", "aHtml": "<div>필수가 아닙니다. 108마리 연구에서 내원 시 <strong>중앙값 PCV는 57%(범위 33–76%)<\/strong>였고, &gt;60%는 31%에 불과했습니다. 반대로 <strong>내원 시 빈혈(참고범위 미만)<\/strong>이 있다면 AHDS가 아닌 <strong>실제 장 출혈<\/strong>(지혈장애·궤양·종양 등)을 우선 감별해야 합니다.<\/div>", "sub": "", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 2, 5–7", "quote": "A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}]}, {"tag": "개 전용 · 필수 배제 질환", "q": "전해질 이상 없는 비전형 부신피질기능저하증과 AHDS를 감별하기 위해 추가할 기본 검사는?", "qHtml": "<div>전해질 이상 없는 비전형 부신피질기능저하증과 AHDS를 감별하기 위해 추가할 기본 검사는?<\/div>", "a": "전형적인 저나트륨·고칼륨혈증이 없는 개도 급성 출혈성 설사로 내원할 수 있으므로, 혈청 기저 코티솔(basal cortisol) 측정을 루틴 진단에 포함하는 것이 권장됩니다(<2 μg/dL 시 ACTH 자극검사). 호중구감소증 동반 시 CPV PCR 을 시행합니다.", "aHtml": "<div>전형적인 저나트륨·고칼륨혈증이 없는 개도 급성 출혈성 설사로 내원할 수 있으므로, <strong>혈청 기저 코티솔(basal cortisol)<\/strong> 측정을 루틴 진단에 포함하는 것이 권장됩니다(&lt;2 μg/dL 시 ACTH 자극검사). 호중구감소증 동반 시 <strong>CPV PCR<\/strong>을 시행합니다.<\/div>", "sub": "", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 2, 5–7", "quote": "A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}]}, {"tag": "개 전용 · 1순위 응급 치료", "q": "AHDS 초기 치료의 최우선 핵심과 쇼크·탈수 교정 목표는?", "qHtml": "<div>AHDS 초기 치료의 최우선 핵심과 쇼크·탈수 교정 목표는?<\/div>", "a": "신속하고 적극적인 정맥 결정질 수액(IV isotonic crystalloid) 요법입니다. 발병 초기에 혈관 내 수분 소실로 피부 긴장도가 정상처럼 보일 수 있으나 급격히 악화되므로, 쇼크 볼루스(예: 30 mL/kg 10분, 최대 3회) 또는 고속 CRI(40–60 mL/kg/h) 로 PCV를 정상 중간 범위 까지 교정합니다.", "aHtml": "<div><strong>신속하고 적극적인 정맥 결정질 수액(IV isotonic crystalloid)<\/strong> 요법입니다. 발병 초기에 혈관 내 수분 소실로 피부 긴장도가 정상처럼 보일 수 있으나 급격히 악화되므로, <strong>쇼크 볼루스(예: 30 mL/kg 10분, 최대 3회) 또는 고속 CRI(40–60 mL/kg/h)<\/strong>로 <strong>PCV를 정상 중간 범위<\/strong>까지 교정합니다.<\/div>", "sub": "", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 9–12, Box 2", "quote": "Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR >120 small/>100 large, RR >30, MAP <80 mmHg), Temp >39.5°C, WBC <4,000 or >25,000/µL, bands >2,500/µL, immunosuppression, or PSS/liver dysfunction."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "Nelson & Couto 6e Ch. 30 (Disorders of the Stomach)", "loc": "pp. 462–463", "quote": "The name has been changed to AHDS recently because histologically the damage is in the intestines, not the stomach... These animals are typically hemoconcentrated (PCV ≥ 55%) with normal plasma total protein concentrations... Aggressive fluid therapy is initiated to treat or prevent shock, DIC, and renal failure."}]}, {"tag": "개 전용 · 항생제 사용 원칙", "q": "비패혈성 AHDS에서 항생제를 루틴으로 쓰지 않는 이유와 반드시 써야 하는 예외 기준은?", "qHtml": "<div>비패혈성 AHDS에서 항생제를 루틴으로 쓰지 않는 이유와 반드시 써야 하는 예외 기준은?<\/div>", "a": "전향적·무작위 연구에서 비패혈성 AHDS에 항생제(Amoxicillin/clavulanate, ±Metronidazole)는 회복 기간·생존율 이득이 없고 내성·장내 불균형만 유발합니다. 예외 적응증: 수액 교정 후에도 지속되는 빈맥·저혈압·의식저하, 발열(>39.5°C), WBC <4,000 또는 >25,000/μL, 간균형 호중구 >2,500/μL(VIN은 >1.5×10⁹/L), 면역억제, PSS/간부전.", "aHtml": "<div>전향적·무작위 연구에서 <strong>비패혈성 AHDS에 항생제(Amoxicillin/clavulanate, ±Metronidazole)는 회복 기간·생존율 이득이 없고<\/strong> 내성·장내 불균형만 유발합니다. <strong>예외 적응증:<\/strong> 수액 교정 후에도 지속되는 빈맥·저혈압·의식저하, 발열(&gt;39.5°C), WBC &lt;4,000 또는 &gt;25,000/μL, 간균형 호중구 &gt;2,500/μL(VIN은 &gt;1.5×10⁹/L), 면역억제, PSS/간부전.<\/div>", "sub": "", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 9–12, Box 2", "quote": "Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR >120 small/>100 large, RR >30, MAP <80 mmHg), Temp >39.5°C, WBC <4,000 or >25,000/µL, bands >2,500/µL, immunosuppression, or PSS/liver dysfunction."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}]}, {"tag": "개 전용 · 영양 & 보조요법", "q": "장기간 금식 대신 조기 경장 영양을 권장하는 이유와 선호되는 진통제는?", "qHtml": "<div>장기간 금식 대신 조기 경장 영양을 권장하는 이유와 선호되는 진통제는?<\/div>", "a": "단기간 금식도 융모 위축·장벽 손상·세균 전위 위험을 높입니다. 조기 경장 영양(고소화성 저지방 식이, 소량 빈회) 과 항구토제( Maropitant 1 mg/kg IV/SC q24h )가 권장됩니다. 진통제는 장운동 억제·점막 손상이 적은 Buprenorphine 을 선호하며 NSAIDs는 금기 입니다.", "aHtml": "<div>단기간 금식도 융모 위축·장벽 손상·세균 전위 위험을 높입니다. <strong>조기 경장 영양(고소화성 저지방 식이, 소량 빈회)<\/strong>과 항구토제(<strong>Maropitant 1 mg/kg IV/SC q24h<\/strong>)가 권장됩니다. 진통제는 장운동 억제·점막 손상이 적은 <strong>Buprenorphine<\/strong>을 선호하며 <strong>NSAIDs는 금기<\/strong>입니다.<\/div>", "sub": "", "sources": [{"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 9–12, Box 2", "quote": "Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR >120 small/>100 large, RR >30, MAP <80 mmHg), Temp >39.5°C, WBC <4,000 or >25,000/µL, bands >2,500/µL, immunosuppression, or PSS/liver dysfunction."}]}, {"tag": "개 전용 · 예후 & 장기 합병증", "q": "입원 치료 시 AHDS의 단기 생존율과 장기적으로 흔히 남는 위장관 후유증은?", "qHtml": "<div>입원 치료 시 AHDS의 단기 생존율과 장기적으로 흔히 남는 위장관 후유증은?<\/div>", "a": "대부분 24–72시간 내 빠르게 회복 하며 입원 시 사망률 <10%(생존율 90–95%, 비항생제 128마리 코호트 98%) 입니다. 그러나 약 30% 에서 추후 만성 설사 가 발생하므로(대조군 14%), 장벽 회복·프로바이오틱스·항생제 절제가 장기 예후에도 중요합니다.", "aHtml": "<div>대부분 <strong>24–72시간 내 빠르게 회복<\/strong>하며 입원 시 <strong>사망률 &lt;10%(생존율 90–95%, 비항생제 128마리 코호트 98%)<\/strong>입니다. 그러나 약 <strong>30%<\/strong>에서 추후 <strong>만성 설사<\/strong>가 발생하므로(대조군 14%), 장벽 회복·프로바이오틱스·항생제 절제가 장기 예후에도 중요합니다.<\/div>", "sub": "", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}]}], "summary": [{"title": "① 정의 · 역학 · 명칭 변경 배경 [개 전용]", "bodyHtml": "<div>\n<p><strong>Acute Hemorrhagic Diarrhea Syndrome (AHDS)<\/strong>는 갑작스러운 심한 혈성 설사와 장강 내 대량 체액 손실을 특징으로 하는 <strong>개 전용<\/strong> 급성 위장관 증후군입니다. <\/p>\n<ul>\n<li><strong>HGE 명칭 폐기 이유:<\/strong> 내시경 생검 연구에서 급성 괴사성·호중구성 병변이 <strong>소장과 대장에만 국한<\/strong>되고 위(stomach) 염증은 없음이 확인되어, 기존 '출혈성 위장염(HGE)' 대신 AHDS를 표준 용어로 사용합니다.<\/li>\n<li><strong>호발 개체:<\/strong> 연령·품종 무관하게 발생 가능하나, 주로 <strong>중년령(중앙값 5.0세, 0.3–16세) 소형·토이 품종(중앙값 9.8 kg, 1.5–55.2 kg)<\/strong>에서 흔합니다(Yorkshire terrier, Miniature schnauzer, Miniature pinscher, Maltese, Dachshund, Toy poodle, Bichon frise, Shetland sheepdog, CKCS 등).<\/li>\n<li><strong>유발 요인·계절성:<\/strong> 전형적으로 식이 변화나 쓰레기 섭취 병력이 없으며, 한 연구에서는 겨울철 발병률이 유의하게 높았습니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "Nelson & Couto 6e Ch. 30 (Disorders of the Stomach)", "loc": "pp. 462–463", "quote": "The name has been changed to AHDS recently because histologically the damage is in the intestines, not the stomach... These animals are typically hemoconcentrated (PCV ≥ 55%) with normal plasma total protein concentrations... Aggressive fluid therapy is initiated to treat or prevent shock, DIC, and renal failure."}]}, {"title": "② 병태생리 · 독소 기전 (NetF) · 감별", "bodyHtml": "<div>\n<p>급성 장 점막 상피 괴사와 혈관 투과성 급증으로 수분·전해질·단백질이 혈관 내에서 장강으로 급격히 이동합니다. <\/p>\n<ul>\n<li><strong><em>C. perfringens<\/em> type A 및 NetF:<\/strong> 2015년 치명적 AHDS 균주 유전체 분석에서 공극 형성 독소 <strong>NetE(32.9 kDa)·NetF(31.7 kDa)·NetG(31.7 kDa)<\/strong>가 규명되었습니다. 분변 PCR에서 NetE/NetF 양성률이 AHDS(48.1%)에서 대조군(12.1%)보다 유의하게 높았으며, 유사 장병변을 보이는 파르보바이러스(CPV) 개에서는 검출되지 않았습니다.<\/li>\n<li><strong>다른 균주 연구:<\/strong> 2019년 노르웨이 집단 발병에서 <em>Providencia alcalifaciens<\/em>가 다수 분리되어 단일 병원체 또는 유발 인자 여부가 연구 중입니다.<\/li>\n<li><strong>핵심 감별진단:<\/strong> 개 파르보바이러스(CPV), 살모넬라·캄필로박터, 급성 췌장염, 비전형 부신피질기능저하증(애디슨병), 장폐색/장중첩/장간막염전, 약물·독소(NSAIDs, 항응고제, 독시사이클린), 응고장애, 급성 간/신부전.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}]}, {"title": "③ 임상증상 · 혈액검사 · 진단 전략", "bodyHtml": "<div>\n<p>현재 비침습적 단일 확진 검사는 없으며, <strong>전형적 임상 경과 + 다른 출혈성 설사 원인 배제<\/strong>로 진단합니다. <\/p>\n<ul>\n<li><strong>증상·신체검사:<\/strong> 약 50%(VIN 80%)에서 구토가 선행 후 수 시간 내 혈변이 나타납니다. 초기에는 혈관 내 수분 소실 위주라 <strong>피부 긴장도가 정상처럼 보일 수 있음<\/strong>에 주의합니다. 대부분 정상 체온·저체온이며 심한 복통은 드묾니다.<\/li>\n<li><strong>PCV 해석 (중요 교정):<\/strong> 108마리 연구에서 중앙값 <strong>PCV 57%(범위 33–76%)<\/strong>, &gt;60%는 31%에 불과했습니다. <strong>내원 시 빈혈(참고치 미만)은 AHDS가 아닌 실제 장 출혈<\/strong>(응고장애·궤양·종양)을 의미합니다.<\/li>\n<li><strong>백혈구·생화학:<\/strong> 스트레스성 백혈구상 및 경미한 좌방이동(약 50%)이 흔하나, <strong>호중구감소증<\/strong>(CPV 의심), <strong>호중구 &gt;20,000/μL 또는 간균형 &gt;2,500/μL<\/strong>(패혈증·전위 의심)는 추가 정밀 검사가 필수입니다.<\/li>\n<li><strong>권장 기본 검사:<\/strong> PCV/TP, CBC, 혈청화학(젖산·전해질·알부민), 요비중(USG, 수액 전 신전성/신성 감별), 분변검사(기생충·CPV PCR), <strong>기저 코티솔<\/strong>(&lt;2 μg/dL 시 ACTH 자극검사).<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 2, 5–7", "quote": "A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}, {"src": "Nelson & Couto 6e Ch. 31 (Disorders of the Intestinal Tract)", "loc": "pp. 482–483", "quote": "Patients are classically smaller breed dogs (e.g., Yorkshire Terriers, Schnauzers, Miniature Pinschers, Maltese). Diagnosis is by exclusion of other causes. Most patients have an increased PCV. Timely fluid therapy is associated with an excellent prognosis. Antimicrobial therapy has not been found beneficial."}]}, {"title": "④ 치료 프로토콜 (수액 · 항생제 절제 · 영양 · 진통)", "bodyHtml": "<div>\n<div>\n<table>\n<thead><tr><th>치료 영역<\/th><th>표준 권장 약제 / 전략<\/th><th>용량 · 임상 주의사항<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>1순위 수액<\/strong><\/td><td>등장성 결정질 수액 (LRS / Acetated Ringer's)<\/td><td>쇼크 볼루스 30 mL/kg 10분(최대 3회) 또는 CRI 40–60 mL/kg/h.<br/>목표: PCV 정상 중간, HR &lt;120(소형)/&lt;100(대형), CRT &lt;2초<\/td><\/tr>\n<tr><td><strong>저단백 교정<\/strong><\/td><td>혈장(FFP) · 합성 콜로이드 · 알부민<\/td><td>Albumin &lt;1.5–2.0 g/dL + 부종/삼출/저혈량 시 고려.<br/>혈장 20–25 mL/kg(DIC는 10–20 mL/kg); 사람 알부민은 제3형 과민반응 주의<\/td><\/tr>\n<tr><td><strong>항생제 원칙<\/strong><\/td><td><strong>비패혈성 AHDS: 비권장<\/strong><br/>예외 시 Amoxicillin/clavulanate<\/td><td>예외 기준 충족 시 20/2.5 mg/kg IV/SC/PO q8–12h (또는 Cefotaxime 50 mg/kg IV q8h). Metronidazole 추가 이득 없음<\/td><\/tr>\n<tr><td><strong>항구토 · 점막<\/strong><\/td><td>Maropitant / Ondansetron / Sucralfate<\/td><td>Maropitant 1 mg/kg IV/SC q24h (장폐색 배제 필수).<br/>Sucralfate 20–40 mg/kg PO q8–12h(식도 손상 예방, 타 약물 2시간 간격)<\/td><\/tr>\n<tr><td><strong>진통 · 영양<\/strong><\/td><td>Buprenorphine / 조기 경장 영양<\/td><td>Buprenorphine 5–20 μg/kg IV/SC q6–8h 선호 (<strong>NSAIDs 금기<\/strong>).<br/>고소화성 저지방 식이 소량 빈회 (12–24시간 내 개시 가능)<\/td><\/tr>\n<tr><td><strong>장내 미생물<\/strong><\/td><td>다균주 프로바이오틱스 / FMT(연구 중)<\/td><td>유익균(<em>Blautia, C. hiranonis<\/em>) 회복 촉진 · 독소형 <em>C. perfringens<\/em> 억제.<br/>Shmalberg 2019: 설사 회복일 프로바이오틱스 3.5일 vs 메트로니다졸 4.6일 vs 위약 4.8일 (p=0.17)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p><strong>항생제 투여 예외 기준 (Unterer &amp; Busch Box 2 · Ettinger 9e Ch. 262):<\/strong> ① 수액·진통 후에도 지속되는 의식저하/빈맥/빈호흡(RR &gt;30)/저혈압(MAP &lt;80 mmHg) ② 내원 시 체온 &gt;39.5°C, WBC &lt;4,000 또는 &gt;25,000/μL, 간균형 &gt;2,500/μL ③ 면역억제·호중구감소증 ④ 간 세균 제거 장애(PSS·간부전). <\/p>\n<\/div>", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 9–12, Box 2", "quote": "Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR >120 small/>100 large, RR >30, MAP <80 mmHg), Temp >39.5°C, WBC <4,000 or >25,000/µL, bands >2,500/µL, immunosuppression, or PSS/liver dysfunction."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "Shmalberg et al., Front Vet Sci (2019;6:163)", "loc": "p. 1 (Abstract)", "quote": "Dogs presenting with acute diarrhea achieved acceptable fecal consistency after 3.5 ± 2.2 days when receiving probiotic, 4.6 ± 2.4 days with oral metronidazole, and 4.8 ± 2.9 days with placebo (p = 0.17). Failed to provide evidence for the common use of metronidazole."}]}, {"title": "⑤ 합병증 모니터링 · 단기/장기 예후", "bodyHtml": "<div>\n<p>합병증이 없는 AHDS는 적극적인 수액·대증요법만으로 <strong>24–72시간 내 빠르게 회복<\/strong>합니다. <\/p>\n<ul>\n<li><strong>주요 합병증 점검 (24–48시간 내 호전 없을 시):<\/strong> 패혈증·세균 전위(혈액·복수·림프절 배양), 파종성 혈관내 응고(DIC, 응고계·D-dimer), 중증 저알부민혈증(&lt;2.0 g/dL, 수액 후 재측정·UPCR·담즙산), 장중첩·췌장염.<\/li>\n<li><strong>모니터링 주기:<\/strong> 초기 6–12시간 간격으로 PCV/TS, 전해질, 혈당, 체중, 활력징후, 소변 배출 확인(수액 과부하 주의).<\/li>\n<li><strong>예후:<\/strong> 입원 치료 시 <strong>사망률 &lt;10%(생존율 90–95%; 항생제 미투여 128마리 코호트 생존율 98%)<\/strong>. 단, 추후 <strong>약 30%에서 만성 설사<\/strong>가 발생(대조군 14%)하므로 장기 장벽 손상과 불필요한 항생제·PPI 사용을 피하는 것이 중요합니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}, {"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 2, 5–7", "quote": "A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism."}]}, {"title": "⑥ 참고 출처 목록 & 대용량 미열람 고지", "bodyHtml": "<div>\n<ul>\n<li><strong>열람·교차 검증 완료 (5개 파일):<\/strong>\n<ul>\n<li><code>Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part14_p419-547.pdf<\/code> (Nelson &amp; Couto 6e Ch. 26, 30, 31, pp. 462–463, 482–483, 8.60 MB)<\/li>\n<li><code>Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part32_p1995-2140.pdf<\/code> (Ettinger 9e Ch. 262 <em>Small Intestinal Diseases<\/em>, pp. 1704–1705, 6.45 MB)<\/li>\n<li><code>AHDS in dogs (2021).pdf<\/code> (Unterer &amp; Busch, <em>Vet Clin Small Anim<\/em> 2020/2021, 14쪽 전문, 0.95 MB)<\/li>\n<li><code>Diarrhea Syndrome, Acute Hemorrhagic - VINcyclopedia of Diseases - VIN.pdf<\/code> (rev. 8/24/2020, 6쪽 전문, 0.54 MB)<\/li>\n<li><code>Diarrhea_Probiotics vs Metronidazole (2019).pdf<\/code> (Shmalberg et al., <em>Front Vet Sci<\/em> 2019;6:163, 0.41 MB)<\/li>\n<\/ul>\n<\/li>\n<li><strong>추가 열람 확인 (분할본 반영):<\/strong>\n<ul>\n<li><code>03 Digestive System Disorders.pdf<\/code> (10.09 MB — Nelson Part III 통권 원본, 10 MB 소폭 초과로 분할본 <code>part14<\/code>으로 대체 열람)<\/li>\n<\/ul>\n<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [{"kicker": "01 / 10 · 정의·역학", "title": "HGE에서 AHDS로: 개 전용 급성 출혈성 설사", "bodyHtml": "<div>\n<div>\n<ul><li>위(stomach) 염증 없이 소·대장 급성 괴사성·호중구성 장염만 발생<\/li><li>호발: 소형·토이 품종, 중년령(중앙값 5.0세, 9.8 kg; 요크셔·말티즈·미니핀·슈나우저 등)<\/li><li>겨울철 발병 증가 보고 · 식이 변화/부주의와 무관한 경우가 전형적<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "02 / 10 · 병태생리", "title": "C. perfringens NetF 독소와 혈관 투과성 급증", "bodyHtml": "<div>\n<div>\n<ul><li>NetF(31.7 kDa) 공극 형성 독소 양성률: AHDS 48.1% vs 대조군 12.1%<\/li><li>급성 장 점막 괴사 → 혈관 내 수분·단백질이 장강으로 급격히 소실<\/li><li>파르보바이러스(CPV) 장염에서는 NetF 균주가 검출되지 않아 단순 이차 과증식 아님<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "03 / 10 · 임상징후", "title": "전형적 증상 경과와 초기 탈수 함정", "bodyHtml": "<div>\n<div>\n<ul><li>약 50%(VIN 80%)에서 구토가 선행 후 수 시간 내 혈변(라즈베리 잼 양상) 발생<\/li><li>혈관 내 수분 손실이 빨라 초기 피부 긴장도는 정상처럼 보일 수 있음<\/li><li>대부분 정상 체온·저체온이며 심한 복통은 드묾(복통 심하면 췌장염·장중첩 감별)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "04 / 10 · 혈액검사 함정", "title": "PCV 중앙값 57% — 빈혈 시 다른 원인 의심", "bodyHtml": "<div>\n<div>\n<ul><li>과거 기준 PCV &gt;60%는 108마리 연구 중 31%에 불과(중앙값 57%, 범위 33–76%)<\/li><li>내원 시 빈혈(참고치 미만)은 AHDS가 아닌 지혈장애·궤양·종양 등 실제 출혈 시사<\/li><li>초기 저알부민혈증은 &lt;10%이나 수액 재수화 후 재평가가 필수<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "05 / 10 · 감별진단", "title": "반드시 배제해야 할 핵심 질환", "bodyHtml": "<div>\n<div>\n<ul><li>감염: 개 파르보바이러스(CPV, 호중구감소 시 PCR), 살모넬라·캄필로박터<\/li><li>내분비·장기: 비전형 부신피질기능저하증(기저 코티솔 측정), 급성 췌장염·간/신부전<\/li><li>외과·독소: 이물·장중첩·장간막염전, NSAIDs·항응고성 쥐약·응고장애<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "06 / 10 · 수액 치료", "title": "최우선 1차 처치: 신속한 결정질 수액 교정", "bodyHtml": "<div>\n<div>\n<ul><li>쇼크 볼루스: 등장성 결정질 수액 30 mL/kg 10분 (최대 3회 반복) 또는 40–60 mL/kg/h<\/li><li>임상 목표: HR &lt;120(소형)/&lt;100(대형), CRT &lt;2초, PCV 정상 중간 범위<\/li><li>저알부민 &lt;1.5–2.0 g/dL·부종/삼출 동반 시 혈장(20–25 mL/kg) 또는 콜로이드/알부민<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "07 / 10 · 항생제 절제", "title": "비패혈성 AHDS는 항생제 불필요 (다중 RCT)", "bodyHtml": "<div>\n<div>\n<ul><li>Amoxicillin/clavulanate ± Metronidazole 모두 위약 대비 회복·생존율 이득 없음<\/li><li>무분별한 항생제는 내성 E. coli 증가 및 장기 장내 불균형(dysbiosis) 초래<\/li><li>분변 내 C. perfringens 배양·CPE·NetF 양성은 항생제 투여 근거가 아님<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "08 / 10 · 예외 항생제 기준", "title": "반드시 항생제를 고려하는 4가지 범주 (Box 2)", "bodyHtml": "<div>\n<div>\n<ul><li>수액·진통 교정 후 지속되는 전신 불안정: 의식저하, 빈맥, RR &gt;30, MAP &lt;80 mmHg<\/li><li>전신 염증: 체온 &gt;39.5°C, WBC &lt;4,000 또는 &gt;25,000/μL, 밴드 &gt;2,500/μL<\/li><li>면역저하(호중구감소·면역억제제) 또는 간 세균 제거 장애(PSS·간부전)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "09 / 10 · 보조·영양 요법", "title": "조기 경장 영양 · 항구토제 · 진통제 · 프로바이오틱스", "bodyHtml": "<div>\n<div>\n<ul><li>금식 지양: 고소화성 저지방 식이 소량 빈회(장벽 회복·세균 전위 예방)<\/li><li>항구토: Maropitant 1 mg/kg IV/SC q24h (장폐색 배제 후 투여)<\/li><li>진통: Buprenorphine 선호(장운동 억제 최소화), NSAIDs 금기 · 다균주 프로바이오틱스 고려<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "10 / 10 · 예후·장기 추적", "title": "단기 회복은 빠르나 약 30%에서 만성 설사 주의", "bodyHtml": "<div>\n<div>\n<ul><li>비합병증 AHDS는 수액·대증요법만으로 24–72시간 내 급격히 회복<\/li><li>입원 사망률 &lt;10% (생존율 90–95%, 비항생제 128마리 연구 98%)<\/li><li>추후 만성 설사 위험 약 30%(대조군 14%) — PPI·불필요한 항생제 남용 회피<\/li><\/ul>\n<\/div>\n<\/div>"}], "infographics": [{"title": "AHDS [개 전용] 진단 · 수액 · 항생제 의사결정 맵", "html": "<svg aria-label=\"개 AHDS 진단 및 치료 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 430\" width=\"100%\">\n<rect fill=\"var(--surface-2)\" height=\"430\" rx=\"16\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<!-- 1. Presentation & PCV -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"34\">1. 내원 시 1차 감별 (PCV &amp; 임상 징후)<\/text>\n<rect fill=\"#dc2626\" height=\"64\" rx=\"10\" width=\"198\" x=\"28\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"127\" y=\"72\">급성 혈성 설사 + 구토<\/text>\n<text fill=\"#fee2e2\" font-size=\"10.5\" text-anchor=\"middle\" x=\"127\" y=\"90\">소형·중년령 · 초기 피부긴장 정상 가능<\/text>\n<text fill=\"#fee2e2\" font-size=\"10.5\" text-anchor=\"middle\" x=\"127\" y=\"104\">반드시 PCV / TP 즉시 측정<\/text>\n<rect fill=\"#2563eb\" height=\"64\" rx=\"10\" width=\"198\" x=\"242\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"341\" y=\"72\">PCV 정상·상승 (중앙값 57%)<\/text>\n<text fill=\"#dbeafe\" font-size=\"10.5\" text-anchor=\"middle\" x=\"341\" y=\"90\">AHDS 강력 시사 (&gt;60%는 31%)<\/text>\n<text fill=\"#dbeafe\" font-size=\"10.5\" text-anchor=\"middle\" x=\"341\" y=\"104\">기저 코티솔·CPV PCR 배제<\/text>\n<rect fill=\"#ca8a04\" height=\"64\" rx=\"10\" width=\"196\" x=\"456\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"554\" y=\"72\">내원 시 빈혈 (참고치 미만)<\/text>\n<text fill=\"#fef9c3\" font-size=\"10.5\" text-anchor=\"middle\" x=\"554\" y=\"90\">AHDS 가능성 낮음<\/text>\n<text fill=\"#fef9c3\" font-size=\"10.5\" text-anchor=\"middle\" x=\"554\" y=\"104\">지혈장애·궤양·종양 우선 검사<\/text>\n<!-- 2. Fluid First -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"148\">2. 최우선 처치 — 신속 결정질 수액 + 재평가<\/text>\n<rect fill=\"var(--surface)\" height=\"66\" rx=\"12\" stroke=\"#0d9488\" stroke-width=\"1.6\" width=\"624\" x=\"28\" y=\"162\"><\/rect>\n<text fill=\"#0d9488\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"186\">IV 등장성 결정질 수액: 쇼크 볼루스 30 mL/kg 10분 (최대 3회) 또는 40–60 mL/kg/h<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"340\" y=\"206\">목표: PCV 정상 중간 · HR &lt;120(소형)/&lt;100(대형) · CRT &lt;2초 · 조기 경장 영양 + Maropitant + Buprenorphine<\/text>\n<text fill=\"var(--muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"340\" y=\"221\">※ 수액 재수화 후 알부민 재평가 (&lt;1.5–2.0 g/dL 시 혈장/콜로이드/알부민 고려) · NSAIDs 금기<\/text>\n<!-- 3. Antibiotic Decision -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"264\">3. 재수화 후 항생제 사용 여부 분기 (Box 2)<\/text>\n<rect fill=\"var(--surface)\" height=\"126\" rx=\"12\" stroke=\"#16a34a\" stroke-width=\"1.6\" width=\"302\" x=\"28\" y=\"278\"><\/rect>\n<text fill=\"#16a34a\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"179\" y=\"302\">비패혈성 AHDS → 항생제 NO<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"179\" y=\"324\">수액 · 대증요법만으로 24–72h 내 회복<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"179\" y=\"344\">RCT 결과 회복 기간·생존율 이득 없음<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"179\" y=\"362\">분변 PCR(NetF/CPE) 양성만으로 투여 금지<\/text>\n<text fill=\"#16a34a\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"179\" y=\"388\">생존율 90–95% (코호트 최대 98%)<\/text>\n<rect fill=\"var(--surface)\" height=\"126\" rx=\"12\" stroke=\"#dc2626\" stroke-width=\"1.6\" width=\"302\" x=\"350\" y=\"278\"><\/rect>\n<text fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"501\" y=\"302\">예외 기준 충족 → 항생제 YES<\/text>\n<text fill=\"var(--ink)\" font-size=\"11\" text-anchor=\"middle\" x=\"501\" y=\"324\">수액 후에도 지속: 의식저하·빈맥·MAP &lt;80<\/text>\n<text fill=\"var(--ink)\" font-size=\"11\" text-anchor=\"middle\" x=\"501\" y=\"342\">체온 &gt;39.5°C · WBC &lt;4k/&gt;25k · 밴드 &gt;2.5k<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"501\" y=\"360\">면역저하 / 호중구감소 / PSS·간부전<\/text>\n<text fill=\"#dc2626\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"501\" y=\"388\">Amoxicillin/clavulanate (±배양·감수성)<\/text>\n<\/svg>", "caption": "Nelson 6e · Ettinger 9e Ch. 262 · Unterer & Busch 2021 · VIN 2020 통합"}], "sources": [{"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "Nelson & Couto 6e Ch. 30 (Disorders of the Stomach)", "loc": "pp. 462–463", "quote": "The name has been changed to AHDS recently because histologically the damage is in the intestines, not the stomach... These animals are typically hemoconcentrated (PCV ≥ 55%) with normal plasma total protein concentrations... Aggressive fluid therapy is initiated to treat or prevent shock, DIC, and renal failure."}, {"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}, {"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 2, 5–7", "quote": "A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}, {"src": "Nelson & Couto 6e Ch. 31 (Disorders of the Intestinal Tract)", "loc": "pp. 482–483", "quote": "Patients are classically smaller breed dogs (e.g., Yorkshire Terriers, Schnauzers, Miniature Pinschers, Maltese). Diagnosis is by exclusion of other causes. Most patients have an increased PCV. Timely fluid therapy is associated with an excellent prognosis. Antimicrobial therapy has not been found beneficial."}, {"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 9–12, Box 2", "quote": "Two prospective studies showed that in dogs with aseptic AHDS, antibiotics do not change outcome or time to recovery. Criteria justifying antibiotics: persistent systemic signs after rehydration (HR >120 small/>100 large, RR >30, MAP <80 mmHg), Temp >39.5°C, WBC <4,000 or >25,000/µL, bands >2,500/µL, immunosuppression, or PSS/liver dysfunction."}, {"src": "Ettinger 9e Ch. 262 (Small Intestinal Diseases)", "loc": "pp. 1704–1705", "quote": "AHDS is the preferred terminology as HGE implies gastric involvement and a recent study noted lesions only within the intestine. Treatment of AHDS is supportive, with intravenous fluid therapy given at rapid rates until the PCV is in the mid-normal range. Antibiotics should be restricted to patients with signs of severe systemic complications, systemic inflammation, neutropenia, immunosuppression, or impaired hepatic clearance."}, {"src": "Shmalberg et al., Front Vet Sci (2019;6:163)", "loc": "p. 1 (Abstract)", "quote": "Dogs presenting with acute diarrhea achieved acceptable fecal consistency after 3.5 ± 2.2 days when receiving probiotic, 4.6 ± 2.4 days with oral metronidazole, and 4.8 ± 2.9 days with placebo (p = 0.17). Failed to provide evidence for the common use of metronidazole."}, {"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 1–4", "quote": "The principal intestinal lesions reflect an acute necrotizing and neutrophilic enterocolitis without involvement of the stomach... NetF (31.7 kDa) is likely a major virulence factor responsible for AHDS. Mortality rate is less than 10% in hospitalized dogs; about 30% of dogs develop chronic diarrhea later in life."}, {"src": "VINcyclopedia of Diseases — AHDS (Canine)", "loc": "rev. 8/24/2020", "quote": "AHDS has only been documented in dogs. In one study of 108 affected dogs, mean HCT was 57.1%; HCT was >60% in 31%. Another study of 128 dogs with idiopathic AHDS reported a 98% survival rate without antibiotics. Survival rate is 90–95% with appropriate therapy."}, {"src": "Unterer & Busch, Vet Clin Small Anim (2020/2021)", "loc": "pp. 2, 5–7", "quote": "A study including 108 dogs with AHDS showed that the median PCV at presentation is 57% with a range of 33% to 76%. Anemia at presentation always indicates true intestinal bleeding... It is advisable to include a serum basal cortisol level in the routine diagnostic workup to rule out atypical hypoadrenocorticism."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

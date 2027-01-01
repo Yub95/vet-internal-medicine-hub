@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GI Protectants (ACVIM 2018) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">GI Protectants (ACVIM 2018)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "GI Protectants (ACVIM 2018)", "subtitle": "Nelson 6e·Ettinger 9e·ACVIM·AAHA 종합 (6종) · 2026-12-21", "date": "2026-12-19 (오후)", "session": "오후", "system": "소화기", "species": "", "rowNum": 17, "references": "Nelson & Couto 6e (03 Digestive System Disorders.pdf), Ettinger 9e (261_-Gastric_Diseases.pdf), ACVIM Gastrointestinal protectant (2018).pdf (Marks et al., JVIM 2018;32:1823-1840), AAHA_Pain Management (2022).pdf, ACVIM_CIE (2026).pdf, Small Animal Medical Differential Diagnosis 4e", "cards": [{"tag": "", "q": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "qHtml": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "a": "고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다. ISCAID 2019 & SA Diff Dx 4e: 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.", "aHtml": "<ul><li>고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다.<\/li><li><strong>ISCAID 2019 &amp; SA Diff Dx 4e:<\/strong> 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "qHtml": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "a": "고양이 당뇨병 , 개 쿠싱병 에서 요로감염 취약성이 높다. 요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 무증상 세균뇨 와 진성 감염을 구별할 수 없다.", "aHtml": "<ul><li><span>고양이<\/span> <strong>당뇨병<\/strong>, <span>개<\/span> <strong>쿠싱병<\/strong>에서 요로감염 취약성이 높다.<\/li><li>요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 <strong>무증상 세균뇨<\/strong>와 진성 감염을 구별할 수 없다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "qHtml": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "a": "산발성 방광염: 7–10일 → 3–5일 (증상 소실 시 재요배양 비권고) 신우신염: 4–6주 → 10–14일 (종료 1–2주 후 크레아티닌·요배양 재검)", "aHtml": "<ul><li><strong>산발성 방광염:<\/strong> 7–10일 → <strong>3–5일<\/strong> (증상 소실 시 재요배양 비권고)<\/li><li><strong>신우신염:<\/strong> 4–6주 → <strong>10–14일<\/strong> (종료 1–2주 후 크레아티닌·요배양 재검)<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "qHtml": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "a": "하부 UTI: 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상. 신우신염: PU/PD·발열·신장통· 세포/과립 원주 ·신우 확장(만성 시 사구체신염 유발 가능). 전립선염(개): 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.", "aHtml": "<ul><li><strong>하부 UTI:<\/strong> 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상.<\/li><li><strong>신우신염:<\/strong> PU/PD·발열·신장통·<strong>세포/과립 원주<\/strong>·신우 확장(만성 시 사구체신염 유발 가능).<\/li><li><strong>전립선염(개):<\/strong> 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "qHtml": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "a": "경구 시프로플록사신은 개에서 생체이용률이 예측 불가능하고 전립선 침투가 낮다. 수의용 FQ 또는 TMS 사용. 급성 4주, 만성 4–6주 (+ 비번식견 중성화 권고).", "aHtml": "<ul><li>경구 시프로플록사신은 개에서 <strong>생체이용률이 예측 불가능하고 전립선 침투가 낮다.<\/strong><\/li><li>수의용 FQ 또는 TMS 사용. <strong>급성 4주, 만성 4–6주<\/strong> (+ 비번식견 중성화 권고).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "qHtml": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "a": "엔로플록사신: 망막변성 위험 → 가급적 지양, 불가피 시 ≤5 mg/kg/day 엄수. 포스포마이신: 고양이 사용 금지 (개 MDR 보류 약제).", "aHtml": "<ul><li><strong>엔로플록사신:<\/strong> 망막변성 위험 → 가급적 지양, 불가피 시 <strong>≤5 mg/kg/day<\/strong> 엄수.<\/li><li><strong>포스포마이신:<\/strong> <strong>고양이 사용 금지<\/strong>(개 MDR 보류 약제).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "qHtml": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "a": "ISCAID 2019: 시작 ≤60분 전 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단. ACVIM UI 2024 (AUS/중재술): 마취 유도 20분 이내 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.", "aHtml": "<ul><li><strong>ISCAID 2019:<\/strong> 시작 <strong>≤60분 전<\/strong> 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단.<\/li><li><strong>ACVIM UI 2024 (AUS/중재술):<\/strong> 마취 유도 <strong>20분 이내<\/strong> 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "qHtml": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "a": "팁 집락화율이 42–56% 에 달하며 방광염을 예측하지 못한다. 감염 의심 시 기존 카테터 제거 → 방광천자 (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).", "aHtml": "<ul><li>팁 집락화율이 <strong>42–56%<\/strong>에 달하며 방광염을 예측하지 못한다.<\/li><li>감염 의심 시 기존 카테터 제거 → <strong>방광천자<\/strong> (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).<\/li><\/ul>", "sub": "", "sources": []}], "summary": [{"title": "① 정의 · 위장관 보호제 분류 · 작용기전", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> <strong>ACVIM 2018<\/strong> 합의문은 위산 억제제 및 점막 보호제를 <strong>PPI(omeprazole, pantoprazole, esomeprazole)<\/strong>, <strong>H2RA(famotidine, ranitidine)<\/strong>, <strong>misoprostol(PGE1 유도체)<\/strong>, <strong>sucralfate<\/strong>로 분류하며, 궤양·미란·역류성 식도염에서 근거 기반 사용을 강조한다. <\/p>\n<\/div>", "sources": [{"src": "ACVIM Gastrointestinal protectant (2018).pdf", "loc": "", "quote": "proton pump inhibitors (PPIs), histamine type-2 receptor antagonists (H2RAs), misoprostol, and sucralfate... decrease gastric acidity or promote mucosal protective mechanisms."}, {"src": "Ettinger 9e (261_-Gastric_Diseases.pdf)", "loc": "", "quote": "acid suppressants (PPIs, sucralfate) are reserved for patients in which gastric erosion or ulceration is suspected based on hematemesis or melena."}]}, {"title": "② 적응증 · 비적응증 · 감별진단", "bodyHtml": "<div>\n<p><strong>Ettinger 9e (Ch. 261)<\/strong>는 PPI·sucralfate를 토혈·흑색변 등 <strong>위 미란/궤양 의심 환자<\/strong>에 우선 적용하도록 제한한다. <strong>ACVIM CIE (2026)<\/strong>는 만성 구토·설사 환자에서 간담도·부신(ACTH 자극)·췌장 등 외장기 원인을 우선 배제할 것을 강하게 권고한다. <\/p>\n<\/div>", "sources": [{"src": "ACVIM_CIE (2026).pdf", "loc": "", "quote": "conditions affecting other organs causing overlapping GI signs (SOR = strong)."}, {"src": "AAHA_Pain Management (2022).pdf", "loc": "", "quote": "prescribing a nonsteroidal anti-inflammatory drug (NSAID)... risk mitigation."}]}, {"title": "③ 내시경 · 생검 · 진단 주의점", "bodyHtml": "<div>\n<p><strong>Nelson &amp; Couto 6e (Ch. 03)<\/strong>는 내시경이 고려되는 환자에서 <strong>sucralfate 사전 투여 금지<\/strong>를 강조하며, 진단적 생검 시 최소 <strong>6–8개의 점막 전층 검체<\/strong>를 채취하도록 권고한다. 또한 영상(X-ray/초음파)으로 종괴·이물·침윤 여부를 선별한다. <\/p>\n<\/div>", "sources": [{"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "Do not administer sucralfate if endoscopy might be performed... at least six to eight samples of excellent size and depth (full thickness of mucosa)."}]}, {"title": "④ 치료 프로토콜 · 약물 비교 · 종별 주의", "bodyHtml": "<div>\n<table>\n<tr><th>약물군<\/th><th>핵심 특징 · 주의 (ACVIM 2018 / Ettinger 261)<\/th><\/tr>\n<tr><td><strong>PPI<\/strong><\/td><td>궤양·중증 역류 1차 선택. 일 2회 투여 우월(종별·제제별 평가). 일부 개에서 일 1회 경구 esomeprazole 효과 보고.<\/td><\/tr>\n<tr><td><strong>H2RA (Famotidine)<\/strong><\/td><td>개 <strong>3–13일<\/strong> 내 내성(tachyphylaxis), 고양이 <strong>60% pH 유지 감소<\/strong>. PPI + 주사제 famotidine 병용 비권장.<\/td><\/tr>\n<tr><td><strong>Misoprostol<\/strong><\/td><td>NSAID 유발 궤양에서 PPI와 병용 가능(Ettinger Ch. 261).<\/td><\/tr>\n<tr><td><strong>Sucralfate<\/strong><\/td><td>점막 보호 보조. 내시경 예정 시 투여 금지(Nelson Ch. 03).<\/td><\/tr>\n<\/table>\n<p><\/p>\n<\/div>", "sources": [{"src": "ACVIM Gastrointestinal protectant (2018).pdf", "loc": "", "quote": "In dogs, such tachyphylaxis occurs within 13 days, and may be noticed within 3 days... cats: 60% decrease in MPT pH ≥4."}, {"src": "Ettinger 9e (261_-Gastric_Diseases.pdf)", "loc": "", "quote": "Combination acid suppressant therapy using injectable famotidine with PPIs is not recommended."}]}, {"title": "⑤ 합병증 · 장기 투여 모니터링 · 임상 포인트", "bodyHtml": "<div>\n<p>장기 PPI 투여 시 혈청 <strong>가스트린 상승, 칼슘·마그네슘·코발라민(B12) 변화 및 골 대사<\/strong> 영향(고양이 연구 포함, Nelson Ch. 03 인용)과 중단 시 <strong>반동성 위산 과다분비(RAH)<\/strong> 가능성에 유의해야 한다. 따라서 명확한 적응증 없는 예방적 장기 투여를 피하고, 궤양 호전 후 점감 중단을 검토한다. <\/p>\n<\/div>", "sources": [{"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "effects of omeprazole on serum calcium, magnesium, cobalamin, gastrin concentrations, and bone in cats."}, {"src": "ACVIM Gastrointestinal protectant (2018).pdf", "loc": "", "quote": "rebound acid hypersecretion (RAH)... judicious stewardship of GI protectants."}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 (6종 교차 검증)", "bodyHtml": "<div>\n<ul>\n<li><strong>Nelson &amp; Couto 6e (분할)<\/strong> — <code>03 Digestive System Disorders.pdf<\/code><\/li>\n<li><strong>Ettinger 9e (분할)<\/strong> — <code>261_-Gastric_Diseases.pdf<\/code> (Ch. 261)<\/li>\n<li><strong>ACVIM Consensus (2018)<\/strong> — <code>ACVIM Gastrointestinal protectant (2018).pdf<\/code> (Marks et al., JVIM 2018;32:1823–1840)<\/li>\n<li><strong>AAHA Guidelines (2022)<\/strong> — <code>AAHA_Pain Management (2022).pdf<\/code> (Gruen &amp; Lascelles)<\/li>\n<li><strong>ACVIM Consensus (2026)<\/strong> — <code>ACVIM_CIE (2026).pdf<\/code><\/li>\n<li><strong>Small Animal Medical Differential Diagnosis, 4th ed.<\/strong><\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [], "infographics": [{"title": "인포그래픽 1", "html": "<svg font-family=\"sans-serif\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 390\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"var(--surface-2)\" height=\"374\" rx=\"16\" stroke=\"var(--border)\" width=\"344\" x=\"8\" y=\"8\"><\/rect>\n<rect fill=\"var(--primary)\" height=\"46\" rx=\"10\" width=\"312\" x=\"24\" y=\"24\"><\/rect>\n<text fill=\"#fff\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"52\">GI Protectants 근거 기반 선택표<\/text>\n<rect fill=\"var(--surface)\" height=\"58\" rx=\"10\" stroke=\"var(--primary)\" width=\"312\" x=\"24\" y=\"86\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"109\">1차 확인: 실제 미란·궤양 의심 여부<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"180\" y=\"128\">토혈 · 흑색변 · NSAID 손상 | 외장기 질환 배제<\/text>\n<rect fill=\"var(--surface)\" height=\"80\" rx=\"10\" stroke=\"var(--primary)\" width=\"148\" x=\"24\" y=\"158\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"98\" y=\"182\">PPI (1차 선택)<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"98\" y=\"200\">Omeprazole · Pantoprazole<\/text>\n<text fill=\"var(--muted)\" font-size=\"9\" text-anchor=\"middle\" x=\"98\" y=\"218\">NSAID 시 misoprostol 병용<\/text>\n<rect fill=\"var(--surface)\" height=\"80\" rx=\"10\" stroke=\"var(--danger)\" width=\"148\" x=\"188\" y=\"158\"><\/rect>\n<text fill=\"var(--danger)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"262\" y=\"182\">피해야 할 관행<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"262\" y=\"200\">PPI + IV famotidine 금지<\/text>\n<text fill=\"var(--muted)\" font-size=\"9\" text-anchor=\"middle\" x=\"262\" y=\"218\">내시경 전 sucralfate 금지<\/text>\n<rect fill=\"var(--surface)\" height=\"58\" rx=\"10\" stroke=\"var(--accent)\" width=\"312\" x=\"24\" y=\"252\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"275\">H2RA(Famotidine) 내성 경고<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"180\" y=\"294\">개 3–13일 내성 · 고양이 MPT pH ≥4 60%↓<\/text>\n<rect fill=\"var(--primary-light)\" height=\"42\" rx=\"8\" width=\"312\" x=\"24\" y=\"324\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"349\">장기 투여 시: Ca/Mg/B12/가스트린 · 점감 중단(RAH)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "ACVIM Gastrointestinal protectant (2018).pdf", "loc": "", "quote": "proton pump inhibitors (PPIs), histamine type-2 receptor antagonists (H2RAs), misoprostol, and sucralfate... decrease gastric acidity or promote mucosal protective mechanisms."}, {"src": "Ettinger 9e (261_-Gastric_Diseases.pdf)", "loc": "", "quote": "acid suppressants (PPIs, sucralfate) are reserved for patients in which gastric erosion or ulceration is suspected based on hematemesis or melena."}, {"src": "ACVIM_CIE (2026).pdf", "loc": "", "quote": "conditions affecting other organs causing overlapping GI signs (SOR = strong)."}, {"src": "AAHA_Pain Management (2022).pdf", "loc": "", "quote": "prescribing a nonsteroidal anti-inflammatory drug (NSAID)... risk mitigation."}, {"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "Do not administer sucralfate if endoscopy might be performed... at least six to eight samples of excellent size and depth (full thickness of mucosa)."}, {"src": "ACVIM Gastrointestinal protectant (2018).pdf", "loc": "", "quote": "In dogs, such tachyphylaxis occurs within 13 days, and may be noticed within 3 days... cats: 60% decrease in MPT pH ≥4."}, {"src": "Ettinger 9e (261_-Gastric_Diseases.pdf)", "loc": "", "quote": "Combination acid suppressant therapy using injectable famotidine with PPIs is not recommended."}, {"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "effects of omeprazole on serum calcium, magnesium, cobalamin, gastrin concentrations, and bone in cats."}, {"src": "ACVIM Gastrointestinal protectant (2018).pdf", "loc": "", "quote": "rebound acid hypersecretion (RAH)... judicious stewardship of GI protectants."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

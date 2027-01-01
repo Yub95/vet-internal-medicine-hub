@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Biliary Tract &amp; Gallbladder Disease — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Biliary Tract &amp; Gallbladder Disease</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Biliary Tract & Gallbladder Disease", "subtitle": "감염성 담관염·담낭염(NC/CC), 담낭점액종(GBM), 담석증, 담즙정체 간효소 해석 · 개·고양이 공통", "date": "2026-12-29 (오후)", "session": "오후", "system": "간담도·췌장", "species": "개·고양이 공통", "rowNum": 38, "references": "Ettinger 9e Ch.272-273, Ch.65; Nelson & Couto 6e Ch.35-36 (04 Hepatobiliary and Exocrine Pancreatic Disorders_part01_p1-94.pdf, part02_p95-131.pdf); The Cat 2e Ch.26 (26 Digestive System, Liver, and Abdominal Cavity_part04_p133-172.pdf); Bruyette Section 7 Diseases of the Liver, Gallbladder, and Bile Ducts (part01/02)", "cards": [{"tag": "[개·고양이 공통]", "q": "개·고양이 담도 질환에서 가장 흔히 분리되는 4대 장내 세균은?", "qHtml": "개·고양이 담도 질환에서 가장 흔히 분리되는 4대 장내 세균은?", "a": "Escherichia coli , Enterococcus spp., Bacteroides spp., Clostridium spp.", "aHtml": "<em>Escherichia coli<\/em>, <em>Enterococcus<\/em> spp., <em>Bacteroides<\/em> spp., <em>Clostridium<\/em> spp.", "sub": "", "sources": []}, {"tag": "[고양이 전용]", "q": "고양이 호중구성 담관염(NC)의 동반 질환(췌장염, IBD, Triaditis) 비율은?", "qHtml": "고양이 호중구성 담관염(NC)의 동반 질환(췌장염, IBD, Triaditis) 비율은?", "a": "췌장염 50–90% , IBD 40–90% , 두 질환 모두 동반(Triaditis) 30–50% .", "aHtml": "췌장염 <strong>50–90%<\/strong>, IBD <strong>40–90%<\/strong>, 두 질환 모두 동반(Triaditis) <strong>30–50%<\/strong>.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "담낭천자(Cholecystocentesis)의 합병증률과 사전 필수 검사는?", "qHtml": "담낭천자(Cholecystocentesis)의 합병증률과 사전 필수 검사는?", "a": "사전 응고검사 필수. 합병증률 2–7% (담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.", "aHtml": "사전 <strong>응고검사<\/strong> 필수. 합병증률 <strong>2–7%<\/strong> (담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.", "sub": "", "sources": []}, {"tag": "[개 전용]", "q": "개 담낭점액종(GBM)의 주요 호발 품종 6가지는?", "qHtml": "개 담낭점액종(GBM)의 주요 호발 품종 6가지는?", "a": "Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle. (중앙 10세)", "aHtml": "Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle. (중앙 10세)", "sub": "", "sources": []}, {"tag": "[개 전용]", "q": "임상 증상이 있는 GBM 개의 담낭 파열 비율과 유증상/무증상 수술 사망률은?", "qHtml": "임상 증상이 있는 GBM 개의 담낭 파열 비율과 유증상/무증상 수술 사망률은?", "a": "파열률 약 20% . 담낭절제술 병원 내 사망률은 유증상 ~20% vs 무증상 <5% .", "aHtml": "파열률 <strong>약 20%<\/strong>. 담낭절제술 병원 내 사망률은 유증상 <strong>~20%<\/strong> vs 무증상 <strong>&lt;5%<\/strong>.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "개·고양이 담석(cholelith)의 주성분과 단순 방사선 민감도는?", "qHtml": "개·고양이 담석(cholelith)의 주성분과 단순 방사선 민감도는?", "a": "사람(콜레스테롤석)과 달리 색소석(calcium bilirubinate) 이 주종. 단순 방사선 민감도는 50–59% 로 초음파가 1차 선택.", "aHtml": "사람(콜레스테롤석)과 달리 <strong>색소석(calcium bilirubinate)<\/strong>이 주종. 단순 방사선 민감도는 <strong>50–59%<\/strong>로 초음파가 1차 선택.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "NC/CC 초치료 항생제 조합과 현재 권장 투여 기간은?", "qHtml": "NC/CC 초치료 항생제 조합과 현재 권장 투여 기간은?", "a": "Amoxicillin-clavulanate ± metronidazole. 감수성 결과 기반 6–8주 권장 (초음파·간효소·빌리루빈 반응 모니터링).", "aHtml": "Amoxicillin-clavulanate ± metronidazole. 감수성 결과 기반 <strong>6–8주<\/strong> 권장 (초음파·간효소·빌리루빈 반응 모니터링).", "sub": "", "sources": []}, {"tag": "[고양이 전용]", "q": "고양이 간 ALP(L-ALP) 반감기와 스테로이드 유도 특성은?", "qHtml": "고양이 간 ALP(L-ALP) 반감기와 스테로이드 유도 특성은?", "a": "반감기 6시간 (장형 <2분)으로 매우 짧아 경미한 상승도 유의미하며, 스테로이드·항경련제에 의한 유도가 거의 없다.", "aHtml": "반감기 <strong>6시간<\/strong>(장형 &lt;2분)으로 매우 짧아 경미한 상승도 유의미하며, 스테로이드·항경련제에 의한 유도가 거의 없다.", "sub": "", "sources": []}], "summary": [{"title": "① 핵심 개요 & 개·고양이 해부·질환 차이", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 감염성 담관·담낭 질환의 양대 축은 <strong>호중구성 담관염(NC)<\/strong>과 <strong>담낭염(CC)<\/strong>이며, 가장 흔한 원인균은 장내 세균인 <em>Escherichia coli<\/em>, <em>Enterococcus<\/em> spp., <em>Bacteroides<\/em> spp., <em>Clostridium<\/em> spp.이다.<\/p>\n<ul>\n<li><span>[고양이 전용]<\/span> <strong>NC 호발 및 Triaditis:<\/strong> 고유한 해부학적 구조로 급성 NC가 흔하며, 췌장염 <strong>50–90%<\/strong>, 염증성 장질환(IBD) <strong>40–90%<\/strong>, 둘 다 동반(Triaditis) <strong>30–50%<\/strong>를 보인다.<\/li>\n<li><span>[개 전용]<\/span> <strong>CC 및 GBM 동반:<\/strong> NC는 고양이보다 드물지만 담낭염(CC), 담낭점액종(GBM), 담석증(CL)이 함께 발견되는 경우가 많다.<\/li>\n<li><span>[개·고양이 공통]<\/span> 임상 증상은 식욕부진·기력저하·구토가 흔하며, 체중감소는 고양이(<strong>50%<\/strong>)에서 더 뚜렷하다. 황달은 개 <strong>39%<\/strong>, 고양이 <strong>63%<\/strong>에서 관찰된다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "② 감염성 담관염·담낭염(NC/CC) 진단 & 초음파", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 담즙 배양 및 FISH로 세균이 확인되는 비율은 NC의 약 <strong>50%<\/strong>(최신 증례군 69%), 수술적 담낭염 증례군의 <strong>80%<\/strong>이다.<\/p>\n<table>\n<thead><tr><th>지표<\/th><th>고양이 (NC)<\/th><th>개 (NC)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>정상 담낭벽 두께<\/td><td>1 mm 이하<\/td><td>3 mm 이하 (최신 연구 1.3 mm 제안)<\/td><\/tr>\n<tr><td>총담관(CBD) 직경<\/td><td>4 mm<\/td><td>4 mm<\/td><\/tr>\n<tr><td>ALT / ALP 상승<\/td><td>83% / 58%<\/td><td>91% / 97%<\/td><\/tr>\n<tr><td>고빌리루빈혈증<\/td><td>77% (황달 63%)<\/td><td>81% (황달 39%)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<ul>\n<li><strong>담낭천자(Cholecystocentesis):<\/strong> 시행 전 응고검사 필수. 합병증률 <strong>2–7%<\/strong>(경미한 담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.<\/li>\n<li><strong>제출 검체:<\/strong> 담즙 <strong>세포검사 + 호기성·혐기성 배양 및 감수성<\/strong>을 동시에 의뢰해야 bactibilia 검출률이 올라간다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "③ 담낭점액종(GBM) — 병기, 품종 & 파열", "bodyHtml": "<div>\n<p><span>[개 전용]<\/span> 고령견(중앙값 <strong>10세<\/strong>, 범위 1.5–17세)에서 가장 흔한 간외담도 질환이다. 고양이에서는 담낭 점액선 수가 적어 극히 드물다.<\/p>\n<ul>\n<li><strong>호발 품종:<\/strong> Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle.<\/li>\n<li><strong>위험 인자:<\/strong> 부신피질기능항진증, 갑상선기능저하증, 고지혈증, 고렙틴혈증, 비타민 D 저하, Shetland Sheepdog에서의 imidacloprid 투여 연관성 제기.<\/li>\n<li><strong>초음파 6단계 분류:<\/strong> Type I(내강 &gt;30% 비유동성 에코 잔사) → Type II(잔사+부분 성상) → Type III(성상/Stellate) → Type IV(성상+키위 혼합) → Type V(키위+잔사) → Type VI(전형적 키위 패턴). <em>낮은 단계(I–III)도 임상적으로 중증일 수 있다.<\/em><\/li>\n<\/ul>\n<div>임상 증상이 있는 GBM 개의 약 <strong>20%<\/strong>에서 담낭 파열이 발생하며, 일반 초음파의 파열 민감도는 낮다. 의심 시 복수 세포검사 및 복수 빌리루빈·담즙산 측정을 병행한다.<\/div>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "④ 담석증(Cholelithiasis) & 간외담관폐색", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 개의 유병률은 <strong>0.97–13%<\/strong>이며 대개 9세 이상에서 무증상 우연 소견으로 발견된다. 사람과 달리 콜레스테롤석이 아닌 <strong>색소석(calcium bilirubinate)<\/strong>이 주종이다.<\/p>\n<ul>\n<li><span>[고양이 전용]<\/span> <strong>총췌담관 구조:<\/strong> 총담관 담석이 Oddi 괄약근에 걸리면 췌장염을 유발할 수 있다.<\/li>\n<li><strong>진단 민감도:<\/strong> 복부 초음파가 1차 선택(원위부 음향음영). 단순 방사선 검사는 민감도 <strong>50–59%<\/strong>로 1차 검사로 부적합하다.<\/li>\n<li><strong>수술 원칙:<\/strong> 유증상·폐색·파열·담낭염 동반 시 담낭절제술(cholecystectomy) 권장. 담낭절개술(cholecystotomy)은 재발과 합병증 위험으로 피한다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "⑤ 치료 전략, 약물 & 예후", "bodyHtml": "<div>\n<ul>\n<li><strong>NC/CC 항생제:<\/strong> 초치료로 amoxicillin-clavulanate ± metronidazole. 감수성 결과에 따라 조정하며 <strong>6–8주<\/strong> 투여가 현재 권장되나 초음파·간효소·빌리루빈 반응에 따라 조절한다. 호전이 없으면 내성 배제를 위해 재천자한다.<\/li>\n<li><strong>보조 약물:<\/strong> 수액·영양 공급, UDCA(담즙분비촉진·면역조절), 항산화제(vitamin E, SAMe, silybin). <span>[개 전용]<\/span> GBM 배양 양성률은 약 <strong>16%<\/strong>로 감염 의심 없이 일괄 항생제 투여는 권고되지 않는다.<\/li>\n<li><strong>GBM 수술 vs 내과:<\/strong> 유증상·중등도~중증 혈액검사 이상·EHBDO/괴사 의심 시 <strong>담낭절제술<\/strong>. 무증상 GBM은 저지방식·UDCA·SAMe 및 내분비 질환 교정 후 <strong>2–4개월<\/strong> 내 미호전 시 예방적 절제술 고려(비수술 시 3–6개월 간격 초음파 추적).<\/li>\n<li><strong>수술 병원 내 사망률:<\/strong> 유증상 GBM <strong>약 20%<\/strong> vs 무증상 GBM <strong>5% 미만<\/strong>. 불량 예후 인자: 높은 GBM 타입, ALP·빌리루빈 상승, 술후 저혈압, 술후 젖산 상승, 황달, 쿠싱 동반, Pomeranian, 고령, 담낭 파열.<\/li>\n<li><strong>NC/CC 예후:<\/strong> 퇴원 후에는 수년 단위 생존이 기대되며, 가장 나쁜 예후 인자는 담낭 파열 및 담즙성 복막염이다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "⑥ 간효소 해석(ALP/GGT) & 참고 자료", "bodyHtml": "<div>\n<ul>\n<li><strong>반감기 차이:<\/strong> <span>[고양이 전용]<\/span> 간 ALP(L-ALP) 반감기는 <strong>6시간<\/strong>(장형 &lt;2분)으로 매우 짧아 경미한 상승도 임상적으로 중요하며, 스테로이드·항경련제에 의한 유도가 거의 없다.<\/li>\n<li><strong>ALP + GGT 조합:<\/strong> <span>[개·고양이 공통]<\/span> ALP는 민감도가 높고 특이도가 낮아 GGT와 동반 상승 시 간담도 질환 가능성이 높아진다. <span>[개 전용]<\/span> GGT 민감도는 약 <strong>40%<\/strong>이나 특이도가 ALP보다 높다. <span>[고양이 전용]<\/span> GGT 민감도는 <strong>55%<\/strong>로 염증성 담도·췌장 질환에서 뚜렷하며 간지방증(lipidosis)에서는 ALP가 우세하게 상승한다.<\/li>\n<li><strong>응고와 비타민 K:<\/strong> 지용성 비타민 K 흡수는 담즙 생성에 의존하므로 담도 폐색 시 응고인자 II, VII, IX, X 결핍 위험이 커진다(생검·천자 전 응고평가 필수).<\/li>\n<\/ul>\n<div>참고 자료 목록 (허용 폴더 내 검증 파일):<br/>\n        • <code>272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>65_-_Liver_Enzymes.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>266_-Pathophysiology_of_Liver_Disease.pdf<\/code> (Ettinger 9e)<br/>\n<strong>추가 확인 교과서:<\/strong> Nelson &amp; Couto 6e <code>04 Hepatobiliary and Exocrine Pancreatic Disorders_part01_p1-94.pdf<\/code> / <code>part02_p95-131.pdf<\/code> (Ch. 35–36), The Cat 2e <code>26 Digestive System, Liver, and Abdominal Cavity_part04_p133-172.pdf<\/code> (pp. 704–709), Bruyette <code>Section 7 Diseases of the Liver, Gallbladder, and Bile Ducts<\/code> (pp. 721–726).<br/><strong>핵심 통합 포인트:<\/strong> (1) <strong>개 담낭점액종(GBM):<\/strong> 부신피질기능항진증(HAC)이 동반되면 발생 위험이 최대 <strong>29배<\/strong>까지 증가하며, 갑상선기능저하증·당뇨·이상지질혈증 평가가 필수입니다. 성공적인 담낭절제술 후 장기 예후는 우수하나, 주술기 담즙복막염 및 췌장염 유발 위험 관리가 중요합니다. (2) <strong>세균성 담낭염/담관염:<\/strong> 담즙 배양·감수성 검사가 최우선이며 내성균 출현이 흔합니다. 초기 경험적 항생제로 amoxicillin 15–20 mg/kg PO q8h와 이담제 UDCA 15 mg/kg PO q24h(또는 q12h 분할) 병용을 4–6주간 고려하며, 구조적 이상이 있으면 담낭절제술이 사망 위험을 낮춥니다. (3) <strong>췌장염 이차 간외담도폐쇄(EBDO):<\/strong> 과거에는 즉각 수술을 강조했으나, 임상적으로 안정된 개에서는 일시적 폐쇄가 자연 해소될 수 있어 수일~수주간 내과적 관리를 안전하게 시도할 수 있습니다(사람 만성췌장염 관련 EBDO에서 담즙성 간경변 진행은 약 7%). (4) <strong>고양이 담관염(WSAVA 분류):<\/strong> 급성/만성 호중구성 담관염(소장 상행성 세균감염, 담즙·간세포흡인/배양 필수)과 림프구성 담관염(장기간 경과, 소세포성 림프종과 감별 필수—담관 증식·문맥 지방육아종·담관 감소·담관 주위 섬유화는 림프구성 담관염 시사)으로 구분합니다. 방사선에서 드물게 보이는 <em>도자기 담낭(porcelain gallbladder)<\/em>은 종양 등에 의한 이영양성 석회화를 시사합니다.<\/div>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.65 · 65_-_Liver_Enzymes.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.35–36 · 04 Hepatobiliary (part01/02) + The Cat 2e Ch.26 + Bruyette Section 7", "loc": "", "quote": ""}]}], "slides": [{"kicker": "SLIDE 1 · 개요", "title": "Biliary Tract & Gallbladder Disease", "bodyHtml": "호중구성 담관염(NC), 담낭염(CC), 담낭점액종(GBM), 담석증 및 담즙정체 간효소 해석을 개·고양이 비교 중심으로 정리합니다."}, {"kicker": "SLIDE 2 · 세균총", "title": "담도 감염 4대 장내 세균 [공통]", "bodyHtml": "• <em>E. coli<\/em><br/>• <em>Enterococcus<\/em> spp.<br/>• <em>Bacteroides<\/em> spp.<br/>• <em>Clostridium<\/em> spp.<br/><br/>문맥 순환 또는 장관 상행 감염 경로가 제시됩니다."}, {"kicker": "SLIDE 3 · 종별 차이", "title": "고양이 Triaditis vs 개 CC/GBM", "bodyHtml": "[고양이] 급성 NC 호발 · 췌장염 50–90% · IBD 40–90% · 둘 다 30–50%.<br/><br/>[개] NC는 상대적으로 드물고 CC, GBM, 담석증(CL) 동반이 흔함."}, {"kicker": "SLIDE 4 · 초음파 기준", "title": "정상 담낭벽 & 총담관 직경", "bodyHtml": "• 고양이 담낭벽: <strong>1 mm<\/strong><br/>• 개 담낭벽: <strong>3 mm<\/strong> (최신 연구 1.3 mm 제안)<br/>• 총담관(CBD): <strong>4 mm<\/strong> (개·고양이 공통)"}, {"kicker": "SLIDE 5 · 담낭천자", "title": "Cholecystocentesis 안전 수칙", "bodyHtml": "• 사전 응고검사 필수 (비타민 K 의존 인자 II, VII, IX, X)<br/>• 합병증률: <strong>2–7%<\/strong><br/>• 반드시 <strong>세포검사 + 호기성·혐기성 배양<\/strong> 동시 의뢰"}, {"kicker": "SLIDE 6 · GBM 역학", "title": "담낭점액종(GBM) [개 전용]", "bodyHtml": "중앙 10세(1.5–17세). 고양이는 극히 드묾.<br/>호발 품종: Sheltie, Cocker, Min Schnauzer, Border Terrier, Pomeranian, Beagle.<br/>쿠싱·갑상선기능저하증·고지혈증 동반 평가 필수."}, {"kicker": "SLIDE 7 · GBM 분류", "title": "초음파 6단계 패턴 (Type I–VI)", "bodyHtml": "I: 비유동 잔사 &gt;30%<br/>II: 잔사 + 부분 성상<br/>III: 성상(Stellate)<br/>IV: 성상 + 키위<br/>V: 키위 + 잔사<br/>VI: 전형적 키위 패턴<br/>※ 낮은 단계도 파열·응급 가능."}, {"kicker": "SLIDE 8 · 치료 전략", "title": "NC/CC 항생제 & 보조요법", "bodyHtml": "• Amoxicillin-clavulanate ± metronidazole (6–8주 권장)<br/>• 내성 의심 시 재천자<br/>• UDCA, SAMe, vitamin E, silybin 고려<br/>• GBM 배양 양성률 ~16% → 일괄 항생제 비권장"}, {"kicker": "SLIDE 9 · 수술 예후", "title": "GBM 파열 & 병원 내 사망률", "bodyHtml": "• 임상 증상 GBM 파열률: <strong>약 20%<\/strong><br/>• 유증상 담낭절제술 사망률: <strong>~20%<\/strong><br/>• 무증상 예방적 절제술 사망률: <strong>&lt;5%<\/strong><br/>• 무증상 내과관리 2–4개월 미호전 시 수술 고려"}, {"kicker": "SLIDE 10 · 간효소", "title": "ALP / GGT 종별 해석 포인트", "bodyHtml": "• 고양이 L-ALP 반감기 <strong>6시간<\/strong>, 스테로이드 유도 거의 없음<br/>• 개 GGT 민감도 40%(특이도↑), 고양이 GGT 민감도 55%<br/>• ALP 단독보다 <strong>ALP + GGT 동반 상승<\/strong>이 간담도 질환 특이적"}], "infographics": [{"title": "개 vs 고양이 담도·담낭 질환 핵심 비교", "html": "<svg aria-label=\"개와 고양이 담도 질환 비교 인포그래픽\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 340 210\" width=\"100%\">\n<rect fill=\"var(--dog-bg)\" height=\"202\" opacity=\"0.55\" rx=\"12\" width=\"160\" x=\"4\" y=\"4\"><\/rect>\n<rect fill=\"var(--cat-bg)\" height=\"202\" opacity=\"0.55\" rx=\"12\" width=\"160\" x=\"176\" y=\"4\"><\/rect>\n<text fill=\"var(--dog)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"84\" y=\"28\">개 (Canine)<\/text>\n<text fill=\"var(--cat)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"256\" y=\"28\">고양이 (Feline)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"54\">• 담낭점액종(GBM) 호발<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"70\">중앙 10세 · 파열 약 20%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"94\">• NC + CC 동반 흔함<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"110\">황달 39% · 담낭벽 ≤3 mm<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"134\">• GGT 민감도 40%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"150\">ALP 특이도 낮음(유도 흔함)<\/text>\n<text fill=\"var(--danger)\" font-size=\"10\" font-weight=\"700\" x=\"16\" y=\"176\">• 유증상 수술 사망 약 20%<\/text>\n<text fill=\"var(--both)\" font-size=\"9.5\" x=\"24\" y=\"191\">무증상 수술 사망 &lt;5%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"54\">• 급성 NC 호발<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"70\">체중감소 50% · 황달 63%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"94\">• Triaditis 동반 30–50%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"110\">췌장염 50–90% · IBD 40–90%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"134\">• L-ALP 반감기 6시간<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"150\">스테로이드 유도 거의 없음<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" font-weight=\"700\" x=\"188\" y=\"176\">• GGT 민감도 55%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"191\">담낭벽 ≤1 mm · CBD 4 mm<\/text>\n<\/svg>", "caption": ""}, {"title": "GBM 수술 시 병원 내 사망률 비교 [개 전용]", "html": "<svg aria-label=\"담낭점액종 수술 사망률 막대 그래프\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 340 120\" width=\"100%\">\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"12\" y=\"28\">유증상 GBM (담낭절제술)<\/text>\n<rect fill=\"var(--danger)\" height=\"20\" rx=\"6\" width=\"220\" x=\"12\" y=\"36\"><\/rect>\n<text fill=\"var(--danger)\" font-size=\"11\" font-weight=\"800\" x=\"240\" y=\"51\">~20%<\/text>\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"12\" y=\"78\">무증상 GBM (예방적 절제)<\/text>\n<rect fill=\"var(--both)\" height=\"20\" rx=\"6\" width=\"55\" x=\"12\" y=\"86\"><\/rect>\n<text fill=\"var(--both)\" font-size=\"11\" font-weight=\"800\" x=\"75\" y=\"101\">&lt;5%<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.65 · 65_-_Liver_Enzymes.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.35–36 · 04 Hepatobiliary (part01/02) + The Cat 2e Ch.26 + Bruyette Section 7", "loc": "", "quote": ""}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

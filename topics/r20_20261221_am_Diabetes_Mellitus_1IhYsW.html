@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Diabetes Mellitus — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Diabetes Mellitus</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Diabetes Mellitus", "subtitle": "06 Endocrine Disorders.pdf (Nelson & Couto Ch. 49); 291_-Diabetes_Mellitus_in_Dogs.pdf (Ettinger Ch. 291); 292_-Diabetes_Mellitus_in_Cats.pdf (Ettinger Ch. 292); 290_-Diabetic_Ketoacidosis_and_the_Hyperosmolar_Hyperglycemic_State.pdf (Ettinger Ch. 290); 224_-Comorbidities_Diabetes_Mellitus_and_Corticosteroid-Responsive_Disease.pdf (Ettinger Ch. 224); Chapter_6_-_Canine_Diabetes_Mellitus.pdf (Feldman & Nelson Ch. 6); Chapter_7_-_Feline_Diabetes_Mellitus.pdf (Feldman & Nelson Ch. 7); Chapter_8_-_Diabetic_Ketoacidosis.pdf (Feldman & Nelson Ch. 8); PART 07 Endocrine Disorders.pdf (Critical Care); ALIVE_DM definition (2022).pdf; AAHA_Diabete mellitus DM (2022).pdf; AAHA_Diabetes Management for Cats (2026).pdf; iCat_DM in cats (2025).pdf; RVC_DM.pdf; Small Animal Medical Differential Diagnosis A Book of Lists, 4th Edition (VetBooks.ir).pdf", "date": "2026-12-21", "session": "", "system": "내분비", "species": "", "rowNum": 20, "references": "06 Endocrine Disorders.pdf (Nelson & Couto Ch. 49); 291_-Diabetes_Mellitus_in_Dogs.pdf (Ettinger Ch. 291); 292_-Diabetes_Mellitus_in_Cats.pdf (Ettinger Ch. 292); 290_-Diabetic_Ketoacidosis_and_the_Hyperosmolar_Hyperglycemic_State.pdf (Ettinger Ch. 290); 224_-Comorbidities_Diabetes_Mellitus_and_Corticosteroid-Responsive_Disease.pdf (Ettinger Ch. 224); Chapter_6_-_Canine_Diabetes_Mellitus.pdf (Feldman & Nelson Ch. 6); Chapter_7_-_Feline_Diabetes_Mellitus.pdf (Feldman & Nelson Ch. 7); Chapter_8_-_Diabetic_Ketoacidosis.pdf (Feldman & Nelson Ch. 8); PART 07 Endocrine Disorders.pdf (Critical Care); ALIVE_DM definition (2022).pdf; AAHA_Diabete mellitus DM (2022).pdf; AAHA_Diabetes Management for Cats (2026).pdf; iCat_DM in cats (2025).pdf; RVC_DM.pdf; Small Animal Medical Differential Diagnosis A Book of Lists, 4th Edition (VetBooks.ir).pdf", "cards": [{"tag": "", "q": "개 ALIVE DM 진단 기준과 2018 AAHA 1차 선택 인슐린/시작 용량은?", "qHtml": "개 ALIVE DM 진단 기준과 2018 AAHA 1차 선택 인슐린/시작 용량은?", "a": "진단: 임의 BG ≥11.1 mmol/L(200 mg/dL) + 증상/위기, 또는 공복 BG >7~≤11.1 + >24h 지속/당화단백↑ 1차 인슐린: U-40 Vetsulin(돼지 렌테) 0.25 U/kg SC q12h 관해 매우 드묾, glipizide 사용 금기", "aHtml": "<ul><li><strong>진단:<\/strong> 임의 BG ≥11.1 mmol/L(200 mg/dL) + 증상/위기, 또는 공복 BG &gt;7~≤11.1 + &gt;24h 지속/당화단백↑<\/li><li><strong>1차 인슐린:<\/strong> U-40 Vetsulin(돼지 렌테) <strong>0.25 U/kg SC q12h<\/strong><\/li><li>관해 매우 드묾, glipizide 사용 금기<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "고양이에서 스트레스성 고혈당을 배제하는 ALIVE 진단 기준은?", "qHtml": "고양이에서 스트레스성 고혈당을 배제하는 ALIVE 진단 기준은?", "a": "≥15 mmol/L(270 mg/dL): 전형적 증상/위기 + ≥1개 (당화단백↑ / 스트레스 ≥2일 후 가정 자연배뇨 >1회 요당) >7~≤15 mmol/L: 위 3요건 중 ≥2개 충족 경계군은 주기적 재평가", "aHtml": "<ul><li><strong>≥15 mmol/L(270 mg/dL):<\/strong> 전형적 증상/위기 + ≥1개 (당화단백↑ / 스트레스 ≥2일 후 가정 자연배뇨 &gt;1회 요당)<\/li><li><strong>&gt;7~≤15 mmol/L:<\/strong> 위 3요건 중 ≥2개 충족<\/li><li>경계군은 주기적 재평가<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "고양이 1차 인슐린 2종(2026 AAHA/2018 AAHA)과 U-300 용량은?", "qHtml": "고양이 1차 인슐린 2종(2026 AAHA/2018 AAHA)과 U-300 용량은?", "a": "Glargine U-100 또는 PZI(ProZinc): 1–2 U/cat SC q12h (2026 AAHA: 대부분 1 U/cat q12h ) Glargine U-300: 0.5 U/kg q12–24h NPH는 지속시간이 짧아 고양이에서 비권장", "aHtml": "<ul><li><strong>Glargine U-100<\/strong> 또는 <strong>PZI(ProZinc):<\/strong> 1–2 U/cat SC q12h (2026 AAHA: 대부분 <strong>1 U/cat q12h<\/strong>)<\/li><li><strong>Glargine U-300:<\/strong> <strong>0.5 U/kg q12–24h<\/strong><\/li><li>NPH는 지속시간이 짧아 고양이에서 비권장<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "고양이 경구 SGLT2 억제제 2종의 용량과 처방 전 핵심 선별 조건은?", "qHtml": "고양이 경구 SGLT2 억제제 2종의 용량과 처방 전 핵심 선별 조건은?", "a": "Velagliflozin: 1 mg/kg PO q24h / Bexagliflozin: 15 mg/cat PO q24h 유효율 약 80–90%, 단독 투여 시 임상적 저혈당 거의 없음 탈수·췌장염·위장관 증상·케톤증 없는 \"happy diabetic\" 만 대상", "aHtml": "<ul><li><strong>Velagliflozin:<\/strong> 1 mg/kg PO q24h / <strong>Bexagliflozin:<\/strong> 15 mg/cat PO q24h<\/li><li>유효율 약 80–90%, 단독 투여 시 임상적 저혈당 거의 없음<\/li><li>탈수·췌장염·위장관 증상·케톤증 없는 <strong>\"happy diabetic\"<\/strong>만 대상<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "DKA 3요소와 SGLT2i 투여 고양이 eDKA(정상혈당 케톤산증) 주의점은?", "qHtml": "DKA 3요소와 SGLT2i 투여 고양이 eDKA(정상혈당 케톤산증) 주의점은?", "a": "3요소: DM + 케톤혈증(BHB↑)/케톤뇨 + pH <7.35 & HCO₃⁻ 감소 eDKA: SGLT2i 투여 후 처음 2주 호발, 혈당이 정상이어도 발생 가능! 아픈 고양이(\"unhappy\")는 즉시 SGLT2i 중단·케톤/pH 검사", "aHtml": "<ul><li><strong>3요소:<\/strong> DM + 케톤혈증(BHB↑)/케톤뇨 + <strong>pH &lt;7.35<\/strong> &amp; HCO₃⁻ 감소<\/li><li><strong>eDKA:<\/strong> SGLT2i 투여 후 <strong>처음 2주<\/strong> 호발, 혈당이 정상이어도 발생 가능!<\/li><li>아픈 고양이(\"unhappy\")는 즉시 SGLT2i 중단·케톤/pH 검사<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "개 vs 고양이의 대표적 당뇨 합병증 차이는?", "qHtml": "개 vs 고양이의 대표적 당뇨 합병증 차이는?", "a": "개: 백내장(cataracts) , 전포도막염, UTI 흔함 (말초신경병증 드묾) 고양이: 말초신경병증(plantigrade stance) , 간지질증 , UTI 흔함, 말단비대증(HST) 3~5마리 중 1마리 동반", "aHtml": "<ul><li><strong>개:<\/strong> <strong>백내장(cataracts)<\/strong>, 전포도막염, UTI 흔함 (말초신경병증 드묾)<\/li><li><strong>고양이:<\/strong> <strong>말초신경병증(plantigrade stance)<\/strong>, <strong>간지질증<\/strong>, UTI 흔함, <strong>말단비대증(HST)<\/strong> 3~5마리 중 1마리 동반<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "개 vs 고양이 식이 원칙의 차이는?", "qHtml": "개 vs 고양이 식이 원칙의 차이는?", "a": "개: 가용/불용성 고섬유질 식이 + 인슐린과 동시 정량 1일 2회 (감량 목표 1–2%/주) 고양이: 저탄수(≤12–15% ME)·고단백(≥40–45% ME) 습식(캔) , 고섬유 비권장 (감량 목표 0.5–2%/주)", "aHtml": "<ul><li><strong>개:<\/strong> 가용/불용성 <strong>고섬유질 식이<\/strong> + 인슐린과 동시 정량 1일 2회 (감량 목표 1–2%/주)<\/li><li><strong>고양이:<\/strong> <strong>저탄수(≤12–15% ME)·고단백(≥40–45% ME) 습식(캔)<\/strong>, 고섬유 비권장 (감량 목표 0.5–2%/주)<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "이상적 BGC Nadir, 저혈당 기준, FreeStyle Libre CGM 특징은?", "qHtml": "이상적 BGC Nadir, 저혈당 기준, FreeStyle Libre CGM 특징은?", "a": "이상적 Nadir: 80–150 mg/dL (BG <80 mg/dL 시 감량) 저혈당(ALIVE): <3.3 mmol/L (60 mg/dL) CGM(FreeStyle Libre): 15분마다 최대 15일 기록. 저혈당 수치는 동물 전용 PBGM으로 재확인!", "aHtml": "<ul><li><strong>이상적 Nadir:<\/strong> 80–150 mg/dL (BG &lt;80 mg/dL 시 감량)<\/li><li><strong>저혈당(ALIVE):<\/strong> &lt;3.3 mmol/L (60 mg/dL)<\/li><li><strong>CGM(FreeStyle Libre):<\/strong> 15분마다 최대 15일 기록. 저혈당 수치는 동물 전용 PBGM으로 재확인!<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "당뇨 관해 기준, 음성 요당 역설, 인슐린 저항성 정의는?", "qHtml": "당뇨 관해 기준, 음성 요당 역설, 인슐린 저항성 정의는?", "a": "관해(ALIVE): 인슐린 중단 후 4주 경과 시 DM 증거 없음 음성 요당/정상 참고치: 관해 vs 인슐린 과다/저혈당 위험 감별! 인슐린 저항성: 용량이 아닌 표적 세포 인슐린 작용 방해", "aHtml": "<ul><li><strong>관해(ALIVE):<\/strong> 인슐린 중단 후 <strong>4주 경과<\/strong> 시 DM 증거 없음<\/li><li><strong>음성 요당/정상 참고치:<\/strong> 관해 vs <strong>인슐린 과다/저혈당 위험<\/strong> 감별!<\/li><li><strong>인슐린 저항성:<\/strong> 용량이 아닌 <strong>표적 세포 인슐린 작용 방해<\/strong><\/li><\/ul>", "sub": "", "sources": []}], "summary": [{"title": "요약 정리", "bodyHtml": "<div>\n<span>ALIVE·AAHA 2018/2026·iCatCare 2025·RVC·Diff Dx<\/span>\n\n<\/div>\n<!-- ① -->\n<div>\n\n<div>\n<p>\n<span>개·고양이 공통<\/span>\n<strong>당뇨병(Diabetes Mellitus, DM)<\/strong>은 인슐린 분비 부족, 인슐린 작용 부족, 또는 이 둘의 복합으로 인한 고혈당을 특징으로 하는 다양한 병인의 이질적 질환군입니다(ALIVE 2022, 동의율 115/117).\n          \n<\/p>\n<h3>병인 · 병태생리 요약<\/h3>\n<ul>\n<li><span>개 전용<\/span> 췌장 β세포의 기능적 소실(면역매개 췌도염, 췌장염 등)이 주된 기전이므로, 임상형 당뇨병은 <strong>항상 외인성 인슐린 치료가 필요<\/strong>하며 관해는 매우 드뭅니다. 경구 설포닐우레아(glipizide)는 잔존 β세포가 없어 개에 사용하지 않습니다.\n            \n<\/li>\n<li><span>고양이 전용<\/span> 비만·인슐린 저항성·췌도 아밀로이드증(islet amyloidosis)·만성 췌장염·내분비 질환(특히 당뇨 고양이 <strong>3~5마리 중 1마리<\/strong>꼴로 동반되는 <strong>성장호르몬과다증/말단비대증, HST<\/strong>)이 복합적으로 β세포 손상과 고혈당 독성 악순환을 유발합니다.\n            \n<\/li>\n<li><span>개·고양이 공통<\/span> 유발 요인: 비만, 췌장염, 당뇨 유발 약물(글루코코르티코이드, 고양이 메게스트롤 아세테이트/프로게스테론 제제, 티아지드 이뇨제, β-작용제), 동반 호르몬 질환(쿠싱, 개 발정휴지기 GH 과다, 개 갑상선저하증, 고양이 갑상선항진증/말단비대증), 유전, 감염.<\/li>\n<\/ul>\n<h3>사전 점검 (Pre-assessment 3문항)<\/h3>\n<div>\n<p>Q1. 개와 고양이에 각각 1차 선택으로 권장되는 인슐린 종류와 시작 용량은?<\/p>\n\n<div><strong>개:<\/strong> U-40 돼지 렌테(Vetsulin) <strong>0.25 U/kg SC q12h<\/strong>(2018 AAHA 1차 권장). <strong>고양이:<\/strong> <strong>Glargine U-100<\/strong> 또는 <strong>PZI(ProZinc)<\/strong>를 <strong>1–2 U/cat SC q12h<\/strong>(2026 AAHA: 대부분 1 U/cat q12h) 또는 glargine U-300 0.5 U/kg q12–24h.<\/div>\n<\/div>\n<div>\n<p>Q2. 고양이에서 경구 SGLT2 억제제(velagliflozin, bexagliflozin) 처방이 금기·부적합한 경우는?<\/p>\n\n<div>탈수, 불량한 BCS, 위장관 증상(구토/설사), 임상적 췌장염, 케톤증/DKA 등 동반질환이 있어 <strong>\"happy diabetic(전신 양호 당뇨 고양이)\"이 아닌 경우<\/strong>에는 사용하지 않습니다. 투여 후 <strong>처음 2주<\/strong>가 eDKA 호발 시기입니다.<\/div>\n<\/div>\n<div>\n<p>Q3. 고양이에서 백내장 vs 말초신경병증(plantigrade stance) 중 훨씬 흔한 합병증은?<\/p>\n\n<div><strong>고양이:<\/strong> 말초신경병증(비절지성 보행·점프 저하)과 간지질증이 흔함. <strong>개:<\/strong> <strong>백내장(cataracts)<\/strong> 및 전포도막염(anterior uveitis)이 흔하고 말초신경병증은 드뭄.<\/div>\n<\/div>\n<\/div>\n<\/div>\n<!-- ② -->\n<div>\n\n<div>\n<h3>종별 ALIVE 2022 진단 기준 비교<\/h3>\n<div>\n<table>\n<thead>\n<tr><th>구분<\/th><th><span>개 전용<\/span> (105/110)<\/th><th><span>고양이 전용<\/span> (109/110)<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>고혈당 기준 1<\/strong><\/td><td>임의 혈당 <strong>≥ 11.1 mmol/L (200 mg/dL)<\/strong> + 전형적 증상/위기<\/td><td>임의 혈당 <strong>≥ 15.0 mmol/L (270 mg/dL)<\/strong> + 전형적 증상/위기 <strong>AND ≥1개<\/strong> (당화단백↑ / 스트레스 ≥2일 후 가정 자연배뇨 &gt;1회 요당)<\/td><\/tr>\n<tr><td><strong>경계 기준 2<\/strong><\/td><td>공복 혈당 <strong>&gt; 7.0 ~ ≤ 11.1 mmol/L (126~200 mg/dL)<\/strong> + &gt;24h 지속 공복 고혈당 또는 당화단백↑<\/td><td>임의 혈당 <strong>&gt; 7.0 ~ ≤ 15.0 mmol/L (126~270 mg/dL)<\/strong> + 위 3요건(증상/위기 · 당화단백↑ · 가정 요당) 중 <strong>≥2개<\/strong><\/td><\/tr>\n<tr><td><strong>핵심 주의<\/strong><\/td><td>공복 = 물 허용, 사료 최소 8시간 금식(안전 시)<\/td><td>어느 수치든 <strong>스트레스성 고혈당<\/strong> 가능! 경계군은 주기적 재평가<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<h3>임상증상 · 검사실 이상 · 합병증 (Diff Dx 4th Ed. p.143–144)<\/h3>\n<ul>\n<li><strong>전형적 증상:<\/strong> 다음(PU), 다뇨(PD), 다식(PP), 체중감소. 초기 무증상(Subclinical DM)은 임상증상 없이 건진에서 발견되며, 당뇨 전단계(Prediabetes)는 검증된 수의 당부하검사 부족으로 임상 적용이 제한됩니다.<\/li>\n<li><strong>일반 혈액·소변 소견:<\/strong> 고혈당, 경도 ALP/ALT 상승, 고콜레스테롤/고중성지방혈증, 요당(USG 보통 &gt;1.025), 가변적 케톤뇨·세균뇨·단백뇨.<\/li>\n<li><strong>주요 합병증:<\/strong>\n<ul>\n<li><span>개<\/span> <strong>백내장(cataracts)<\/strong>, 전포도막염(anterior uveitis), 세균성 감염(특히 UTI), DKA, 췌장염. 드물게 말초신경병증·사구체병증·망막병증.<\/li>\n<li><span>고양이<\/span> <strong>말초신경병증(plantigrade stance, 점프 저하)<\/strong>, <strong>간지질증(hepatic lipidosis)<\/strong>, UTI, 췌장염, DKA, <strong>말단비대증(HST)<\/strong> 동반(초기 외형 변화가 뚜렷하지 않을 수 있어 IGF-1 선별 고려).<\/li>\n<\/ul>\n<\/li>\n<li><strong>고혈당 감별진단 (Diff Dx p.148):<\/strong> 스트레스성(고양이), 쿠싱 증후군, 약물(스테로이드·프로게스토겐·메게스트롤·티아지드), 포도당 수액/정맥영양, 단당류·프로필렌글리콜 함유 식후 효과, 췌장 외분비 종양/췌장염, 신부전, 말단비대증(고양이), 갈색세포종(개), 발정휴지기(암캐), 두부외상.\n            \n<\/li>\n<\/ul>\n<\/div>\n<\/div>\n<!-- ③ -->\n<div>\n\n<div>\n<div>\n<table>\n<thead>\n<tr><th>인슐린 (농도)<\/th><th>종별 시작 용량<\/th><th>Nadir / 지속시간<\/th><th>비고<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Porcine Lente<\/strong><br/>Vetsulin (U-40)<\/td><td><span>개<\/span> <strong>0.25–0.5 U/kg q12h<\/strong><br/><span>고<\/span> 0.25–0.5 U/kg q12h (최대 3 U/cat)<\/td><td>개: 1–10h / 10–24h<br/>고: 2–8h / 8–14h<\/td><td><strong>2018 AAHA 개 1차 선택(0.25 U/kg q12h)<\/strong>. 투여 전 진탕 필요.<\/td><\/tr>\n<tr><td><strong>Glargine<\/strong><br/>Lantus (U-100)<br/>Toujeo (U-300)<\/td><td><span>고<\/span> <strong>1–2 U/cat q12h<\/strong> (2026 AAHA: 대부분 1 U/cat q12h; BG&gt;360 시 0.5 U/kg)<br/>U-300: <strong>0.5 U/kg q12–24h<\/strong><br/><span>개<\/span> 0.3 U/kg q12h<\/td><td>고: 12–14h / 12–24h<br/>개: 6–10h / 12–20h<\/td><td><strong>고양이 1차 선택<\/strong>. 개에서 비교적 평탄한 곡선 가능.<\/td><\/tr>\n<tr><td><strong>PZI (ProZinc)<\/strong><br/>(U-40)<\/td><td><span>고<\/span> <strong>1–2 U/cat q12h<\/strong> (대부분 1 U/cat q12h)<br/><span>개<\/span> 0.25–0.5 U/kg q12h 또는 0.5–1 U/kg q24h<\/td><td>고: 5–7h / 8–24h<br/>개: 8–12h<\/td><td><strong>고양이 1차 선택<\/strong>(U-40로 미세 용량 조절 용이). 개 FDA q24h 승인.<\/td><\/tr>\n<tr><td><strong>Detemir<\/strong><br/>Levemir (U-100)<\/td><td><span>고<\/span> 0.25–0.5 U/kg q12h<br/><span>개<\/span> <strong>0.10 U/kg q12h<\/strong><\/td><td>고: 12–14h / 12–24h<\/td><td>개에서 <strong>매우 강력(potent)<\/strong>하므로 저용량 시작 주의!<\/td><\/tr>\n<tr><td><strong>NPH<\/strong><br/>Humulin/Novolin (U-100)<\/td><td><span>개<\/span> 0.25–0.5 U/kg q12h<br/><span>고<\/span> 비권장(지속시간 짧음)<\/td><td>개: 0.5–8.5h / 4–10h<\/td><td>개에서 식후 고혈당 시 70/30 혼합 고려 가능.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<h3>첫날 안전 원칙 &amp; 용량 조절<\/h3>\n<ul>\n<li><strong>투여 1일차:<\/strong> 혈당이 아무리 높아도 <strong>첫날은 절대 증량하지 않습니다<\/strong>. 당일 모니터링 목적은 오직 저혈당 감시이며, BG <strong>&lt;150 mg/dL<\/strong> 시 개는 <strong>10–50% 감량<\/strong>, 고양이는 <strong>0.5 U 감량<\/strong>(2018 AAHA 본문 p.4는 50% 감량 언급) 후 다음 날 재평가합니다.<\/li>\n<li><strong>유지·적정 중 최저치(Nadir) &lt;80 mg/dL:<\/strong> 저혈당 임상증상이 없다면 개 <strong>10–25% 감량<\/strong>, 증상 동반 시 개 <strong>50% 감량<\/strong>. 고양이는 <strong>0.5–1 U 감량<\/strong>. (용량 변경 후 <strong>7–14일<\/strong>마다 재평가)<\/li>\n<li><strong>보조 경구약/인크레틴(2018 AAHA):<\/strong> Acarbose(α-글루코시다제 억제제)는 식후 고혈당 완화 보조(설사 주의), GLP-1 유사체(고양이 exenatide ER, 개 liraglutide)는 연구적 보조 옵션.<\/li>\n<\/ul>\n<\/div>\n<\/div>\n<!-- ④ -->\n<div>\n\n<div>\n<h3><span>고양이 전용<\/span> 경구 SGLT2 억제제 (iCatCare 2025 · AAHA 2026)<\/h3>\n<div>\n<strong>적응증 및 용량:<\/strong> 신장 포도당 재흡수를 억제해 임상시험에서 약 <strong>80–90%<\/strong> 유효율을 보이며, 단독 투여 시 임상적 저혈당 위험이 거의 없습니다.\n          <ul>\n<li><strong>Velagliflozin:<\/strong> <strong>1 mg/kg PO q24h<\/strong><\/li>\n<li><strong>Bexagliflozin:<\/strong> <strong>15 mg/cat PO q24h<\/strong><\/li>\n<\/ul>\n\n<\/div>\n<ul>\n<li><strong>처방 전 필수 선별(\"Happy diabetic\"):<\/strong> 탈수, 불량한 BCS, 구토·설사 등 위장관 증상, 임상적 췌장염, 케톤증/DKA 등 eDKA 유발 요인이 없는 건강해 보이는 고양이만 대상입니다.<\/li>\n<li><strong>모니터링(특히 처음 2주!):<\/strong> 1·2·4주차 내원(체중/BCS/임상증상/BG ± 프럭토사민/케톤 확인). 경미한 무증상 케톤뇨(trace)는 무조건 중단은 아니나, <strong>식욕부진·기력저하·구토/설사(\"unhappy\")<\/strong>가 나타나면 즉시 <strong>혈중/요중 케톤과 pH<\/strong>를 측정해 <strong>정상혈당 케톤산증(eDKA)<\/strong>을 배제하고 SGLT2i를 <strong>중단 → 인슐린 전환<\/strong>합니다.<\/li>\n<\/ul>\n<h3><span>개·고양이 공통<\/span> DKA / eDKA 진단 및 급성기 인슐린 프로토콜<\/h3>\n<div>\n<strong>ALIVE DKA 3요소 (112/112):<\/strong> ① ALIVE DM 진단(eDKA는 정상혈당 가능!) ② 케톤혈증(BHB↑) 및/또는 케톤뇨(nitroprusside 양성) ③ 대사성 산증(<strong>pH &lt; 7.35<\/strong> &amp; 중탄산염 감소).\n          <br/><strong>Diff Dx 주요 이상(p.142):<\/strong> 아세톤 구취, 느리고 깊은 호흡(Kussmaul), 탈수, 복통(동반 췌장염), 고삼투압(hyperosmolality), 저나트륨·저칼륨·저인·저마그네슘혈증, UTI.\n        <\/div>\n<ul>\n<li><strong>iCatCare 2025 급성기 인슐린 프로토콜 (고양이):<\/strong>\n<ul>\n<li><strong>IM 프로토콜:<\/strong> Regular(속효성) 인슐린 <strong>0.1–0.2 U/kg IM q1–2h<\/strong>. 혈당 <strong>&lt; 13.9 mmol/L (&lt; 250 mg/dL)<\/strong> 시 수액에 <strong>2.5–5% 덱스트로스<\/strong> 추가.<\/li>\n<li><strong>Glargine U-100 프로토콜:<\/strong> 2 U/cat SC q12h + 필요시 0.5–1 U/cat IM(최소 4시간 간격 최대 3회).<\/li>\n<li><strong>CRI 프로토콜:<\/strong> BG에 따라 1–2시간마다 속도 조절(정맥 수액 교정과 병행).<\/li>\n<li><strong>모니터링:<\/strong> 혈액 pH(8시간마다), 혈당(첫 24시간 매시간 → 이후 2–3시간마다), 케톤(혈중 BHB 등). 항구토제(maropitant/ondansetron) 및 조기 장관영양(고단백·중등 지방, 4–6회 소량).<\/li>\n<\/ul>\n\n<\/li>\n<\/ul>\n<\/div>\n<\/div>\n<!-- ⑤ -->\n<div>\n\n<div>\n<h3>종별 식이 관리 원칙<\/h3>\n<div>\n<table>\n<thead>\n<tr><th>항목<\/th><th><span>개 전용<\/span><\/th><th><span>고양이 전용<\/span><\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>핵심 식단<\/strong><\/td><td>가용성/불용성 <strong>고섬유질 식이<\/strong> 또는 균형 유지식(식후 고혈당 완화). 체중감량 목표 주 <strong>1–2%<\/strong>.<\/td><td><strong>저탄수화물·고단백 습식(캔)<\/strong>: RVC 기준 탄수화물 <strong>≤12–15% ME<\/strong> (일부 &lt;7%), 단백질 ≥40–45% ME. 고섬유 식이는 보통 비권장. 감량 목표 주 <strong>0.5–2%<\/strong>.<\/td><\/tr>\n<tr><td><strong>급여 방식<\/strong><\/td><td>인슐린 투여와 동시, <strong>일정한 시간·동일한 양 1일 2회<\/strong> 급여.<\/td><td>정량 급여 선호(자율급식 습관 시 자동급식기로 소량 분할). 동반질환(CKD·췌장염 등) 시 식단 조정.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<h3>모니터링 도구 &amp; 함정 (임상증상이 모든 수치보다 우선!)<\/h3>\n<ul>\n<li><strong>치료 목표(ALIVE 2022):<\/strong> ① 좋은 QoL ② 임상증상 해소 ③ 저혈당·DKA 회피 ④ BCS 정상화. <strong>특정 혈당 목표 자체가 목적이 아닙니다.<\/strong> (2026 AAHA: 고양이 대부분 <strong>1회 4 U 미만 q12h<\/strong>로 조절됨)<\/li>\n<li><strong>혈당 곡선(BGC):<\/strong> 이상적 nadir는 <strong>80–150 mg/dL<\/strong>(AAHA 2018). 고양이에서 <strong>병원 내 BGC는 스트레스 때문에 비권장(2026 AAHA)<\/strong>하며 가정 BGC 또는 CGM을 선호. 혈당계는 동물 전용 보정(AlphaTrak 2 등) 권장.<\/li>\n<li><strong>연속혈당측정기(CGM, FreeStyle Libre):<\/strong> <strong>15분마다 간질액 포도당 기록, 최대 15일<\/strong> 사용 가능(2026 AAHA). 저혈당 구간은 수의 전용 보정 혈당계(PBGM)로 반드시 재확인!<\/li>\n<li><strong>프럭토사민(Fructosamine):<\/strong> 최근 1–2주(RVC: 1–3주) 평균 반영, 스트레스 무영향. 단, <strong>저알부민혈증·갑상선항진증<\/strong> 시 낮게 나올 수 있고 신뢰도 한계가 있어 <strong>단일 수치보다 추세<\/strong>를 동일 분석법으로 추적.<\/li>\n<li><strong>Somogyi 현상 / 음성 요당 경고:<\/strong> BG &lt;60 mg/dL(저혈당 기준 <strong>&lt;3.3 mmol/L<\/strong>) 또는 급격한 하강 시 반조절 호르몬(코르티솔·에피네프린·글루카곤)에 의한 반동 고혈당 발생 가능(단 항상 나타나진 않음). <strong>정상 참고치 지표나 음성 요당은 관해 또는 인슐린 과다/저혈당 위험<\/strong>을 시사!<\/li>\n<li><strong>당뇨 관해(Remission, ALIVE 2022):<\/strong> 외인성 인슐린 중단 후 <strong>4주 경과<\/strong> 시 ALIVE DM 증거 없음.<\/li>\n<\/ul>\n\n<\/div>\n<\/div>\n<!-- ⑥ -->\n<div>\n\n<div>\n<h3>인슐린 저항성 정의 &amp; 원인 교차 검증<\/h3>\n<p><strong>ALIVE 2022 정의(110/112):<\/strong> 외인성 인슐린 용량이 아닌 <strong>표적 세포에서의 인슐린 작용에 대한 방해<\/strong>로 정의합니다. 고용량 인슐린 요구 시 아래 인슐린 요법 문제와 동반질환을 함께 점검합니다(Diff Dx p.144–145):<\/p>\n<ul>\n<li><strong>인슐린/투여 요인:<\/strong> 잘못된 투여·희석·불활성 인슐린, 부적절 용량, Somogyi 효과, 흡수 장애, 항인슐린 항체 과다.<\/li>\n<li><strong>동반질환 요인:<\/strong> 비만, 당뇨 유발 약물, 쿠싱, 갑상선저하증(개)/항진증(고양이), UTI·치주/구강 감염, 만성 췌장염, 발정휴지기(암캐), <strong>말단비대증(고양이)<\/strong>, 신/간/심부전, 글루카곤종, 갈색세포종, EPI, 고지혈증, 종양.<\/li>\n<\/ul>\n<h3>ALIVE Diabetic Clinical Score (0–12점, Table 3)<\/h3>\n<div>\n<table>\n<thead>\n<tr><th>항목<\/th><th>0점<\/th><th>1점<\/th><th>2점<\/th><th>3점<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>체중감소<\/strong><\/td><td>없음/증가<\/td><td>&lt;5%<\/td><td>5–10%<\/td><td>&gt;10%<\/td><\/tr>\n<tr><td><strong>PU/PD<\/strong><\/td><td>정상<\/td><td>경도<\/td><td>중등도(물그릇↑)<\/td><td>중증(상시 물그릇)<\/td><\/tr>\n<tr><td><strong>식욕<\/strong><\/td><td>정상/감소*<\/td><td>경도 다식<\/td><td>중등도 다식<\/td><td>중증 다식<\/td><\/tr>\n<tr><td><strong>태도/활동<\/strong><\/td><td>정상<\/td><td>경도↓<\/td><td>중등도↓<\/td><td>중증↓(계속 누움)**<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p>* 식욕 감소 시 DKA/동반질환 배제 · ** 아픈 당뇨 환자 3점 시 DKA 우선 고려. 목표: 저혈당 위험 없이 가능한 최저 점수.<\/p>\n<h3>실제 참고한 전체 교과서 · 가이드라인 출처 (6종)<\/h3>\n<ol>\n<li><strong>ALIVE_DM definition (2022).pdf<\/strong> — Niessen et al., <em>The Veterinary Journal<\/em> 289 (2022) 105910 (DOI: 10.1016/j.tvjl.2022.105910)<\/li>\n<li><strong>AAHA_Diabete mellitus DM (2022).pdf<\/strong> — Behrend et al., <em>2018 AAHA Diabetes Management Guidelines for Dogs and Cats<\/em><\/li>\n<li><strong>AAHA_Diabetes Management for Cats (2026).pdf<\/strong> — Bugbee et al., <em>2026 AAHA Diabetes Management Guidelines for Cats<\/em> (JAAHA 2026;62:65–93, DOI: 10.5326/JAAHA-MS-7572)<\/li>\n<li><strong>iCat_DM in cats (2025).pdf<\/strong> — <em>2025 iCatCare consensus guidelines on the diagnosis and management of diabetes mellitus in cats<\/em> (JFMS 2025;27:1–37)<\/li>\n<li><strong>RVC_DM.pdf<\/strong> — Hazuchova et al., <em>Guide to feline diabetes (RVC Diabetic Remission Clinic)<\/em><\/li>\n<li><strong>Small Animal Medical Differential Diagnosis A Book of Lists, 4th Edition (VetBooks.ir).pdf<\/strong> — Section III Endocrinologic &amp; Metabolic Disorders (DKA p.142, DM p.143–145, Hyperglycemia p.148)<\/li>\n<\/ol>\n<\/div>\n<\/div>\n<div>\n<div>📚 핵심 교과서 교차 검증 (Nelson &amp; Couto · Ettinger · Feldman &amp; Nelson · Critical Care)<\/div>\n<ul>\n<li><strong>Nelson &amp; Couto Ch. 49 (06 Endocrine Disorders.pdf):<\/strong> VMDB 개 당뇨(n=6,078) 고위험 품종 OR — Australian Terrier <strong>9.39<\/strong>, Standard Schnauzer <strong>5.85<\/strong>, Miniature Schnauzer <strong>5.10<\/strong>, Bichon Frise <strong>3.03<\/strong>, Spitz <strong>2.90<\/strong>, Miniature Poodle <strong>2.49<\/strong>, Samoyed <strong>2.42<\/strong> (저위험: German Shepherd <strong>0.18<\/strong>, Collie/Sheltie <strong>0.21<\/strong>, Golden Retriever <strong>0.28<\/strong>, Labrador <strong>0.45<\/strong>). 전혈 분리 지연 시 혈당 <strong>~7 mg/dL/h<\/strong> 하강(30분 내 분리, 냉장 혈청/혈장 48시간 신뢰). 사람용 휴대용 혈당계는 대부분 실제보다 낮게 측정되며(위양성 저혈당 주의), AlphaTRAK은 높거나 낮게 편차 가능.<\/li>\n<li><strong>Ettinger Ch. 291 (Diabetes Mellitus in Dogs):<\/strong> 개 당뇨는 MHC class II(<strong>DLA<\/strong>) 유전 소인 연관. 치료 목표는 정상 혈당이 아닌 <strong>BG 80–250 mg/dL (4.4–13.9 mmol/L)<\/strong> 유지(저혈당 방지). 다수 환자에서 진단 후 12개월 내 백내장 실명 발생.<\/li>\n<li><strong>Ettinger Ch. 292 (Diabetes Mellitus in Cats, Gilor &amp; Fleeman):<\/strong> 고양이 당뇨 유병률 <strong>0.5–2%<\/strong>. ALIVE 2022 진단 기준(Box 292.1) 전면 채택. <strong>DKA 생존 고양이도 이후 당뇨 관해 도달 가능.<\/strong><\/li>\n<li><strong>Ettinger Ch. 290 (DKA &amp; HHS):<\/strong> 저칼륨혈증 우려 시 초기 인슐린 용량 <strong>25–50% 감량<\/strong>. IM Regular 프로토콜: 0.1–0.2 U/kg IM loading → 0.1 U/kg IM q1–2h(BG ~250 mg/dL에서 2.5–5% dextrose 추가, 목표 <strong>150–300 mg/dL<\/strong>). 개 IM/SQ Lispro 프로토콜: 0.25 U/kg IM 시작, 1시간 내 BG 10% 이상 하강 실패 시 매시간 반복(하강 시 q3h), BG 250 도달 시 0.125 U/kg + 2.5% dextrose.<\/li>\n<li><strong>Ettinger Ch. 224 (DM &amp; Corticosteroid-Responsive Disease, Davison):<\/strong> 당뇨 환자 스테로이드 병용 시 확정 진단 후 <strong>최소 유효 용량·최단 기간<\/strong> 사용, <strong>장기 지속형(depot) 제제 금지<\/strong>, 단기 작용/국소 제제 우선.<\/li>\n<li><strong>Feldman &amp; Nelson (Endo Ch. 6·7·8):<\/strong> 개(Ch. 6, R.W. Nelson)는 췌도 β세포 손실 중심, 고양이(Ch. 7, C.E. Reusch)는 제2형 유사·비만 위험 인자 중심, DKA(Ch. 8, R.W. Nelson) 집중치료 발전으로 인의 사망률 5% 미만 감소.<\/li>\n<li><strong>Critical Care (PART 07 Endocrine Disorders.pdf):<\/strong> 니트로프루시드 소변 케톤 스틱은 acetoacetate/acetone만 반응하며 주요 케톤체인 <strong>β-hydroxybutyrate(BHB) 미검출<\/strong>(3% H₂O₂ 추가도 개선 안 됨). 칼륨 최대 주입 속도 <strong>Kmax = 0.5 mEq/kg/hr<\/strong>(초기 K⁺ 미상 시 <strong>0.1–0.25 mEq/kg/hr<\/strong>로 시작). 치료 24시간 내 <strong>저인산혈증<\/strong> 빈발.<\/li>\n<\/ul>\n<div>\n<strong>추가 참고 교과서 챕터 (총 15종 교차 검증):<\/strong> 06 Endocrine Disorders.pdf (Nelson &amp; Couto Ch. 49) · 291_-Diabetes_Mellitus_in_Dogs.pdf · 292_-Diabetes_Mellitus_in_Cats.pdf · 290_-Diabetic_Ketoacidosis_and_the_Hyperosmolar_Hyperglycemic_State.pdf · 224_-Comorbidities_Diabetes_Mellitus_and_Corticosteroid-Responsive_Disease.pdf · Chapter_6_-_Canine_Diabetes_Mellitus.pdf · Chapter_7_-_Feline_Diabetes_Mellitus.pdf · Chapter_8_-_Diabetic_Ketoacidosis.pdf · PART 07 Endocrine Disorders.pdf · ALIVE_DM definition (2022).pdf · AAHA_Diabete mellitus DM (2022).pdf · AAHA_Diabetes Management for Cats (2026).pdf · iCat_DM in cats (2025).pdf · RVC_DM.pdf · Small Animal Medical Differential Diagnosis A Book of Lists, 4th Edition (VetBooks.ir).pdf\n  <\/div>\n<\/div>", "sources": [{"src": "ALIVE_DM definition (2022).pdf (p.3)", "loc": "", "quote": "Diabetes mellitus (DM) is a heterogeneous group of diseases with multiple aetiologies characterized by hyperglycaemia resulting from inadequate insulin secretion, inadequate insulin action or both."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.143)", "loc": "", "quote": "Potential Factors in Etiopathogenesis: Obesity, Pancreatitis, Immune-mediated insulitis, Concurrent hormonal disease... Islet amyloidosis."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.4, p.7)", "loc": "", "quote": "Treatment of clinical DM in the dog always requires exogenous insulin therapy... In contrast to cats, diabetic remission occurs only rarely... Glipizide should not be used in dogs because they do not have any functional pancreatic beta cells."}, {"src": "iCat_DM in cats (2025).pdf (p.3, p.6)", "loc": "", "quote": "beta cell injury and dysfunction, leading to a vicious cycle... Previously considered rare, hypersomatotropism is thought to occur in between 1 in 3 and 1 in 5 diabetic cats, and is the leading cause of clinically relevant insulin-resistant diabetes mellitus in cats."}, {"src": "RVC_DM.pdf (p.2)", "loc": "", "quote": "Offer screening for presence of acromegaly/hypersomatotropism (prevalence 1 in 4 diabetic cats; phenotype usually initially unremarkable)."}, {"src": "ALIVE_DM definition (2022).pdf (p.3)", "loc": "", "quote": "In a canine patient with a random (fasted or unfasted) blood glucose (BG) >= 11.1 mmol/L (>=200 mg/dL) with classic clinical signs... In a feline patient with a random (fasted or unfasted) BG>= 15 mmol/L (270 mg/dL) with classic clinical signs... AND at least one of: increased glycated proteins; glucosuria on more than one occasion on a naturally voided sample acquired in a home environment at least 2 days after any stressful events."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.144)", "loc": "", "quote": "Potential Complications - COMMON: Iatrogenic hypoglycemia, PU/PD, Weight loss, Cataracts (dog), Anterior uveitis, Bacterial infections (especially UTI), Ketoacidosis, Pancreatitis, Peripheral neuropathy (cat), Hepatic lipidosis."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.148)", "loc": "", "quote": "Hyperglycemia Differential Diagnosis: Diabetes mellitus, Stress (physiologic in cat), Hyperadrenocorticism, Drug therapy... Dextrose-containing fluids... Acromegaly (cat), Pheochromocytoma (dog), Diestrus (bitch)."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.5, Table 1)", "loc": "", "quote": "Vetsulin... Dogs 0.25–0.5 U/kg q 12 hr... Glargine... Cats 0.5 U/kg q 12 hr if BG > 360 mg/dL and 0.25 U/kg q 12 hr if BG < 360 mg/dL. Dogs 0.3 U/kg q 12 hr... Detemir... Dogs 0.10 U/kg q 12 hr. Very potent in dogs."}, {"src": "AAHA_Diabetes Management for Cats (2026).pdf", "loc": "", "quote": "For glargine U-100 or PZI, start most cats on 1 unit/cat every 12 hr. Basal insulin glargine U-300 is dosed at a starting dose of 0.5 units/kg every 12–24 hr."}, {"src": "RVC_DM.pdf (p.3)", "loc": "", "quote": "Insulin types with a lower concentration (veterinary licensed options: 40 units/ml, versus human insulin types: 100 units/ml) enable more accurate administration of typical cat dosages."}, {"src": "iCat_DM in cats (2025).pdf (p.16–17)", "loc": "", "quote": "Field studies have demonstrated that velagliflozin and bexagliflozin are effective in treating feline DM in around 80–90% of cases... Velagliflozin 1 mg/kg q24h PO; Bexagliflozin 15 mg/cat q24h PO."}, {"src": "iCat_DM in cats (2025).pdf (p.18)", "loc": "", "quote": "monitoring by the caregiver and veterinary team is important, particularly in the first 2 weeks when adverse events and most cases of eDKA are likely to occur..."}, {"src": "iCat_DM in cats (2025).pdf (p.26–27)", "loc": "", "quote": "IM protocol: Soluble/regular insulin at 0.1–0.2 U/kg IM q1–2h. When blood glucose is <13.9 mmol/l (<250 mg/dl), add 2.5–5% dextrose... Protocol with insulin glargine U100: 2 U/cat glargine SC q12h followed by up to three doses of 0.5–1 U/cat glargine IM at a minimum of 4-h intervals."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.142)", "loc": "", "quote": "Diabetic Ketoacidosis Clinicopathologic Findings: Hyperglycemia, Metabolic acidosis... Hyponatremia, Hypochloremia, Hypokalemia, Hypophosphatemia, Hypomagnesemia... Hyperosmolality, Glycosuria, Ketonuria."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.7–8)", "loc": "", "quote": "A weight loss goal in obese cats is 0.5–2% reduction per wk and in dogs is 1–2% reduction per wk... Canned foods are preferred over dry foods... For dogs, diets that contain increased quantities of soluble and insoluble fiber..."}, {"src": "RVC_DM.pdf (p.4)", "loc": "", "quote": "Current recommendations are ≤12–15% of metabolisable energy (ME) carbohydrate, with protein content ≥40–45% ME (low carbohydrate, high protein diet), though others quote <7% of ME."}, {"src": "AAHA_Diabetes Management for Cats (2026).pdf", "loc": "", "quote": "In-clinic blood glucose curves are not recommended. Most cats will be regulated on less than 4 units of insulin twice daily... FreeStyle Libre (FSL) is a CGM system that reports an average interstitial glucose concentration every 15 min for up to 15 days."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.9–11)", "loc": "", "quote": "The ideal nadir is a BG of 80–150 mg/dL... The Somogyi or overswing phenomenon... Fructosamine... reflects glycemic control over the previous 1–2 wk... below the reference range is highly suggestive of chronic hypoglycemia."}]}], "slides": [{"kicker": "SLIDE 1 / 12", "title": "1. Diabetes Mellitus 통합 개요 (6종 교차)", "bodyHtml": "<ul><li>ALIVE 2022 합의 정의 + 2018 AAHA(개·고양이) + 2026 AAHA(고양이) + iCatCare 2025 + RVC + Small Animal Diff Dx 4판<\/li><li>병태생리·진단·합병증·인슐린/SGLT2i·DKA/eDKA·식이·모니터링·저항성을 종별로 분리 정리<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 12", "title": "2. 병태생리 및 유발 요인", "bodyHtml": "<ul><li><strong>개:<\/strong> β세포 기능 소실(면역매개·췌장염 등) → 평생 인슐린 필수, 관해 매우 드묾<\/li><li><strong>고양이:<\/strong> 비만·인슐린 저항성·췌도 아밀로이드증·만성 췌장염·<strong>HST/말단비대증(1/3~5)<\/strong><\/li><li>공통 유발: 스테로이드, 메게스트롤(고양이), 티아지드, 쿠싱, 발정휴지기<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 12", "title": "3. 개 진단 기준 · 합병증", "bodyHtml": "<ul><li>임의 BG <strong>≥11.1 mmol/L(200 mg/dL)<\/strong> + 전형적 증상/위기<\/li><li>공복 BG &gt;7~≤11.1 → &gt;24h 지속 공복 고혈당 또는 당화단백↑<\/li><li><strong>흔한 합병증:<\/strong> 백내장, 전포도막염, UTI, DKA, 췌장염<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 12", "title": "4. 고양이 진단 기준 · 합병증", "bodyHtml": "<ul><li><strong>어느 수치든 스트레스 고혈당 가능!<\/strong><\/li><li>≥15 mmol/L(270 mg/dL): 증상 + 당화단백↑ 또는 가정 요당(&gt;1회, 스트레스 ≥2일 후)<\/li><li><strong>흔한 합병증:<\/strong> 말초신경병증(plantigrade), 간지질증, UTI, HST<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 12", "title": "5. 개 인슐린 종류 및 시작 용량", "bodyHtml": "<ul><li><strong>1차 선택(2018 AAHA):<\/strong> Vetsulin(U-40) <strong>0.25–0.5 U/kg q12h<\/strong><\/li><li><strong>PZI(ProZinc):<\/strong> 0.25–0.5 U/kg q12h (또는 0.5–1 U/kg q24h FDA)<\/li><li><strong>Glargine:<\/strong> 0.3 U/kg q12h · <strong>NPH:<\/strong> 0.25–0.5 U/kg q12h<\/li><li><strong>Detemir:<\/strong> <strong>0.10 U/kg q12h<\/strong> (개에서 매우 강력 주의!)<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 12", "title": "6. 고양이 인슐린 종류 및 시작 용량", "bodyHtml": "<ul><li><strong>1차 선택:<\/strong> Glargine U-100 또는 PZI(ProZinc) <strong>1–2 U/cat q12h<\/strong> (2026 AAHA: 대부분 1 U/cat q12h)<\/li><li><strong>Glargine U-300:<\/strong> <strong>0.5 U/kg q12–24h<\/strong><\/li><li><strong>Detemir:<\/strong> 0.25–0.5 U/kg q12h · NPH 비권장(지속 짧음)<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 12", "title": "7. 경구 SGLT2 억제제 (2025–2026 최신)", "bodyHtml": "<ul><li><strong>Velagliflozin:<\/strong> 1 mg/kg PO q24h · <strong>Bexagliflozin:<\/strong> 15 mg/cat PO q24h<\/li><li>유효율 약 80–90%, 단독 투여 시 임상적 저혈당 거의 없음<\/li><li>반드시 탈수·췌장염·위장관 증상·케톤증 없는 <strong>\"happy diabetic\"<\/strong>만 선별!<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 12", "title": "8. DKA & eDKA 응급 프로토콜", "bodyHtml": "<ul><li><strong>3요소:<\/strong> DM + BHB↑/케톤뇨 + <strong>pH &lt;7.35<\/strong> &amp; HCO₃⁻ 감소<\/li><li><strong>eDKA:<\/strong> SGLT2i 첫 2주 호발(정상혈당 가능!), 아픈 경우 즉시 중단<\/li><li><strong>고양이 급성 인슐린:<\/strong> Regular 0.1–0.2 U/kg IM q1–2h (BG &lt;250 시 2.5–5% 덱스트로스 추가)<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 12", "title": "9. 식이 관리 (개 vs 고양이)", "bodyHtml": "<ul><li><strong>개:<\/strong> 고섬유질 식이(식후 고혈당 완화), 1일 2회 정량, 감량 1–2%/주<\/li><li><strong>고양이:<\/strong> 저탄수화물(<strong>≤12–15% ME<\/strong>)·고단백(≥40–45% ME) 습식(캔), 감량 0.5–2%/주<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 12", "title": "10. 모니터링 · CGM · Somogyi", "bodyHtml": "<ul><li><strong>임상증상이 모든 수치보다 우선!<\/strong><\/li><li>이상적 Nadir 80–150 mg/dL · BG &lt;80 시 감량 · 병원 내 고양이 BGC 비권장(2026 AAHA)<\/li><li><strong>FreeStyle Libre CGM:<\/strong> 15분 간격·최대 15일 (저혈당은 PBGM 재확인)<\/li><li>Somogyi: &lt;60 mg/dL 후 반동 고혈당 가능<\/li><\/ul>"}, {"kicker": "SLIDE 11 / 12", "title": "11. 당뇨 관해 & 음성 요당의 역설", "bodyHtml": "<ul><li><strong>관해(ALIVE):<\/strong> 외인성 인슐린 중단 후 <strong>4주 경과<\/strong> 시 DM 증거 없음<\/li><li>정상 참고치 지표·음성 요당 = 관해 또는 <strong>인슐린 과다/저혈당 위험<\/strong>!<\/li><li>저혈당 정의: <strong>&lt;3.3 mmol/L (60 mg/dL)<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 12 / 12", "title": "12. 인슐린 저항성 & ALIVE Clinical Score", "bodyHtml": "<ul><li>용량이 아닌 <strong>표적 세포 작용 방해<\/strong>로 정의 (투여 오류 + 동반질환 동시 평가)<\/li><li><strong>Score (0–12점):<\/strong> 체중 · PU/PD · 식욕 · 태도 각 0–3점<\/li><li>식욕 감소·태도 3점 시 <strong>DKA 배제/고려<\/strong> 필수!<\/li><\/ul>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"개와 고양이 혈당 진단 및 치료 목표 비교\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 640 285\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#f8fafc\" height=\"285\" rx=\"12\" width=\"640\" x=\"0\" y=\"0\"><\/rect>\n<line stroke=\"#94a3b8\" stroke-width=\"2\" x1=\"40\" x2=\"600\" y1=\"228\" y2=\"228\"><\/line>\n<!-- Ideal nadir 80-150 mg/dL = 4.4 - 8.3 mmol/L -> x = 40 + v*(560/18) -->\n<rect fill=\"#bbf7d0\" height=\"175\" opacity=\"0.45\" width=\"121\" x=\"177\" y=\"48\"><\/rect>\n<text fill=\"#15803d\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"237\" y=\"42\">이상적 Nadir (80–150 mg/dL)<\/text>\n<g fill=\"#334155\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">\n<text x=\"40\" y=\"248\">0<\/text>\n<line stroke=\"#ef4444\" stroke-dasharray=\"4 3\" stroke-width=\"1.5\" x1=\"143\" x2=\"143\" y1=\"28\" y2=\"233\"><\/line>\n<text fill=\"#b91c1c\" x=\"143\" y=\"248\">3.3<\/text><text fill=\"#b91c1c\" font-size=\"9.5\" x=\"143\" y=\"263\">(60)<\/text>\n<line stroke=\"#f59e0b\" stroke-dasharray=\"4 3\" stroke-width=\"1.5\" x1=\"258\" x2=\"258\" y1=\"28\" y2=\"233\"><\/line>\n<text fill=\"#b45309\" x=\"258\" y=\"248\">7.0<\/text><text fill=\"#b45309\" font-size=\"9.5\" x=\"258\" y=\"263\">(126)<\/text>\n<line stroke=\"#1d4ed8\" stroke-dasharray=\"4 3\" stroke-width=\"1.5\" x1=\"385\" x2=\"385\" y1=\"28\" y2=\"233\"><\/line>\n<text fill=\"#1d4ed8\" x=\"385\" y=\"248\">11.1<\/text><text fill=\"#1d4ed8\" font-size=\"9.5\" x=\"385\" y=\"263\">(200)<\/text>\n<line stroke=\"#9333ea\" stroke-dasharray=\"4 3\" stroke-width=\"1.5\" x1=\"507\" x2=\"507\" y1=\"28\" y2=\"233\"><\/line>\n<text fill=\"#9333ea\" x=\"507\" y=\"248\">15.0<\/text><text fill=\"#9333ea\" font-size=\"9.5\" x=\"507\" y=\"263\">(270 mg/dL)<\/text>\n<\/g>\n<rect fill=\"#fee2e2\" height=\"22\" rx=\"6\" width=\"94\" x=\"44\" y=\"18\"><\/rect>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"800\" text-anchor=\"middle\" x=\"91\" y=\"33\">저혈당 &lt;3.3<\/text>\n<text fill=\"#1d4ed8\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" x=\"44\" y=\"76\">[개 전용] Canine DM<\/text>\n<rect fill=\"#fca5a5\" height=\"36\" rx=\"4\" width=\"103\" x=\"40\" y=\"84\"><\/rect>\n<rect fill=\"#bfdbfe\" height=\"36\" width=\"127\" x=\"258\" y=\"84\"><\/rect>\n<rect fill=\"#1d4ed8\" height=\"36\" rx=\"4\" width=\"215\" x=\"385\" y=\"84\"><\/rect>\n<g font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">\n<text fill=\"#1e3a8a\" x=\"321\" y=\"100\">공복 &gt;7~≤11.1<\/text><text fill=\"#1e3a8a\" x=\"321\" y=\"113\">&gt;24h 지속/당화단백↑<\/text>\n<text fill=\"#ffffff\" x=\"492\" y=\"100\">임의 ≥11.1 mmol/L<\/text><text fill=\"#dbeafe\" x=\"492\" y=\"113\">+ 증상 또는 위기<\/text>\n<\/g>\n<text fill=\"#9333ea\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" x=\"44\" y=\"152\">[고양이 전용] Feline DM (스트레스 고혈당 주의)<\/text>\n<rect fill=\"#fca5a5\" height=\"36\" rx=\"4\" width=\"103\" x=\"40\" y=\"160\"><\/rect>\n<rect fill=\"#e9d5ff\" height=\"36\" width=\"249\" x=\"258\" y=\"160\"><\/rect>\n<rect fill=\"#9333ea\" height=\"36\" rx=\"4\" width=\"93\" x=\"507\" y=\"160\"><\/rect>\n<g font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">\n<text fill=\"#581c87\" x=\"382\" y=\"176\">임의 &gt;7~≤15.0 mmol/L<\/text><text fill=\"#581c87\" x=\"382\" y=\"189\">증상·당화단백↑·가정요당 ≥2개<\/text>\n<text fill=\"#ffffff\" x=\"553\" y=\"176\">≥15.0<\/text><text fill=\"#f3e8ff\" x=\"553\" y=\"189\">증상 + ≥1개<\/text>\n<\/g>\n<\/svg>", "caption": ""}, {"title": "인포그래픽 2", "html": "<svg aria-label=\"종별 당뇨 치료 및 DKA 요약 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 640 315\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#f8fafc\" height=\"315\" rx=\"12\" width=\"640\" x=\"0\" y=\"0\"><\/rect>\n<rect fill=\"#eff6ff\" height=\"136\" rx=\"10\" stroke=\"#93c5fd\" stroke-width=\"1.5\" width=\"296\" x=\"16\" y=\"16\"><\/rect>\n<text fill=\"#1e40af\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" x=\"30\" y=\"38\">[개 전용] 치료 · 합병증<\/text>\n<g fill=\"#1e3a8a\" font-family=\"sans-serif\" font-size=\"10.8\">\n<text font-weight=\"700\" x=\"30\" y=\"60\">• 1차 인슐린: Vetsulin 0.25 U/kg q12h<\/text>\n<text x=\"30\" y=\"79\">• 대안: PZI / Glargine 0.3 / Detemir 0.10<\/text>\n<text x=\"30\" y=\"98\">• 식이: 고섬유질, 1일 2회 정량(감량 1–2%/주)<\/text>\n<text x=\"30\" y=\"117\">• 흔한 합병증: 백내장 · 전포도막염 · UTI<\/text>\n<text font-weight=\"700\" x=\"30\" y=\"136\">• Glipizide 금기 · 관해 매우 드묾<\/text>\n<\/g>\n<rect fill=\"#faf5ff\" height=\"136\" rx=\"10\" stroke=\"#d8b4fe\" stroke-width=\"1.5\" width=\"296\" x=\"328\" y=\"16\"><\/rect>\n<text fill=\"#6b21a8\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" x=\"342\" y=\"38\">[고양이 전용] 치료 · 합병증<\/text>\n<g fill=\"#581c87\" font-family=\"sans-serif\" font-size=\"10.8\">\n<text font-weight=\"700\" x=\"342\" y=\"60\">• 1차 인슐린: Glargine / PZI 1–2 U/cat q12h<\/text>\n<text x=\"342\" y=\"79\">• 경구 SGLT2i: Vela 1 mg/kg · Bexa 15 mg/cat<\/text>\n<text x=\"342\" y=\"98\">• 식이: 저탄수 습식(≤12–15% ME), 고단백<\/text>\n<text x=\"342\" y=\"117\">• 합병증: 말초신경병증 · 간지질증 · HST(1/3~5)<\/text>\n<text font-weight=\"700\" x=\"342\" y=\"136\">• 관해 가능(4주 무인슐린) · 병원 BGC 비권장<\/text>\n<\/g>\n<rect fill=\"#fef2f2\" height=\"132\" rx=\"10\" stroke=\"#fca5a5\" stroke-width=\"1.5\" width=\"296\" x=\"16\" y=\"166\"><\/rect>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" x=\"30\" y=\"188\">DKA / eDKA 핵심 [공통]<\/text>\n<g fill=\"#7f1d1d\" font-family=\"sans-serif\" font-size=\"10.8\">\n<text font-weight=\"700\" x=\"30\" y=\"210\">• 3요소: DM + BHB↑/케톤 + pH &lt; 7.35<\/text>\n<text x=\"30\" y=\"229\">• eDKA: SGLT2i 첫 2주 주의(정상혈당 가능!)<\/text>\n<text x=\"30\" y=\"248\">• 고양이 IM: Regular 0.1–0.2 U/kg q1–2h<\/text>\n<text x=\"30\" y=\"267\">• BG &lt;250 mg/dL → 2.5–5% 덱스트로스 추가<\/text>\n<text x=\"30\" y=\"286\">• 아픈 SGLT2i 환자 → 즉시 중단·케톤/pH 확인<\/text>\n<\/g>\n<rect fill=\"#f0fdfa\" height=\"132\" rx=\"10\" stroke=\"#5eead4\" stroke-width=\"1.5\" width=\"296\" x=\"328\" y=\"166\"><\/rect>\n<text fill=\"#0f766e\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" x=\"342\" y=\"188\">모니터링 · ALIVE 0–12점<\/text>\n<g fill=\"#134e4a\" font-family=\"sans-serif\" font-size=\"10.8\">\n<text font-weight=\"700\" x=\"342\" y=\"210\">• 임상증상이 수치보다 우선!<\/text>\n<text x=\"342\" y=\"229\">• CGM(FreeStyle Libre): 15분 간격·최대 15일<\/text>\n<text x=\"342\" y=\"248\">• 저혈당(BG &lt;80 mg/dL) 시 감량·PBGM 재확인<\/text>\n<text x=\"342\" y=\"267\">• 음성 요당 → 관해 vs 과다투여 감별<\/text>\n<text font-weight=\"700\" x=\"342\" y=\"286\">• Score: 체중·PU/PD·식욕·태도 (각 0–3점)<\/text>\n<\/g>\n<\/svg>", "caption": ""}], "sources": [{"src": "ALIVE_DM definition (2022).pdf (p.3)", "loc": "", "quote": "Diabetes mellitus (DM) is a heterogeneous group of diseases with multiple aetiologies characterized by hyperglycaemia resulting from inadequate insulin secretion, inadequate insulin action or both."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.143)", "loc": "", "quote": "Potential Factors in Etiopathogenesis: Obesity, Pancreatitis, Immune-mediated insulitis, Concurrent hormonal disease... Islet amyloidosis."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.4, p.7)", "loc": "", "quote": "Treatment of clinical DM in the dog always requires exogenous insulin therapy... In contrast to cats, diabetic remission occurs only rarely... Glipizide should not be used in dogs because they do not have any functional pancreatic beta cells."}, {"src": "iCat_DM in cats (2025).pdf (p.3, p.6)", "loc": "", "quote": "beta cell injury and dysfunction, leading to a vicious cycle... Previously considered rare, hypersomatotropism is thought to occur in between 1 in 3 and 1 in 5 diabetic cats, and is the leading cause of clinically relevant insulin-resistant diabetes mellitus in cats."}, {"src": "RVC_DM.pdf (p.2)", "loc": "", "quote": "Offer screening for presence of acromegaly/hypersomatotropism (prevalence 1 in 4 diabetic cats; phenotype usually initially unremarkable)."}, {"src": "ALIVE_DM definition (2022).pdf (p.3)", "loc": "", "quote": "In a canine patient with a random (fasted or unfasted) blood glucose (BG) >= 11.1 mmol/L (>=200 mg/dL) with classic clinical signs... In a feline patient with a random (fasted or unfasted) BG>= 15 mmol/L (270 mg/dL) with classic clinical signs... AND at least one of: increased glycated proteins; glucosuria on more than one occasion on a naturally voided sample acquired in a home environment at least 2 days after any stressful events."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.144)", "loc": "", "quote": "Potential Complications - COMMON: Iatrogenic hypoglycemia, PU/PD, Weight loss, Cataracts (dog), Anterior uveitis, Bacterial infections (especially UTI), Ketoacidosis, Pancreatitis, Peripheral neuropathy (cat), Hepatic lipidosis."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.148)", "loc": "", "quote": "Hyperglycemia Differential Diagnosis: Diabetes mellitus, Stress (physiologic in cat), Hyperadrenocorticism, Drug therapy... Dextrose-containing fluids... Acromegaly (cat), Pheochromocytoma (dog), Diestrus (bitch)."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.5, Table 1)", "loc": "", "quote": "Vetsulin... Dogs 0.25–0.5 U/kg q 12 hr... Glargine... Cats 0.5 U/kg q 12 hr if BG > 360 mg/dL and 0.25 U/kg q 12 hr if BG < 360 mg/dL. Dogs 0.3 U/kg q 12 hr... Detemir... Dogs 0.10 U/kg q 12 hr. Very potent in dogs."}, {"src": "AAHA_Diabetes Management for Cats (2026).pdf", "loc": "", "quote": "For glargine U-100 or PZI, start most cats on 1 unit/cat every 12 hr. Basal insulin glargine U-300 is dosed at a starting dose of 0.5 units/kg every 12–24 hr."}, {"src": "RVC_DM.pdf (p.3)", "loc": "", "quote": "Insulin types with a lower concentration (veterinary licensed options: 40 units/ml, versus human insulin types: 100 units/ml) enable more accurate administration of typical cat dosages."}, {"src": "iCat_DM in cats (2025).pdf (p.16–17)", "loc": "", "quote": "Field studies have demonstrated that velagliflozin and bexagliflozin are effective in treating feline DM in around 80–90% of cases... Velagliflozin 1 mg/kg q24h PO; Bexagliflozin 15 mg/cat q24h PO."}, {"src": "iCat_DM in cats (2025).pdf (p.18)", "loc": "", "quote": "monitoring by the caregiver and veterinary team is important, particularly in the first 2 weeks when adverse events and most cases of eDKA are likely to occur..."}, {"src": "iCat_DM in cats (2025).pdf (p.26–27)", "loc": "", "quote": "IM protocol: Soluble/regular insulin at 0.1–0.2 U/kg IM q1–2h. When blood glucose is <13.9 mmol/l (<250 mg/dl), add 2.5–5% dextrose... Protocol with insulin glargine U100: 2 U/cat glargine SC q12h followed by up to three doses of 0.5–1 U/cat glargine IM at a minimum of 4-h intervals."}, {"src": "Small Animal Medical Differential Diagnosis, 4th Ed. (p.142)", "loc": "", "quote": "Diabetic Ketoacidosis Clinicopathologic Findings: Hyperglycemia, Metabolic acidosis... Hyponatremia, Hypochloremia, Hypokalemia, Hypophosphatemia, Hypomagnesemia... Hyperosmolality, Glycosuria, Ketonuria."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.7–8)", "loc": "", "quote": "A weight loss goal in obese cats is 0.5–2% reduction per wk and in dogs is 1–2% reduction per wk... Canned foods are preferred over dry foods... For dogs, diets that contain increased quantities of soluble and insoluble fiber..."}, {"src": "RVC_DM.pdf (p.4)", "loc": "", "quote": "Current recommendations are ≤12–15% of metabolisable energy (ME) carbohydrate, with protein content ≥40–45% ME (low carbohydrate, high protein diet), though others quote <7% of ME."}, {"src": "AAHA_Diabetes Management for Cats (2026).pdf", "loc": "", "quote": "In-clinic blood glucose curves are not recommended. Most cats will be regulated on less than 4 units of insulin twice daily... FreeStyle Libre (FSL) is a CGM system that reports an average interstitial glucose concentration every 15 min for up to 15 days."}, {"src": "AAHA_Diabete mellitus DM (2022).pdf [2018 AAHA] (p.9–11)", "loc": "", "quote": "The ideal nadir is a BG of 80–150 mg/dL... The Somogyi or overswing phenomenon... Fructosamine... reflects glycemic control over the previous 1–2 wk... below the reference range is highly suggestive of chronic hypoglycemia."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Feline Idiopathic Cystitis (Feline) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Feline Idiopathic Cystitis (Feline)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Feline Idiopathic Cystitis (Feline)", "subtitle": "Nelson & Couto 6e Ch.44 pp.724-729 (Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf); Ettinger 9e Ch.311 pp.2171-2178 (Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf); 2025 iCatCare Consensus Guidelines on LUT Diseases in Cats (iCat_FLUTD (2025)_part01_p1-20.pdf, part02_p21-36.pdf); Forrester & Towell (2015) (FIC_Forrester (2015).pdf); Sampaio et al. (2022) (FLUTD_Castration and Urethral obstruction (2022).pdf) [전원 직접 열람, 10 MB 초과 미열람 파일 없음]", "date": "2026-12-30 (오전)", "session": "오전", "system": "비뇨기", "species": "고양이 전용", "rowNum": 39, "references": "Nelson & Couto 6e Ch.44 pp.724-729 (Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf); Ettinger 9e Ch.311 pp.2171-2178 (Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf); 2025 iCatCare Consensus Guidelines on LUT Diseases in Cats (iCat_FLUTD (2025)_part01_p1-20.pdf, part02_p21-36.pdf); Forrester & Towell (2015) (FIC_Forrester (2015).pdf); Sampaio et al. (2022) (FLUTD_Castration and Urethral obstruction (2022).pdf) [전원 직접 열람, 10 MB 초과 미열람 파일 없음]", "cards": [{"tag": "병태생리 · 고양이 전용", "q": "FIC가 단순 방광염이 아닌 'Pandora syndrome'으로 불리는 핵심 신경내분비 기전은?", "qHtml": "<div>FIC가 단순 방광염이 아닌 'Pandora syndrome'으로 불리는 핵심 신경내분비 기전은?<\/div>", "a": "중추 위협 반응계(CTRS)의 지속적 활성화 가 핵심입니다. 교감신경계(카테콜아민 상승)는 과활성화되지만 시상하부-뇌하수체-부신(HPA) 축(코티솔) 반응은 둔화·탈동조화 되어 있습니다. 여기에 요로상피 투과성 증가와 구심성 신경 과민성이 겹쳐, 방광뿐 아니라 행동·위장관·피부 등 다장기 동반 질환(sickness behavior)으로 나타납니다. (Ettinger 9e · Nelson 6e · iCatCare 2025)", "aHtml": "<div><b>중추 위협 반응계(CTRS)의 지속적 활성화<\/b>가 핵심입니다. 교감신경계(카테콜아민 상승)는 과활성화되지만 <b>시상하부-뇌하수체-부신(HPA) 축(코티솔) 반응은 둔화·탈동조화<\/b>되어 있습니다. 여기에 요로상피 투과성 증가와 구심성 신경 과민성이 겹쳐, 방광뿐 아니라 행동·위장관·피부 등 다장기 동반 질환(sickness behavior)으로 나타납니다. (Ettinger 9e · Nelson 6e · iCatCare 2025)<\/div>", "sub": "", "sources": []}, {"tag": "역학 · 용어", "q": "10세 미만 젊은 고양이 하부요로증상(LUTS) 중 FIC 비율과, 2025 iCatCare가 지양하는 용어는?", "qHtml": "<div>10세 미만 젊은 고양이 하부요로증상(LUTS) 중 FIC 비율과, 2025 iCatCare가 지양하는 용어는?<\/div>", "a": "젊은(<10세) 고양이 LUTS의 최대 2/3(약 67%)가 FIC 이며, 건강한 성묘에서 세균성 UTI는 <3% 에 불과합니다. 2025 iCatCare 가이드라인은 단일 질환처럼 오해할 수 있는 'FLUTD'라는 포괄적 용어 사용을 지양 하고 개별 LUT 질환으로 명명하도록 권고합니다. (Nelson 6e · iCatCare 2025)", "aHtml": "<div>젊은(&lt;10세) 고양이 LUTS의 <b>최대 2/3(약 67%)가 FIC<\/b>이며, 건강한 성묘에서 세균성 UTI는 <b>&lt;3%<\/b>에 불과합니다. 2025 iCatCare 가이드라인은 단일 질환처럼 오해할 수 있는 <b>'FLUTD'라는 포괄적 용어 사용을 지양<\/b>하고 개별 LUT 질환으로 명명하도록 권고합니다. (Nelson 6e · iCatCare 2025)<\/div>", "sub": "", "sources": []}, {"tag": "진단 · 재발 함정", "q": "재발성 LUTS 고양이에서 '이전과 같은 FIC일 것'이라고 단정하면 안 되는 이유는? (Kaul et al., 2020)", "qHtml": "<div>재발성 LUTS 고양이에서 '이전과 같은 FIC일 것'이라고 단정하면 안 되는 이유는? (Kaul et al., 2020)<\/div>", "a": "101두 장기 추적 연구에서 전체 재발률은 58% 였고, 재발묘 50두 중 14두(28%)는 회차마다 서로 다른 원인 질환 을 보였습니다(가장 흔한 조합: FIC + 요결석 ). 따라서 재발 시에도 요검사·방사선·초음파 등 배제 진단을 반드시 다시 수행해야 합니다. (Ettinger 9e)", "aHtml": "<div>101두 장기 추적 연구에서 <b>전체 재발률은 58%<\/b>였고, 재발묘 50두 중 <b>14두(28%)는 회차마다 서로 다른 원인 질환<\/b>을 보였습니다(가장 흔한 조합: <b>FIC + 요결석<\/b>). 따라서 재발 시에도 요검사·방사선·초음파 등 배제 진단을 반드시 다시 수행해야 합니다. (Ettinger 9e)<\/div>", "sub": "", "sources": []}, {"tag": "진단 · 영상 한계", "q": "수컷 요도폐쇄(UO) 의심 묘에서 복부 초음파만으로 요결석을 배제할 수 없는 이유는?", "qHtml": "<div>수컷 요도폐쇄(UO) 의심 묘에서 복부 초음파만으로 요결석을 배제할 수 없는 이유는?<\/div>", "a": "복부 초음파는 골반강 내(intrapelvic) 및 음경 요도(penile urethra)를 영상화할 수 없기 때문 입니다. 따라서 원위 요도 끝까지 포함한 복부 방사선 촬영(측면/DV)이 필수이며, 필요 시 역행성 요도조영술(retrograde urethrography)을 병행합니다. 단, 수컷의 os penis(음경골) 를 요결석으로 오인하지 주의하세요. (Nelson 6e · iCatCare 2025)", "aHtml": "<div>복부 초음파는 <b>골반강 내(intrapelvic) 및 음경 요도(penile urethra)를 영상화할 수 없기 때문<\/b>입니다. 따라서 원위 요도 끝까지 포함한 복부 방사선 촬영(측면/DV)이 필수이며, 필요 시 역행성 요도조영술(retrograde urethrography)을 병행합니다. 단, 수컷의 <b>os penis(음경골)<\/b>를 요결석으로 오인하지 주의하세요. (Nelson 6e · iCatCare 2025)<\/div>", "sub": "", "sources": []}, {"tag": "응급 UO · 고칼륨혈증", "q": "요도폐쇄(UO) 고양이에서 K+ >8 mmol/L 중증 고칼륨혈증을 98% 이상 예측하는 활력징후 조합은?", "qHtml": "<div>요도폐쇄(UO) 고양이에서 K+ &gt;8 mmol/L 중증 고칼륨혈증을 98% 이상 예측하는 활력징후 조합은?<\/div>", "a": "서맥(<140 bpm) + 저체온(<35.5°C) 조합은 중증 고칼륨혈증(K+ >8 mmol/L)과 >98% 예측률 로 강하게 연관됩니다. 또한 UO 고양이의 75%에서 이온화 저칼슘혈증 이 동반되어 심독성을 악화시키므로, 심정지 위험 시 10% calcium gluconate IV 가 1차 안정화 약물입니다(ECG 없을 때 HR <160 bpm이면 고려). (iCatCare 2025)", "aHtml": "<div><b>서맥(&lt;140 bpm) + 저체온(&lt;35.5°C)<\/b> 조합은 중증 고칼륨혈증(K+ &gt;8 mmol/L)과 <b>&gt;98% 예측률<\/b>로 강하게 연관됩니다. 또한 UO 고양이의 <b>75%에서 이온화 저칼슘혈증<\/b>이 동반되어 심독성을 악화시키므로, 심정지 위험 시 <b>10% calcium gluconate IV<\/b>가 1차 안정화 약물입니다(ECG 없을 때 HR &lt;160 bpm이면 고려). (iCatCare 2025)<\/div>", "sub": "", "sources": []}, {"tag": "약물 · 2025 핵심 변경", "q": "요도폐쇄(UO) 후 Prazosin과 예방적 항생제 사용에 대한 2025 iCatCare 및 최신 교과서의 결론은?", "qHtml": "<div>요도폐쇄(UO) 후 Prazosin과 예방적 항생제 사용에 대한 2025 iCatCare 및 최신 교과서의 결론은?<\/div>", "a": "① Prazosin (α1-길항제): 최신 무작위 대조연구에서 재폐쇄 감소 효과가 입증되지 않아 일반적으로 권고되지 않습니다 (사용하더라도 저혈압 위험 때문에 탈수·질소혈증 교정 후 시작). ② 예방적 항생제: 유치 카테터 장착 중인 고양이에게 권고되지 않으며 , 카테터 팁·채뇨백 배양도 금기입니다. (iCatCare 2025 · Ettinger 9e · Nelson 6e)", "aHtml": "<div><b>① Prazosin (α1-길항제):<\/b> 최신 무작위 대조연구에서 재폐쇄 감소 효과가 입증되지 않아 <b>일반적으로 권고되지 않습니다<\/b>(사용하더라도 저혈압 위험 때문에 탈수·질소혈증 교정 후 시작).<br/><b>② 예방적 항생제:<\/b> 유치 카테터 장착 중인 고양이에게 <b>권고되지 않으며<\/b>, 카테터 팁·채뇨백 배양도 금기입니다. (iCatCare 2025 · Ettinger 9e · Nelson 6e)<\/div>", "sub": "", "sources": []}, {"tag": "장기 관리 · MEMO", "q": "FIC 재발 방지 표준 치료인 MEMO에서 화장실 배치 핵심 공식과 변경 시 원칙은?", "qHtml": "<div>FIC 재발 방지 표준 치료인 MEMO에서 화장실 배치 핵심 공식과 변경 시 원칙은?<\/div>", "a": "화장실 개수는 고양이 수 + 1개(N + 1) 로, 나란히 붙이지 않고 분리된 위치 에 둡니다. 무향 응고형 모래, 크고 오픈된 형태, 1일 1회 이상 치우기를 권장합니다. 변경 사항은 보호자·고양이 모두 압도되지 않도록 한 번에 1~2가지만, 기존 것과 함께 선택지(choice)로 제공 합니다. (Ettinger 9e · Nelson 6e)", "aHtml": "<div>화장실 개수는 <b>고양이 수 + 1개(N + 1)<\/b>로, 나란히 붙이지 않고 <b>분리된 위치<\/b>에 둡니다. 무향 응고형 모래, 크고 오픈된 형태, 1일 1회 이상 치우기를 권장합니다. 변경 사항은 보호자·고양이 모두 압도되지 않도록 <b>한 번에 1~2가지만, 기존 것과 함께 선택지(choice)로 제공<\/b>합니다. (Ettinger 9e · Nelson 6e)<\/div>", "sub": "", "sources": []}, {"tag": "입원 관리 · UO 후 이뇨", "q": "폐쇄 해소 후 후폐쇄성 이뇨(postobstructive diuresis)의 정의 기준과 핵심 모니터링 항목은?", "qHtml": "<div>폐쇄 해소 후 후폐쇄성 이뇨(postobstructive diuresis)의 정의 기준과 핵심 모니터링 항목은?<\/div>", "a": "요배출량이 >2 mL/kg/h 인 상태로 카테터 장착 후 최대 84시간 까지 지속될 수 있습니다. 초기에 4시간 간격(q4h)으로 요량을 측정 해 수액 속도를 조절하고, 이뇨기 중 발생하기 쉬운 저칼륨혈증 및 탈수 를 집중 모니터링합니다. (iCatCare 2025 · Nelson 6e)", "aHtml": "<div>요배출량이 <b>&gt;2 mL/kg/h<\/b>인 상태로 카테터 장착 후 <b>최대 84시간<\/b>까지 지속될 수 있습니다. 초기에 <b>4시간 간격(q4h)으로 요량을 측정<\/b>해 수액 속도를 조절하고, 이뇨기 중 발생하기 쉬운 <b>저칼륨혈증 및 탈수<\/b>를 집중 모니터링합니다. (iCatCare 2025 · Nelson 6e)<\/div>", "sub": "", "sources": []}], "summary": [{"title": "① 정의 · 역학 · 병태생리 (Pandora Syndrome & CTRS)", "bodyHtml": "<div>\n<p><span>[고양이 전용]<\/span> <b>Feline Idiopathic Cystitis (FIC)<\/b>는 젊은(&lt;10세) 고양이에서 나타나는 하부요로증상(LUTS: 배뇨곤란, 혈뇨, 빈뇨, 실뇨/화장실 외 배뇨, 배뇨통)의 가장 흔한 원인으로, 최대 <b>2/3<\/b>를 차지합니다. 반면 건강한 성묘의 세균성 요로감염(UTI)은 <b>&lt;3%<\/b>입니다. 2025 iCatCare 가이드라인은 단일 질환처럼 오해할 수 있는 'FLUTD'라는 용어 대신 개별 LUT 질환으로 구분하도록 권고합니다.<\/p>\n<ul>\n<li><b>조직학적 분류 (Nelson 6e):<\/b> 비궤양성(<b>Type I<\/b>, 대부분) vs 궤양성(<b>Type II<\/b>, Hunner's ulcer, 드묾). 점막하 부종·출혈·혈관확장·비만세포 침윤 등이 나타나지만 비특이적이며 임상증상 중증도와 잘 비례하지 않습니다.<\/li>\n<li><b>Top-down vs Bottom-up 기전 (Ettinger 9e · iCatCare 2025):<\/b> 만성 위협 인식·초기 생애 스트레스·후성유전학적 요인이 <b>중추 위협 반응계(CTRS)<\/b>를 지속 활성화하면, 교감신경계(카테콜아민↑)는 과활성화되는 반면 <b>HPA 축(코티솔↓)은 둔화·탈동조화<\/b>됩니다. 이로 인해 요로상피 투과성 증가와 구심성 신경 과민성이 유발됩니다.<\/li>\n<li><b>Pandora Syndrome (다장기 침범):<\/b> 방광에 국한되지 않고 구토·식욕부진·기면(sickness behavior), 과도한 그루밍, 행동·위장관·피부·심혈관 동반 질환이 함께 나타날 수 있어 반드시 <b>'beyond the bladder'<\/b> 관점으로 병력을 청취해야 합니다.<\/li>\n<li><b>임상 양상 비율 (Forrester &amp; Towell 2015):<\/b> 급성 자가제한형 <b>80–90%<\/b>, 잦은 재발형 <b>2–15%<\/b>, 만성 지속형 <b>2–15%<\/b>, 수컷 요도폐쇄(UO) <b>15–20%<\/b>.<\/li>\n<li><b>중성화 시기 및 UO 발현 (Sampaio et al., 2022):<\/b> 폐쇄 수컷 84두 분석에서 미중성화 묘는 중성화 묘보다 유의하게 이른 나이에 첫 폐쇄가 발생했습니다(<b>3.6세<\/b> vs 사춘기 전 <b>5.7세<\/b>, 사춘기 후 <b>5.5세<\/b>). 요도 출혈·섬유화·울혈 등 조직병변과 임상증상은 그룹 간 유사했습니다.<\/li>\n<\/ul>\n<div>\n\n<\/div>\n<\/div>", "sources": [{"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}]}, {"title": "② 감별 진단 · 배제 진단 워크업 · 영상의 한계", "bodyHtml": "<div>\n<p><span>[고양이 전용]<\/span> FIC에 특이적인 확정 바이오마커는 임상적으로 없으므로 <b>철저한 배제 진단(diagnosis of exclusion)<\/b>입니다.<\/p>\n<ul>\n<li><b>환경·전신 병력 청취:<\/b> 발현 양상(수평/수직 분사 마킹, 배변곤란과 감별), 동거묘 갈등, 실내 생활, 화장실 구성, 스트레스 사건, 동반 질환(체중감소·구토·PU/PD)을 확인합니다.<\/li>\n<li><b>요검사 · 요배양:<\/b> 요비중(USG)은 반드시 굴절계로 측정합니다(수액 미투여 시 <b>USG &lt;1.035<\/b>면 CKD·갑상선기능항진증·DM 등 감별). 딥스틱의 USG·백혈구·아질산염은 고양이에서 부정확합니다. 세균 배양은 <b>방광천자(cystocentesis)<\/b>로 채뇨하며, 수동 압박 배뇨는 통증·방광 손상 위험으로 <b>금기<\/b>입니다.<\/li>\n<li><b>결정뇨 해석 주의:<\/b> 건강한 고양이에서도 정상적으로 나타날 수 있고, 채뇨 후 <b>1시간 경과 시 인공물<\/b>로 형성되므로 결정뇨만으로 요결석이나 치료 적응증을 단정하지 않습니다.<\/li>\n<li><b>영상 진단 (방사선 vs 초음파):<\/b> LUTS 고양이의 약 <b>10–23%(평균 ~20%)<\/b>가 방광/요도 결석을 보유합니다. 초음파는 <b>골반강 내 및 음경 요도를 볼 수 없으므로<\/b> 반드시 꼬리쪽 요도까지 포함한 <b>복부 방사선(측면/DV)<\/b>을 함께 촬영해야 합니다. 수컷의 <b>os penis(음경골)<\/b>를 요결석으로 오인하지 않도록 주의하고, 재발성·협착·파열 의심 시 <b>역행성 요도조영술<\/b>을 고려합니다.<\/li>\n<\/ul>\n<div><b>재발 함정 (Kaul et al., 2020):<\/b> LUTS 101두 장기 추적 시 재발률은 <b>58%<\/b>였고, 재발묘의 <b>28%가 회차마다 다른 원인(주로 FIC + 요결석)<\/b>이었습니다. 재발 시 매번 배제 진단을 다시 확인하세요.<\/div>\n<div>\n\n<\/div>\n<\/div>", "sources": [{"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}]}, {"title": "③ 급성 비폐쇄성 FIC vs 급성 요도폐쇄(UO) 응급 안정화", "bodyHtml": "<div>\n<p><span>[고양이 전용]<\/span> <b>비폐쇄성 급성 FIC<\/b>는 최대 <b>85%(2–3일 내, Nelson 6e) / 2–7일(iCatCare 2025)<\/b>에 자가 호전되지만 극심한 통증을 동반하므로 <b>진통(analgesia)<\/b>이 최우선입니다.<\/p>\n<ul>\n<li><b>비폐쇄성 급성 진통:<\/b> <b>Buprenorphine<\/b>(예: 경점막/IV 0.01 mg/kg q8–12h 등, Nelson 6e)이 핵심이며, NSAID(meloxicam, robenacoxib)는 <b>탈수·질소혈증·식이 거부 상태가 완전히 해소된 경우<\/b>에만 신중히 고려합니다(근거 제한적).<\/li>\n<li><b>급성 요도폐쇄(UO) 응급 평가:<\/b> 단단하고 팽창된 통증성 방광 확인 시 즉시 수액·혈액화학·ECG를 시행합니다. <b>서맥(&lt;140 bpm) + 저체온(&lt;35.5°C)<\/b>은 중증 고칼륨혈증(<b>K+ &gt;8 mmol/L<\/b>)과 <b>&gt;98% 예측률<\/b>로 연관됩니다.<\/li>\n<li><b>고칼륨혈증 및 저칼슘혈증 교정:<\/b> IV 수액이 K+를 낮추는 가장 빠른 방법입니다. UO 고양이의 <b>75%에서 이온화 저칼슘혈증<\/b>이 동반되므로, 생명을 위협하는 서맥성 고칼륨혈증(ECG 불가 시 <b>HR &lt;160 bpm<\/b>)에서 <b>10% calcium gluconate IV<\/b>가 1차 심장보호제입니다. 보조적으로 regular insulin + dextrose, 중증 시 sodium bicarbonate를 고려합니다.<\/li>\n<li><b>감압 방광천자 (Decompressive cystocentesis):<\/b> 2025 가이드라인에서도 논쟁이 있으나, 불안정하거나 즉시 카테터 삽입이 불가한 경우 진정/마취 후 <b>22G 1–1.5인치 바늘<\/b>(사면을 방광삼각부 방향), 연장선·3-way stopcock으로 1회 천자 배액합니다. 가능하면 안정화 후 카테터 삽입 전 복부 방사선을 먼저 찍습니다.<\/li>\n<li><b>카테터 개통 · 후폐쇄성 이뇨:<\/b> 멸균 3.5F 또는 5F 부드러운 카테터 + 폐쇄형 수집백(closed collection system). <b>후폐쇄성 이뇨(&gt;2 mL/kg/h)<\/b>는 최대 <b>84시간<\/b> 지속 가능하므로 초기 <b>4시간마다(q4h) 요량 측정<\/b> 및 K+ 모니터링이 필수입니다.<\/li>\n<\/ul>\n<div>\n\n<\/div>\n<\/div>", "sources": [{"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "Forrester & Towell (2015) · Feline Idiopathic Cystitis", "loc": "FIC_Forrester (2015).pdf (Vet Clin Small Anim)", "quote": "Clinical presentations: acute self-limiting (80–90%), frequently recurring (2–15%), chronic persistent (2–15%), urethral obstruction (15–20%). Moist diet + increased water intake and MEMO reduce recurrence."}]}, {"title": "④ 약물 치료 근거 재평가 (무엇이 권고되고 무엇이 아닌가)", "bodyHtml": "<div>\n<p><span>[고양이 전용]<\/span> 최신 근거는 <b>불필요한 경구 약물 투여 자체가 고양이의 스트레스(투약 스트레스)를 유발<\/b>할 수 있음을 강조합니다.<\/p>\n<table>\n<thead><tr><th>약물군 / 성분<\/th><th>최신 근거 평가<\/th><th>주요 임상 주의사항<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><b>Pure Opioid / Buprenorphine<\/b><br/>(예: methadone, fentanyl, buprenorphine)<\/td><td><b>적극 권고<\/b><br/>(급성 통증 완화 최우선)<\/td><td>UO 초기 통증 제어로 요도 경련 감소 효과도 기대 가능<\/td><\/tr>\n<tr><td><b>NSAIDs<\/b><br/>(meloxicam, robenacoxib)<\/td><td><b>급성 UO 초기 비권고<\/b><br/>(비폐쇄성 근거 제한)<\/td><td>탈수·질소혈증·저혈압 교정 완료 및 섭식/음수 양호 시에만 고려<\/td><\/tr>\n<tr><td><b>Prazosin / Phenoxybenzamine<\/b><br/>(α1-길항제)<\/td><td><b>일반적 비권고<\/b><br/>(iCatCare 2025 · Ettinger 9e)<\/td><td>최신 연구에서 재폐쇄 감소 효과 미입증. 사용 시 저혈압 주의 및 감량(weaning) 고려<\/td><\/tr>\n<tr><td><b>예방적 항생제<\/b><\/td><td><b>권고 금지<\/b><br/>(유치 카테터 포함)<\/td><td>방광천자 배양 양성 + 임상증상 동반 시에만 사용. 채뇨백/카테터 팁 배양 금지<\/td><\/tr>\n<tr><td><b>Prednisolone / PPS / GAGs<\/b><\/td><td><b>효과 없음 (비권고)<\/b><\/td><td>위약 대비 유의차 없음(간식 투약에 따른 긍정적 상호작용 효과 가능)<\/td><\/tr>\n<tr><td><b>행동/항우울 약물<\/b><br/>(amitriptyline, clomipramine, fluoxetine, buspirone)<\/td><td><b>난치성·재발 시 2차 고려<\/b><\/td><td>MEMO 실패 후, 파양/안락사 위험 등 평가. 급성기 사용 금지, 중단 시 1–2주 테이퍼링. 요저류(urine retention) 주의<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p><b>참고 (Nelson 6e Box 44.2 만성 난치성 용량):<\/b> amitriptyline 2.5–5 mg/cat PO q12–24h, clomipramine 0.25–0.5 mg/kg PO q24h, fluoxetine 1 mg/kg PO q24h, buspirone 2.5–5 mg/cat PO q12h. 방광 무력증 의심 시 bethanechol 2.5 mg/cat PO q12h. (2025 iCatCare: 난치성 FIC에서 <b>저선량 방사선치료<\/b> 임상시험 진행 중.)<\/p>\n<div>\n\n<\/div>\n<\/div>", "sources": [{"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}]}, {"title": "⑤ 장기 관리 (MEMO · 화장실 · 식이 · 페로몬 · 예후)", "bodyHtml": "<div>\n<p><span>[고양이 전용]<\/span> 현재 완치법은 없으며, 치료 목표는 <b>통제감(control) 증가 · 위협 인식 감소 · 무증상 기간 연장<\/b>입니다. <b>다중 환경 개선(MEMO)<\/b>이 표준 치료입니다.<\/p>\n<ul>\n<li><b>화장실 공식:<\/b> <b>고양이 수 + 1개(N + 1)<\/b>, 서로 분리된 공간 배치, 무향·응고형·모래 질감, 크고 개방된 형태, 최소 1일 1회 청소, 주 1회 이상 순한 물 세척. 이전 배뇨 통증과 화장실이 부정적으로 연합될 수 있어 새 화장실/모래를 <b>선택지로 추가 제시<\/b>합니다.<\/li>\n<li><b>핵심 자원 분산 (Five Pillars):<\/b> 은신처·수직 공간(캣타워/전망대), 사료·물그릇 분리, 사냥 모방 놀이, 예측 가능한 일과, 긍정적 인간-고양이 상호작용, 체벌 금지, 저스트레스 핸들링(cooperative care).<\/li>\n<li><b>보호자 커뮤니케이션 전략:<\/b> 환경 설문지 작성 후 모든 항목을 한꺼번에 바꾸려 하지 말고 <b>우선 1~2가지만 제안<\/b>해 수 주 간격으로 추적 관리합니다.<\/li>\n<li><b>식이 · 음수량:<\/b> 비폐쇄성 FIC에서 <b>단순 요산성화 사료는 근거 없음<\/b>. 습식 사료·분수형 급수기 등 <b>음수량 증가<\/b>와 비만 관리가 핵심입니다. alpha-casozepine/L-tryptophan 첨가 처방식은 소규모 연구에서 긍정적이었으나 장기 근거는 부족합니다.<\/li>\n<li><b>페로몬 · 건강기능식품:<\/b> 합성 F3 페로몬(Feliway)은 Nelson 6e에서 보조적 불안을 낮출 수 있다고 기술하나, Ettinger 9e는 소규모 대조군 연구에서 위약 대비 유의차 없음을 지적합니다. CBD·뉴트라슈티컬은 입증된 근거가 없습니다.<\/li>\n<li><b>예후:<\/b> 보호자 교육과 MEMO 적용 시 장기 예후는 <b>양호<\/b>합니다. 다만 재발률 자체가 높으므로(Kaul 2020: 58%, 사망률 5%) 지속적 파트너십이 핵심입니다.<\/li>\n<\/ul>\n<div>\n\n<\/div>\n<\/div>", "sources": [{"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}]}, {"title": "⑥ 참고 문헌 및 출처 파일 명세 (전원 직접 열람 완료)", "bodyHtml": "<div>\n<p>본 회차는 지정된 허용 Google Drive 폴더 내 분할 챕터 및 최신 가이드라인/논문 <b>5개 출처(6개 파일)<\/b>를 모두 직접 열어 교차 검증했습니다. <b>10 MB 초과 미열람 파일 없음.<\/b><\/p>\n<table>\n<thead><tr><th>출처<\/th><th>열람 파일명<\/th><th>핵심 활용 범위<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><b>Nelson &amp; Couto 6e (Ch.44)<\/b><\/td><td><code>Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf<\/code> (7.24 MB, pp.724–729)<\/td><td>조직병리(Type I/II), HPA 탈동조화, 요도 플러그, 감압 방광천자, Box 44.1·44.2<\/td><\/tr>\n<tr><td><b>Ettinger 9e (Ch.311)<\/b><\/td><td><code>Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf<\/code> (3.77 MB, pp.2171–2178)<\/td><td>Pandora syndrome/CTRS, Kaul 2020 재발·이종 원인(28%), MEMO·화장실·근거 비판<\/td><\/tr>\n<tr><td><b>2025 iCatCare Guidelines<\/b><\/td><td><code>iCat_FLUTD (2025)_part01_p1-20.pdf<\/code> (7.51 MB) &amp; <code>part02_p21-36.pdf<\/code> (5.77 MB)<\/td><td>FLUTD 용어 지양, K+ &gt;8 예측(98%), 저칼슘혈증 75%, prazosin·예방 항생제 비권고, POD &gt;2 mL/kg/h<\/td><\/tr>\n<tr><td><b>Forrester &amp; Towell (2015)<\/b><\/td><td><code>FIC_Forrester (2015).pdf<\/code> (0.65 MB, 24p)<\/td><td>임상 양상 비율(자가제한 80–90%, 재발/만성 2–15%, UO 15–20%), 습식 식이 근거<\/td><\/tr>\n<tr><td><b>Sampaio et al. (2022)<\/b><\/td><td><code>FLUTD_Castration and Urethral obstruction (2022).pdf<\/code> (1.14 MB, 7p)<\/td><td>84두 수컷 UO 발현 연령(미중성화 3.6세 vs 중성화 5.5–5.7세) 및 요도 병변 비교<\/td><\/tr>\n<\/tbody>\n<\/table>\n<div>\n\n<\/div>\n<\/div>", "sources": [{"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}]}], "slides": [{"kicker": "1 / 10", "title": "FIC 개요 · 왜 Pandora Syndrome인가?", "bodyHtml": "<div>\n<div>젊은(&lt;10세) 고양이 LUTS의 최대 <b>2/3<\/b>가 FIC입니다. 방광염이 아니라 <b>CTRS 지속 활성화<\/b>에 의한 전신적·신경내분비 증후군('beyond the bladder')으로 접근해야 합니다.<\/div>\n<\/div>"}, {"kicker": "2 / 10", "title": "명명 규칙 업데이트 (2025 iCatCare)", "bodyHtml": "<div>\n<div><b>'FLUTD'<\/b>라는 포괄 용어는 단일 질환 오해를 유발해 지양합니다. 건강한 성묘 세균성 UTI는 <b>&lt;3%<\/b>에 불과하며, FIC·요결석·해부학적 이상·UTI를 개별 감별합니다.<\/div>\n<\/div>"}, {"kicker": "3 / 10", "title": "핵심 병태생리 · HPA 축 탈동조화", "bodyHtml": "<div>\n<div>스트레스 시 <b>교감신경계(카테콜아민↑)<\/b>는 과활성화되나 <b>코티솔(HPA 축)<\/b> 반응은 둔화됩니다. 요로상피 투과성 증가와 구심성 신경 과민성이 통증·혈뇨·빈뇨를 악화시킵니다.<\/div>\n<\/div>"}, {"kicker": "4 / 10", "title": "조직학 · Type I vs Type II", "bodyHtml": "<div>\n<div><b>비궤양성(Type I)<\/b>이 대다수이며, 궤양성(Type II, Hunner's ulcer)은 드뭅니다. 방광 생검 소견은 비특이적이며 임상증상 중증도와 잘 비례하지 않습니다.<\/div>\n<\/div>"}, {"kicker": "5 / 10", "title": "재발 시 가장 흔한 임상 함정", "bodyHtml": "<div>\n<div><b>Kaul et al. (2020)<\/b>: 재발률 <b>58%<\/b>, 재발묘의 <b>28%가 회차마다 다른 원인(주로 FIC+요결석)<\/b>! '예전에 FIC였으니 이번에도 FIC'라는 가정은 위험합니다.<\/div>\n<\/div>"}, {"kicker": "6 / 10", "title": "영상 진단의 절대 원칙", "bodyHtml": "<div>\n<div>초음파로는 <b>골반강·음경 요도<\/b>를 볼 수 없습니다. 원위 요도 끝까지 포함한 <b>복부 방사선<\/b>이 필수이며, 수컷의 <b>os penis(음경골)<\/b>를 요결석으로 오인하지 않도록 주의하세요.<\/div>\n<\/div>"}, {"kicker": "7 / 10", "title": "응급 UO · 고칼륨혈증 & 저칼슘혈증", "bodyHtml": "<div>\n<div><b>서맥(&lt;140 bpm) + 저체온(&lt;35.5°C)<\/b> = K+ &gt;8 mmol/L <b>예측률 &gt;98%<\/b>! UO의 <b>75%<\/b>는 이온화 저칼슘혈증 동반 → 심정지 위험 시 <b>10% Calcium Gluconate IV<\/b> 우선.<\/div>\n<\/div>"}, {"kicker": "8 / 10", "title": "약물 근거 체크 · Prazosin & 항생제", "bodyHtml": "<div>\n<div>최신 근거상 <b>Prazosin 재폐쇄 감소 효과 미입증(일반적 비권고)<\/b>, 유치 카테터 시 <b>예방적 항생제 권고 금지<\/b>, prednisolone·PPS·GAGs는 위약 대비 유의차 없음.<\/div>\n<\/div>"}, {"kicker": "9 / 10", "title": "후폐쇄성 이뇨 (POD) 모니터링", "bodyHtml": "<div>\n<div>폐쇄 해소 후 요량 <b>&gt;2 mL/kg/h<\/b>면 후폐쇄성 이뇨(최대 <b>84시간<\/b> 지속). 초기 <b>q4h 요량 측정<\/b>으로 수액 속도를 맞추고 <b>저칼륨혈증<\/b>을 방지합니다.<\/div>\n<\/div>"}, {"kicker": "10 / 10", "title": "MEMO · 한 번에 1~2가지만!", "bodyHtml": "<div>\n<div>화장실 <b>N + 1개<\/b> 분산·무향 응고형 모래·매일 청소, 습식 사료/음수량↑, 선택지 제공, 저스트레스 핸들링. 변화는 <b>한 번에 1~2가지만<\/b> 시작해 수 주 간격으로 추적하세요.<\/div>\n<\/div>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"FIC CTRS 병태생리 및 급성·만성 관리 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 860 470\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<marker id=\"arr\" markerheight=\"6\" markerwidth=\"6\" orient=\"auto-start-reverse\" refx=\"9\" refy=\"5\" viewbox=\"0 0 10 10\">\n<path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f766e\"><\/path>\n<\/marker>\n<marker id=\"arrRed\" markerheight=\"6\" markerwidth=\"6\" orient=\"auto-start-reverse\" refx=\"9\" refy=\"5\" viewbox=\"0 0 10 10\">\n<path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#b45309\"><\/path>\n<\/marker>\n<\/defs>\n<rect fill=\"#f8fafc\" height=\"470\" rx=\"14\" stroke=\"#cbd5e1\" width=\"860\" x=\"0\" y=\"0\"><\/rect>\n<text fill=\"#0f172a\" font-family=\"system-ui, sans-serif\" font-size=\"18\" font-weight=\"800\" x=\"24\" y=\"34\">Feline Idiopathic Cystitis (Feline) · CTRS 병태생리 &amp; 임상 의사결정<\/text>\n<text fill=\"#475569\" font-family=\"system-ui, sans-serif\" font-size=\"12\" x=\"24\" y=\"54\">Nelson 6e Ch.44 · Ettinger 9e Ch.311 · 2025 iCatCare Guidelines 종합<\/text>\n<!-- Left: Top-Down / Bottom-Up CTRS -->\n<rect fill=\"#ffffff\" height=\"372\" rx=\"10\" stroke=\"#e2e8f0\" width=\"388\" x=\"24\" y=\"74\"><\/rect>\n<text fill=\"#0f766e\" font-family=\"system-ui, sans-serif\" font-size=\"14\" font-weight=\"700\" x=\"40\" y=\"100\">1. 병태생리: Pandora Syndrome (CTRS 활성화)<\/text>\n<rect fill=\"#ecfeff\" height=\"58\" rx=\"8\" stroke=\"#0891b2\" width=\"340\" x=\"48\" y=\"118\"><\/rect>\n<text fill=\"#155e75\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"218\" y=\"140\">위협 요인 · 유전/후성유전 · 초기 생애 스트레스<\/text>\n<text fill=\"#0e7490\" font-family=\"system-ui, sans-serif\" font-size=\"11\" text-anchor=\"middle\" x=\"218\" y=\"160\">실내 환경 · 다묘 갈등 · 자원 부족 · 비만 · 예측 불가 일과<\/text>\n<line marker-end=\"url(#arr)\" stroke=\"#0f766e\" stroke-width=\"2\" x1=\"218\" x2=\"218\" y1=\"176\" y2=\"206\"><\/line>\n<text fill=\"#0f766e\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"230\" y=\"196\">Top-Down 활성화<\/text>\n<rect fill=\"#f0fdfa\" height=\"68\" rx=\"8\" stroke=\"#0f766e\" width=\"340\" x=\"48\" y=\"210\"><\/rect>\n<text fill=\"#115e59\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"218\" y=\"232\">중추 위협 반응계 (CTRS) &amp; 신경내분비 탈동조화<\/text>\n<text fill=\"#134e4a\" font-family=\"system-ui, sans-serif\" font-size=\"11\" text-anchor=\"middle\" x=\"218\" y=\"251\">교감신경계(카테콜아민 ↑↑)  vs  HPA 축(코티솔 ↓↓)<\/text>\n<text fill=\"#0f766e\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" text-anchor=\"middle\" x=\"218\" y=\"268\">다장기 침범: 행동 · 위장관 · 피부 · 심혈관 동반 질환<\/text>\n<line marker-end=\"url(#arr)\" stroke=\"#0f766e\" stroke-width=\"2\" x1=\"150\" x2=\"150\" y1=\"278\" y2=\"308\"><\/line>\n<line marker-end=\"url(#arrRed)\" stroke=\"#b45309\" stroke-width=\"2\" x1=\"286\" x2=\"286\" y1=\"308\" y2=\"278\"><\/line>\n<text fill=\"#0f766e\" font-family=\"system-ui, sans-serif\" font-size=\"10\" x=\"58\" y=\"298\">하행 촉진<\/text>\n<text fill=\"#b45309\" font-family=\"system-ui, sans-serif\" font-size=\"10\" x=\"296\" y=\"298\">상행 통증 (Bottom-Up)<\/text>\n<rect fill=\"#fffbeb\" height=\"62\" rx=\"8\" stroke=\"#d97706\" width=\"340\" x=\"48\" y=\"312\"><\/rect>\n<text fill=\"#92400e\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"218\" y=\"335\">방광 병변 (비궤양성 Type I 대다수)<\/text>\n<text fill=\"#78350f\" font-family=\"system-ui, sans-serif\" font-size=\"11\" text-anchor=\"middle\" x=\"218\" y=\"355\">요로상피 투과성 ↑ · 구심성 신경 과민 · 점막하 부종/출혈<\/text>\n<rect fill=\"#f1f5f9\" height=\"44\" rx=\"8\" stroke=\"#94a3b8\" width=\"340\" x=\"48\" y=\"388\"><\/rect>\n<text fill=\"#1e293b\" font-family=\"system-ui, sans-serif\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"218\" y=\"407\">임상 비율 (Forrester 2015)<\/text>\n<text fill=\"#334155\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" text-anchor=\"middle\" x=\"218\" y=\"423\">자가제한 80–90% · 재발 2–15% · 만성 2–15% · UO 15–20%<\/text>\n<!-- Right: Clinical Decision Algorithm -->\n<rect fill=\"#ffffff\" height=\"372\" rx=\"10\" stroke=\"#e2e8f0\" width=\"402\" x=\"434\" y=\"74\"><\/rect>\n<text fill=\"#0f766e\" font-family=\"system-ui, sans-serif\" font-size=\"14\" font-weight=\"700\" x=\"450\" y=\"100\">2. 임상 워크업: 비폐쇄성 vs 요도폐쇄(UO)<\/text>\n<rect fill=\"#0f766e\" height=\"36\" rx=\"18\" width=\"230\" x=\"520\" y=\"116\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"635\" y=\"139\">LUTS 고양이 내원 (배제 진단)<\/text>\n<line marker-end=\"url(#arr)\" stroke=\"#0f766e\" stroke-width=\"2\" x1=\"570\" x2=\"532\" y1=\"152\" y2=\"180\"><\/line>\n<line marker-end=\"url(#arrRed)\" stroke=\"#b45309\" stroke-width=\"2\" x1=\"700\" x2=\"736\" y1=\"152\" y2=\"180\"><\/line>\n<!-- Left branch: Non-obstructive -->\n<rect fill=\"#f0fdf4\" height=\"148\" rx=\"8\" stroke=\"#16a34a\" width=\"174\" x=\"450\" y=\"184\"><\/rect>\n<text fill=\"#166534\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"537\" y=\"204\">비폐쇄성 FIC<\/text>\n<text fill=\"#14532d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"462\" y=\"224\">• 정상/작은 방광 촉진<\/text>\n<text fill=\"#14532d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"462\" y=\"242\">• 요검사(USG &lt;1.035 감별)<\/text>\n<text fill=\"#14532d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"462\" y=\"260\">• 복부 X-ray (요결석 ~20%)<\/text>\n<text fill=\"#14532d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"462\" y=\"278\">• 급성 진통(buprenorphine)<\/text>\n<text fill=\"#14532d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"462\" y=\"296\">• 85% 2–3일 내 자가 호전<\/text>\n<text fill=\"#166534\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"462\" y=\"314\">• 재발 28%는 다른 원인!<\/text>\n<!-- Right branch: UO -->\n<rect fill=\"#fef2f2\" height=\"148\" rx=\"8\" stroke=\"#dc2626\" width=\"178\" x=\"642\" y=\"184\"><\/rect>\n<text fill=\"#991b1b\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"731\" y=\"204\">요도폐쇄 (UO 응급)<\/text>\n<text fill=\"#7f1d1d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"654\" y=\"224\">• 단단·팽창·통증성 방광<\/text>\n<text fill=\"#7f1d1d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"654\" y=\"242\">• HR&lt;140+T&lt;35.5°C→K+&gt;8<\/text>\n<text fill=\"#7f1d1d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"654\" y=\"260\">• 75% 저Ca → Ca gluconate<\/text>\n<text fill=\"#7f1d1d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"654\" y=\"278\">• 수액 선행 + Pure Opioid<\/text>\n<text fill=\"#7f1d1d\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" x=\"654\" y=\"296\">• X-ray → 개통 → POD q4h<\/text>\n<text fill=\"#991b1b\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"654\" y=\"314\">• Prazosin·예방항생제 ✗<\/text>\n<line marker-end=\"url(#arr)\" stroke=\"#0f766e\" stroke-width=\"2\" x1=\"537\" x2=\"600\" y1=\"332\" y2=\"358\"><\/line>\n<line marker-end=\"url(#arr)\" stroke=\"#0f766e\" stroke-width=\"2\" x1=\"731\" x2=\"670\" y1=\"332\" y2=\"358\"><\/line>\n<!-- Bottom: MEMO -->\n<rect fill=\"#eff6ff\" height=\"70\" rx=\"8\" stroke=\"#2563eb\" width=\"370\" x=\"450\" y=\"362\"><\/rect>\n<text fill=\"#1e40af\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"635\" y=\"384\">장기 표준 치료: MEMO (다중 환경 개선)<\/text>\n<text fill=\"#1e3a8a\" font-family=\"system-ui, sans-serif\" font-size=\"11\" text-anchor=\"middle\" x=\"635\" y=\"403\">화장실 N+1 분리 배치 · 습식 식이/음수량↑ · Five Pillars 충족<\/text>\n<text fill=\"#1d4ed8\" font-family=\"system-ui, sans-serif\" font-size=\"10.5\" text-anchor=\"middle\" x=\"635\" y=\"420\">한 번에 1~2가지만 변경 · 수 주 간격 추적 · 실패 시 2차 약물 고려<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "Forrester & Towell (2015) · Feline Idiopathic Cystitis", "loc": "FIC_Forrester (2015).pdf (Vet Clin Small Anim)", "quote": "Clinical presentations: acute self-limiting (80–90%), frequently recurring (2–15%), chronic persistent (2–15%), urethral obstruction (15–20%). Moist diet + increased water intake and MEMO reduce recurrence."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}, {"src": "Nelson & Couto 6e · Ch.44 (Obstructive & Nonobstructive FIC)", "loc": "Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part17_p679-769.pdf (pp. 724–729)", "quote": "Up to two-thirds of young (<10 years) cats with LUTS are diagnosed with FIC. Catecholamines elevated with decreased cortisol (uncoupled HPA/sympathoneural axis). Clinical signs resolve in up to 85% within 2–3 days. Decompressive cystocentesis: 22G 1–1.5 in needle aimed at trigone with 3-way stopcock. Box 44.2 chronic drugs (amitriptyline, clomipramine, fluoxetine, buspirone) only after MEMO fails."}, {"src": "Ettinger 9e · Ch.311 (Feline Idiopathic/Interstitial Cystitis, Buffington & Delgado)", "loc": "Ettinger's Textbook of Veterinary Internal Medicine, 9th Edition_part37_p2530-2604.pdf (pp. 2171–2178)", "quote": "Pandora syndrome results from persistent activation of the central threat response system (CTRS). Kaul et al. (2020): 101 cats, 58% recurrence, 28% had different etiologies at different episodes (most often FIC + urolithiasis), 5% mortality. No studies demonstrate efficacy of prednisolone, chloramphenicol, PPS, propantheline, meloxicam, prazosin, Feliway, nutraceuticals, or CBD. MEMO & client communication are primary."}, {"src": "2025 iCatCare Consensus Guidelines on LUT Diseases in Cats", "loc": "iCat_FLUTD (2025)_part01_p1-20.pdf & part02_p21-36.pdf (JFMS 2025;27:1–36)", "quote": "Avoid term 'FLUTD'. FIC is a systemic disorder ('beyond the bladder'). UTI <3% in healthy adult cats. Bradycardia (<140 bpm) + hypothermia (<35.5°C) >98% predictive for K+ >8 mmol/L; ionized hypocalcemia in 75% of UO cats. Prazosin not generally recommended based on recent RCTs. Prophylactic antibiotics with indwelling catheter NOT recommended. Postobstructive diuresis >2 mL/kg/h up to 84 h."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

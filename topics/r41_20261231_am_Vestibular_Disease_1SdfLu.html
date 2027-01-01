@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vestibular Disease — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Vestibular Disease</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Vestibular Disease", "subtitle": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248); Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63); Vestibular disease_Peripheral or Central (WSAVA 2012).pdf; Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA); Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf; Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf", "date": "2026-12-31 (오전)", "session": "오전", "system": "신경", "species": "", "rowNum": 41, "references": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248); Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63); Vestibular disease_Peripheral or Central (WSAVA 2012).pdf; Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA); Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf; Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf", "cards": [{"tag": "국소화 · 핵심", "q": "편측 말초 전정질환에서 자발 안진의 고속기(fast phase)와 머리 기울임(head tilt)의 방향은 각각 어느 쪽인가요?", "qHtml": "편측 말초 전정질환에서 자발 안진의 고속기(fast phase)와 머리 기울임(head tilt)의 방향은 각각 어느 쪽인가요?", "a": "머리 기울임은 병변 동측, 안진의 고속기는 병변 반대측입니다.", "aHtml": "머리 기울임은 병변 동측, 안진의 고속기는 병변 반대측입니다.", "sub": "“눈은 병변 쪽으로 조심히 걷고(저속기), 반대쪽으로 빠르게 달린다(고속기).” (VIN · Ettinger 9e · WSAVA 2012)", "sources": []}, {"tag": "국소화 · 최강 단서", "q": "말초성 vs 중추성 전정질환을 구분하는 가장 강력한 단일 신경학적 검사 소견은 무엇인가요?", "qHtml": "말초성 vs 중추성 전정질환을 구분하는 가장 강력한 단일 신경학적 검사 소견은 무엇인가요?", "a": "병변 동측의 의식적 고유수용성/자세반응(발등 놓기·도약반응) 결손입니다.", "aHtml": "병변 동측의 의식적 고유수용성/자세반응(발등 놓기·도약반응) 결손입니다.", "sub": "단, 단순 운동실조를 고유수용성 결손으로 오판하지 않도록 주의해야 합니다. (WSAVA 2012 · Ettinger 9e · Nelson Ch.63)", "sources": []}, {"tag": "근거 중심 · JAVMA 2018", "q": "Boudreau 2018(n=496 개) 연구에서 임상적으로 말초 전정질환으로 합의된 24두 중 실제 MRI 말초 병변 비율과 숨어 있던 중추 병변은?", "qHtml": "Boudreau 2018(n=496 개) 연구에서 임상적으로 말초 전정질환으로 합의된 24두 중 실제 MRI 말초 병변 비율과 숨어 있던 중추 병변은?", "a": "실제 말초 병변은 29%(7/24)뿐이었고, 두개내 종괴 21%(5/24), 수막뇌염 12%(3/24)가 확인되었습니다.", "aHtml": "실제 말초 병변은 29%(7/24)뿐이었고, 두개내 종괴 21%(5/24), 수막뇌염 12%(3/24)가 확인되었습니다.", "sub": "신경검사 vs MRI 전체 일치도 κ = 0.21 → 말초처럼 보여도 호전 없으면 반드시 MRI 평가!", "sources": []}, {"tag": "역설적 전정증후군", "q": "역설적(Paradoxical) 전정증후군에서 실제 병변의 좌/우는 머리 기울임과 자세반응 중 무엇을 따라가나요?", "qHtml": "역설적(Paradoxical) 전정증후군에서 실제 병변의 좌/우는 머리 기울임과 자세반응 중 무엇을 따라가나요?", "a": "자세반응(고유수용성) 결손 및 소뇌 징후(과대측정)가 나타나는 쪽이 실제 병변 측입니다.", "aHtml": "자세반응(고유수용성) 결손 및 소뇌 징후(과대측정)가 나타나는 쪽이 실제 병변 측입니다.", "sub": "머리 기울임은 소뇌 억제 소실로 반대측을 향합니다(타래결절엽·꼬리쪽 소뇌다리 병변). (Nelson · Ettinger 9e)", "sources": []}, {"tag": "말초 감별 · 안진 빈도", "q": "Ettinger 9e에 따르면 자발 안진 빈도가 몇 회/분 초과일 때 말초 병변의 특이도가 95%에 달하나요?", "qHtml": "Ettinger 9e에 따르면 자발 안진 빈도가 몇 회/분 초과일 때 말초 병변의 특이도가 95%에 달하나요?", "a": "분당 66회 초과(>66/min) — 말초 병변 특이도 95%, 민감도 85%.", "aHtml": "분당 66회 초과(&gt;66/min) — 말초 병변 특이도 95%, 민감도 85%.", "sub": "반면 수직 안진이나 자세에 따라 방향이 바뀌는 안진은 중추 병변을 시사합니다.", "sources": []}, {"tag": "종별 비교 · 특발성", "q": "개 vs 고양이 특발성 전정질환(IVD)의 호발 연령·계절·재발률 차이는?", "qHtml": "개 vs 고양이 특발성 전정질환(IVD)의 호발 연령·계절·재발률 차이는?", "a": "개: 평균 12.5세 노령견, 재발률 17% / 고양이: 전 연령 발생, 여름~초가을 호발.", "aHtml": "개: 평균 12.5세 노령견, 재발률 17% / 고양이: 전 연령 발생, 여름~초가을 호발.", "sub": "두 종 모두 대개 2–3일 내 호전 시작, 2–4주 내 회복되며 잔존 머리 기울임이 남을 수 있습니다. (Nelson · VIN)", "sources": []}, {"tag": "독성 응급 · Metronidazole", "q": "Metronidazole 독성 시 개와 고양이의 임상 증상 차이 및 회복 기간을 극적으로 단축하는 약물은?", "qHtml": "Metronidazole 독성 시 개와 고양이의 임상 증상 차이 및 회복 기간을 극적으로 단축하는 약물은?", "a": "개=양측 중추 전정·수직 안진 / 고양이=경련·실명 등 전뇌 증상 우세. 회복 단축 약물은 Diazepam!", "aHtml": "개=양측 중추 전정·수직 안진 / 고양이=경련·실명 등 전뇌 증상 우세. 회복 단축 약물은 Diazepam!", "sub": "Diazepam 0.5 mg/kg IV(또는 IM) 후 0.5 mg/kg PO q8h × 3일 → 회복 2–3주에서 1–3일로 단축. (Ettinger · Nelson)", "sources": []}, {"tag": "진단 술기 · 고막절개", "q": "중·내이염이 의심되나 고막이 온전할 때, Nelson이 권고하는 고막절개술(myringotomy) 천자 위치와 기구는?", "qHtml": "중·내이염이 의심되나 고막이 온전할 때, Nelson이 권고하는 고막절개술(myringotomy) 천자 위치와 기구는?", "a": "22G 3.5인치 척수침(6 mL 실린지)으로 망치뼈 뒤쪽 6시 방향의 고막 배측을 천자합니다.", "aHtml": "22G 3.5인치 척수침(6 mL 실린지)으로 망치뼈 뒤쪽 6시 방향의 고막 배측을 천자합니다.", "sub": "흡인 전 따뜻한 0.9% 생리식염수로 외이도를 깨끗이 세척 후 세포학·호기/혐기 배양 의뢰. (Nelson Ch.63)", "sources": []}], "summary": [{"title": "① 정의 · 신경해부 · 병태생리 개·고양이 공통", "bodyHtml": "<div>\n<p>전정계(vestibular system)는 중력에 대한 자세와 평형, 머리 움직임과 안구 위치의 협응을 담당하는 특수 고유수용 감각계다. 주요 임상 징후인 <strong>머리 기울임(head tilt)<\/strong>과 <strong>안진(nystagmus)<\/strong>은 말초성·중추성 병변 모두에서 나타나므로 병변의 국소화가 진단·예후 설정의 첫 단계다.<\/p>\n<ul>\n<li><strong>말초 전정계 (Peripheral):<\/strong> 측두골 바위부분(petrous temporal bone) 내이 막미로(반고리관·타원주머니·둥근주머니) 수용체와 제8뇌신경(CN VIII) 전정신경절·신경섬유로 구성. 내이 바로 인접해 안면신경(CN VII)과 안구 교감신경이 주행하므로 중·내이 병변 시 동측 안면신경 마비·호르너 증후군이 동반될 수 있다.<\/li>\n<li><strong>중추 전정계 (Central):<\/strong> 뇌간(교뇌·연수 등쪽)의 양측 4개 전정핵(caudal, lateral, medial, rostral vestibular nuclei)과 소뇌의 타래결절엽(flocculonodular lobe)·꼭지핵(fastigial nuclei)으로 구성. 소뇌는 전정핵에 주로 억제 신호를 보내 과도한 신전근 긴장을 조절한다.<\/li>\n<li><strong>주요 투사 경로:<\/strong>\n<ul>\n<li><em>전정척수로(vestibulospinal tract):<\/em> 동측 신전근 촉진·굴근 억제, 반대측 신전근 억제 → 편측 손상 시 동측 항중력 근긴장 저하로 <strong>병변 쪽 머리 기울임·기울어짐·쓰러짐·구름<\/strong> 발생.<\/li>\n<li><em>내측세로다발(MLF):<\/em> CN III·IV·VI 운동핵과 연결해 생리적 안진(전정안구반사) 조절.<\/li>\n<li><em>그물체(reticular formation)·구토중추:<\/em> 오심·구토·유연 유발.<\/li>\n<\/ul>\n<\/li>\n<li><strong>안진(Nystagmus) 방향 규칙:<\/strong> 급속기(fast phase) 방향으로 명명하며, 말초성 단측 병변에서는 <strong>“느리게 병변 쪽으로 걷고, 빠르게 병변 반대쪽으로 달린다”<\/strong>(고속기가 병변 반대측). 선천성 진자 안진(pendular nystagmus; Siamese·Birman·Himalayan·Belgian Shepherd)은 전정질환과 무관하다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "[{\"name\": \"248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)\", \"type\": \"교과서\", \"quote\": \"The peripheral vestibular system is composed of the vestibular portion of CN VIII and its receptors located in the inner ear... The central vestibular system is composed of four vestibular nuclei on each side of the rostral part of the brainstem, and the flocculonodular lobes and fastigial nuclei of the cerebellum.\"}, {\"name\": \"Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf\", \"type\": \"VIN\", \"quote\": \"Remember that the eyes", "loc": "", "quote": ""}]}, {"title": "② 말초성 vs 중추성 vs 역설적 국소화 & MRI 불일치 개 데이터 포함", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>임상 징후<\/th><th>말초성 (Peripheral)<\/th><th>중추성 (Central)<\/th><th>역설적 (Paradoxical)<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td>머리 기울임<\/td><td>병변 동측<\/td><td>동측 또는 반대측<\/td><td><strong>병변 반대측<\/strong><\/td><\/tr>\n<tr><td>자발/두위 안진<\/td><td>수평·회전형 (고속기 병변 반대, 방향 고정)<\/td><td>수평·회전·<strong>수직형<\/strong> (자세에 따라 방향 변화 가능)<\/td><td>수평·회전·수직 (고속기 병변 측)<\/td><\/tr>\n<tr><td>의식 상태<\/td><td>정상 (어지럼으로 인한 혼란 감별)<\/td><td>저하·혼미·혼수 가능<\/td><td>정상 또는 저하<\/td><\/tr>\n<tr><td>고유수용성/자세반응<\/td><td><strong>정상<\/strong><\/td><td><strong>병변 동측 저하/소실 (최강 단서)<\/strong><\/td><td><strong>병변 동측 저하/소실<\/strong><\/td><\/tr>\n<tr><td>부전마비 (Paresis)<\/td><td>없음<\/td><td>동측 경직성 편측부전마비 가능<\/td><td>없거나 경미<\/td><\/tr>\n<tr><td>뇌신경 결손<\/td><td>CN VII 단독 가능<\/td><td>CN V, VI, VII, IX, X, XII 다발 가능<\/td><td>드묾 (CN VII 등 가능)<\/td><\/tr>\n<tr><td>호르너 증후군<\/td><td>동측 흔함 (중·내이염/용종)<\/td><td>매우 드묾 (중증 뇌간 병변)<\/td><td>없음<\/td><\/tr>\n<tr><td>소뇌 징후<\/td><td>없음<\/td><td>과대측정·의도진전 가능<\/td><td>동측 과대측정·체간 동요 흔함<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div>\n<strong>핵심 주의 — 신경검사와 MRI의 괴리 <span>개 전용<\/span>:<\/strong> Boudreau 등(JAVMA 2018, <strong>n=496 두부 MRI 시행 개<\/strong>) 연구에서 전정 징후 개는 37%(185/496)였고, MRI 이상 개(151두) 중 <strong>중추 병변 73%(110/151), 말초 병변 19%(29/151)<\/strong>였다. 3명의 관찰자 간 신경검사 일치도는 양호(κ = 0.72)했으나, <strong>말초 전정질환으로 임상 합의된 24두 중 실제 MRI 말초 병변은 29%(7/24)뿐<\/strong>이었고, <strong>21%(5/24)는 두개내 종괴, 12%(3/24)는 수막뇌염<\/strong>이었다. 전체 신경검사 vs MRI 일치도는 κ = 0.21에 불과했다. 따라서 <strong>전형적 중추 징후가 없더라도 중추 병변을 완전히 배제할 수 없다.<\/strong>\n<\/div>\n<ul>\n<li><strong>말초 안진 빈도 단서:<\/strong> Ettinger 9e에 따르면 자발 안진이 <strong>분당 66회 초과(&gt;66/min)<\/strong>일 때 말초 병변에 대한 특이도 95%, 민감도 85%다.<\/li>\n<li><strong>고위험 품종 <span>개 전용<\/span>:<\/strong> Boudreau 다변량 분석에서 <strong>Yorkshire Terrier (OR 10.50, 95% CI 1.29–85.60, P=0.03)<\/strong>, <strong>Chihuahua (OR 5.28, 95% CI 1.10–25.50, P=0.04)<\/strong>는 중추 전정 병변 오즈가 유의하게 높았고, <strong>CN IX/X 이상<\/strong>도 중추 병변과 유의하게 연관되었다(P=0.02).<\/li>\n<li><strong>감별 함정:<\/strong> <strong>head tilt<\/strong>(귀 높이 비대칭, 전정계) vs <strong>head turn<\/strong>(코만 옆으로, 양 귀 수평, 동측 전뇌 병변). <strong>양측 말초 전정질환<\/strong>은 머리 기울임·자발 안진 없이 낮은 웅크림 자세, 머리를 좌우로 크게 흔드는 양상(wide head excursions), 생리적 안진 소실을 보인다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA)", "loc": "논문", "quote": "Only 29% (7/24) of dogs with a consensus clinical interpretation of peripheral vestibular dysfunction had MRI-identified peripheral lesions... 5 (21%) had intracranial masses, and 3 (12%) had meningoencephalitis."}, {"src": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)", "loc": "교과서", "quote": "Spontaneous nystagmus occurring at >66/minute has 95% specificity and 85% sensitivity for a peripheral vestibular lesion."}, {"src": "Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)", "loc": "교과서", "quote": "자세반사의 소실이 나타나는 경우 모두 같은 방향의 중추 병변을 의미하기 때문에, 병변의 국소화(좌/우)에 사용될 수 있는 가장 신뢰되는 임상 특징이다."}]}, {"title": "③ 감별진단 (VITAMIN D) & 개·고양이 종별 특성 개·고양이 공통", "bodyHtml": "<div>\n<div>\n<div>\n<h3>말초성 주요 원인<\/h3>\n<ul>\n<li><strong>중·내이염 (OM/OI):<\/strong> 개·고양이 모두 가장 흔한 말초 원인. 동측 안면신경 마비·호르너 증후군 동반 가능. 미처치 시 뇌간 상행 감염 위험.<\/li>\n<li><strong>특발성 전정 증후군 (IVD):<\/strong>\n<ul>\n<li><span>개 전용<\/span> 주로 5세 이상, 평균 <strong>12.5세 노령견<\/strong>(geriatric vestibular disease). 최근 연구에서 안면신경 이상 동반 사례도 보고됨.<\/li>\n<li><span>고양이 전용<\/span> <strong>전 연령<\/strong> 발병 가능, 미국 북동부 등에서는 <strong>여름~초가을<\/strong> 호발(Cuterebra 유충 이행 가설). 드물게 양측성 발생.<\/li>\n<\/ul>\n<\/li>\n<li><strong>비인두 용종 <span>고양이 전용<\/span>:<\/strong> 주로 <strong>1~5세(대부분 3세 미만)<\/strong> 어린 고양이의 유스타키오관·고실에서 기원. 협착음·재채기·연하곤란 동반 가능.<\/li>\n<li><strong>갑상선기능저하증 <span>개 전용<\/span>:<\/strong> 중·노령견 말초(또는 죽상경화증 경색에 의한 중추) 전정 징후·안면마비. 탈모·체중증가 등 전신 징후가 없을 수도 있다.<\/li>\n<li><strong>이독성:<\/strong> Aminoglycoside(고용량·&gt;14일·신부전 시 위험), Chlorhexidine·DOSS 등 고막 파열 시 귀 세정제 금기.<\/li>\n<li><strong>선천성:<\/strong> 3~12주령 발현(고양이 3~4주). 개(GSD, Doberman[<em>PTPRQ<\/em> 변이], Akita, Beagle, English Cocker Spaniel, Smooth Fox Terrier) · 고양이(Siamese, Burmese, Tonkinese). 청각 손실 동반 시 영구적.<\/li>\n<li><strong>중·내이 종양:<\/strong> 편평상피세포암(SCC)·귀지선암종·림프종·골육종 등.<\/li>\n<\/ul>\n<\/div>\n<div>\n<h3>중추성 주요 원인<\/h3>\n<ul>\n<li><strong>종양 (Neoplasia):<\/strong> 개에서는 제4뇌실 맥락총 유두종·뇌수막종·CN V 신경초종; 고양이에서는 <strong>뇌수막종·림프종<\/strong> 최다.<\/li>\n<li><strong>염증/감염:<\/strong> 개 <strong>MUO/MUE<\/strong>(GME, NLE, NME), 디스템퍼(CDV), Neospora/Toxoplasma; 고양이 <strong>FIP<\/strong>(뇌실확장·뇌막/뇌실막 조영증강), 톡소플라즈마, 진균(Cryptococcus 등).<\/li>\n<li><strong>혈관성:<\/strong> 뇌경색·출혈(특히 개 앞소뇌동맥 경색 → 역설적 전정증후군 가능; CKCS·Spaniel·갑상선기능저하증 Labrador 소인).<\/li>\n<li><strong>대사/중독:<\/strong>\n<ul>\n<li><strong>Metronidazole 독성:<\/strong> 보통 &gt;60 mg/kg/일 3~14일(드물게 30 mg/kg/일). 개는 급성 양측 중추 전정·수직 안진·<em>bucking gait<\/em>; <strong>고양이는 경련·실명 등 전뇌 증상 우세<\/strong>.<\/li>\n<li><strong>Thiamine 결핍:<\/strong> 고양이가 개보다 민감. 식욕부진·날생선(thiaminase) 섭취 병력, 양측 전정 징후·<strong>목 배측굴곡(ventroflexion)<\/strong>·산동·발작.<\/li>\n<\/ul>\n<\/li>\n<li><strong>기형·외상·퇴행:<\/strong> Chiari-like 기형, 사구체상 지주막 낭종, 두부 외상, 리소좀 축적병.<\/li>\n<\/ul>\n<\/div>\n<\/div>\n\n<\/div>", "sources": [{"src": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)", "loc": "교과서", "quote": "Doses of 60 mg/kg/day for 3-14 days are reported to cause toxicosis, although doses as low as 30 mg/kg/day have been incriminated... Cats tend to show forebrain disturbances such as seizures, blindness and ataxia instead of vestibular signs."}, {"src": "Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)", "loc": "교과서", "quote": "발병하는 평균 나이는 12.5년령... 고양이에서 특발성 전정계 증후군은... 어느 연령에서나 발병 가능하다."}, {"src": "Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf", "loc": "VIN", "quote": "Nasopharyngeal polyps usually occur in cats <3 years of age. Idiopathic disease occurs in all ages of cat, and is diagnosed most often in the summer."}]}, {"title": "④ 단계별 진단 알고리즘 & 검사 해석 개·고양이 공통", "bodyHtml": "<div>\n<ol>\n<li><strong>기본 전신 선별검사 (모든 환자 공통):<\/strong> CBC, 혈청화학, 요검사, <strong>혈압 측정<\/strong>, <strong>갑상선 패널(개: TT4, fT4, TSH)<\/strong>, 필요 시 흉부 방사선(오연성 폐렴·전이 스크리닝).<\/li>\n<li><strong>말초성 의심 시 1차 평가:<\/strong> 진정/마취 하 <strong>검이경 검사<\/strong>(고양이 인두 검진 필수: 비인두 용종 확인). 고막 정상이어도 중·내이염을 배제할 수 없음. 외이도·고실 내 액체 의심 시 <strong>고막절개술(myringotomy)<\/strong>: 외이도를 따뜻한 0.9% 생리식염수로 세척 후 <strong>22G 3.5인치 척수침으로 망치뼈 뒤쪽 6시 방향<\/strong> 고막 배측을 천자·흡인해 세포학·호기/혐기 배양 의뢰.<\/li>\n<li><strong>영상 진단 (CT vs MRI vs 단순 방사선):<\/strong>\n<ul>\n<li><em>두개골/고실 방사선(oblique &amp; rostrocaudal open-mouth view):<\/em> 접근성 우수하나 민감도가 낮음.<\/li>\n<li><em>CT:<\/em> 고실뼈(골융해·경화·비후) 및 외상 골절 평가에 최적. 후두개와/뇌간 인공음영으로 연부조직 평가 열세.<\/li>\n<li><em>MRI (Gold Standard):<\/em> 뇌간·소뇌·중내이 연부조직 평가 최우수. 중·내이염은 T2 고신호·T1 등신호·조영 후 고실 내벽 고리형 증강. 특발성 전정질환은 전통적으로 정상이나 고자장 MRI에서 미세한 내이 비대칭 보고.<\/li>\n<\/ul>\n<\/li>\n<li><strong>뇌척수액(CSF) 분석 &amp; BAEP:<\/strong> 중추 병변 또는 호전 없는 말초 전정질환 시 MRI 후 시행. 특발성·혈관성은 <em>알부민-세포 해리(단백 상승, 정상 세포수)<\/em> 가능. 단, Boudreau 2018에서 CSF와 MRI 일치도는 <strong>59%(κ = 0.38)<\/strong>에 불과하므로 반드시 영상과 함께 해석한다. BAEP로 CN VIII 청각 경로·뇌간 평가.<\/li>\n<\/ol>\n\n<\/div>", "sources": [{"src": "Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)", "loc": "교과서", "quote": "22 게이지, 3.5 인치의 척수침을 6 mL 실린지에 적용하여 망치뼈(malleus)의 뒤쪽의 6 시 방향에서 고막의 배쪽을 천자하고, 부드럽게 중이의 액체를 흡인한다."}, {"src": "Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA)", "loc": "논문", "quote": "The percentage for which CSF findings matched MRI findings... was only 59% (κ = 0.38)."}, {"src": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)", "loc": "교과서", "quote": "In case the clinician is in doubt about lesion localization or if the signs of peripheral vestibular disease do not improve despite treatment, the patient should undergo brain imaging with MRI and CSF analysis."}]}, {"title": "⑤ 치료 · 약물 용량 · 대증/간호 관리 개·고양이 공통", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>질환 / 목적<\/th><th>약물 / 처치<\/th><th>용량 · 기간<\/th><th>종 / 주의사항<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td>오심·구토<br/>(IVD 대증)<\/td><td>Maropitant (NK-1 길항제)<br/>Ondansetron (5-HT3)<br/>Meclizine (항히스타민)<\/td><td>개: 1 mg/kg IV q24h 또는 2 mg/kg PO q24h (최대 5일; 멀미 고용량 8 mg/kg PO q24h 2일)<br/>고양이: 1 mg/kg SC q24h (최대 5일)<br/>Meclizine (개): 12.5–25 mg PO q24h<\/td><td>8 mg/kg 고용량은 유연·구토·진정·근떨림 주의; Meclizine 졸음 가능<\/td><\/tr>\n<tr><td>구토/멀미<br/>(Nelson 대안)<\/td><td>Diphenhydramine<br/>Chlorpromazine<\/td><td>Diphenhydramine: 2–4 mg/kg SC q8h<br/>Chlorpromazine: 1–2 mg/kg PO q12h (2–3일간)<\/td><td><span>개 전용<\/span> 심한 구토 시 단기 투여<\/td><\/tr>\n<tr><td>세균성 OM/OI<br/>(배양 대기 경험적)<\/td><td>Cephalexin<br/>Amoxicillin-clavulanate<br/>Enrofloxacin<\/td><td>Cephalexin: 22 mg/kg PO q8h<br/>Clavamox: 12.5–25 mg/kg PO q8h<br/>Enrofloxacin: 5 mg/kg PO q12h (<strong>4–8주<\/strong>)<\/td><td>배양·감수성 결과 따라 조정; 만성 골변화·불응 시 VBO/TECA 수술<\/td><\/tr>\n<tr><td>Metronidazole 독성<\/td><td>약물 즉시 중단 + <strong>Diazepam<\/strong><\/td><td>0.5 mg/kg IV(또는 IM) 1회 후 0.5 mg/kg PO q8h × 3일<\/td><td>회복 기간을 <strong>2–3주 → 1–3일<\/strong>로 단축(GABA 수용체 작용)<\/td><\/tr>\n<tr><td>Thiamine 결핍<\/td><td>Thiamine (Vitamin B1)<\/td><td>Ettinger: 12.5–50 mg/일 IM·SC·PO<br/>Nelson (고양이): 12.5–30 mg/cat IM·SC q24h<\/td><td>적정 티아민 식이 전환 병행<\/td><\/tr>\n<tr><td>비인두 용종<\/td><td>견인 절제술 / VBO<\/td><td>수술 후 Prednisolone 2–4주 보조<\/td><td><span>고양이 전용<\/span> 고실 내 잔존 시 VBO 필요<\/td><\/tr>\n<tr><td>뇌종양 완화<\/td><td>Prednisone<\/td><td>0.5–1 mg/kg/일 PO<\/td><td>일시적 부종·증상 완화<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<ul>\n<li><strong>간호 · 재활 프로토콜:<\/strong> 기립 불가 환자는 <strong>4–6시간마다 체위 변경<\/strong>, 욕창·뇨피부염 예방, 미끄럼·계단·높은 가구·물가 차단. 시각 보상이 사라진 어두운 환경은 증상을 악화시키므로 <strong>충분한 조명<\/strong>을 유지한다. 식이·음수 시 오연 방지를 위해 상체를 세운 자세를 유지하고, 탈수 시 SC/IV 수액을 공급한다. 조기 물리재활(체성감각 피드백)이 중추 보상·신경가소성 회복을 촉진한다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "[{\"name\": \"248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)\", \"type\": \"교과서\", \"quote\": \"Diazepam administration (0.5 mg/kg IV, then 0.5 mg/kg PO q8h for 3 days) shortens the recovery time to 1-3 days (versus 2-3 weeks) due to its effect on GABA receptors.\"}, {\"name\": \"Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf\", \"type\": \"VIN\", \"quote\": \"Change the animal", "loc": "", "quote": ""}]}, {"title": "⑥ 예후 · 재발률 & 참고 출처 (6종) 개·고양이 공통", "bodyHtml": "<div>\n<ul>\n<li><strong>특발성 전정질환 (IVD):<\/strong> 예후 매우 우수. 대개 <strong>2–3일 내 호전 시작<\/strong>, <strong>2–4주 내 자연 회복<\/strong>. 단, 일부 환자에서 <strong>영구적 잔존 머리 기울임<\/strong>이 남을 수 있다. <span>개 전용<\/span> VIN 기준 재발률은 <strong>17%<\/strong>로 비교적 드물다. 수일~1주 내 호전이 없거나 증상이 진행되면 반드시 MRI·CSF 정밀 검사를 진행해야 한다.<\/li>\n<li><strong>중·내이염 (OM/OI):<\/strong> 조기 진단 및 4–8주 적절한 항생제 치료 시 예후 양호하나, 동반된 안면신경 마비는 영구 잔존 가능. 방치 시 뇌간 상행 감염으로 중추 전정 징후·사망 위험.<\/li>\n<li><strong>갑상선기능저하증:<\/strong> 호르몬 보충 후 신경 증상 호전까지 보통 <strong>약 2개월<\/strong> 소요(중추 뇌경색 동반 시 반응 제한적).<\/li>\n<li><strong>이독성:<\/strong> 원인 약물 즉시 중단 시 전정 증상은 수일~수주 내 호전되나, 청각 손실은 영구적일 수 있다.<\/li>\n<li><strong>중추 전정질환:<\/strong> 말초성보다 예후 불량(종양·염증·출혈 등 기저 원인에 따라 결정).<\/li>\n<\/ul>\n<h3>본 자료 열람·종합 출처 (총 6개 파일, 모두 10 MB 이하 분할·원문 PDF)<\/h3>\n<ol>\n<li><code>248_-_Vestibular_Disease.pdf<\/code> — Ettinger &amp; Feldman 9e, Ch. 248 Vestibular Disease (Veronika M. Stein)<\/li>\n<li><code>Nelson소동물내과학 2_part32_p407-419.pdf<\/code> — Nelson &amp; Couto 소동물내과학, Ch. 63 머리 기울임<\/li>\n<li><code>Vestibular disease_Peripheral or Central (WSAVA 2012).pdf<\/code> — WSAVA/FECAVA/BSAVA World Congress 2012 (Daisuke Ito)<\/li>\n<li><code>Vestibular disease_Neurological examination vs MRI (2018).pdf<\/code> — Boudreau CE et al., JAVMA 2018;252(7):830–838 (n=496 dogs)<\/li>\n<li><code>Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf<\/code> — VINcyclopedia Canine Idiopathic (rev. Dec 2020)<\/li>\n<li><code>Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf<\/code> — VINcyclopedia Feline General (rev. Nov 2020)<\/li>\n<\/ol>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 01 · OVERVIEW", "title": "Vestibular Disease 핵심 한 장", "bodyHtml": "<div>\n<p>머리 기울임(Head tilt)과 안진(Nystagmus)은 편측 전정계 손상의 대표 징후입니다.<\/p>\n<ul>\n<li><strong>1단계:<\/strong> 말초 vs 중추 vs 역설적 병변 국소화<\/li>\n<li><strong>2단계:<\/strong> 임상검사의 한계 인지 (Boudreau 2018)<\/li>\n<li><strong>3단계:<\/strong> 검이경/혈압/갑상선 → CT/MRI → CSF 단계별 진단<\/li>\n<li><strong>4단계:<\/strong> 대증 지지 + 원인 특이 치료<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 02 · NEUROANATOMY", "title": "말초 vs 중추 신경해부 & 투사 경로", "bodyHtml": "<div>\n<ul>\n<li><strong>말초:<\/strong> 내이 막미로(반고리관·타원/둥근주머니) + CN VIII 전정신경<\/li>\n<li><strong>인접 구조:<\/strong> CN VII(안면신경) + 안구 교감신경 → 동측 마비·호르너<\/li>\n<li><strong>중추:<\/strong> 뇌간 4개 전정핵 + 소뇌 타래결절엽·꼭지핵<\/li>\n<li><strong>고속기 법칙:<\/strong> “느리게 병변 쪽으로 걷고, 빠르게 반대쪽으로 달린다”<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 03 · LOCALIZATION", "title": "말초 vs 중추 핵심 감별표", "bodyHtml": "<div>\n<ul>\n<li><strong>자세반응(고유수용성):<\/strong> 말초 <em>정상<\/em> vs 중추 <em>동측 저하/소실 (최강 단서)<\/em><\/li>\n<li><strong>의식 변화:<\/strong> 말초 <em>정상<\/em> vs 중추 <em>둔화·혼미·혼수<\/em><\/li>\n<li><strong>수직 안진 / 방향 변화:<\/strong> 말초 <em>없음<\/em> vs 중추 <em>특징적<\/em><\/li>\n<li><strong>자발 안진 &gt;66회/분:<\/strong> 말초 병변 특이도 95%, 민감도 85%<\/li>\n<li><strong>다발 CN 결손(V, VI, IX, X, XII):<\/strong> 중추 병변 시사<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 04 · PARADOXICAL & BILATERAL", "title": "역설적 · 양측성 전정 증후군", "bodyHtml": "<div>\n<ul>\n<li><strong>역설적(Paradoxical):<\/strong> 소뇌 타래결절엽·꼬리쪽 소뇌다리·꼭지핵 병변 → 억제 소실로 <em>머리 기울임은 반대측<\/em>, 그러나 <em>자세반응 결손과 과대측정은 병변 동측!<\/em><\/li>\n<li><strong>양측성(Bilateral):<\/strong> 머리 기울임과 자발 안진 <em>소실<\/em>. 낮은 웅크림 자세 + 머리를 좌우로 크게 흔듦 + 생리적 안진 소실.<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 05 · EVIDENCE CHECK", "title": "Boudreau 2018 (JAVMA, 개 n=496) 경고", "bodyHtml": "<div>\n<ul>\n<li>MRI 이상 전정 개 중 <strong>중추 73% vs 말초 19%<\/strong><\/li>\n<li>임상 말초 합의(n=24) 중 실제 MRI 말초 병변은 <strong>29%(7/24)<\/strong>뿐!<\/li>\n<li>나머지: <strong>두개내 종괴 21%(5/24)<\/strong>, <strong>수막뇌염 12%(3/24)<\/strong><\/li>\n<li>신경검사 vs MRI 일치도 <strong>κ = 0.21<\/strong> (Yorkshire Terrier OR 10.50, Chihuahua OR 5.28)<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 06 · SPECIES CONTRAST", "title": "개 vs 고양이 특발성·용종 비교", "bodyHtml": "<div>\n<ul>\n<li><strong>개 IVD:<\/strong> 평균 12.5세 노령견, 급성 비진행성, 재발률 17%<\/li>\n<li><strong>고양이 IVD:<\/strong> 전 연령 발생, 여름~초가을 호발, 드물게 양측성<\/li>\n<li><strong>고양이 비인두 용종:<\/strong> 대부분 3세 미만(1–5세), 협착음·재채기 동반, 고실 내 용종은 VBO 필요<\/li>\n<li><strong>선천성:<\/strong> 3–12주(고양이 3–4주), Doberman <em>PTPRQ<\/em> 변이 등<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 07 · TOXINS & METABOLIC", "title": "놓치기 쉬운 대사·독성 원인", "bodyHtml": "<div>\n<ul>\n<li><strong>Metronidazole 독성:<\/strong> &gt;60 mg/kg/일(드물게 30 mg/kg/일). 개=양측 중추 전정·수직 안진 / 고양이=경련·실명 등 전뇌 증상 우세. <em>Diazepam으로 회복 2–3주 → 1–3일 단축!<\/em><\/li>\n<li><strong>Thiamine 결핍:<\/strong> 고양이 민감, 날생선/식욕부진, 양측 전정+목 배측굴곡+산동<\/li>\n<li><strong>갑상선기능저하증(개):<\/strong> 말초/중추 모두 가능, 전신 징후 없을 수 있음<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 08 · DIAGNOSTICS", "title": "단계별 진단 핵심", "bodyHtml": "<div>\n<ul>\n<li><strong>1차:<\/strong> CBC·화학·요검사·혈압·갑상선 패널(개)·흉부 X-ray<\/li>\n<li><strong>검이경 &amp; 고막절개:<\/strong> 22G 3.5\" 척수침, 망치뼈 뒤 6시 방향 배측 천자 → 세포학·호기/혐기 배양<\/li>\n<li><strong>CT vs MRI:<\/strong> 골/고실벽=CT, 뇌간/소뇌/연부조직=MRI<\/li>\n<li><strong>CSF 주의:<\/strong> MRI와의 일치도 59%(κ=0.38) → 반드시 영상과 병행 해석<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 09 · THERAPY", "title": "치료·간호 핵심 포인트", "bodyHtml": "<div>\n<ul>\n<li><strong>OM/OI:<\/strong> 배양 기반 광범위 항생제 <strong>4–8주<\/strong> (Cephalexin / Clavamox / Enrofloxacin), 불응 시 VBO/TECA<\/li>\n<li><strong>항구토제:<\/strong> Maropitant (개 1 IV/2 PO, 고양이 1 SC q24h), Ondansetron, Meclizine (개)<\/li>\n<li><strong>간호:<\/strong> 4–6시간 체위 변경, 밝은 조명 유지, 상체 세워 급여(오연 방지), 조기 물리재활<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 10 · PROGNOSIS", "title": "예후와 재검사 기준", "bodyHtml": "<div>\n<ul>\n<li><strong>IVD:<\/strong> 2–3일 내 호전 시작 → 2–4주 회복 (영구 머리 기울임 잔존 가능)<\/li>\n<li><strong>OM/OI:<\/strong> 조기 치료 시 양호 (방치 시 뇌간 상행 감염 위험)<\/li>\n<li><strong>이독성:<\/strong> 전정 증상 회복 가능, 청력 손실은 영구 가능<\/li>\n<li><strong>MRI 전환 기준:<\/strong> 국소화 불확실, 호전 없음, 또는 증상 진행 시 즉시 시행<\/li>\n<\/ul>\n<\/div>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Boudreau 2018 신경검사와 MRI 비교 막대 그래프\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 260\" width=\"100%\">\n<rect fill=\"var(--surface-2)\" height=\"260\" rx=\"14\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"14\" font-weight=\"700\" x=\"24\" y=\"32\">A. MRI 이상 전정 개(n=151) 병변 분포<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"12\" x=\"24\" y=\"64\">중추 전정 병변 (110/151)<\/text>\n<rect fill=\"var(--border)\" height=\"22\" rx=\"6\" width=\"360\" x=\"200\" y=\"50\"><\/rect>\n<rect fill=\"#2563eb\" height=\"22\" rx=\"6\" width=\"263\" x=\"200\" y=\"50\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"472\" y=\"66\">73%<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"12\" x=\"24\" y=\"96\">말초 전정 병변 (29/151)<\/text>\n<rect fill=\"var(--border)\" height=\"22\" rx=\"6\" width=\"360\" x=\"200\" y=\"82\"><\/rect>\n<rect fill=\"#10b981\" height=\"22\" rx=\"6\" width=\"68\" x=\"200\" y=\"82\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"278\" y=\"98\">19%<\/text>\n<line stroke=\"var(--border)\" stroke-width=\"1\" x1=\"24\" x2=\"656\" y1=\"124\" y2=\"124\"><\/line>\n<text fill=\"var(--text)\" font-size=\"14\" font-weight=\"700\" x=\"24\" y=\"150\">B. 임상 말초 합의군(n=24)의 실제 MRI 결과<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"12\" x=\"24\" y=\"182\">실제 말초 병변 (7/24)<\/text>\n<rect fill=\"var(--border)\" height=\"20\" rx=\"6\" width=\"360\" x=\"200\" y=\"168\"><\/rect>\n<rect fill=\"#10b981\" height=\"20\" rx=\"6\" width=\"104\" x=\"200\" y=\"168\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"314\" y=\"183\">29%<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"12\" x=\"24\" y=\"210\">두개내 종괴 (5/24)<\/text>\n<rect fill=\"var(--border)\" height=\"20\" rx=\"6\" width=\"360\" x=\"200\" y=\"196\"><\/rect>\n<rect fill=\"#ef4444\" height=\"20\" rx=\"6\" width=\"76\" x=\"200\" y=\"196\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"286\" y=\"211\">21%<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"12\" x=\"24\" y=\"238\">수막뇌염 (3/24)<\/text>\n<rect fill=\"var(--border)\" height=\"20\" rx=\"6\" width=\"360\" x=\"200\" y=\"224\"><\/rect>\n<rect fill=\"#f59e0b\" height=\"20\" rx=\"6\" width=\"43\" x=\"200\" y=\"224\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" x=\"253\" y=\"239\">12%<\/text>\n<\/svg>", "caption": ""}, {"title": "인포그래픽 2", "html": "<svg aria-label=\"전정질환 말초성 중추성 역설적 국소화 흐름도\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 310\" width=\"100%\">\n<rect fill=\"var(--surface-2)\" height=\"310\" rx=\"14\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<!-- Root -->\n<rect fill=\"#1e3a8a\" height=\"44\" rx=\"10\" width=\"300\" x=\"190\" y=\"18\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"45\">전정 징후 (머리 기울임 · 안진 · 운동실조)<\/text>\n<!-- Branches -->\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"340\" x2=\"340\" y1=\"62\" y2=\"88\"><\/line>\n<rect fill=\"var(--surface)\" height=\"42\" rx=\"10\" stroke=\"#2563eb\" stroke-width=\"2\" width=\"380\" x=\"150\" y=\"88\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"114\">의식 저하 · 자세반응 결손 · 수직 안진 · CN V/IX/X/XII 결손?<\/text>\n<!-- Yes -> Central / Paradoxical -->\n<line stroke=\"#ef4444\" stroke-width=\"2\" x1=\"250\" x2=\"170\" y1=\"130\" y2=\"168\"><\/line>\n<text fill=\"#ef4444\" font-size=\"11\" font-weight=\"700\" x=\"192\" y=\"149\">YES<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"10\" stroke=\"#ef4444\" stroke-width=\"2\" width=\"290\" x=\"26\" y=\"168\"><\/rect>\n<text fill=\"#ef4444\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"171\" y=\"192\">중추 전정질환 (Central)<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"42\" y=\"216\">• 머리 기울임 ↔ 결손 같은 쪽: 뇌간/소뇌<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"42\" y=\"236\">• 머리 기울임 ↔ 결손 반대 쪽: 역설적 (소뇌)<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"42\" y=\"256\">• 주요 검사: 뇌 MRI + CSF + 혈압/감염검사<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"11.5\" x=\"42\" y=\"276\">* Metronidazole · Thiamine 결핍 선별 필수<\/text>\n<!-- No -> Peripheral -->\n<line stroke=\"#10b981\" stroke-width=\"2\" x1=\"430\" x2=\"510\" y1=\"130\" y2=\"168\"><\/line>\n<text fill=\"#10b981\" font-size=\"11\" font-weight=\"700\" x=\"466\" y=\"149\">NO<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"10\" stroke=\"#10b981\" stroke-width=\"2\" width=\"290\" x=\"364\" y=\"168\"><\/rect>\n<text fill=\"#10b981\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"509\" y=\"192\">말초 전정질환 의심 (Peripheral)<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"380\" y=\"216\">• 안진 &gt;66회/분 → 특이도 95% 말초 단서<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"380\" y=\"236\">• 1차: 검이경/인두검진 + 갑상선(개) + 혈압<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"380\" y=\"256\">• OM/OI 의심: 고막절개(22G 6시) + CT/MRI<\/text>\n<text fill=\"#d97706\" font-size=\"11.5\" x=\"380\" y=\"276\">⚠ 수일 내 미호전/악화 시 즉시 MRI 전환<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "[{\"name\": \"248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)\", \"type\": \"교과서\", \"quote\": \"The peripheral vestibular system is composed of the vestibular portion of CN VIII and its receptors located in the inner ear... The central vestibular system is composed of four vestibular nuclei on each side of the rostral part of the brainstem, and the flocculonodular lobes and fastigial nuclei of the cerebellum.\"}, {\"name\": \"Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf\", \"type\": \"VIN\", \"quote\": \"Remember that the eyes", "loc": "", "quote": ""}, {"src": "Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA)", "loc": "논문", "quote": "Only 29% (7/24) of dogs with a consensus clinical interpretation of peripheral vestibular dysfunction had MRI-identified peripheral lesions... 5 (21%) had intracranial masses, and 3 (12%) had meningoencephalitis."}, {"src": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)", "loc": "교과서", "quote": "Spontaneous nystagmus occurring at >66/minute has 95% specificity and 85% sensitivity for a peripheral vestibular lesion."}, {"src": "Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)", "loc": "교과서", "quote": "자세반사의 소실이 나타나는 경우 모두 같은 방향의 중추 병변을 의미하기 때문에, 병변의 국소화(좌/우)에 사용될 수 있는 가장 신뢰되는 임상 특징이다."}, {"src": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)", "loc": "교과서", "quote": "Doses of 60 mg/kg/day for 3-14 days are reported to cause toxicosis, although doses as low as 30 mg/kg/day have been incriminated... Cats tend to show forebrain disturbances such as seizures, blindness and ataxia instead of vestibular signs."}, {"src": "Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)", "loc": "교과서", "quote": "발병하는 평균 나이는 12.5년령... 고양이에서 특발성 전정계 증후군은... 어느 연령에서나 발병 가능하다."}, {"src": "Vestibular Disease, General Information (Feline) - VINcyclopedia of Diseases - VIN.pdf", "loc": "VIN", "quote": "Nasopharyngeal polyps usually occur in cats <3 years of age. Idiopathic disease occurs in all ages of cat, and is diagnosed most often in the summer."}, {"src": "Nelson소동물내과학 2_part32_p407-419.pdf (Nelson Ch.63)", "loc": "교과서", "quote": "22 게이지, 3.5 인치의 척수침을 6 mL 실린지에 적용하여 망치뼈(malleus)의 뒤쪽의 6 시 방향에서 고막의 배쪽을 천자하고, 부드럽게 중이의 액체를 흡인한다."}, {"src": "Vestibular disease_Neurological examination vs MRI (2018).pdf (JAVMA)", "loc": "논문", "quote": "The percentage for which CSF findings matched MRI findings... was only 59% (κ = 0.38)."}, {"src": "248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)", "loc": "교과서", "quote": "In case the clinician is in doubt about lesion localization or if the signs of peripheral vestibular disease do not improve despite treatment, the patient should undergo brain imaging with MRI and CSF analysis."}, {"src": "[{\"name\": \"248_-_Vestibular_Disease.pdf (Ettinger 9e Ch.248)\", \"type\": \"교과서\", \"quote\": \"Diazepam administration (0.5 mg/kg IV, then 0.5 mg/kg PO q8h for 3 days) shortens the recovery time to 1-3 days (versus 2-3 weeks) due to its effect on GABA receptors.\"}, {\"name\": \"Vestibular Disease, Idiopathic - VINcyclopedia of Diseases - VIN.pdf\", \"type\": \"VIN\", \"quote\": \"Change the animal", "loc": "", "quote": ""}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>

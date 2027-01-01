@@ -1,906 +1,837 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="내과 스터디" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>내과 데일리 스터디 허브</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.PNG">
   <style>
     :root {
-      --bg: #f4f6fa;
-      --bg-elevated: #ffffff;
-      --bg-subtle: #edf1f7;
-      --text: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --border: #e5e9f0;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: #e6f4f2;
-      --primary-text: #0f5d57;
-      --accent-blue: #1d4ed8;
-      --accent-blue-soft: #eff6ff;
-      --accent-amber: #b45309;
-      --accent-amber-soft: #fef3c7;
-      --accent-green: #15803d;
-      --accent-green-soft: #dcfce7;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-full: 999px;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --font-scale: 1;
+      --topbar-h: 56px;
+      --nav-h: 64px;
+      --hub-max: 980px;
+      --hub-cols: 1;
     }
 
-    [data-theme="dark"] {
+    html[data-theme="dark"] {
       --bg: #0b1117;
-      --bg-elevated: #141c24;
-      --bg-subtle: #1c2632;
-      --text: #f3f6fb;
-      --text-secondary: #b8c2cf;
-      --text-muted: #8b96a6;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
       --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
       --primary-text: #5eead4;
-      --accent-blue: #60a5fa;
-      --accent-blue-soft: rgba(96, 165, 250, 0.14);
-      --accent-amber: #fbbf24;
-      --accent-amber-soft: rgba(251, 191, 36, 0.15);
-      --accent-green: #4ade80;
-      --accent-green-soft: rgba(74, 222, 128, 0.14);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    /* Viewport Mode: Manual & Auto */
+    html[data-viewport-mode="mobile"] {
+      --hub-max: 480px;
+      --hub-cols: 1;
+    }
+    html[data-viewport-mode="tablet"] {
+      --hub-max: 1080px;
+      --hub-cols: 2;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --hub-max: 1020px;
+        --hub-cols: 2;
+      }
+    }
+    @media (min-width: 1200px) {
+      html[data-viewport-mode="auto"] {
+        --hub-max: 1240px;
+        --hub-cols: 3;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.5;
+      min-height: 100%;
     }
 
-    body.viewer-open { overflow: hidden; height: 100dvh; }
+    body {
+      font-size: calc(15px * var(--font-scale));
+    }
 
-    .app-shell {
-      max-width: 720px;
+    /* ===== HUB VIEW ===== */
+    .hub-view {
+      width: 100%;
+      max-width: var(--hub-max);
       margin: 0 auto;
-      min-height: 100dvh;
-      padding: calc(16px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
-      transition: padding-bottom 0.2s ease;
+      padding: calc(var(--safe-top) + 14px) 16px calc(var(--safe-bottom) + 96px);
+    }
+    body.in-viewer .hub-view {
+      display: none;
     }
 
-    body.audio-open .app-shell {
-      padding-bottom: calc(210px + var(--safe-bottom));
+    .hub-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-
-    /* Header */
-    .app-header {
+    .hub-header-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid rgba(15, 23, 42, 0.10);
-      box-shadow: var(--shadow-sm);
-      background: var(--bg-elevated);
-    }
-    [data-theme="dark"] .brand-icon {
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-    .brand-text {
-      min-width: 0;
-    }
-    .brand-eyebrow {
-      font-size: calc(11px * var(--font-scale));
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--primary-text);
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .brand-title {
+    .hub-brand h1 {
       margin: 0;
-      font-size: calc(22px * var(--font-scale));
+      font-size: calc(20px * var(--font-scale));
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      font-size: 16px;
-      transition: transform 0.12s ease;
-    }
-    .icon-btn:active { transform: scale(0.94); }
-
-    /* Compact sync meta line (replaces removed learning progress card) */
-    .sync-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: -6px 0 12px;
-      padding: 0 2px;
-      font-size: 12px;
-      font-weight: 600;
+    .hub-brand p {
+      margin: 2px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
       color: var(--text-muted);
     }
 
-        /* Notice banner (only shown in offline/fallback preview) */
-    .notice-banner {
-      display: none;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--accent-amber-soft);
-      color: var(--accent-amber);
-      font-size: 12px;
-      font-weight: 600;
+    .hub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-    .notice-banner.visible { display: block; }
 
-    /* Search & Filters */
-    .toolbar {
+    /* 3-way Viewport Mode Segmented Toggle */
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary-text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .ctrl-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .ctrl-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .scale-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 4px;
+      gap: 2px;
+    }
+    .scale-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .scale-val {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary-text);
+      min-width: 36px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hub-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 14px;
     }
-    .search-box {
-      position: relative;
+    .search-row {
       display: flex;
-      align-items: center;
+      gap: 8px;
     }
     .search-input {
-      width: 100%;
-      height: 44px;
-      padding: 0 38px 0 38px;
-      border-radius: 13px;
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 10px 14px;
       color: var(--text);
+      font-family: inherit;
       font-size: calc(14px * var(--font-scale));
       outline: none;
-      box-shadow: var(--shadow-sm);
     }
-    .search-input:focus { border-color: var(--primary); }
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      font-size: 14px;
-      color: var(--text-muted);
-      pointer-events: none;
+    .search-input:focus {
+      border-color: var(--primary);
     }
-    .clear-btn {
-      position: absolute;
-      right: 8px;
-      width: 28px;
-      height: 28px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: none;
-      font-size: 14px;
-    }
-    .clear-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
-
     .chip-scroll {
       display: flex;
-      gap: 7px;
+      flex-wrap: nowrap;
       overflow-x: auto;
+      gap: 6px;
       padding-bottom: 2px;
       scrollbar-width: none;
     }
     .chip-scroll::-webkit-scrollbar { display: none; }
-    .chip {
+    .filter-chip {
+      appearance: none;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: calc(12.5px * var(--font-scale));
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: var(--radius-full);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
     }
-    .chip.active {
-      background: var(--primary);
+    .filter-chip.active {
+      background: var(--primary-soft);
       border-color: var(--primary);
-      color: #ffffff;
-    }
-    [data-theme="dark"] .chip.active { color: #062825; }
-
-    .filter-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: calc(12px * var(--font-scale));
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .filter-meta-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .sort-control {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .sort-select {
-      height: 34px;
-      padding: 0 28px 0 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      color: var(--text);
-      font-family: inherit;
-      font-size: calc(12.5px * var(--font-scale));
-      font-weight: 700;
-      cursor: pointer;
-      outline: none;
-      box-shadow: var(--shadow-sm);
-    }
-    .sort-select:focus { border-color: var(--primary); }
-    .card-sub {
-      margin: -2px 0 10px;
-      font-size: calc(12px * var(--font-scale));
-      font-weight: 500;
-      color: var(--text-secondary);
-      line-height: 1.35;
-    }
-    .card-opened {
-      margin: -2px 0 10px;
-      font-size: calc(11px * var(--font-scale));
-      font-weight: 600;
       color: var(--primary-text);
     }
-    .study-toggle-btn {
-      appearance: none;
-      -webkit-appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-family: inherit;
-      font-size: calc(11px * var(--font-scale));
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.14s ease;
-    }
-    .study-toggle-btn:active { transform: scale(0.95); }
-    .study-toggle-btn.checked {
-      background: var(--accent-green-soft);
-      border-color: color-mix(in srgb, var(--accent-green) 35%, transparent);
-      color: var(--accent-green);
-    }
-    .toggle-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-secondary);
-      user-select: none;
-    }
 
-    /* Cards */
-    .topic-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
+    /* Topic Grid */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--hub-cols), minmax(0, 1fr));
+      gap: 12px;
     }
     .topic-card {
-      background: var(--bg-elevated);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.14s ease, transform 0.12s ease;
     }
-    .topic-card:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
-    .card-top {
+    .topic-card.is-done {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .topic-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
       flex-wrap: wrap;
     }
-    .badge-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .topic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
     .badge {
       display: inline-flex;
       align-items: center;
-      font-size: calc(11px * var(--font-scale));
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: var(--radius-full);
-      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
     }
-    .badge-sys { background: var(--accent-blue-soft); color: var(--accent-blue); }
-    .badge-done { background: var(--accent-green-soft); color: var(--accent-green); }
-    .badge-wait { background: var(--accent-amber-soft); color: var(--accent-amber); }
-    .card-date { font-size: calc(11.5px * var(--font-scale)); font-weight: 600; color: var(--text-muted); }
-    .card-title {
-      margin: 0 0 6px;
+    .badge-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+    }
+    .badge-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .done-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .done-btn.checked {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .topic-title {
+      margin: 0;
       font-size: calc(15.5px * var(--font-scale));
       font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--text);
       line-height: 1.35;
+      color: var(--text);
+      word-break: keep-all;
     }
-    .card-ref {
-      margin: 0 0 12px;
-      font-size: 12px;
+    .topic-meta {
+      font-size: calc(12px * var(--font-scale));
       color: var(--text-muted);
+      line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .card-actions {
-      display: flex;
+    .topic-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 2px;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 6px 13px;
-      border-radius: 11px;
-      font-size: calc(12.5px * var(--font-scale));
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.96); }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    [data-theme="dark"] .btn-primary { color: #062825; }
-    .btn-audio {
+    .btn-open {
+      appearance: none;
+      border: 1px solid var(--primary);
       background: var(--primary-soft);
-      border-color: transparent;
       color: var(--primary-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
     }
-    .btn-disabled {
-      opacity: 0.52;
+    .btn-open:disabled {
+      opacity: 0.45;
+      border-color: var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
       cursor: not-allowed;
     }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      border-radius: 16px;
-      border: 1px dashed var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      font-size: calc(13.5px * var(--font-scale));
+    .btn-audio {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-audio:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-audio.playing {
+      border-color: var(--primary);
+      color: var(--primary-text);
     }
 
-    /* Fullscreen In-App Viewer */
-    .viewer-overlay {
+    .hub-empty {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Mini Audio Player */
+    .audio-bar {
       position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: var(--bg);
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--safe-bottom) + 12px);
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       display: none;
       flex-direction: column;
+      gap: 6px;
+      z-index: 1200;
     }
-    .viewer-overlay.open { display: flex; }
-    .viewer-bar {
+    .audio-bar.open {
+      display: flex;
+    }
+    body.in-viewer .audio-bar {
+      display: none !important;
+    }
+    .audio-bar-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: calc(10px + var(--safe-top)) 12px 10px;
-      background: var(--bg-elevated);
+      gap: 8px;
+    }
+    .audio-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .audio-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .audio-bar audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    /* ===== VIEWER MODE (SINGLE TOP BAR + IFRAME + SINGLE FIXED 4-TAB BAR) ===== */
+    .viewer-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 1800;
+    }
+    body.in-viewer .viewer-view {
+      display: block;
+    }
+
+    .viewer-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--topbar-h) + var(--safe-top));
+      padding: var(--safe-top) 10px 0;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      z-index: 2;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 8px;
+      z-index: 1900;
     }
     .viewer-back {
-      border: none;
-      background: var(--bg-subtle);
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
       color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
     }
     .viewer-title {
-      flex: 1;
-      min-width: 0;
-      font-size: calc(13.5px * var(--font-scale));
-      font-weight: 700;
-      white-space: nowrap;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-align: center;
-    }
-    .viewer-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: var(--bg-elevated);
+      white-space: nowrap;
+      padding: 0 4px;
     }
     .viewer-theme-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      appearance: none;
       border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      background: var(--surface-soft);
       color: var(--text);
+      width: 34px;
+      height: 32px;
+      border-radius: 999px;
       font-size: 14px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      padding: 0;
-      line-height: 1;
     }
-    .viewer-theme-btn:active { transform: scale(0.94); }
 
-    /* Bottom Docked Audio Player */
-    .audio-dock {
+    .viewer-frame-wrap {
       position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: calc(10px + var(--safe-bottom));
-      width: min(calc(100% - 20px), 688px);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow-lg);
-      z-index: 100;
-      display: none;
+      top: calc(var(--topbar-h) + var(--safe-top));
+      left: 0;
+      right: 0;
+      bottom: calc(var(--nav-h) + var(--safe-bottom));
+      background: var(--bg);
     }
-    .audio-dock.open { display: block; }
-    .audio-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .audio-info { min-width: 0; flex: 1; }
-    .audio-kicker { font-size: 10.5px; font-weight: 700; color: var(--primary-text); }
-    .audio-title {
-      font-size: calc(13.5px * var(--font-scale));
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .audio-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: none;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .seek-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 9px;
-    }
-    .time-txt {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 36px;
-    }
-    .time-txt.right { text-align: right; }
-    .seek-slider {
-      flex: 1;
-      accent-color: var(--primary);
-      cursor: pointer;
-      height: 6px;
-    }
-    .ctrl-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .ctrl-main { display: flex; align-items: center; gap: 8px; }
-    .ctrl-btn {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ctrl-play {
-      min-width: 44px;
-      height: 38px;
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      font-size: 14px;
-    }
-    [data-theme="dark"] .ctrl-play { color: #062825; }
-    .speed-group { display: flex; gap: 4px; flex-wrap: wrap; }
-    .speed-btn {
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .speed-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-text);
+    .viewer-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--bg);
     }
 
-    @media (max-width: 480px) {
-      .ctrl-row { justify-content: center; }
+    /* Fixed 4-Tab Bottom Bar (Strict Full-Width Grid) */
+    .viewer-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1950;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.2);
     }
-    .viewer-error {
-      display: none;
-      flex: 1;
+    .v-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 32px 24px;
-      text-align: center;
-      color: var(--text-secondary);
-      background: var(--bg);
-    }
-    .viewer-error.visible { display: flex; }
-    .viewer-error-title {
-      font-size: calc(16px * var(--font-scale));
-      font-weight: 800;
-      color: var(--text);
-      margin: 0;
-    }
-    .viewer-error-desc {
-      font-size: calc(13px * var(--font-scale));
-      line-height: 1.5;
-      color: var(--text-muted);
-      margin: 0;
-      max-width: 340px;
-    }
-    .viewer-frame.hidden { display: none; }
-    .font-size-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 2px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
-    }
-    .font-btn {
-      appearance: none;
-      -webkit-appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text);
+      gap: 3px;
+      cursor: pointer;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      height: 26px;
-      min-width: 28px;
-      padding: 0 6px;
-      border-radius: 7px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      padding: 4px;
+      min-width: 0;
+    }
+    .v-tab-btn:last-child {
+      border-right: none;
+    }
+    .v-tab-btn .v-ico {
+      font-size: 17px;
       line-height: 1;
-      transition: background 0.14s ease, opacity 0.14s ease;
     }
-    .font-btn:hover { background: var(--bg-subtle); }
-    .font-btn:active { transform: scale(0.94); }
-    .font-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .font-scale-val {
-      font-size: 11px;
-      font-weight: 700;
+    .v-tab-btn.active {
+      background: var(--primary-soft);
       color: var(--primary-text);
-      min-width: 34px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      padding: 0 2px;
-      height: 26px;
-      border-radius: 6px;
-    }
-    .font-scale-val:hover { background: var(--primary-soft); }
-    .sync-line {
-      flex-wrap: wrap;
-    }
-    .card-title, .card-sub {
-      overflow-wrap: anywhere;
-      word-break: keep-all;
-    }
-    .btn {
-      max-width: 100%;
-    }
-    .viewer-font-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 1px;
-      padding: 2px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      flex-shrink: 0;
-    }
-    .viewer-font-ctrl .font-btn {
-      font-size: 11px;
-      height: 28px;
-      min-width: 24px;
-      padding: 0 5px;
-    }
-    .viewer-font-ctrl .font-scale-val {
-      font-size: 10.5px;
-      min-width: 30px;
-      height: 28px;
-      padding: 0 2px;
-    }
-    .viewer-back {
-      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="brand-wrap">
-        <img class="brand-icon" src="data:image/png;base64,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" width="40" height="40" alt="내과 데일리 스터디 허브 아이콘" />
-        <div class="brand-text">
-          <div class="brand-eyebrow">VET INTERNAL MEDICINE</div>
-          <h1 class="brand-title">내과 데일리 스터디 허브</h1>
+  <!-- ===== HUB VIEW ===== -->
+  <div class="hub-view" id="hubView">
+    <header class="hub-header">
+      <div class="hub-header-top">
+        <div class="hub-brand">
+          <h1>내과 데일리 스터디</h1>
+          <p id="hubUpdated">topics.json 불러오는 중...</p>
+        </div>
+        <div class="hub-controls">
+          <div class="seg-group" id="vpToggle" role="group" aria-label="화면 모드">
+            <button class="seg-btn" data-vp="auto" type="button">자동</button>
+            <button class="seg-btn" data-vp="mobile" type="button">모바일</button>
+            <button class="seg-btn" data-vp="tablet" type="button">태블릿</button>
+          </div>
+          <div class="scale-group" aria-label="글자 크기">
+            <button class="scale-btn" id="hubScaleDown" type="button">가-</button>
+            <span class="scale-val" id="hubScaleVal">100%</span>
+            <button class="scale-btn" id="hubScaleUp" type="button">가+</button>
+          </div>
+          <button class="ctrl-pill" id="hubThemeBtn" type="button" aria-label="테마 전환">☀️ 라이트</button>
         </div>
       </div>
-      <div class="header-actions">
-<button id="themeBtn" class="icon-btn" type="button" title="테마 전환" aria-label="테마 전환">🌙</button>
+
+      <div class="hub-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-lbl">전체 주제</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statReady">0</div>
+          <div class="stat-lbl">HTML 준비</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statDone">0</div>
+          <div class="stat-lbl">학습 완료</div>
+        </div>
       </div>
     </header>
 
-    <div class="sync-line" aria-label="동기화 정보 및 글자 크기">
-      <span id="syncUpdatedAt">마지막 동기화: 불러오는 중...</span>
-      <div class="font-size-ctrl" role="group" aria-label="글자 크기 조절">
-        <button id="fontDecBtn" class="font-btn" type="button" title="글자 작게" aria-label="글자 작게">가-</button>
-        <button id="fontResetBtn" class="font-scale-val" type="button" title="보통 크기(100%)로 복원" aria-label="글자 크기 보통">100%</button>
-        <button id="fontIncBtn" class="font-btn" type="button" title="글자 크게" aria-label="글자 크게">가+</button>
+    <section class="filter-bar">
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="주제, 계통, 출처 검색..." />
+        <button class="ctrl-pill" id="sortBtn" type="button">최신순 ▾</button>
       </div>
-    </div>
-
-        <div id="noticeBanner" class="notice-banner" role="status"></div>
-
-    <section class="toolbar" aria-label="검색 및 필터">
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="searchInput" class="search-input" type="search" placeholder="질환명(영문/한글), 계통, 가이드라인 검색..." />
-        <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
-      </div>
-      <div id="systemChips" class="chip-scroll" role="tablist" aria-label="계통 필터"></div>
-      <div class="filter-meta">
-        <div class="filter-meta-left">
-          <span id="resultCount">0개 주제</span>
-          <label class="toggle-mini">
-            <input id="unstudiedOnlyToggle" type="checkbox" />
-            <span>학습전</span>
-          </label>
-        </div>
-        <label class="sort-control" for="sortSelect">
-          <span>정렬</span>
-          <select id="sortSelect" class="sort-select" aria-label="주제 정렬 기준">
-            <option value="latest">최신순</option>
-            <option value="recent">마지막으로 열어본 순서</option>
-            <option value="name">이름순 (A→Z)</option>
-          </select>
-        </label>
-      </div>
+      <div class="chip-scroll" id="systemChips"></div>
     </section>
 
-    <main id="topicList" class="topic-list" aria-live="polite"></main>
+    <main class="topic-grid" id="topicGrid"></main>
   </div>
 
-  <!-- Fullscreen In-App HTML Viewer -->
-  <div id="viewerOverlay" class="viewer-overlay" role="dialog" aria-modal="true" aria-label="주제 학습 뷰어">
-    <div class="viewer-bar">
-      <button id="viewerBackBtn" class="viewer-back" type="button">← 허브</button>
-      <div id="viewerTitle" class="viewer-title">학습 자료</div>
-      <div class="viewer-font-ctrl" role="group" aria-label="학습 화면 글자 크기 조절">
-        <button id="viewerFontDecBtn" class="font-btn" type="button" title="글자 작게" aria-label="학습 화면 글자 작게">가-</button>
-        <button id="viewerFontResetBtn" class="font-scale-val" type="button" title="보통 크기(100%)로 복원" aria-label="학습 화면 글자 보통">100%</button>
-        <button id="viewerFontIncBtn" class="font-btn" type="button" title="글자 크게" aria-label="학습 화면 글자 크게">가+</button>
-      </div>
-      <button id="viewerThemeBtn" class="viewer-theme-btn" type="button" title="다크/라이트 테마 전환" aria-label="테마 전환">🌙</button>
+  <!-- Mini Audio Player -->
+  <aside class="audio-bar" id="audioBar" aria-label="출퇴근 오디오 플레이어">
+    <div class="audio-bar-top">
+      <div class="audio-title" id="audioTitle">-</div>
+      <button class="audio-close" id="audioClose" type="button" aria-label="닫기">×</button>
     </div>
-    <div id="viewerError" class="viewer-error" role="alert">
-      <p id="viewerErrorTitle" class="viewer-error-title">학습 HTML 파일이 아직 연결되지 않았습니다</p>
-      <p id="viewerErrorDesc" class="viewer-error-desc">GitHub 저장소의 topics/ 폴더에 해당 HTML 파일이 업로드되지 않았습니다. 아래 오디오 버튼으로 먼저 들으실 수 있습니다.</p>
-      <a id="viewerErrorDriveLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">↗ Drive에서 열기</a>
-    </div>
-    <iframe id="viewerFrame" class="viewer-frame" title="학습 HTML 뷰어" referrerpolicy="no-referrer"></iframe>
-  </div>
-
-  <!-- Bottom Docked Audio Player -->
-  <aside id="audioDock" class="audio-dock" aria-label="출퇴근 오디오 플레이어">
-    <div class="audio-head">
-      <div class="audio-info">
-        <div id="audioMeta" class="audio-kicker">출퇴근 오디오</div>
-        <div id="audioTitle" class="audio-title">선택된 오디오 없음</div>
-      </div>
-      <button id="audioCloseBtn" class="audio-close" type="button" aria-label="플레이어 닫기">✕</button>
-    </div>
-    <div class="seek-row">
-      <span id="audioCurrent" class="time-txt">0:00</span>
-      <input id="audioSeek" class="seek-slider" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치 탐색" />
-      <span id="audioDuration" class="time-txt right">0:00</span>
-    </div>
-    <div class="ctrl-row">
-      <div class="ctrl-main">
-        <button id="rewindBtn" class="ctrl-btn" type="button">-10s</button>
-        <button id="playPauseBtn" class="ctrl-btn ctrl-play" type="button" aria-label="재생 또는 일시정지">▶</button>
-        <button id="forwardBtn" class="ctrl-btn" type="button">+10s</button>
-      </div>
-      <div id="speedGroup" class="speed-group" aria-label="재생 속도">
-        <button class="speed-btn" type="button" data-rate="0.75">0.75x</button>
-        <button class="speed-btn active" type="button" data-rate="1">1.0x</button>
-        <button class="speed-btn" type="button" data-rate="1.25">1.25x</button>
-        <button class="speed-btn" type="button" data-rate="1.5">1.5x</button>
-        <button class="speed-btn" type="button" data-rate="1.75">1.75x</button>
-        <button class="speed-btn" type="button" data-rate="2">2.0x</button>
-      </div>
-    </div>
-    <audio id="audioElement" preload="metadata"></audio>
+    <audio id="audioEl" controls preload="metadata"></audio>
   </aside>
+
+  <!-- ===== VIEWER VIEW ===== -->
+  <div class="viewer-view" id="viewerView" aria-hidden="true">
+    <header class="viewer-topbar">
+      <button class="viewer-back" id="viewerBack" type="button">← 허브</button>
+      <div class="viewer-title" id="viewerTitle">주제 보기</div>
+      <div class="scale-group" aria-label="글자 크기">
+        <button class="scale-btn" id="vScaleDown" type="button">가-</button>
+        <span class="scale-val" id="vScaleVal">100%</span>
+        <button class="scale-btn" id="vScaleUp" type="button">가+</button>
+      </div>
+      <button class="viewer-theme-btn" id="viewerThemeBtn" type="button" aria-label="다크/라이트 전환">☀️</button>
+    </header>
+
+    <div class="viewer-frame-wrap">
+      <iframe class="viewer-frame" id="viewerFrame" title="스터디 본문"></iframe>
+    </div>
+
+    <nav class="viewer-bottom-nav" aria-label="학습 탭">
+      <button class="v-tab-btn active" data-tab="cards" type="button">
+        <span class="v-ico">🗂️</span>
+        <span>카드</span>
+      </button>
+      <button class="v-tab-btn" data-tab="summary" type="button">
+        <span class="v-ico">📄</span>
+        <span>요약</span>
+      </button>
+      <button class="v-tab-btn" data-tab="slides" type="button">
+        <span class="v-ico">🎞️</span>
+        <span>슬라이드</span>
+      </button>
+      <button class="v-tab-btn" data-tab="infographic" type="button">
+        <span class="v-ico">📊</span>
+        <span>인포그래픽</span>
+      </button>
+    </nav>
+  </div>
 
   <script>
     (() => {
-      // topics.json을 찾을 수 없을 때(로컬 미리보기 등) 표시할 진도표 스냅샷
-      const FALLBACK_DATA = {
-        updatedAt: "미리보기 모드 (GitHub Pages 배포 시 topics.json 자동 로드)",
-        topics: [
-          { id: "20261217-pm-12", date: "2026-12-17 (오후)", system: "종양", title: "개·고양이 림프종 (Lymphoma: 진단·면역표현형·UW-25/LOPP/LOPH/LGAL·VCOG-CTCAE v2)", status: "완료", references: "Nelson Ch 79 & Ettinger Ch 322, VCOG-CTCAE v2 (2021)", htmlPath: null, audioPath: null, audioDuration: "14분 48초", pendingNote: "topics.json 동기화 대기" },
-          { id: "20261217-am-11", date: "2026-12-17", system: "감염", title: "고양이 전염성 복막염 · FIP (ABCD·ISFM·GS-441524 최신)", status: "완료", references: "iCatCare/ISFM FIP Update (2025), FelineVMA (2025), ABCD FIP", htmlPath: null, audioPath: null, audioDuration: "15분 02초", pendingNote: "topics.json 동기화 대기" },
-          { id: "20261216-am-10", date: "2026-12-16", system: "내분비", title: "개 부신피질기능항진증·쿠싱 증후군 (ACVIM·ALIVE·AAHA)", status: "완료", references: "AAHA Selected Endocrinopathies (2023), ACVIM Consensus (2013)", htmlPath: null, audioPath: null, audioDuration: "12분 44초", pendingNote: "topics.json 동기화 대기" },
-          { id: "20261215-am-9", date: "2026-12-15", system: "비뇨기", title: "개·고양이 만성 신장병 (IRIS CKD 2026)", status: "완료", references: "IRIS Guidelines 2026 Revision, FelineVMA 2025", htmlPath: null, audioPath: null, audioDuration: "15분 02초", pendingNote: "topics.json 동기화 대기" },
-          { id: "20261214-am-8", date: "2026-12-14", system: "간담도·췌장", title: "고양이 췌장염 (ACVIM 2021)", status: "완료", references: "ACVIM Feline Pancreatitis (Forman et al., JVIM 2021)", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
-          { id: "20261213-am-7", date: "2026-12-13", system: "소화기", title: "개 만성 염증성 장병증(CIE)·단백소실성 장병증(PLE) (ACVIM 2026)", status: "완료", references: "ACVIM CIE Consensus (2026), WSAVA GI, Nelson 03", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
-          { id: "20261212-am-6", date: "2026-12-12", system: "호흡기", title: "개·고양이 세균성·흡인성 폐렴 (ISCAID)", status: "완료", references: "ISCAID Respiratory (2017), Nelson 02", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
-          { id: "20261211-am-5", date: "2026-12-11", system: "신경", title: "두개경추이행부 이상(CJA)·CM·SM·뇌수두증", status: "완료", references: "Rusbridge (2024/2026), Dewey (2013), Nelson 09", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
-          { id: "20261211-am-4", date: "2026-12-11", system: "혈액·면역", title: "개·고양이 파종성 혈관내 응고 (DIC)", status: "완료", references: "Critical Care Part 10, Nelson 13, CURATIVE", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
-          { id: "20261210-am-3", date: "2026-12-10", system: "순환기", title: "개 점액종성 승모판 질환 (MMVD)", status: "완료", references: "ACVIM MMVD (2019), Nelson 01, Bruyette Sec 3", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" },
-          { id: "20261210-am-2", date: "2026-12-10", system: "신경", title: "FCEM (섬유연골색전성 척수병증)", status: "완료", references: "내과 교과서, Guideline", htmlPath: null, audioPath: null, audioDuration: "", pendingNote: "재제작 대기" }
-        ]
-      };
-
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
         fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode",
         sort: "vet-hub-sort",
         lastOpened: "vet-hub-last-opened",
         localDone: "vet-hub-local-done",
         audioDurations: "vet-hub-audio-durations"
       };
 
-      const DISPLAY_TITLE_RULES = [
-        [/\bFCEM\b|섬유연골색전성\s*척수병증/i, "FCEM"],
-        [/\bMMVD\b|점액종성\s*승모판/i, "MMVD (Canine)"],
-        [/\bDIC\b|파종성\s*혈관내\s*응고/i, "DIC"],
-        [/CJA.*CM.*SM|두개경추이행부\s*이상.*뇌수두증/i, "CJA·CM·SM & Hydrocephalus (Canine)"],
-        [/세균성.*흡인성\s*폐렴|Bacterial.*Aspiration\s*Pneumonia/i, "Bacterial & Aspiration Pneumonia"],
-        [/\bCIE\b.*\bPLE\b|만성\s*염증성\s*장병증.*단백소실성/i, "CIE & PLE (Canine)"],
-        [/고양이\s*췌장염|Feline\s*Pancreatitis/i, "Pancreatitis (Feline)"],
-        [/IRIS\s*CKD\s*2026|만성\s*신장병.*CKD|\bCKD\b/i, "CKD"],
-        [/쿠싱\s*증후군|부신피질기능항진증|Cushing/i, "Cushing\u2019s syndrome (Canine)"],
-        [/\bFIP\b|고양이\s*전염성\s*복막염/i, "FIP (Feline)"],
-        [/림프종|\bLymphoma\b/i, "Lymphoma"]
-      ];
+      const FONT_STEPS = [0.9, 1.0, 1.15, 1.3];
+      const LEGACY_ROW_ID_RE = /^(\d{8}-(am|pm))-\d+$/;
 
-      function getDisplayTitle(topic) {
-        if (!topic) return "";
-        const raw = String(topic.displayTitle || topic.title || "").trim();
-        for (const [pattern, mapped] of DISPLAY_TITLE_RULES) {
-          if (pattern.test(raw)) return mapped;
-        }
-        const orig = String(topic.originalTitle || topic.title || "").trim();
-        for (const [pattern, mapped] of DISPLAY_TITLE_RULES) {
-          if (pattern.test(orig)) return mapped;
-        }
-        return raw || orig;
+      const state = {
+        topics: [],
+        systemFilter: "전체",
+        searchQuery: "",
+        sort: "desc",
+        theme: "dark",
+        fontScale: 1.0,
+        viewportMode: "auto",
+        localDone: {},
+        activeTab: "cards",
+        activeTopic: null,
+        playingUrl: null
+      };
+
+      const htmlEl = document.documentElement;
+      const viewerFrame = document.getElementById("viewerFrame");
+      const audioBar = document.getElementById("audioBar");
+      const audioEl = document.getElementById("audioEl");
+
+      // ===== Stable Key & Legacy Migration (preserved from index_v12) =====
+      function normalizeKeyPart(str) {
+        return String(str || "")
+          .normalize("NFC")
+          .toLowerCase()
+          .replace(/\s+/g, "")
+          .replace(/[^a-z0-9가-힣]/g, "");
       }
 
-      function getOriginalTitle(topic) {
-        if (!topic) return "";
-        return String(topic.originalTitle || topic.title || "").trim();
+      function getDateSortKey(topic) {
+        const d = String((topic && topic.date) || "");
+        const m = d.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+        if (!m) return "00000000";
+        return `${m[1]}${m[2].padStart(2, "0")}${m[3].padStart(2, "0")}`;
       }
 
-      function readJsonStorage(key, fallback) {
+      function getTopicDateSessionPrefix(topic) {
+        if (!topic) return "";
+        const dk = getDateSortKey(topic);
+        const sess = (topic.session === "오후" || String(topic.date || "").includes("오후")) ? "pm" : "am";
+        return `${dk}-${sess}`;
+      }
+
+      function getStableTopicKey(topic) {
+        if (!topic) return "";
+        if (topic.stableKey && String(topic.stableKey).trim()) {
+          return String(topic.stableKey).trim();
+        }
+        const prefix = getTopicDateSessionPrefix(topic);
+        const rawTitle = String(topic.originalTitle || topic.title || topic.displayTitle || "").trim();
+        const normTitle = normalizeKeyPart(rawTitle);
+        if (prefix && normTitle) return `${prefix}|${normTitle}`;
+        if (normTitle) return `title|${normTitle}`;
+        return String(topic.id || "");
+      }
+
+      function buildUniqueDateSessionSet(topics) {
+        const counts = new Map();
+        (topics || []).forEach(t => {
+          const p = getTopicDateSessionPrefix(t);
+          if (!p || p.startsWith("00000000-")) return;
+          counts.set(p, (counts.get(p) || 0) + 1);
+        });
+        const unique = new Set();
+        counts.forEach((cnt, p) => { if (cnt === 1) unique.add(p); });
+        return unique;
+      }
+
+      function migrateLegacyDone(store, topics) {
+        const out = { ...(store || {}) };
+        const unique = buildUniqueDateSessionSet(topics);
+        let changed = false;
+        topics.forEach(t => {
+          const sk = getStableTopicKey(t);
+          if (!sk || Object.prototype.hasOwnProperty.call(out, sk)) return;
+          const id = String(t.id || "");
+          if (id && Object.prototype.hasOwnProperty.call(out, id)) {
+            out[sk] = Boolean(out[id]);
+            changed = true;
+            return;
+          }
+          const prefix = getTopicDateSessionPrefix(t);
+          if (prefix && unique.has(prefix)) {
+            const matchKey = Object.keys(out).find(k => {
+              const m = k.match(LEGACY_ROW_ID_RE);
+              return m && m[1] === prefix;
+            });
+            if (matchKey) {
+              out[sk] = Boolean(out[matchKey]);
+              changed = true;
+            }
+          }
+        });
+        if (changed) writeJson(STORAGE_KEYS.localDone, out);
+        return out;
+      }
+
+      function readJson(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           if (!raw) return fallback;
@@ -910,710 +841,311 @@
           return fallback;
         }
       }
-
-      function writeJsonStorage(key, val) {
-        try {
-          localStorage.setItem(key, JSON.stringify(val));
-        } catch (_) {}
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
       }
-
-      function readSortPref() {
-        const valid = new Set(["latest", "recent", "name"]);
-        try {
-          const saved = localStorage.getItem(STORAGE_KEYS.sort);
-          if (saved && valid.has(saved)) return saved;
-        } catch (_) {}
-        return "latest";
-      }
-
-      const state = {
-        topics: [],
-        updatedAt: "",
-        system: "전체",
-        query: "",
-        unstudiedOnly: false,
-        sort: readSortPref(),
-        lastOpened: readJsonStorage(STORAGE_KEYS.lastOpened, {}),
-        localDone: readJsonStorage(STORAGE_KEYS.localDone, {}),
-        audioDurations: readJsonStorage(STORAGE_KEYS.audioDurations, {}),
-        missingHtmlIds: new Set(),
-        probedAudioIds: new Set(),
-        isFallback: false
-      };
-
-      const el = {
-        themeBtn: document.getElementById("themeBtn"),
-        viewerThemeBtn: document.getElementById("viewerThemeBtn"),
-        fontDecBtn: document.getElementById("fontDecBtn"),
-        fontResetBtn: document.getElementById("fontResetBtn"),
-        fontIncBtn: document.getElementById("fontIncBtn"),
-        viewerFontDecBtn: document.getElementById("viewerFontDecBtn"),
-        viewerFontResetBtn: document.getElementById("viewerFontResetBtn"),
-        viewerFontIncBtn: document.getElementById("viewerFontIncBtn"),
-        refreshBtn: document.getElementById("refreshBtn"),
-        syncUpdatedAt: document.getElementById("syncUpdatedAt"),
-        sortSelect: document.getElementById("sortSelect"),
-        noticeBanner: document.getElementById("noticeBanner"),
-        searchInput: document.getElementById("searchInput"),
-        clearSearchBtn: document.getElementById("clearSearchBtn"),
-        systemChips: document.getElementById("systemChips"),
-        unstudiedOnlyToggle: document.getElementById("unstudiedOnlyToggle"),
-        resultCount: document.getElementById("resultCount"),
-        topicList: document.getElementById("topicList"),
-        viewerOverlay: document.getElementById("viewerOverlay"),
-        viewerBackBtn: document.getElementById("viewerBackBtn"),
-        viewerTitle: document.getElementById("viewerTitle"),
-        viewerExternalBtn: document.getElementById("viewerExternalBtn"),
-        viewerFrame: document.getElementById("viewerFrame"),
-        viewerError: document.getElementById("viewerError"),
-        viewerErrorTitle: document.getElementById("viewerErrorTitle"),
-        viewerErrorDesc: document.getElementById("viewerErrorDesc"),
-        viewerErrorDriveLink: document.getElementById("viewerErrorDriveLink"),
-        audioDock: document.getElementById("audioDock"),
-        audioMeta: document.getElementById("audioMeta"),
-        audioTitle: document.getElementById("audioTitle"),
-        audioCloseBtn: document.getElementById("audioCloseBtn"),
-        audioElement: document.getElementById("audioElement"),
-        audioCurrent: document.getElementById("audioCurrent"),
-        audioDuration: document.getElementById("audioDuration"),
-        audioSeek: document.getElementById("audioSeek"),
-        rewindBtn: document.getElementById("rewindBtn"),
-        playPauseBtn: document.getElementById("playPauseBtn"),
-        forwardBtn: document.getElementById("forwardBtn"),
-        speedGroup: document.getElementById("speedGroup")
-      };
 
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+          .replace(/"/g, "&quot;");
       }
 
-      function formatTime(sec) {
-        if (!Number.isFinite(sec) || sec < 0) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${String(s).padStart(2, "0")}`;
-      }
-
-      function formatDurationMMSS(raw) {
-        if (raw === null || raw === undefined) return "";
-        if (typeof raw === "number" && Number.isFinite(raw) && raw > 0) {
-          const total = Math.round(raw);
-          const m = Math.floor(total / 60);
-          const s = total % 60;
-          return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-        }
-        const str = String(raw).trim();
-        if (!str) return "";
-        const mCol = str.match(/^(\d+):(\d{2})$/);
-        if (mCol) return `${String(Number(mCol[1])).padStart(2, "0")}:${mCol[2]}`;
-        const mKr = str.match(/^(\d+)\s*분(?:\s*(\d+)\s*초?)?$/);
-        if (mKr) return `${String(Number(mKr[1])).padStart(2, "0")}:${String(Number(mKr[2] || 0)).padStart(2, "0")}`;
-        return "";
-      }
-
-      function getTopicAudioDuration(topic) {
-        if (!topic) return "";
-        const fromJson = formatDurationMMSS(topic.audioDuration);
-        if (fromJson) return fromJson;
-        const fromCache = formatDurationMMSS(state.audioDurations[topic.id]);
-        return fromCache || "";
-      }
-
-      function getAudioButtonLabel(topic) {
-        const dur = getTopicAudioDuration(topic);
-        return dur ? `🎧 오디오 (${dur})` : "🎧 오디오";
-      }
-
-      function probeMissingAudioDurations() {
-        if (state.isFallback) return;
-        state.topics.forEach(t => {
-          if (!t || !t.id || !t.audioPath) return;
-          if (getTopicAudioDuration(t)) return;
-          if (state.probedAudioIds.has(t.id)) return;
-          state.probedAudioIds.add(t.id);
-          const probe = new Audio();
-          probe.preload = "metadata";
-          const cleanup = () => {
-            probe.removeEventListener("loadedmetadata", onMeta);
-            probe.removeEventListener("error", cleanup);
-            probe.src = "";
-          };
-          const onMeta = () => {
-            const mmss = formatDurationMMSS(probe.duration);
-            if (mmss) {
-              state.audioDurations[t.id] = mmss;
-              writeJsonStorage(STORAGE_KEYS.audioDurations, state.audioDurations);
-              const btn = el.topicList.querySelector(`[data-action='play-audio'][data-id='${CSS.escape(t.id)}']`);
-              if (btn) btn.textContent = `🎧 오디오 (${mmss})`;
-            }
-            cleanup();
-          };
-          probe.addEventListener("loadedmetadata", onMeta);
-          probe.addEventListener("error", cleanup);
-          probe.src = t.audioPath;
-        });
-      }
-
-      async function checkHtmlAvailability() {
-        if (state.isFallback || location.protocol === "file:") return;
-        const candidates = state.topics.filter(t => t && t.id && t.htmlPath);
-        let changed = false;
-        await Promise.all(candidates.map(async t => {
-          try {
-            const res = await fetch(t.htmlPath, { method: "HEAD", cache: "no-store" });
-            if (!res.ok) {
-              state.missingHtmlIds.add(t.id);
-              changed = true;
-            }
-          } catch (_) {}
-        }));
-        if (changed) renderList();
-      }
-
-      function syncViewerTheme(theme) {
-        const frame = el.viewerFrame;
-        if (!frame) return;
+      // ===== Sync settings to iframe =====
+      function postSyncToFrame(extraTab) {
+        if (!viewerFrame || !viewerFrame.contentWindow) return;
         try {
-          if (frame.contentWindow) {
-            frame.contentWindow.postMessage({ type: "vet-hub-theme", theme }, "*");
-          }
-        } catch (_) {}
-        try {
-          const doc = frame.contentDocument;
-          if (doc && doc.documentElement) {
-            doc.documentElement.setAttribute("data-theme", theme);
-          }
+          viewerFrame.contentWindow.postMessage({
+            type: "vet-hub-sync",
+            theme: state.theme,
+            fontScale: state.fontScale,
+            viewportMode: state.viewportMode,
+            tab: extraTab || state.activeTab,
+            embedded: true
+          }, "*");
         } catch (_) {}
       }
 
       function applyTheme(theme) {
-        const normalized = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", normalized);
-        const icon = normalized === "dark" ? "☀️" : "🌙";
-        if (el.themeBtn) el.themeBtn.textContent = icon;
-        if (el.viewerThemeBtn) el.viewerThemeBtn.textContent = icon;
-        try { localStorage.setItem("vet-hub-theme", normalized); } catch (_) {}
-        syncViewerTheme(normalized);
+        state.theme = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", state.theme);
+        try { localStorage.setItem(STORAGE_KEYS.theme, state.theme); } catch (_) {}
+        const hubBtn = document.getElementById("hubThemeBtn");
+        const vBtn = document.getElementById("viewerThemeBtn");
+        hubBtn.textContent = state.theme === "dark" ? "☀️ 라이트" : "🌙 다크";
+        vBtn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+        postSyncToFrame();
       }
 
-      const FONT_SCALES = [
-        { value: 0.9, label: "작게", pct: "90%" },
-        { value: 1.0, label: "보통", pct: "100%" },
-        { value: 1.15, label: "크게", pct: "115%" },
-        { value: 1.3, label: "아주 크게", pct: "130%" }
-      ];
-      let fontScaleIdx = 1;
-
-      function syncViewerFontScale(scale) {
-        const frame = el.viewerFrame;
-        if (!frame) return;
-        // 1) postMessage 전송 (bridge가 주입된 토픽 HTML 수신용)
-        try {
-          if (frame.contentWindow) {
-            frame.contentWindow.postMessage({ type: "vet-hub-font-scale", scale }, "*");
-          }
-        } catch (_) {}
-        // 2) same-origin iframe 직접 CSS 변수 및 본문 스케일 반영
-        try {
-          const doc = frame.contentDocument;
-          if (doc && doc.documentElement) {
-            doc.documentElement.style.setProperty("--font-scale", String(scale));
-            doc.documentElement.style.setProperty("font-size", `${Math.round(scale * 100)}%`);
-            if (!doc.getElementById("vh-inline-font-scale")) {
-              const st = doc.createElement("style");
-              st.id = "vh-inline-font-scale";
-              st.textContent = [
-                ":root { --font-scale: " + scale + "; }",
-                "html, body { max-width: 100vw; overflow-x: hidden; }",
-                "body .card p, body .card li, body .card td, body .card th,",
-                "body .sec-card p, body .sec-card li, body .sec-card td, body .sec-card th,",
-                "body .slide-body, body .slide-content, body .slide-list, body .slide-points, body .slide-bullets {",
-                "  font-size: calc(14px * var(--font-scale, 1));",
-                "  line-height: 1.55;",
-                "}",
-                "body .vh-font-ctrl, body .vh-font-ctrl button { font-size: 11px !important; }"
-              ].join("\n");
-              (doc.head || doc.documentElement).appendChild(st);
-            }
-          }
-        } catch (_) {}
-      }
-
-      function applyFontScale(idx) {
-        const clamped = Math.max(0, Math.min(FONT_SCALES.length - 1, idx));
-        fontScaleIdx = clamped;
-        const step = FONT_SCALES[clamped];
-        document.documentElement.style.setProperty("--font-scale", String(step.value));
-        [el.fontResetBtn, el.viewerFontResetBtn].forEach(btn => {
-          if (btn) {
-            btn.textContent = step.pct;
-            btn.title = `글자 크기: ${step.label} (${step.pct}) · 눌러서 보통으로 복원`;
-          }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        let best = 1.0;
+        FONT_STEPS.forEach(s => {
+          if (Math.abs(s - n) < Math.abs(best - n)) best = s;
         });
-        [el.fontDecBtn, el.viewerFontDecBtn].forEach(btn => {
-          if (btn) btn.disabled = clamped === 0;
+        state.fontScale = best;
+        htmlEl.style.setProperty("--font-scale", String(best));
+        try { localStorage.setItem(STORAGE_KEYS.fontScale, String(best)); } catch (_) {}
+        const pct = `${Math.round(best * 100)}%`;
+        document.getElementById("hubScaleVal").textContent = pct;
+        document.getElementById("vScaleVal").textContent = pct;
+        postSyncToFrame();
+      }
+
+      function stepFontScale(delta) {
+        const idx = FONT_STEPS.indexOf(state.fontScale);
+        const nextIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, (idx === -1 ? 1 : idx) + delta));
+        applyFontScale(FONT_STEPS[nextIdx]);
+      }
+
+      function applyViewportMode(mode) {
+        state.viewportMode = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", state.viewportMode);
+        try { localStorage.setItem(STORAGE_KEYS.viewportMode, state.viewportMode); } catch (_) {}
+        document.querySelectorAll("#vpToggle .seg-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.vp === state.viewportMode);
         });
-        [el.fontIncBtn, el.viewerFontIncBtn].forEach(btn => {
-          if (btn) btn.disabled = clamped === FONT_SCALES.length - 1;
-        });
-        try { localStorage.setItem(STORAGE_KEYS.fontScale, String(step.value)); } catch (_) {}
-        syncViewerFontScale(step.value);
+        postSyncToFrame();
       }
 
-      function initFontScale() {
-        let savedVal = 1.0;
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.fontScale);
-          if (raw) {
-            const num = Number(raw);
-            if (Number.isFinite(num)) savedVal = num;
-          }
-        } catch (_) {}
-        const matchIdx = FONT_SCALES.findIndex(s => Math.abs(s.value - savedVal) < 0.01);
-        applyFontScale(matchIdx >= 0 ? matchIdx : 1);
-      }
-
-      function initTheme() {
-        let saved = "light";
-        try {
-          saved = localStorage.getItem("vet-hub-theme") ||
-            (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        } catch (_) {}
-        applyTheme(saved);
-      }
-
-      async function loadTopics() {
-        if (el.refreshBtn) el.refreshBtn.disabled = true;
-        try {
-          const res = await fetch("./topics.json", { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (Array.isArray(data.topics) ? data.topics : []);
-          state.topics = list;
-          state.updatedAt = (data && data.updatedAt) ? data.updatedAt : "최신";
-          state.isFallback = false;
-          el.noticeBanner.classList.remove("visible");
-          el.noticeBanner.textContent = "";
-        } catch (_) {
-          state.topics = FALLBACK_DATA.topics;
-          state.updatedAt = FALLBACK_DATA.updatedAt;
-          state.isFallback = true;
-          el.noticeBanner.textContent = "미리보기 모드입니다. GitHub Pages에 topics.json이 생성되면 실제 학습 파일이 자동으로 연결됩니다.";
-          el.noticeBanner.classList.add("visible");
-        } finally {
-          if (el.refreshBtn) el.refreshBtn.disabled = false;
-          renderAll();
-          checkHtmlAvailability();
-          probeMissingAudioDurations();
-        }
-      }
-
-      function renderSummary() {
-        el.syncUpdatedAt.textContent = `마지막 동기화: ${state.updatedAt || "확인 중"}`;
-      }
-
+      // ===== Render Hub =====
       function renderSystemChips() {
-        const counts = new Map();
+        const systems = ["전체"];
+        const seen = new Set();
         state.topics.forEach(t => {
-          const sys = (t.system || "기타").trim();
-          counts.set(sys, (counts.get(sys) || 0) + 1);
+          const s = String(t.system || "기타").trim();
+          if (s && !seen.has(s)) { seen.add(s); systems.push(s); }
         });
-        const systems = ["전체", ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, "ko"))];
-        if (!systems.includes(state.system)) state.system = "전체";
-
-        el.systemChips.innerHTML = systems.map(sys => {
-          const count = sys === "전체" ? state.topics.length : counts.get(sys);
-          const active = sys === state.system ? "active" : "";
-          return `<button class="chip ${active}" type="button" data-sys="${esc(sys)}">${esc(sys)} (${count})</button>`;
-        }).join("");
-
-        el.systemChips.querySelectorAll(".chip").forEach(btn => {
+        const container = document.getElementById("systemChips");
+        container.innerHTML = systems.map(s => `
+          <button class="filter-chip ${state.systemFilter === s ? "active" : ""}" data-sys="${esc(s)}" type="button">${esc(s)}</button>
+        `).join("");
+        container.querySelectorAll(".filter-chip").forEach(btn => {
           btn.addEventListener("click", () => {
-            state.system = btn.getAttribute("data-sys") || "전체";
+            state.systemFilter = btn.dataset.sys;
             renderSystemChips();
-            renderList();
+            renderGrid();
           });
         });
       }
 
-      function getDateSortKey(topic) {
-        const dk = String(topic.dateKey || "").trim();
-        if (dk && /^\d{8}$/.test(dk)) return dk;
-        const m = String(topic.date || "").match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
-        if (m) return `${m[1]}${String(Number(m[2])).padStart(2, "0")}${String(Number(m[3])).padStart(2, "0")}`;
-        return "00000000";
-      }
-
-      function compareLatest(a, b) {
-        const da = getDateSortKey(a);
-        const db = getDateSortKey(b);
-        if (da !== db) return db.localeCompare(da);
-        const sa = (a.session === "오후" || String(a.date || "").includes("오후")) ? 1 : 0;
-        const sb = (b.session === "오후" || String(b.date || "").includes("오후")) ? 1 : 0;
-        if (sa !== sb) return sb - sa;
-        return String(b.id || "").localeCompare(String(a.id || ""));
-      }
-
-      function isUserDone(topic) {
-        return Boolean(topic && state.localDone[topic.id]);
-      }
-
-      function formatOpenedAt(ts) {
-        if (!ts || !Number.isFinite(ts)) return "";
-        const d = new Date(ts);
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        const hh = String(d.getHours()).padStart(2, "0");
-        const mi = String(d.getMinutes()).padStart(2, "0");
-        return `${mm}/${dd} ${hh}:${mi}`;
-      }
-
-      function recordTopicOpened(topic) {
-        if (!topic || !topic.id) return;
-        state.lastOpened[topic.id] = Date.now();
-        writeJsonStorage(STORAGE_KEYS.lastOpened, state.lastOpened);
-        renderList();
-      }
-
-      function toggleLocalDone(topic) {
-        if (!topic || !topic.id) return;
-        state.localDone[topic.id] = !Boolean(state.localDone[topic.id]);
-        writeJsonStorage(STORAGE_KEYS.localDone, state.localDone);
-        renderList();
-      }
-
       function getFilteredTopics() {
-        const q = state.query.trim().toLowerCase();
+        const q = state.searchQuery.trim().toLowerCase();
         const filtered = state.topics.filter(t => {
-          if (state.system !== "전체" && (t.system || "기타").trim() !== state.system) return false;
-          if (state.unstudiedOnly && isUserDone(t)) return false;
+          if (state.systemFilter !== "전체" && String(t.system || "기타").trim() !== state.systemFilter) return false;
           if (!q) return true;
-          const disp = getDisplayTitle(t);
-          const orig = getOriginalTitle(t);
-          const hay = `${disp} ${orig} ${t.system || ""} ${t.date || ""} ${t.references || ""}`.toLowerCase();
+          const hay = `${t.title || ""} ${t.system || ""} ${t.date || ""} ${t.references || ""}`.toLowerCase();
           return hay.includes(q);
         });
-
-        return filtered.slice().sort((a, b) => {
-          if (state.sort === "recent") {
-            const ta = Number(state.lastOpened[a.id] || 0);
-            const tb = Number(state.lastOpened[b.id] || 0);
-            if (ta !== tb) return tb - ta;
-            return compareLatest(a, b);
-          }
-          if (state.sort === "name") {
-            const na = getDisplayTitle(a);
-            const nb = getDisplayTitle(b);
-            const cmp = na.localeCompare(nb, "en", { sensitivity: "base" });
-            if (cmp !== 0) return cmp;
-            return compareLatest(a, b);
-          }
-          return compareLatest(a, b);
+        filtered.sort((a, b) => {
+          const ka = `${getDateSortKey(a)}-${(a.session === "오후" || String(a.date || "").includes("오후")) ? "2" : "1"}-${String(a.rowNum || 0).padStart(4, "0")}`;
+          const kb = `${getDateSortKey(b)}-${(b.session === "오후" || String(b.date || "").includes("오후")) ? "2" : "1"}-${String(b.rowNum || 0).padStart(4, "0")}`;
+          return state.sort === "asc" ? ka.localeCompare(kb) : kb.localeCompare(ka);
         });
+        return filtered;
       }
 
-      function showViewerError(topic) {
-        el.viewerFrame.classList.add("hidden");
-        el.viewerFrame.src = "about:blank";
-        if (el.viewerError) {
-          el.viewerErrorTitle.textContent = "학습 HTML 파일이 아직 준비되지 않았습니다";
-          el.viewerErrorDesc.textContent = `${getDisplayTitle(topic)} HTML 파일이 저장소의 topics/ 폴더에 없어 열 수 없습니다. 오디오가 있는 주제는 허브의 '오디오' 버튼으로 먼저 들으실 수 있습니다.`;
-          if (topic && topic.htmlDriveUrl) {
-            el.viewerErrorDriveLink.href = topic.htmlDriveUrl;
-            el.viewerErrorDriveLink.style.display = "inline-flex";
-          } else {
-            el.viewerErrorDriveLink.style.display = "none";
-          }
-          el.viewerError.classList.add("visible");
-        }
+      function renderStats() {
+        const total = state.topics.length;
+        const ready = state.topics.filter(t => Boolean(t.htmlPath)).length;
+        const done = state.topics.filter(t => Boolean(state.localDone[getStableTopicKey(t)])).length;
+        document.getElementById("statTotal").textContent = String(total);
+        document.getElementById("statReady").textContent = String(ready);
+        document.getElementById("statDone").textContent = String(done);
       }
 
-      async function openViewer(topic) {
-        if (!topic || !topic.htmlPath) return;
-        recordTopicOpened(topic);
-        el.viewerTitle.textContent = getDisplayTitle(topic) || "학습 자료";
-        if (el.viewerError) el.viewerError.classList.remove("visible");
-        el.viewerFrame.classList.remove("hidden");
-        el.viewerOverlay.classList.add("open");
-        document.body.classList.add("viewer-open");
-
-        if (state.missingHtmlIds.has(topic.id)) {
-          showViewerError(topic);
+      function renderGrid() {
+        const grid = document.getElementById("topicGrid");
+        const list = getFilteredTopics();
+        renderStats();
+        if (!list.length) {
+          grid.innerHTML = `<div class="hub-empty">조건에 맞는 주제가 없습니다.</div>`;
           return;
         }
-        if (location.protocol !== "file:") {
-          try {
-            const res = await fetch(topic.htmlPath, { method: "HEAD", cache: "no-store" });
-            if (!res.ok) {
-              state.missingHtmlIds.add(topic.id);
-              renderList();
-              showViewerError(topic);
-              return;
-            }
-          } catch (_) {}
-        }
-        el.viewerFrame.src = topic.htmlPath;
-        if (el.viewerExternalBtn) el.viewerExternalBtn.href = topic.htmlPath;
-      }
-
-      function closeViewer() {
-        el.viewerOverlay.classList.remove("open");
-        el.viewerFrame.src = "about:blank";
-        el.viewerFrame.classList.remove("hidden");
-        if (el.viewerError) el.viewerError.classList.remove("visible");
-        document.body.classList.remove("viewer-open");
-      }
-
-      function openAudio(topic) {
-        if (!topic || !topic.audioPath) return;
-        recordTopicOpened(topic);
-        const metaDur = getTopicAudioDuration(topic);
-        el.audioMeta.textContent = `${topic.system || "내과"} · ${topic.date || ""}${metaDur ? " · " + metaDur : ""}`;
-        el.audioTitle.textContent = getDisplayTitle(topic) || "출퇴근 오디오";
-        if (el.audioElement.getAttribute("src") !== topic.audioPath) {
-          el.audioElement.src = topic.audioPath;
-          el.audioSeek.value = "0";
-          el.audioCurrent.textContent = "0:00";
-          el.audioDuration.textContent = "0:00";
-        }
-        el.audioElement.dataset.topicId = topic.id || "";
-        el.audioDock.classList.add("open");
-        document.body.classList.add("audio-open");
-        el.audioElement.play().catch(() => {});
-      }
-
-      function closeAudio() {
-        el.audioElement.pause();
-        el.audioDock.classList.remove("open");
-        document.body.classList.remove("audio-open");
-      }
-
-      function renderList() {
-        const items = getFilteredTopics();
-        el.resultCount.textContent = `${items.length}개 주제`;
-
-        if (!items.length) {
-          el.topicList.innerHTML = `<div class="empty-state">조건에 맞는 주제가 없습니다. 검색어나 필터를 초기화해 보세요.</div>`;
-          return;
-        }
-
-        el.topicList.innerHTML = items.map(t => {
-          const dispTitle = getDisplayTitle(t);
-          const origTitle = getOriginalTitle(t);
-          const showSub = origTitle && origTitle !== dispTitle;
-          const userDone = isUserDone(t);
-          const openedTs = Number(state.lastOpened[t.id] || 0);
-          const openedLabel = openedTs ? formatOpenedAt(openedTs) : "";
-          const htmlAvailable = Boolean(t.htmlPath) && !state.missingHtmlIds.has(t.id);
-          const audioLabel = getAudioButtonLabel(t);
-
-          const htmlBtn = htmlAvailable
-            ? `<button class="btn btn-primary" type="button" data-action="open-html" data-id="${esc(t.id)}">✏️ 공부하기</button>`
-            : (t.htmlDriveUrl
-              ? `<a class="btn" href="${esc(t.htmlDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">↗ Drive HTML</a>`
-              : `<button class="btn btn-disabled" type="button" disabled>${esc(t.pendingNote || "HTML 준비 중")}</button>`);
-
-          const audioBtn = t.audioPath
-            ? `<button class="btn btn-audio" type="button" data-action="play-audio" data-id="${esc(t.id)}">${esc(audioLabel)}</button>`
-            : (t.audioDriveUrl
-              ? `<a class="btn" href="${esc(t.audioDriveUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-drive" data-id="${esc(t.id)}">🎧 Drive 오디오</a>`
-              : "");
+        grid.innerHTML = list.map((t, idx) => {
+          const sk = getStableTopicKey(t);
+          const isDone = Boolean(state.localDone[sk]);
+          const hasHtml = Boolean(t.htmlPath);
+          const hasAudio = Boolean(t.audioPath);
+          const isPlaying = hasAudio && state.playingUrl === t.audioPath;
+          const dateLabel = t.date || "";
+          const metaCounts = [
+            t.cardCount ? `카드 ${t.cardCount}` : "",
+            t.slideCount ? `슬라이드 ${t.slideCount}` : "",
+            t.audioDuration ? `오디오 ${t.audioDuration}` : ""
+          ].filter(Boolean).join(" · ");
 
           return `
-            <article class="topic-card">
-              <div class="card-top">
-                <div class="badge-group">
-                  <span class="badge badge-sys">${esc(t.system || "기타")}</span>
-                  <button class="study-toggle-btn ${userDone ? "checked" : ""}" type="button" data-action="toggle-done" data-id="${esc(t.id)}" aria-pressed="${userDone ? "true" : "false"}" title="로컬 학습 완료 표시 전환">${userDone ? "✓ 학습완료" : "○ 학습전"}</button>
+            <article class="topic-card ${isDone ? "is-done" : ""}" data-sk="${esc(sk)}">
+              <div>
+                <div class="topic-card-top">
+                  <div class="topic-badges">
+                    <span class="badge">${esc(t.system || "내과")}</span>
+                    ${dateLabel ? `<span class="badge badge-muted">${esc(dateLabel)}</span>` : ""}
+                    ${isDone ? `<span class="badge badge-ok">완료</span>` : ""}
+                  </div>
+                  <button class="done-btn ${isDone ? "checked" : ""}" data-done-sk="${esc(sk)}" type="button">
+                    ${isDone ? "✓ 완료" : "체크"}
+                  </button>
                 </div>
-                <span class="card-date">${esc(t.date || "")}</span>
+                <h2 class="topic-title">${esc(t.title || t.displayTitle || "제목 없음")}</h2>
+                <div class="topic-meta">${esc(metaCounts || t.references || "")}</div>
               </div>
-              <h2 class="card-title">${esc(dispTitle)}</h2>
-              ${showSub ? `<p class="card-sub">${esc(origTitle)}</p>` : ""}
-              ${openedLabel ? `<p class="card-opened">최근 열람: ${esc(openedLabel)}</p>` : ""}
-              <div class="card-actions">
-                ${htmlBtn}
-                ${audioBtn}
+              <div class="topic-actions">
+                <button class="btn-open" data-open-idx="${idx}" type="button" ${hasHtml ? "" : "disabled"}>
+                  ${hasHtml ? "학습 열기" : "준비 중"}
+                </button>
+                <button class="btn-audio ${isPlaying ? "playing" : ""}" data-audio-idx="${idx}" type="button" ${hasAudio ? "" : "disabled"}>
+                  ${hasAudio ? (isPlaying ? "⏸ 재생 중" : "🎧 듣기") : "음성 없음"}
+                </button>
               </div>
             </article>
           `;
         }).join("");
 
-        el.topicList.querySelectorAll("[data-action='open-html']").forEach(btn => {
+        grid.querySelectorAll("[data-done-sk]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
-            openViewer(topic);
+            const sk = btn.getAttribute("data-done-sk");
+            state.localDone[sk] = !state.localDone[sk];
+            writeJson(STORAGE_KEYS.localDone, state.localDone);
+            renderGrid();
           });
         });
-        el.topicList.querySelectorAll("[data-action='play-audio']").forEach(btn => {
+
+        grid.querySelectorAll("[data-open-idx]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
-            openAudio(topic);
+            const t = list[parseInt(btn.getAttribute("data-open-idx"), 10)];
+            if (t && t.htmlPath) openTopicViewer(t);
           });
         });
-        el.topicList.querySelectorAll("[data-action='open-drive']").forEach(link => {
-          link.addEventListener("click", () => {
-            const topic = state.topics.find(x => x.id === link.getAttribute("data-id"));
-            recordTopicOpened(topic);
-          });
-        });
-        el.topicList.querySelectorAll("[data-action='toggle-done']").forEach(btn => {
+
+        grid.querySelectorAll("[data-audio-idx]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const topic = state.topics.find(x => x.id === btn.getAttribute("data-id"));
-            toggleLocalDone(topic);
+            const t = list[parseInt(btn.getAttribute("data-audio-idx"), 10)];
+            if (t && t.audioPath) playAudio(t);
           });
         });
       }
 
-      function renderAll() {
-        renderSummary();
-        renderSystemChips();
-        renderList();
+      // ===== Audio Player =====
+      function playAudio(topic) {
+        state.playingUrl = topic.audioPath;
+        document.getElementById("audioTitle").textContent = `${topic.date || ""} · ${topic.title || ""}`;
+        if (audioEl.getAttribute("src") !== topic.audioPath) {
+          audioEl.setAttribute("src", topic.audioPath);
+        }
+        audioBar.classList.add("open");
+        audioEl.play().catch(() => {});
+        renderGrid();
       }
-
-      // Event listeners
-      el.themeBtn.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") || "light";
-        applyTheme(cur === "dark" ? "light" : "dark");
+      document.getElementById("audioClose").addEventListener("click", () => {
+        audioEl.pause();
+        state.playingUrl = null;
+        audioBar.classList.remove("open");
+        renderGrid();
       });
-      if (el.viewerThemeBtn) {
-        el.viewerThemeBtn.addEventListener("click", () => {
-          const cur = document.documentElement.getAttribute("data-theme") || "light";
-          applyTheme(cur === "dark" ? "light" : "dark");
+
+      // ===== Viewer =====
+      function openTopicViewer(topic) {
+        state.activeTopic = topic;
+        state.activeTab = "cards";
+        document.getElementById("viewerTitle").textContent = topic.title || "스터디 보기";
+        document.querySelectorAll(".v-tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === "cards");
         });
+        document.body.classList.add("in-viewer");
+        document.getElementById("viewerView").setAttribute("aria-hidden", "false");
+        try { localStorage.setItem(STORAGE_KEYS.lastOpened, getStableTopicKey(topic)); } catch (_) {}
+        viewerFrame.src = topic.htmlPath;
       }
-      window.addEventListener("message", ev => {
-        const d = ev && ev.data;
-        if (d && d.type === "vet-hub-theme" && (d.theme === "dark" || d.theme === "light")) {
-          const cur = document.documentElement.getAttribute("data-theme") || "light";
-          if (cur !== d.theme) applyTheme(d.theme);
+
+      function closeTopicViewer() {
+        document.body.classList.remove("in-viewer");
+        document.getElementById("viewerView").setAttribute("aria-hidden", "true");
+        viewerFrame.src = "about:blank";
+        state.activeTopic = null;
+      }
+
+      viewerFrame.addEventListener("load", () => {
+        postSyncToFrame(state.activeTab);
+      });
+
+      window.addEventListener("message", (event) => {
+        if (event.data && event.data.type === "vet-hub-topic-ready") {
+          postSyncToFrame(state.activeTab);
         }
       });
 
-      if (el.fontDecBtn) {
-        el.fontDecBtn.addEventListener("click", () => applyFontScale(fontScaleIdx - 1));
-      }
-      if (el.fontIncBtn) {
-        el.fontIncBtn.addEventListener("click", () => applyFontScale(fontScaleIdx + 1));
-      }
-      if (el.fontResetBtn) {
-        el.fontResetBtn.addEventListener("click", () => applyFontScale(1));
-      }
-      if (el.viewerFontDecBtn) {
-        el.viewerFontDecBtn.addEventListener("click", () => applyFontScale(fontScaleIdx - 1));
-      }
-      if (el.viewerFontIncBtn) {
-        el.viewerFontIncBtn.addEventListener("click", () => applyFontScale(fontScaleIdx + 1));
-      }
-      if (el.viewerFontResetBtn) {
-        el.viewerFontResetBtn.addEventListener("click", () => applyFontScale(1));
-      }
-      if (el.viewerFrame) {
-        el.viewerFrame.addEventListener("load", () => {
-          const step = FONT_SCALES[fontScaleIdx];
-          if (step) syncViewerFontScale(step.value);
-          syncViewerTheme(document.documentElement.getAttribute("data-theme") || "light");
-        });
-      }
+      document.getElementById("viewerBack").addEventListener("click", closeTopicViewer);
 
-      if (el.refreshBtn) el.refreshBtn.addEventListener("click", loadTopics);
-
-      el.searchInput.addEventListener("input", () => {
-        state.query = el.searchInput.value;
-        el.clearSearchBtn.classList.toggle("visible", Boolean(state.query));
-        renderList();
-      });
-
-      el.clearSearchBtn.addEventListener("click", () => {
-        state.query = "";
-        el.searchInput.value = "";
-        el.clearSearchBtn.classList.remove("visible");
-        renderList();
-        el.searchInput.focus();
-      });
-
-      if (el.unstudiedOnlyToggle) {
-        el.unstudiedOnlyToggle.addEventListener("change", () => {
-          state.unstudiedOnly = el.unstudiedOnlyToggle.checked;
-          renderList();
-        });
-      }
-
-      if (el.sortSelect) {
-        el.sortSelect.value = state.sort;
-        el.sortSelect.addEventListener("change", () => {
-          state.sort = el.sortSelect.value || "latest";
-          try { localStorage.setItem(STORAGE_KEYS.sort, state.sort); } catch (_) {}
-          renderList();
-        });
-      }
-
-      el.viewerBackBtn.addEventListener("click", closeViewer);
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape" && el.viewerOverlay.classList.contains("open")) {
-          closeViewer();
-        }
-      });
-
-      // Audio controls
-      el.audioCloseBtn.addEventListener("click", closeAudio);
-      el.playPauseBtn.addEventListener("click", () => {
-        if (!el.audioElement.src) return;
-        if (el.audioElement.paused) el.audioElement.play().catch(() => {});
-        else el.audioElement.pause();
-      });
-      el.rewindBtn.addEventListener("click", () => {
-        el.audioElement.currentTime = Math.max(0, (el.audioElement.currentTime || 0) - 10);
-      });
-      el.forwardBtn.addEventListener("click", () => {
-        const dur = el.audioElement.duration || 0;
-        el.audioElement.currentTime = Math.min(dur, (el.audioElement.currentTime || 0) + 10);
-      });
-      el.audioSeek.addEventListener("input", () => {
-        const dur = el.audioElement.duration || 0;
-        if (dur > 0) {
-          el.audioElement.currentTime = (Number(el.audioSeek.value) / 100) * dur;
-        }
-      });
-      el.audioElement.addEventListener("play", () => { el.playPauseBtn.textContent = "❚❚"; });
-      el.audioElement.addEventListener("pause", () => { el.playPauseBtn.textContent = "▶"; });
-      el.audioElement.addEventListener("ended", () => { el.playPauseBtn.textContent = "▶"; });
-      el.audioElement.addEventListener("loadedmetadata", () => {
-        el.audioDuration.textContent = formatTime(el.audioElement.duration);
-        const tid = el.audioElement.dataset.topicId;
-        const mmss = formatDurationMMSS(el.audioElement.duration);
-        if (tid && mmss) {
-          state.audioDurations[tid] = mmss;
-          writeJsonStorage(STORAGE_KEYS.audioDurations, state.audioDurations);
-          const btn = el.topicList.querySelector(`[data-action='play-audio'][data-id='${CSS.escape(tid)}']`);
-          if (btn) btn.textContent = `🎧 오디오 (${mmss})`;
-        }
-      });
-      el.audioElement.addEventListener("timeupdate", () => {
-        const cur = el.audioElement.currentTime || 0;
-        const dur = el.audioElement.duration || 0;
-        el.audioCurrent.textContent = formatTime(cur);
-        if (dur > 0) {
-          el.audioDuration.textContent = formatTime(dur);
-          el.audioSeek.value = String((cur / dur) * 100);
-        }
-      });
-      el.speedGroup.querySelectorAll(".speed-btn").forEach(btn => {
+      document.querySelectorAll(".v-tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const rate = Number(btn.getAttribute("data-rate") || "1");
-          el.audioElement.playbackRate = rate;
-          el.speedGroup.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
+          state.activeTab = btn.dataset.tab;
+          document.querySelectorAll(".v-tab-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.tab === state.activeTab);
+          });
+          postSyncToFrame(state.activeTab);
         });
       });
 
-      initTheme();
-      initFontScale();
-      loadTopics();
+      // ===== Bind Controls =====
+      document.querySelectorAll("#vpToggle .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyViewportMode(btn.dataset.vp));
+      });
+      document.getElementById("hubThemeBtn").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+      document.getElementById("viewerThemeBtn").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+      document.getElementById("hubScaleDown").addEventListener("click", () => stepFontScale(-1));
+      document.getElementById("hubScaleUp").addEventListener("click", () => stepFontScale(1));
+      document.getElementById("vScaleDown").addEventListener("click", () => stepFontScale(-1));
+      document.getElementById("vScaleUp").addEventListener("click", () => stepFontScale(1));
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value || "";
+        renderGrid();
+      });
+      document.getElementById("sortBtn").addEventListener("click", (e) => {
+        state.sort = state.sort === "desc" ? "asc" : "desc";
+        try { localStorage.setItem(STORAGE_KEYS.sort, state.sort); } catch (_) {}
+        e.currentTarget.textContent = state.sort === "desc" ? "최신순 ▾" : "오래된순 ▴";
+        renderGrid();
+      });
+
+      // ===== Load topics.json =====
+      async function init() {
+        try {
+          applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+          applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+          applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+          state.sort = localStorage.getItem(STORAGE_KEYS.sort) === "asc" ? "asc" : "desc";
+          document.getElementById("sortBtn").textContent = state.sort === "desc" ? "최신순 ▾" : "오래된순 ▴";
+        } catch (_) {}
+
+        try {
+          const res = await fetch(`./topics.json?t=${Date.now()}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          state.topics = Array.isArray(data.topics) ? data.topics : [];
+          document.getElementById("hubUpdated").textContent = data.updatedAt
+            ? `업데이트: ${data.updatedAt} · 총 ${state.topics.length}개`
+            : `총 ${state.topics.length}개 주제`;
+        } catch (err) {
+          state.topics = [];
+          document.getElementById("hubUpdated").textContent = "topics.json을 찾을 수 없습니다 (sync_from_sheet_v16.py 실행 필요)";
+        }
+
+        const storedDone = readJson(STORAGE_KEYS.localDone, {});
+        state.localDone = migrateLegacyDone(storedDone, state.topics);
+        renderSystemChips();
+        renderGrid();
+      }
+
+      init();
     })();
   </script>
 </body>

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Feline Leukemia Virus Infection (Feline) — 내과 데일리 스터디</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-text: #0f766e;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --info: #1d4ed8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --container-max: 680px;
+      --card-max: 560px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #141c24;
+      --surface-soft: #1c2632;
+      --border: #253140;
+      --text: #f3f6fb;
+      --text-sub: #c2ccd9;
+      --text-muted: #8b96a6;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-text: #5eead4;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Viewport Mode Overrides */
+    html[data-viewport-mode="mobile"] {
+      --container-max: 480px;
+      --card-max: 460px;
+    }
+    html[data-viewport-mode="tablet"] {
+      --container-max: 960px;
+      --card-max: 680px;
+    }
+    @media (min-width: 768px) {
+      html[data-viewport-mode="auto"] {
+        --container-max: 900px;
+        --card-max: 640px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    body {
+      font-size: calc(15px * var(--font-scale));
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+    }
+
+    html.vh-embedded body {
+      padding-bottom: 32px;
+    }
+
+    .vh-wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Card — Row 38 Reference Style */
+    .vh-header-card {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .vh-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .vh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid transparent;
+    }
+    .vh-pill-muted {
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      border-color: var(--border);
+    }
+    .vh-title {
+      margin: 0 0 6px;
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .vh-subtitle {
+      margin: 0;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Tab Panels */
+    .vh-panel {
+      display: none;
+    }
+    .vh-panel.active {
+      display: block;
+    }
+
+    /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
+    .vh-card-shell {
+      width: 100%;
+      max-width: var(--card-max);
+      margin: 0 auto;
+    }
+    .vh-card-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-sub);
+      margin: 0 2px 10px;
+      gap: 10px;
+    }
+    .vh-card-stats {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+    }
+    .vh-flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .vh-flashcard:active {
+      transform: scale(0.992);
+    }
+    .vh-flashcard.is-flipped {
+      border-color: var(--primary);
+    }
+    html[data-viewport-mode="tablet"] .vh-flashcard {
+      min-height: 320px;
+      padding: 26px 28px;
+    }
+    .vh-fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vh-fc-num {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vh-fc-q {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+    .vh-fc-a {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-fc-a strong, .vh-fc-a b {
+      color: var(--text);
+    }
+    .vh-fc-sub {
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .vh-fc-hint {
+      margin-top: 18px;
+      text-align: center;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .vh-fc-actions, .vh-fc-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .vh-btn:hover {
+      border-color: var(--primary);
+    }
+    .vh-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .vh-btn-retry {
+      background: var(--surface-soft);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .vh-btn-retry.is-active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .vh-btn-ok {
+      background: var(--surface-soft);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .vh-btn-ok.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .vh-fc-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vh-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .vh-link-btn:hover {
+      color: var(--primary-text);
+    }
+
+    /* ===== TAB 2: SUMMARY ===== */
+    .vh-summary-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vh-chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .vh-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .vh-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .vh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    .vh-acc > summary::after {
+      content: "▾";
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+    .vh-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .vh-acc-body {
+      padding: 14px 16px 16px;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      overflow-x: auto;
+      word-break: keep-all;
+    }
+    .vh-acc-body p {
+      margin: 0 0 10px;
+    }
+    .vh-acc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .vh-acc-body ul, .vh-acc-body ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .vh-acc-body li {
+      margin-bottom: 5px;
+    }
+    .vh-acc-body strong, .vh-acc-body b {
+      color: var(--text);
+    }
+    .vh-acc-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: calc(13px * var(--font-scale));
+    }
+    .vh-acc-body th, .vh-acc-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .vh-acc-body th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .vh-src-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .vh-src-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vh-src-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* ===== TAB 3: SLIDES ===== */
+    .vh-slide-shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .vh-slide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      height: 360px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    html[data-viewport-mode="tablet"] .vh-slide-box {
+      height: 420px;
+      padding: 28px 32px;
+    }
+    .vh-slide-kicker {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      margin-bottom: 8px;
+    }
+    .vh-slide-title {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .vh-slide-body {
+      font-size: calc(14.5px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+    .vh-slide-body ul, .vh-slide-body ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .vh-slide-body li {
+      margin-bottom: 6px;
+    }
+    .vh-slide-body strong, .vh-slide-body b {
+      color: var(--text);
+    }
+    .vh-slide-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vh-slide-counter {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* ===== TAB 4: INFOGRAPHIC ===== */
+    .vh-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vh-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .vh-info-title {
+      margin: 0 0 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-info-graphic {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .vh-info-graphic svg,
+    .vh-info-graphic img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .vh-info-caption {
+      margin: 10px 0 0;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Empty Fallback State */
+    .vh-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    /* Safe Source Modal — NEVER renders empty */
+    .vh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vh-modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 768px) {
+      .vh-modal-backdrop {
+        align-items: center;
+      }
+    }
+    .vh-modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .vh-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vh-modal-head h3 {
+      margin: 0;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      color: var(--text);
+    }
+    .vh-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vh-modal-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vh-src-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .vh-src-name {
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 800;
+      color: var(--primary-text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .vh-src-quote {
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* Fixed 4-Tab Bottom Bar (standalone mode) */
+    .vh-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      z-index: 1500;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+    }
+    html.vh-embedded .vh-bottom-nav {
+      display: none !important;
+    }
+    .vh-tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      height: var(--nav-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+      min-width: 0;
+    }
+    .vh-tab-btn:last-child {
+      border-right: none;
+    }
+    .vh-tab-btn .vh-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .vh-tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="vh-wrap">
+    <header class="vh-header-card">
+      <div class="vh-badge-row" id="vhBadgeRow"></div>
+      <h1 class="vh-title" id="vhTitle">Feline Leukemia Virus Infection (Feline)</h1>
+      <p class="vh-subtitle" id="vhSubtitle"></p>
+    </header>
+
+    <!-- TAB 1: CARDS -->
+    <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
+      <div class="vh-card-shell" id="cardsMount"></div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section class="vh-panel" id="panel-summary" aria-label="요약">
+      <div class="vh-summary-toolbar" id="summaryToolbar">
+        <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
+        <button class="vh-chip-btn" id="btnCollapseAll" type="button">모두 접기</button>
+      </div>
+      <div class="vh-acc-list" id="summaryMount"></div>
+    </section>
+
+    <!-- TAB 3: SLIDES -->
+    <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
+      <div class="vh-slide-shell" id="slidesMount"></div>
+    </section>
+
+    <!-- TAB 4: INFOGRAPHIC -->
+    <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
+      <div class="vh-info-list" id="infoMount"></div>
+    </section>
+  </main>
+
+  <!-- Source Modal (hidden unless real source data exists) -->
+  <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
+    <div class="vh-modal">
+      <div class="vh-modal-head">
+        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="vh-modal-body" id="vhSrcBody"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 4-Tab Bottom Navigation -->
+  <nav class="vh-bottom-nav" aria-label="학습 탭">
+    <button class="vh-tab-btn active" data-tab="cards" type="button">
+      <span class="vh-ico">🗂️</span>
+      <span>카드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="summary" type="button">
+      <span class="vh-ico">📄</span>
+      <span>요약</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="slides" type="button">
+      <span class="vh-ico">🎞️</span>
+      <span>슬라이드</span>
+    </button>
+    <button class="vh-tab-btn" data-tab="infographic" type="button">
+      <span class="vh-ico">📊</span>
+      <span>인포그래픽</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOPIC_DATA = {"title": "Feline Leukemia Virus Infection (Feline)", "subtitle": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199); Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96); 11. felv-kr.pdf (IDEXX/2020 AAFP 가이드라인 요약); Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part30_p1371-1457.pdf", "date": "2027-01-01 (오전)", "session": "오전", "system": "감염", "species": "고양이 전용", "rowNum": 43, "references": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199); Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96); 11. felv-kr.pdf (IDEXX/2020 AAFP 가이드라인 요약); Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part30_p1371-1457.pdf", "cards": [{"tag": "병태생리 · 4가지 결과", "q": "FeLV 노출 후 나타나는 4가지 감염 결과 중, 수용성 p27 항원은 음성이지만 proviral DNA PCR은 양성으로 남는 형태와 그 핵심 임상 주의점은?", "qHtml": "FeLV 노출 후 나타나는 4가지 감염 결과 중, 수용성 p27 항원은 음성이지만 proviral DNA PCR은 양성으로 남는 형태와 그 핵심 임상 주의점은?", "a": "퇴행성 감염(Regressive infection)입니다.", "aHtml": "퇴행성 감염(Regressive infection)입니다.", "sub": "타액 배출은 없으나 provirus가 12년+ 잔존해 면역억제 시 재활성화될 수 있고, 수혈을 통해 다른 고양이를 감염시킬 수 있습니다.", "sources": []}, {"tag": "바이러스 아군 · Subgroup", "q": "FeLV-A, B, C 세 가지 아군(subgroup)의 검출 비율과 대표적 병원성 차이는?", "qHtml": "FeLV-A, B, C 세 가지 아군(subgroup)의 검출 비율과 대표적 병원성 차이는?", "a": "A(100%): 면역억제 / B(50%): 종양 유발 / C(1%): 중증 비재생성 빈혈(PRCA).", "aHtml": "A(100%): 면역억제 / B(50%): 종양 유발 / C(1%): 중증 비재생성 빈혈(PRCA).", "sub": "한 마리 고양이에서 3가지 아군이 동시에 나타날 수도 있습니다. (11. felv-kr.pdf · Ettinger 9e)", "sources": []}, {"tag": "진단 타이밍", "q": "FeLV 노출 후 RT-PCR(RNA), PCR(proviral DNA), ELISA(p27), IFA 검사들이 양성으로 전환되는 순서는?", "qHtml": "FeLV 노출 후 RT-PCR(RNA), PCR(proviral DNA), ELISA(p27), IFA 검사들이 양성으로 전환되는 순서는?", "a": "RT-PCR(~1주) → Proviral DNA PCR(~2주) → ELISA/PoCT(3–6주) → IFA(ELISA+3주 후).", "aHtml": "RT-PCR(~1주) → Proviral DNA PCR(~2주) → ELISA/PoCT(3–6주) → IFA(ELISA+3주 후).", "sub": "자묘의 모체이행항체나 백신 접종은 p27 항원검사에 간섭하지 않습니다. (Ettinger 9e Ch.199)", "sources": []}, {"tag": "공혈묘 스크리닝", "q": "수혈을 통한 FeLV 전파를 차단하기 위해 공혈묘에서 반드시 확인해야 하는 두 가지 검사는?", "qHtml": "수혈을 통한 FeLV 전파를 차단하기 위해 공혈묘에서 반드시 확인해야 하는 두 가지 검사는?", "a": "수용성 p27 항원(ELISA) 음성 AND Proviral DNA PCR 음성 모두 확인해야 합니다.", "aHtml": "수용성 p27 항원(ELISA) 음성 AND Proviral DNA PCR 음성 모두 확인해야 합니다.", "sub": "항원 음성인 퇴행성(provirus+) 감염묘의 혈액으로도 감염·질병이 전파됩니다. (Nesina et al. · Nelson · Ettinger)", "sources": []}, {"tag": "연관 질환 · 종양", "q": "진행성 FeLV 감염묘의 림프종 위험도는 비감염묘 대비 몇 배이며, 가장 연관성이 높은 부위와 낮은 부위는?", "qHtml": "진행성 FeLV 감염묘의 림프종 위험도는 비감염묘 대비 몇 배이며, 가장 연관성이 높은 부위와 낮은 부위는?", "a": "위험도 약 60배 증가! 종격동(mediastinal) 림프종은 연관성이 높고, 소화기(장) 림프종은 거의 무관합니다.", "aHtml": "위험도 약 60배 증가! 종격동(mediastinal) 림프종은 연관성이 높고, 소화기(장) 림프종은 거의 무관합니다.", "sub": "진행성 감염묘의 최대 25%에서 림프종이 발생합니다. (Ettinger 9e Ch.199)", "sources": []}, {"tag": "검사 불일치 · 해석", "q": "수용성 p27 ELISA는 양성인데 전혈 Proviral DNA PCR은 음성으로 나왔다면 어떤 두 가지를 의심해야 하나요?", "qHtml": "수용성 p27 ELISA는 양성인데 전혈 Proviral DNA PCR은 음성으로 나왔다면 어떤 두 가지를 의심해야 하나요?", "a": "① 위양성 ELISA, ② 매우 드문 국소 감염(Focal infection) → ≥6주 후 재검.", "aHtml": "① 위양성 ELISA, ② 매우 드문 국소 감염(Focal infection) → ≥6주 후 재검.", "sub": "저유병률·건강묘에서는 p27 단독 양성의 양성예측도가 낮으므로 반드시 확진합니다.", "sources": []}, {"tag": "치료 · 병원 관리", "q": "무증상 진행성 FeLV 감염묘의 정기 모니터링 주기와 입원 시 올바른 병동 배치 원칙은?", "qHtml": "무증상 진행성 FeLV 감염묘의 정기 모니터링 주기와 입원 시 올바른 병동 배치 원칙은?", "a": "6개월마다 신체검사+CBC(12개월마다 화학+요검사), 입원은 전염병 격리병동이 아닌 일반 병동 개별 케이지!", "aHtml": "6개월마다 신체검사+CBC(12개월마다 화학+요검사), 입원은 전염병 격리병동이 아닌 일반 병동 개별 케이지!", "sub": "전염병 격리병동에 두면 다른 감염체에 노출될 위험이 큽니다. (Ettinger Box 199.2)", "sources": []}, {"tag": "예후 · 생존기간", "q": "진행성 FeLV 감염묘의 중앙 생존기간과 생존 단축을 시사하는 대표 인자 2가지는?", "qHtml": "진행성 FeLV 감염묘의 중앙 생존기간과 생존 단축을 시사하는 대표 인자 2가지는?", "a": "중앙 생존기간 약 3.1년(범위 0.6–6.5년, 대부분 2–3년 내 폐사). 진단 시 빈혈과 높은 p27/provirus 부하!", "aHtml": "중앙 생존기간 약 3.1년(범위 0.6–6.5년, 대부분 2–3년 내 폐사). 진단 시 빈혈과 높은 p27/provirus 부하!", "sub": "FeLV·FIV 동시 감염도 FIV 단독보다 생존기간이 현저히 짧습니다. (Spada 2018 · Ettinger · Nelson)", "sources": []}], "summary": [{"title": "① 정의 · 병태생리 · 4가지 감염 결과 고양이 전용", "bodyHtml": "<div>\n<p><strong>고양이 백혈병 바이러스(FeLV)<\/strong>는 전 세계 집고양이를 감염시키는 레트로바이러스(<em>Retroviridae<\/em>, RNA 바이러스)다. 역전사효소(reverse transcriptase, <em>pol<\/em>)로 RNA를 DNA로 역전사해 숙주 세포 게놈에 통합(<strong>provirus<\/strong>)시키므로, 감염된 세포가 분열할 때마다 딸세포로 평생 유전된다. 코어 항원 <strong>p27<\/strong>(<em>gag<\/em>)이 현장 항원검사(PoCT)의 표적이며, 외피 단백질 <strong>gp70<\/strong>(<em>env<\/em>)이 병원성 아군(A/B/C)을 결정한다. 개·사람에게는 감염되지 않으나, 면역억제 상태의 FeLV 양성 고양이는 <em>Cryptosporidium<\/em>·<em>Salmonella<\/em> 등 다른 인수공통 병원체를 배출할 수 있다.<\/p>\n<ul>\n<li><strong>3가지 아군(Subgroup):<\/strong> <strong>FeLV-A<\/strong>(감염묘 100%, 외인성·면역억제), <strong>FeLV-B<\/strong>(약 50%, 재조합·종양 유발), <strong>FeLV-C<\/strong>(약 1%, 적혈구 전구세포 억제·중증 비재생성 빈혈).<\/li>\n<li><strong>전파 경로:<\/strong> 주로 타액(최고 농도)·비강 분비물·그루밍·식기/화장실 공유 등 <strong>지속적 구비강 접촉<\/strong>. 체외 생존이 짧아(습윤 환경 최대 48시간) 소독제·건조·열에 쉽게 불활화된다. <strong>수혈(전혈·조직)을 통해서도 진행성뿐 아니라 퇴행성(provirus+) 감염묘에서 전파 가능!<\/strong><\/li>\n<li><strong>감염 확률:<\/strong> 배출묘와 단회 접촉 시 진행성 감염 확률 ~3%, 수주간 동거 시 ~30%. 자묘(kitten)는 성묘보다 진행성 감염에 훨씬 취약하다.<\/li>\n<\/ul>\n<div>\n<table>\n<thead>\n<tr><th>감염 결과<\/th><th>면역 균형<\/th><th>수용성 p27 (ELISA)<\/th><th>IFA (세포내)<\/th><th>Proviral DNA (PCR)<\/th><th>바이러스 배출 / 예후<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>진행성 (Progressive)<\/strong><\/td><td>불량·불충분<\/td><td><strong>지속 양성<\/strong> (3–6주)<\/td><td>양성 (ELISA+3주 후)<\/td><td>높은 양성<\/td><td>지속 배출 / <strong>불량<\/strong> (중앙생존 ~3.1년)<\/td><\/tr>\n<tr><td><strong>퇴행성 (Regressive)<\/strong><\/td><td>효과적 (골수 억제)<\/td><td>음성 (초기 일시 양성 가능)<\/td><td>음성<\/td><td><strong>지속 양성<\/strong> (12년+ 지속)<\/td><td>비배출 (재활성화·수혈 전파 가능) / 양호<\/td><\/tr>\n<tr><td><strong>부전성 (Abortive)<\/strong><\/td><td>매우 우수<\/td><td>음성<\/td><td>음성<\/td><td>음성<\/td><td>비배출 (항체만 양성) / 최우수<\/td><\/tr>\n<tr><td><strong>국소/비정형 (Focal)<\/strong><\/td><td>조직 내 격리<\/td><td>간헐/약양성 가능<\/td><td>음성<\/td><td>대개 음성 (드문 변칙)<\/td><td>대개 비배출 / 검사 불일치 유발<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<\/div>", "sources": [{"src": "[{\"name\": \"199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)\", \"type\": \"교과서\", \"quote\": \"There are 4 potential outcomes of FeLV infection that depend on the balance of power between the virus and the cat", "loc": "", "quote": ""}]}, {"title": "② 주요 임상증상 · 연관 질환 & 유병률 고양이 전용", "bodyHtml": "<div>\n<p>진행성 FeLV 감염묘 3,712두 연구에서 <strong>29%는 무증상<\/strong>이었고, 아픈 감염묘 8,756두에서는 <strong>빈혈(18%), 호흡기 감염(11%), 림프종(10%), 골수증식성 질환(6%), 구내염(5%), 백혈구감소증(3%), 혈구기생충증(3%), 림프절병증(3%), 포도막염(2%)<\/strong> 순으로 나타났다. 유병률은 북미 2.3~3.3%(2017 연구 3.1%), 한국 내부 데이터 기준 항원 양성률 약 <strong>7%<\/strong>로 보고되었다.<\/p>\n<ul>\n<li><strong>골수 억제 (최다 임상 증후군):<\/strong> 가장 흔한 형태는 <strong>순적혈구무형성증(PRCA)<\/strong>—심한 비재생성 빈혈 + 적혈구 전구세포 성숙 정지 + 높은 MCV(대구성). 드물게 면역매개성 용혈성 빈혈(IMHA)·범혈구감소증 동반.<\/li>\n<li><strong>종양 (림프종 위험 ~60배 증가):<\/strong> 진행성 감염묘의 최대 <strong>25%<\/strong>에서 림프종 발생. 특히 <strong>종격동(mediastinal) 림프종<\/strong>(주로 3세 미만, 흉수·호흡곤란)이 FeLV와 밀접하고, 소화기(장) 림프종은 거의 연관되지 않는다. 백혈병(적백혈병·골수단구성)·섬유육종(FeSV 공동감염)도 가능.<\/li>\n<li><strong>면역억제 및 기회감염:<\/strong> 흉선 위축·호중구감소/기능저하 → <em>Mycoplasma haemofelis<\/em>, 구내염, 상부호흡기 감염, 톡소플라즈마, 크립토코커스, FIP 등.<\/li>\n<li><strong>기타 증후군:<\/strong>\n<ul>\n<li><em>범백혈구감소증 유사 증후군:<\/em> 장염·음와 괴사·고치사율(단, FPV와 달리 빈혈·혈소판감소증 동반 빈번).<\/li>\n<li><em>신경계 이상:<\/em> 주로 중추 림프종·이차 감염 기인이나, FeLV 직접 신경독성(특히 FeLV-C 칼슘 조절 이상, <strong>FeLV-A의 티아민 수용체 THTR1 차단<\/strong>)으로 동공부동·요실금·호르너 증후군 가능.<\/li>\n<li><em>번식 장애:<\/em> 유산·사산·자궁내막염·fading kitten syndrome.<\/li>\n<\/ul>\n<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)", "loc": "교과서", "quote": "Progressively infected cats have about a 60-fold increased risk of developing lymphoma... Lymphoma affects up to 25% of cats with progressive FeLV infection. Mediastinal lymphomas are still commonly associated with FeLV, while intestinal lymphomas are almost never associated."}, {"src": "Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96)", "loc": "교과서", "quote": "FeLV에 의한 범백혈구감소증 유사 증후군을 나타내는 고양이들은 일반적으로 범백혈구감소증 바이러스 감염과 거의 관련성이 없는 빈혈 그리고 혈소판 감소증을 나타낸다."}, {"src": "11. felv-kr.pdf (IDEXX/2020 AAFP 가이드라인 요약)", "loc": "가이드라인", "quote": "구강 질병(4.7% FeLV+), 호흡기 질병(8.0% FeLV+), 농양 또는 교상(5.5% FeLV+)... 한국과 주변 국가 FeLV 항원 검사양성율 7%."}]}, {"title": "③ 진단 기준 · 검사 해석 함정 & 알고리즘 고양이 전용", "bodyHtml": "<div>\n<p><strong>모든 고양이의 FeLV 상태를 파악<\/strong>해야 한다(신규 입양, 아픈 고양이, 백신 접종 전, 노출 의심 시). <strong>모체이행항체나 백신 접종은 p27 항원 검사에 간섭하지 않으므로<\/strong> 자묘도 언제든 검사할 수 있다.<\/p>\n<ol>\n<li><strong>1차 선별검사 (수용성 p27 항원 PoCT/ELISA):<\/strong> 노출 후 <strong>3~6주(보통 30일 이내)<\/strong>에 양성 전환. 전혈보다 <strong>혈장/혈청<\/strong>이 위양성이 적어 선호된다. 음성 예측도는 <strong>94~100%<\/strong>로 매우 높으나, 저유병률·건강묘에서의 양성은 위양성 가능성을 고려해 반드시 2차 확진을 시행한다. 최근 6주 내 노출 의심 시 음성이라도 <strong>≥6주 후 재검사<\/strong>.<\/li>\n<li><strong>양성 확진 &amp; 병기 평가 (Proviral DNA PCR):<\/strong>\n<ul>\n<li><em>FeLV RealPCR (Proviral DNA):<\/em> 노출 약 <strong>2주<\/strong>부터 양성. 항원 음성인 <strong>퇴행성 감염묘<\/strong>를 검출할 수 있는 핵심 검사! <strong>공혈묘는 반드시 p27 항원 + proviral DNA PCR 동시 음성<\/strong> 확인.<\/li>\n<li><em>타액 RT-PCR (Viral RNA):<\/em> 노출 약 <strong>1주<\/strong>부터 양성, 혈액 채취 곤란 시 또는 다묘 집단 풀링(pooling) 배출묘 스크리닝에 유용.<\/li>\n<\/ul>\n<\/li>\n<li><strong>IFA (세포내 p27 항원 검사):<\/strong> 골수 감염 후(<strong>ELISA 양성 ~3주 뒤<\/strong>) 양성 전환 → 진행성(2차 바이러스혈증) 시사. 단, 백혈구·혈소판 감소 시 위음성, 도말이 두꺼우면 위양성이 발생하므로 <strong>선별검사로 권장되지 않는다.<\/strong><\/li>\n<li><strong>검사 불일치 해석:<\/strong> <strong>ELISA(+) / PCR(−)<\/strong>는 위양성 ELISA이거나 매우 드문 <strong>국소 감염(focal infection)<\/strong> 가능 → ≥6주 후 재검. <strong>ELISA(−) / PCR(+)<\/strong>는 <strong>퇴행성 감염<\/strong> 또는 매우 초기 감염(노출 1~3주) 시사.<\/li>\n<\/ol>\n\n<\/div>", "sources": [{"src": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)", "loc": "교과서", "quote": "The preferred method for confirming a positive PoCT result is PCR for detection of FeLV provirus... negative test results are highly reliable (negative predictive value 94% to ~100%)."}, {"src": "Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96)", "loc": "교과서", "quote": "FeLV는 provirus 양성 이면서 p27 항원-음성인 일부 고양이의 혈액에 의해 전염되었다... 헌혈자로서 FeLV 항원 음성 및 proviral DNA 음성인 고양이를 사용해야 한다."}, {"src": "11. felv-kr.pdf (IDEXX/2020 AAFP 가이드라인 요약)", "loc": "가이드라인", "quote": "증상이 있는 고양이(Sick)에서는, 이전의 음성결과와 상관없이 반복검사가 필요합니다. 공혈묘 검진에서 항원검사와 함께 RealPCR 수행."}]}, {"title": "④ 치료 프로토콜 · 예방 백신 & 다묘 관리 고양이 전용", "bodyHtml": "<div>\n<div>\n<strong>핵심 원칙:<\/strong> 무증상 진행성 감염묘에는 특이 항바이러스 치료를 하지 않고 실내 격리와 정기 모니터링을 시행한다. 임상 증상이 있으면 먼저 <strong>기저 질환(림프종·이차 감염 등)<\/strong>을 찾아 치료하며, 자연 감염묘에서 대부분의 항바이러스제/면역조절제는 대규모 대조 연구 효과가 제한적이다.\n        <\/div>\n<div>\n<table>\n<thead>\n<tr><th>임상 상황<\/th><th>약물 / 프로토콜<\/th><th>용량 · 기간<\/th><th>주의 / 근거<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td>FeLV 직접 신경 증상<br/>(타 원인 배제 후)<\/td><td><strong>Zidovudine (AZT)<\/strong><br/>(역전사효소 억제제)<\/td><td><strong>5 mg/kg PO q12h<\/strong><\/td><td>바이러스혈증 완전 제거는 못하나 신경 증상 개선 시도 (Ettinger Box 199.2)<\/td><\/tr>\n<tr><td>반복성 기회감염<br/>(면역조절/항바이러스)<\/td><td><strong>Feline IFN-ω<\/strong><br/><strong>Raltegravir<\/strong><\/td><td>IFN-ω: <strong>10⁶ IU/kg SC q24h<\/strong><br/>Raltegravir: <strong>10–25 mg/kg PO q12h<\/strong><\/td><td>항생제 적극 병행; 자연 감염 효과 제한적 (Ettinger Box 199.2)<\/td><\/tr>\n<tr><td>빈혈 (중증)<\/td><td><strong>수혈<\/strong> + 기저원인 치료<\/td><td>전혈/농축적혈구 수혈<\/td><td>원인 배제 후 면역매개 의심 시 글루코코르티코이드 고려 (단, 바이러스 재활성화 주의)<\/td><\/tr>\n<tr><td>림프종<\/td><td><strong>COP 화학요법<\/strong><\/td><td>Cyclophosphamide, Vincristine, Prednisone<\/td><td>비감염묘 림프종 대비 예후 더 신중<\/td><\/tr>\n<tr><td>정기 모니터링<\/td><td>신체검사 · 혈액검사<\/td><td><strong>6개월마다<\/strong> 신체검사+CBC<br/><strong>12개월마다<\/strong> 화학+요검사<\/td><td>무증상 진행성 감염묘 필수 추적<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<ul>\n<li><strong>예방·백신:<\/strong> FeLV 백신은 <strong>비핵심(non-core)<\/strong> 백신이나 노출 위험묘(외출·다묘 등) 및 고유병률 지역 자묘에 권장. <strong>비보조제(non-adjuvanted) canarypox 벡터 백신<\/strong>은 주사 부위 염증과 주사부위 육종(FISS) 위험이 더 낮다. 면역 지속 ≥2년 → 2세 이상은 <strong>3년 간격 부스터<\/strong>. 백신은 진행성 감염을 줄이지만 <strong>퇴행성(provirus 통합) 감염을 100% 막지 못하므로 양성묘와 동거시키면 안 된다.<\/strong><\/li>\n<li><strong>병원/다묘 관리:<\/strong> 양성묘는 실내 사육·중성화(스트레스·배회 감소). 입원 시 감염병 격리병동(contagious ward)이 아니라 <strong>일반 병동의 개별 케이지<\/strong>에 둔다(외부 병원체 노출 방지). 벼룩 구제(<em>M. haemofelis<\/em>, <em>Bartonella<\/em> 차단), 생식·사냥 금지.<\/li>\n<li><strong>글루코코르티코이드 원칙:<\/strong> 진행성·퇴행성 감염묘 모두 바이러스 재활성화 위험이 있어 <strong>명확한 적응증이 있을 때만<\/strong> 사용한다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "[{\"name\": \"199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)\", \"type\": \"교과서\", \"quote\": \"If no underlying disease is present (neurological signs assumed caused by FeLV) treat with zidovudine (5 mg/kg PO q12h). Recurring infections: feline interferon-omega (10^6 IU/kg SQ q24h) and/or raltegravir (10-25 mg/kg PO q12h).\"}, {\"name\": \"199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)\", \"type\": \"교과서\", \"quote\": \"A complete blood count should be performed every 6 months, and a biochemistry profile and urinalysis performed every 12 months... They should not be placed in a", "loc": "", "quote": ""}]}, {"title": "⑤ 합병증 · 예후 & 핵심 임상 포인트 고양이 전용", "bodyHtml": "<div>\n<ul>\n<li><strong>진행성 감염 예후:<\/strong> 실험적 장기 추적에서 중앙 생존기간 <strong>3.1년(범위 0.6~6.5년)<\/strong>. Nelson은 대부분 <strong>2~3년 이내 폐사<\/strong>한다고 기술한다. 초기 진단 시 <strong>빈혈<\/strong> 동반 또는 높은 <strong>p27 항원/provirus 부하<\/strong>는 생존 단축 인자다.<\/li>\n<li><strong>퇴행성 감염 예후:<\/strong> FeLV 연관 질환 발생은 드물고 수명 양호하나, <strong>최대 12년 이상 provirus가 잔존<\/strong>하고 면역억제·스트레스 시 <strong>재활성화(reactivation)<\/strong>되어 진행성으로 전환될 수 있다.<\/li>\n<li><strong>부전성 감염 예후:<\/strong> 최우수(바이러스 완전 제거, 항체 양성).<\/li>\n<li><strong>FeLV·FIV 동시 감염:<\/strong> FIV 단독 감염묘보다 생존기간이 현저히 짧다(Spada et al., 2018).<\/li>\n<li><strong>보호자 상담 핵심:<\/strong> 진행성 감염은 만성 관리 질환이며, 많은 고양이가 수년간 무증상으로 지내다 이차 감염이 생겨도 적절히 치료하면 비감염묘와 유사하게 회복할 수 있다. 단, 100% 안전한 예방법은 <strong>감염묘와 비감염묘의 물리적 분리<\/strong>뿐이다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)", "loc": "교과서", "quote": "In a long-term follow-up study on experimentally FeLV-infected cats, progressively infected cats lived an average (median) of 3.1 years (range from 0.6 to 6.5 years)."}, {"src": "Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96)", "loc": "교과서", "quote": "초기 진단시 빈혈이 있는 FeLV 양성 고양이는 정상적인 적혈구가 있는 FeLV 양성 고양이보다 수명이 짧았다(Spada 등 2018). 대부분 2-3년 이내에 폐사한다."}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 (4종) 고양이 전용", "bodyHtml": "<div>\n<ol>\n<li><code>199_-_Feline_Leukemia_Virus_Infection.pdf<\/code> — Ettinger &amp; Feldman 9e, Ch. 199 (Katrin Hartmann &amp; Regina Hofmann-Lehmann)<\/li>\n<li><code>Nelson소동물내과학 2_part64_p837-850.pdf<\/code> — Nelson &amp; Couto 소동물내과학, Ch. 96 전신다발성 바이러스 질병 (FeLV)<\/li>\n<li><code>11. felv-kr.pdf<\/code> — IDEXX 슬기로운 랩 이야기 #11 (2020 AAFP Feline Retrovirus Guidelines·JAVMA 2017·한국 내부 양성률 7% 수록)<\/li>\n<li><code>Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part30_p1371-1457.pdf<\/code> — Nelson &amp; Couto 6e English 교차 확인<\/li>\n<\/ol>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 01 · OVERVIEW", "title": "FeLV 핵심 한 장 [고양이 전용]", "bodyHtml": "<div>\n<p>숙주 게놈에 통합(provirus)되는 레트로바이러스 — <strong>면역 vs 바이러스의 힘의 균형<\/strong>이 일생 동안 경과를 좌우합니다.<\/p>\n<ul>\n<li><strong>p27 (gag):<\/strong> 현장 항원검사(PoCT) 표적<\/li>\n<li><strong>gp70 (env):<\/strong> 아군 A(100%) / B(50% 종양) / C(1% 빈혈)<\/li>\n<li><strong>핵심 전파:<\/strong> 타액 등 구비강 지속 접촉 + <strong>수혈(퇴행성 포함)<\/strong><\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 02 · 4 OUTCOMES", "title": "감염 결과 4분류 (고정되지 않음!)", "bodyHtml": "<div>\n<ul>\n<li><strong>진행성:<\/strong> p27(+) · IFA(+) · PCR(고) · 지속 배출 · 중앙생존 ~3.1년<\/li>\n<li><strong>퇴행성:<\/strong> p27(−) · IFA(−) · <strong>PCR(+)<\/strong> · 비배출 · 재활성화 가능<\/li>\n<li><strong>부전성:<\/strong> p27(−) · PCR(−) · 항체(+) · 최우수<\/li>\n<li><strong>국소(Focal):<\/strong> 간헐/약양성 p27 · 검사 불일치 원인<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 03 · CLINICAL SIGNS", "title": "주요 연관 질환 (아픈 진행성 감염묘)", "bodyHtml": "<div>\n<ul>\n<li><strong>빈혈 (18%):<\/strong> PRCA(비재생성·고MCV) 최다, IMHA 동반 가능<\/li>\n<li><strong>호흡기 감염 (11%) &amp; 구내염 (5%):<\/strong> 면역억제·이차감염<\/li>\n<li><strong>림프종 (10%):<\/strong> 발생 위험 <strong>~60배<\/strong> (종격동 최다, 장 림프종 드묾)<\/li>\n<li><strong>기타:<\/strong> 범백 유사 증후군(빈혈·혈소판감소 동반), THTR1 차단 신경독성<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 04 · DIAGNOSTICS", "title": "진단 타이밍 타임라인", "bodyHtml": "<div>\n<ul>\n<li><strong>~1주:<\/strong> 타액/혈액 Viral RNA (RT-PCR) 양성<\/li>\n<li><strong>~2주:<\/strong> 전혈 Proviral DNA (PCR) 양성<\/li>\n<li><strong>3–6주:<\/strong> 수용성 p27 항원 (ELISA/PoCT) 양성<\/li>\n<li><strong>ELISA+3주:<\/strong> 세포내 p27 (IFA) 양성 (골수 감염 시사)<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 05 · TESTING RULES", "title": "현장 검사 함정 & 원칙", "bodyHtml": "<div>\n<ul>\n<li>모체이행항체·백신은 p27 항원검사에 <strong>간섭 없음<\/strong><\/li>\n<li>전혈보다 <strong>혈장/혈청<\/strong>이 위양성 적어 선호<\/li>\n<li>음성 예측도 <strong>94~100%<\/strong> (단, 노출 후 ≥6주 재검)<\/li>\n<li><strong>공혈묘 필수:<\/strong> p27 항원(−) <strong>AND<\/strong> proviral DNA PCR(−)<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 06 · DISCORDANT RESULTS", "title": "불일치 결과 해석", "bodyHtml": "<div>\n<ul>\n<li><strong>ELISA(+) / PCR(−):<\/strong> 위양성 ELISA 또는 드문 국소 감염 → ≥6주 재검<\/li>\n<li><strong>ELISA(−) / PCR(+):<\/strong> 퇴행성 감염(비배출·재활성화 주의) 또는 초기 감염<\/li>\n<li><strong>ELISA(+) / IFA(−):<\/strong> 초기 감염·일시 바이러스혈증 → 4–6주 격리 후 재검<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 07 · THERAPY", "title": "치료 & 항바이러스제 요약", "bodyHtml": "<div>\n<ul>\n<li><strong>무증상 진행성:<\/strong> 특이 약물 없음, 실내 격리 + 정기 모니터링<\/li>\n<li><strong>직접 신경 증상:<\/strong> Zidovudine (5 mg/kg PO q12h)<\/li>\n<li><strong>반복 기회감염:<\/strong> Feline IFN-ω (10⁶ IU/kg SC q24h) / Raltegravir (10–25 mg/kg PO q12h)<\/li>\n<li><strong>림프종:<\/strong> COP 프로토콜 (예후 신중)<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 08 · MONITORING & WARD", "title": "정기 관리 · 입원 격리 수칙", "bodyHtml": "<div>\n<ul>\n<li><strong>6개월마다:<\/strong> 신체검사 + CBC<\/li>\n<li><strong>12개월마다:<\/strong> 혈청화학 + 요검사<\/li>\n<li><strong>입원 위치:<\/strong> 전염병 격리병동 <strong>금지<\/strong> → 일반 병동 개별 케이지<\/li>\n<li><strong>스테로이드:<\/strong> 명확한 적응증 시에만 (재활성화 위험)<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 09 · VACCINE & PREVENTION", "title": "백신과 다묘 가정 관리", "bodyHtml": "<div>\n<ul>\n<li><strong>비핵심 백신:<\/strong> 노출 위험묘·고유병률 지역 자묘 권장<\/li>\n<li><strong>비보조제 canarypox:<\/strong> 주사부위 염증·육종(FISS) 위험 감소<\/li>\n<li><strong>부스터:<\/strong> 2세 이상 <strong>3년 간격<\/strong><\/li>\n<li><strong>핵심 경고:<\/strong> 백신은 퇴행성 감염을 못 막으므로 <strong>동거 금지<\/strong><\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 10 · PROGNOSIS", "title": "예후 지표 & 인수공통 여부", "bodyHtml": "<div>\n<ul>\n<li><strong>진행성 생존기간:<\/strong> 중앙 3.1년 (대부분 2–3년 내 폐사)<\/li>\n<li><strong>불량 지표:<\/strong> 진단 시 빈혈, 높은 p27/provirus 부하, FIV 동시 감염<\/li>\n<li><strong>퇴행성:<\/strong> 대개 양호하나 provirus 12년+ 잔존·재활성화 가능<\/li>\n<li><strong>인수공통:<\/strong> FeLV 자체는 비감염, 이차 병원체 배출 위험 상승<\/li>\n<\/ul>\n<\/div>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"FeLV 검사별 양성 전환 타임라인 및 연관 질환 빈도\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 270\" width=\"100%\">\n<rect fill=\"var(--surface-2)\" height=\"270\" rx=\"14\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"14\" font-weight=\"700\" x=\"24\" y=\"30\">A. 노출 후 검사별 최초 양성 전환 시기<\/text>\n<line stroke=\"var(--border)\" stroke-width=\"2\" x1=\"170\" x2=\"630\" y1=\"54\" y2=\"54\"><\/line>\n<!-- Scale ticks: 0 to 10 weeks -->\n<text fill=\"var(--text-muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"170\" y=\"46\">0주<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"262\" y=\"46\">2주<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"354\" y=\"46\">4주<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"446\" y=\"46\">6주<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"584\" y=\"46\">9주<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"24\" y=\"76\">RT-PCR (Viral RNA)<\/text>\n<rect fill=\"#2563eb\" height=\"16\" rx=\"5\" width=\"380\" x=\"216\" y=\"63\"><\/rect>\n<text fill=\"#fff\" font-size=\"10.5\" font-weight=\"700\" x=\"224\" y=\"75\">~1주부터<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"24\" y=\"100\">PCR (Proviral DNA)<\/text>\n<rect fill=\"#7c3aed\" height=\"16\" rx=\"5\" width=\"334\" x=\"262\" y=\"87\"><\/rect>\n<text fill=\"#fff\" font-size=\"10.5\" font-weight=\"700\" x=\"270\" y=\"99\">~2주부터 (퇴행성 검출)<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"24\" y=\"124\">ELISA/PoCT (p27)<\/text>\n<rect fill=\"#10b981\" height=\"16\" rx=\"5\" width=\"288\" x=\"308\" y=\"111\"><\/rect>\n<text fill=\"#fff\" font-size=\"10.5\" font-weight=\"700\" x=\"316\" y=\"123\">3–6주 (선별 1차)<\/text>\n<text fill=\"var(--text)\" font-size=\"11.5\" x=\"24\" y=\"148\">IFA (세포내 p27)<\/text>\n<rect fill=\"#f59e0b\" height=\"16\" rx=\"5\" width=\"150\" x=\"446\" y=\"135\"><\/rect>\n<text fill=\"#fff\" font-size=\"10.5\" font-weight=\"700\" x=\"454\" y=\"147\">ELISA+3주 (골수 감염)<\/text>\n<line stroke=\"var(--border)\" stroke-width=\"1\" x1=\"24\" x2=\"656\" y1=\"168\" y2=\"168\"><\/line>\n<text fill=\"var(--text)\" font-size=\"14\" font-weight=\"700\" x=\"24\" y=\"192\">B. 아픈 진행성 FeLV 감염묘 주요 동반 질환 (n=8,756)<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"11.5\" x=\"24\" y=\"218\">빈혈 (Anemia)<\/text>\n<rect fill=\"#ef4444\" height=\"16\" rx=\"5\" width=\"160\" x=\"170\" y=\"206\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"11.5\" font-weight=\"700\" x=\"338\" y=\"218\">18%<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"11.5\" x=\"24\" y=\"242\">호흡기 감염 / 림프종<\/text>\n<rect fill=\"#2563eb\" height=\"16\" rx=\"5\" width=\"98\" x=\"170\" y=\"230\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"275\" y=\"242\">11% 호흡기<\/text>\n<rect fill=\"#f59e0b\" height=\"16\" rx=\"5\" width=\"89\" x=\"370\" y=\"230\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"466\" y=\"242\">10% 림프종<\/text>\n<\/svg>", "caption": ""}, {"title": "인포그래픽 2", "html": "<svg aria-label=\"FeLV 진단 의사결정 흐름도\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 280\" width=\"100%\">\n<rect fill=\"var(--surface-2)\" height=\"280\" rx=\"14\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<rect fill=\"#1e3a8a\" height=\"42\" rx=\"10\" width=\"320\" x=\"180\" y=\"16\"><\/rect>\n<text fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"42\">1차 선별: 수용성 p27 항원 (ELISA / PoCT)<\/text>\n<!-- Negative branch -->\n<line stroke=\"#10b981\" stroke-width=\"2\" x1=\"250\" x2=\"170\" y1=\"58\" y2=\"96\"><\/line>\n<text fill=\"#10b981\" font-size=\"11\" font-weight=\"700\" x=\"190\" y=\"76\">음성 (−)<\/text>\n<rect fill=\"var(--surface)\" height=\"72\" rx=\"10\" stroke=\"#10b981\" stroke-width=\"2\" width=\"292\" x=\"24\" y=\"96\"><\/rect>\n<text fill=\"#10b981\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"170\" y=\"120\">진행성 감염 가능성 매우 낮음 (NPV 94–100%)<\/text>\n<text fill=\"var(--text)\" font-size=\"11\" x=\"40\" y=\"142\">• 최근 6주 내 노출·증상 시 → ≥6주 후 p27 재검<\/text>\n<text fill=\"var(--text)\" font-size=\"11\" x=\"40\" y=\"159\">• 공혈묘/퇴행성 배제 → Proviral DNA PCR 추가<\/text>\n<!-- Positive branch -->\n<line stroke=\"#ef4444\" stroke-width=\"2\" x1=\"430\" x2=\"510\" y1=\"58\" y2=\"96\"><\/line>\n<text fill=\"#ef4444\" font-size=\"11\" font-weight=\"700\" x=\"470\" y=\"76\">양성 (+)<\/text>\n<rect fill=\"var(--surface)\" height=\"48\" rx=\"10\" stroke=\"#ef4444\" stroke-width=\"2\" width=\"292\" x=\"364\" y=\"96\"><\/rect>\n<text fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"510\" y=\"117\">즉시 확진: 전혈 Proviral DNA PCR<\/text>\n<text fill=\"var(--text-muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"510\" y=\"135\">(불가 시 타 제조사 p27 PoCT 재검)<\/text>\n<!-- PCR + vs - -->\n<line stroke=\"#ef4444\" stroke-width=\"2\" x1=\"440\" x2=\"355\" y1=\"144\" y2=\"192\"><\/line>\n<text fill=\"#ef4444\" font-size=\"10.5\" font-weight=\"700\" x=\"372\" y=\"168\">PCR (+)<\/text>\n<rect fill=\"var(--surface)\" height=\"70\" rx=\"10\" stroke=\"#ef4444\" stroke-width=\"2\" width=\"245\" x=\"210\" y=\"192\"><\/rect>\n<text fill=\"#ef4444\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"332\" y=\"214\">FeLV 감염 확진 (진행성 vs 퇴행성)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"224\" y=\"234\">• ≥6주 후 p27 재검: 지속(+) → 진행성<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"224\" y=\"250\">• p27 음성 전환 → 퇴행성 (재활성화 주의)<\/text>\n<line stroke=\"#f59e0b\" stroke-width=\"2\" x1=\"560\" x2=\"560\" y1=\"144\" y2=\"192\"><\/line>\n<text fill=\"#f59e0b\" font-size=\"10.5\" font-weight=\"700\" x=\"568\" y=\"172\">PCR (−)<\/text>\n<rect fill=\"var(--surface)\" height=\"70\" rx=\"10\" stroke=\"#f59e0b\" stroke-width=\"2\" width=\"186\" x=\"470\" y=\"192\"><\/rect>\n<text fill=\"#d97706\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"563\" y=\"214\">불일치 결과<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"484\" y=\"234\">• 위양성 ELISA 가능<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"484\" y=\"250\">• 드문 국소 감염 (≥6주 재검)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "[{\"name\": \"199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)\", \"type\": \"교과서\", \"quote\": \"There are 4 potential outcomes of FeLV infection that depend on the balance of power between the virus and the cat", "loc": "", "quote": ""}, {"src": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)", "loc": "교과서", "quote": "Progressively infected cats have about a 60-fold increased risk of developing lymphoma... Lymphoma affects up to 25% of cats with progressive FeLV infection. Mediastinal lymphomas are still commonly associated with FeLV, while intestinal lymphomas are almost never associated."}, {"src": "Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96)", "loc": "교과서", "quote": "FeLV에 의한 범백혈구감소증 유사 증후군을 나타내는 고양이들은 일반적으로 범백혈구감소증 바이러스 감염과 거의 관련성이 없는 빈혈 그리고 혈소판 감소증을 나타낸다."}, {"src": "11. felv-kr.pdf (IDEXX/2020 AAFP 가이드라인 요약)", "loc": "가이드라인", "quote": "구강 질병(4.7% FeLV+), 호흡기 질병(8.0% FeLV+), 농양 또는 교상(5.5% FeLV+)... 한국과 주변 국가 FeLV 항원 검사양성율 7%."}, {"src": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)", "loc": "교과서", "quote": "The preferred method for confirming a positive PoCT result is PCR for detection of FeLV provirus... negative test results are highly reliable (negative predictive value 94% to ~100%)."}, {"src": "Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96)", "loc": "교과서", "quote": "FeLV는 provirus 양성 이면서 p27 항원-음성인 일부 고양이의 혈액에 의해 전염되었다... 헌혈자로서 FeLV 항원 음성 및 proviral DNA 음성인 고양이를 사용해야 한다."}, {"src": "11. felv-kr.pdf (IDEXX/2020 AAFP 가이드라인 요약)", "loc": "가이드라인", "quote": "증상이 있는 고양이(Sick)에서는, 이전의 음성결과와 상관없이 반복검사가 필요합니다. 공혈묘 검진에서 항원검사와 함께 RealPCR 수행."}, {"src": "[{\"name\": \"199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)\", \"type\": \"교과서\", \"quote\": \"If no underlying disease is present (neurological signs assumed caused by FeLV) treat with zidovudine (5 mg/kg PO q12h). Recurring infections: feline interferon-omega (10^6 IU/kg SQ q24h) and/or raltegravir (10-25 mg/kg PO q12h).\"}, {\"name\": \"199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)\", \"type\": \"교과서\", \"quote\": \"A complete blood count should be performed every 6 months, and a biochemistry profile and urinalysis performed every 12 months... They should not be placed in a", "loc": "", "quote": ""}, {"src": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199)", "loc": "교과서", "quote": "In a long-term follow-up study on experimentally FeLV-infected cats, progressively infected cats lived an average (median) of 3.1 years (range from 0.6 to 6.5 years)."}, {"src": "Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96)", "loc": "교과서", "quote": "초기 진단시 빈혈이 있는 FeLV 양성 고양이는 정상적인 적혈구가 있는 FeLV 양성 고양이보다 수명이 짧았다(Spada 등 2018). 대부분 2-3년 이내에 폐사한다."}]};
+
+    (() => {
+      const htmlEl = document.documentElement;
+      const STORAGE_KEYS = {
+        theme: "vet-hub-theme",
+        fontScale: "vet-hub-font-scale",
+        viewportMode: "vet-hub-viewport-mode"
+      };
+
+      // Detect iframe embedded mode
+      if (window.self !== window.top) {
+        htmlEl.classList.add("vh-embedded");
+      }
+
+      // Apply saved settings
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", t);
+      }
+      function applyFontScale(scale) {
+        const n = parseFloat(scale);
+        const clamped = Number.isFinite(n) ? Math.max(0.85, Math.min(1.4, n)) : 1;
+        htmlEl.style.setProperty("--font-scale", String(clamped));
+      }
+      function applyViewportMode(mode) {
+        const m = (mode === "mobile" || mode === "tablet") ? mode : "auto";
+        htmlEl.setAttribute("data-viewport-mode", m);
+      }
+
+      try {
+        applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+        applyFontScale(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+        applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
+      } catch (_) {}
+
+      // Escape helper for plain text
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Render Header
+      const badgeRow = document.getElementById("vhBadgeRow");
+      const badges = [];
+      if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
+      if (TOPIC_DATA.date) {
+        const label = TOPIC_DATA.session ? `${TOPIC_DATA.date} ${TOPIC_DATA.session}` : TOPIC_DATA.date;
+        badges.push(`<span class="vh-pill vh-pill-muted">${esc(label)}</span>`);
+      }
+      if (TOPIC_DATA.species) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.species)}</span>`);
+      badgeRow.innerHTML = badges.join("");
+
+      document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
+      const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
+      const subEl = document.getElementById("vhSubtitle");
+      if (subText) {
+        subEl.textContent = subText;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      // Source Modal
+      const modalEl = document.getElementById("vhSrcModal");
+      const modalBody = document.getElementById("vhSrcBody");
+      const modalClose = document.getElementById("vhSrcClose");
+
+      function closeModal() {
+        modalEl.classList.remove("open");
+      }
+      function openSources(list, title) {
+        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        if (!valid.length) return;
+        document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
+        modalBody.innerHTML = valid.map(s => `
+          <div class="vh-src-item">
+            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
+            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
+          </div>
+        `).join("");
+        modalEl.classList.add("open");
+      }
+      modalClose.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Tab Switching
+      const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
+      const panels = {
+        cards: document.getElementById("panel-cards"),
+        summary: document.getElementById("panel-summary"),
+        slides: document.getElementById("panel-slides"),
+        infographic: document.getElementById("panel-infographic")
+      };
+
+      function switchTab(tabName) {
+        const key = panels[tabName] ? tabName : "cards";
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.toggle("active", k === key);
+        });
+        tabBtns.forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === key);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // postMessage sync from index_v13.html
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "vet-hub-sync") {
+          if (data.theme) applyTheme(data.theme);
+          if (data.fontScale != null) applyFontScale(data.fontScale);
+          if (data.viewportMode) applyViewportMode(data.viewportMode);
+          if (data.tab) switchTab(data.tab);
+          if (data.embedded === true) htmlEl.classList.add("vh-embedded");
+        } else if (data.type === "vet-hub-theme" && data.theme) {
+          applyTheme(data.theme);
+        } else if (data.type === "vet-hub-font-scale" && data.scale != null) {
+          applyFontScale(data.scale);
+        } else if (data.type === "vet-hub-viewport-mode" && data.mode) {
+          applyViewportMode(data.mode);
+        } else if (data.type === "vet-hub-tab" && data.tab) {
+          switchTab(data.tab);
+        }
+      });
+
+      // ===== RENDER TAB 1: CARDS =====
+      const cardsMount = document.getElementById("cardsMount");
+      const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
+      const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
+      let fcIdx = 0;
+      let fcFlipped = false;
+      let fcOrder = rawCards.map((_, i) => i);
+      let fcMarks = {}; // idx -> "known" | "retry"
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
+        if (saved && typeof saved === "object") fcMarks = saved;
+      } catch (_) {}
+
+      function saveMarks() {
+        try { localStorage.setItem(cardStoreKey, JSON.stringify(fcMarks)); } catch (_) {}
+      }
+
+      function renderCards() {
+        if (!rawCards.length) {
+          cardsMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 플래시카드가 없습니다.</div>`;
+          return;
+        }
+        const realIdx = fcOrder[fcIdx];
+        const card = rawCards[realIdx] || {};
+        const knownCount = Object.values(fcMarks).filter(v => v === "known").length;
+        const retryCount = Object.values(fcMarks).filter(v => v === "retry").length;
+        const mark = fcMarks[realIdx] || "";
+        const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
+        const sub = card.sub || "";
+        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+
+        cardsMount.innerHTML = `
+          <div class="vh-card-status">
+            <span>${fcIdx + 1} / ${fcOrder.length}</span>
+            <span class="vh-card-stats">알고 있음 ${knownCount} · 다시 보기 ${retryCount}</span>
+          </div>
+          <div class="vh-flashcard ${fcFlipped ? "is-flipped" : ""}" id="vhFlashcard" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+            <div>
+              <div class="vh-fc-top">
+                <span class="vh-pill">${esc(tag)}</span>
+                <span class="vh-fc-num">CARD ${realIdx + 1}</span>
+              </div>
+              <p class="vh-fc-q">${card.qHtml || esc(card.q || "")}</p>
+              ${fcFlipped ? `
+                <div class="vh-fc-a">
+                  ${card.aHtml || esc(card.a || "")}
+                  ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
+                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="vh-fc-hint">${fcFlipped ? "카드를 다시 터치해 질문으로 돌아가기" : "카드를 터치해 정답을 확인하세요"}</div>
+          </div>
+          <div class="vh-fc-actions">
+            <button class="vh-btn vh-btn-retry ${mark === "retry" ? "is-active" : ""}" id="vhBtnRetry" type="button">다시 보기</button>
+            <button class="vh-btn vh-btn-ok ${mark === "known" ? "is-active" : ""}" id="vhBtnKnown" type="button">알고 있음</button>
+          </div>
+          <div class="vh-fc-nav">
+            <button class="vh-btn" id="vhBtnPrev" type="button" ${fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <button class="vh-btn" id="vhBtnNext" type="button" ${fcIdx === fcOrder.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+          <div class="vh-fc-tools">
+            <button class="vh-link-btn" id="vhBtnShuffle" type="button">순서 섞기</button>
+            <button class="vh-link-btn" id="vhBtnReset" type="button">진행률 초기화</button>
+          </div>
+        `;
+
+        const fcEl = document.getElementById("vhFlashcard");
+        fcEl.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("#vhCardSrcBtn")) return;
+          fcFlipped = !fcFlipped;
+          renderCards();
+        });
+        fcEl.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            fcFlipped = !fcFlipped;
+            renderCards();
+          }
+        });
+        const cardSrcBtn = document.getElementById("vhCardSrcBtn");
+        if (cardSrcBtn) {
+          cardSrcBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+          });
+        }
+        document.getElementById("vhBtnRetry").addEventListener("click", () => {
+          fcMarks[realIdx] = "retry";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnKnown").addEventListener("click", () => {
+          fcMarks[realIdx] = "known";
+          saveMarks();
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
+          renderCards();
+        });
+        document.getElementById("vhBtnPrev").addEventListener("click", () => {
+          if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnNext").addEventListener("click", () => {
+          if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        });
+        document.getElementById("vhBtnShuffle").addEventListener("click", () => {
+          for (let i = fcOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+          }
+          fcIdx = 0;
+          fcFlipped = false;
+          renderCards();
+        });
+        document.getElementById("vhBtnReset").addEventListener("click", () => {
+          fcMarks = {};
+          fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0;
+          fcFlipped = false;
+          saveMarks();
+          renderCards();
+        });
+      }
+
+      // ===== RENDER TAB 2: SUMMARY =====
+      const summaryMount = document.getElementById("summaryMount");
+      const summaryToolbar = document.getElementById("summaryToolbar");
+      const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
+
+      function renderSummary() {
+        if (!rawSummary.length) {
+          summaryToolbar.style.display = "none";
+          summaryMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 요약 섹션이 없습니다.</div>`;
+          return;
+        }
+        summaryMount.innerHTML = rawSummary.map((sec, idx) => {
+          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          return `
+            <details class="vh-acc" ${idx === 0 ? "open" : ""}>
+              <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
+              <div class="vh-acc-body">
+                ${sec.bodyHtml || ""}
+                ${srcs.length ? `
+                  <div class="vh-src-bar">
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        summaryMount.querySelectorAll("[data-sec-src]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
+            const sec = rawSummary[idx];
+            if (sec && sec.sources) {
+              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+            }
+          });
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = true; });
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          summaryMount.querySelectorAll("details.vh-acc").forEach(d => { d.open = false; });
+        });
+      }
+
+      // ===== RENDER TAB 3: SLIDES =====
+      const slidesMount = document.getElementById("slidesMount");
+      const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
+      let slIdx = 0;
+
+      function renderSlides() {
+        if (!rawSlides.length) {
+          slidesMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 슬라이드가 없습니다.</div>`;
+          return;
+        }
+        const sl = rawSlides[slIdx] || {};
+        slidesMount.innerHTML = `
+          <div class="vh-slide-box">
+            <div class="vh-slide-kicker">${esc(sl.kicker || `SLIDE ${slIdx + 1} / ${rawSlides.length}`)}</div>
+            <h2 class="vh-slide-title">${esc(sl.title || "")}</h2>
+            <div class="vh-slide-body">${sl.bodyHtml || ""}</div>
+          </div>
+          <div class="vh-slide-nav">
+            <button class="vh-btn" id="vhSlPrev" type="button" ${slIdx === 0 ? "disabled" : ""}>◀ 이전</button>
+            <span class="vh-slide-counter">${slIdx + 1} / ${rawSlides.length}</span>
+            <button class="vh-btn" id="vhSlNext" type="button" ${slIdx === rawSlides.length - 1 ? "disabled" : ""}>다음 ▶</button>
+          </div>
+        `;
+        document.getElementById("vhSlPrev").addEventListener("click", () => {
+          if (slIdx > 0) { slIdx--; renderSlides(); }
+        });
+        document.getElementById("vhSlNext").addEventListener("click", () => {
+          if (slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        });
+      }
+
+      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      const infoMount = document.getElementById("infoMount");
+      const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
+
+      function renderInfographics() {
+        if (!rawInfos.length) {
+          infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
+          return;
+        }
+        infoMount.innerHTML = rawInfos.map((info, idx) => `
+          <div class="vh-info-card">
+            ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
+            <div class="vh-info-graphic">${info.html || ""}</div>
+            ${info.caption ? `<p class="vh-info-caption">${esc(info.caption)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); return; }
+        if (panels.cards.classList.contains("active") && rawCards.length) {
+          if (e.key === "ArrowLeft" && fcIdx > 0) { fcIdx--; fcFlipped = false; renderCards(); }
+          if (e.key === "ArrowRight" && fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; renderCards(); }
+        } else if (panels.slides.classList.contains("active") && rawSlides.length) {
+          if (e.key === "ArrowLeft" && slIdx > 0) { slIdx--; renderSlides(); }
+          if (e.key === "ArrowRight" && slIdx < rawSlides.length - 1) { slIdx++; renderSlides(); }
+        }
+      });
+
+      // Notify parent ready
+      if (window.self !== window.top) {
+        try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
+      }
+
+      renderCards();
+      renderSummary();
+      renderSlides();
+      renderInfographics();
+    })();
+  </script>
+</body>
+</html>
