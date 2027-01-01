@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Sepsis & Septic Shock", "subtitle": "감염에 대한 숙주 면역 조절 장애와 장기부전, 불응성 저혈압의 진단·소생·항생제·승압제 통합 정리.", "date": "2026-12-23 (오후)", "session": "오후", "system": "응급·중환자", "species": "", "rowNum": 26, "references": "Nelson 14 Infectious Diseases.pdf; Ettinger 9e Ch 128 (128_-_Sepsis_and_the_Systemic_Inflammatory_Response_Syndrome.pdf); Ettinger 9e Ch 121 (121_-_Circulatory_Shock_Identification_and_Management.pdf); Deriving a Consensus Definition for Sepsis in Small Animals (2025).pdf; Clinical Applications of Recent Developments in Sepsis (2025).pdf; Sepsis_Fluid therapy.pdf; AAHA_Fluid (2024).pdf; PART 18 Pharmacology.pdf; PART 19 Antimicrobial Therapy.pdf; NETs, Cell-Free DNA and Biomarker-Guided Therapy in Sepsis - ACVIM 2017 - VIN.pdf | [v14 보강 완료: _auto_split Critical Care 3e PART 01 Key Critical Care Concepts Ch. 1 (pp. 1–4, Erica L. Reineke)]", "cards": [{"tag": "", "q": "Sepsis-3 기준으로 Septic Shock을 진단하는 핵심 2가지 조건은?", "qHtml": "Sepsis-3 기준으로 Septic Shock을 진단하는 핵심 2가지 조건은?", "a": "충분한 수액 소생 후에도 (1) MAP ≥65 mmHg 유지를 위해 승압제가 필요하고, (2) 혈중 젖산 ≥2 mmol/L인 상태입니다. (인체 사망률 >40%)", "aHtml": "충분한 수액 소생 후에도 (1) MAP ≥65 mmHg 유지를 위해 승압제가 필요하고, (2) 혈중 젖산 ≥2 mmol/L인 상태입니다. (인체 사망률 &gt;40%)", "sub": "", "sources": []}, {"tag": "", "q": "고양이 패혈증에서 개와 달리 흔히 보이는 비전형 3징은?", "qHtml": "고양이 패혈증에서 개와 달리 흔히 보이는 비전형 3징은?", "a": "서맥(HR <140 bpm) · 저체온(<37.8°C) · 복통입니다. 발열이나 빈맥이 없어도 패혈증을 배제하면 안 됩니다.", "aHtml": "서맥(HR &lt;140 bpm) · 저체온(&lt;37.8°C) · 복통입니다. 발열이나 빈맥이 없어도 패혈증을 배제하면 안 됩니다.", "sub": "", "sources": []}, {"tag": "", "q": "개 vs 고양이 SIRS 심박수(HR)와 체온 기준 차이는?", "qHtml": "개 vs 고양이 SIRS 심박수(HR)와 체온 기준 차이는?", "a": "[개] T >39.2°C 또는 <37.2°C, HR >140.\n[고양이] T >39.7°C 또는 <37.8°C, HR >225 또는 <140.\n공통: RR >40, WBC >19.5k/<5k 또는 band >5%.", "aHtml": "[개] T &gt;39.2°C 또는 &lt;37.2°C, HR &gt;140.\n[고양이] T &gt;39.7°C 또는 &lt;37.8°C, HR &gt;225 또는 &lt;140.\n공통: RR &gt;40, WBC &gt;19.5k/&lt;5k 또는 band &gt;5%.", "sub": "", "sources": []}, {"tag": "", "q": "Nelson & Couto 기준 패혈증 환자의 혈액배양 채취 간격과 양은?", "qHtml": "Nelson &amp; Couto 기준 패혈증 환자의 혈액배양 채취 간격과 양은?", "a": "외과적 무균 소독 후 큰 정맥에서 5 mL씩 3회 채취합니다. 안정 환자는 24시간 내, 패혈증 환자는 1–3시간 간격으로 채취하되 항생제 투여를 지연하지 않습니다.", "aHtml": "외과적 무균 소독 후 큰 정맥에서 5 mL씩 3회 채취합니다. 안정 환자는 24시간 내, 패혈증 환자는 1–3시간 간격으로 채취하되 항생제 투여를 지연하지 않습니다.", "sub": "", "sources": []}, {"tag": "", "q": "패혈증 쇼크 초기 소생 시 0.9% NaCl보다 균형 정질액을 선호하는 이유는?", "qHtml": "패혈증 쇼크 초기 소생 시 0.9% NaCl보다 균형 정질액을 선호하는 이유는?", "a": "개에서 0.9% NaCl 투여 시 신혈류량과 GFR이 감소하여 AKI 위험을 높이기 때문입니다. Plasma-Lyte 같은 균형 정질액이 권장됩니다.", "aHtml": "개에서 0.9% NaCl 투여 시 신혈류량과 GFR이 감소하여 AKI 위험을 높이기 때문입니다. Plasma-Lyte 같은 균형 정질액이 권장됩니다.", "sub": "", "sources": []}, {"tag": "", "q": "AAHA 2024 기준 개·고양이 정질액 쇼크 볼루스 용량과 투여 시간은?", "qHtml": "AAHA 2024 기준 개·고양이 정질액 쇼크 볼루스 용량과 투여 시간은?", "a": "[개] 15–20 mL/kg IV over 15–30분.\n[고양이] 5–10 mL/kg IV over 15–30분.\n매 볼루스 직후 혈압·관류·폐부종을 재평가합니다.", "aHtml": "[개] 15–20 mL/kg IV over 15–30분.\n[고양이] 5–10 mL/kg IV over 15–30분.\n매 볼루스 직후 혈압·관류·폐부종을 재평가합니다.", "sub": "", "sources": []}, {"tag": "", "q": "패혈성 쇼크의 1차 승압제와 보조 승압제(개)의 IV CRI 용량은?", "qHtml": "패혈성 쇼크의 1차 승압제와 보조 승압제(개)의 IV CRI 용량은?", "a": "1차: Norepinephrine 0.05–1 mcg/kg/min.\n보조[개]: Vasopressin (AVP) 0.5–5 mU/kg/min.\n(저심박출 확인 시 Dobutamine 추가 고려)", "aHtml": "1차: Norepinephrine 0.05–1 mcg/kg/min.\n보조[개]: Vasopressin (AVP) 0.5–5 mU/kg/min.\n(저심박출 확인 시 Dobutamine 추가 고려)", "sub": "", "sources": []}, {"tag": "", "q": "중증 패혈증에서 적절한 IV 항생제는 언제까지 투여해야 하며, CRP의 한계는?", "qHtml": "중증 패혈증에서 적절한 IV 항생제는 언제까지 투여해야 하며, CRP의 한계는?", "a": "진단 의심 후 30–60분 이내 투여해야 생존율이 개선됩니다. CRP·SAA는 개 패혈증에서 상승하나 예후 예측력은 제한적입니다.", "aHtml": "진단 의심 후 30–60분 이내 투여해야 생존율이 개선됩니다. CRP·SAA는 개 패혈증에서 상승하나 예후 예측력은 제한적입니다.", "sub": "", "sources": []}], "summary": [{"title": "① 정의 · 병태생리 (Sepsis-3 vs SIRS) 출처", "bodyHtml": "<div>\n<ul>\n<li><span>개·고양이 공통<\/span> <strong>Sepsis<\/strong>: 감염이 유발한 <strong>면역 조절 장애(dysregulation)<\/strong>와 전신 염증·장기부전의 연속체. 단순 과염증이 아니라 <strong>SIRS · CARS · MARS · PICS<\/strong>가 동시·교차 진행됨.<\/li>\n<li><strong>그람음성 패혈증 기전<\/strong>: LPS(lipid A) → LBP 결합 → CD14 → TLR-4/MD-2 활성화 → TNF-α, IL-6, CXCL-8, HMGB-1, NO 분비(“cytokine storm”), 호중구 세포외 덫(<strong>NETs<\/strong>) 방출.<\/li>\n<li><strong>혈관·장기 손상<\/strong>: <strong>내피 당질층(endothelial glycocalyx)<\/strong> 손상 → 혈관투과성 증가·저알부민혈증·미세순환 장애·심근억제(myocardial depression) 및 MODS 진행.<\/li>\n<li><strong>Sepsis-3 전환 논의(ACVIM 2025)<\/strong>: 인체 Sepsis-3는 SIRS 대신 <strong>SOFA 변화량(≥2점)<\/strong> 및 간이 선별 <strong>qSOFA(“HAT”: SBP ≤100, GCS &lt;15, RR ≥22)<\/strong>를 도입. <strong>Septic shock<\/strong> = 충분한 수액 소생 후에도 <strong>MAP ≥65 mmHg 유지를 위해 승압제 필요 + 젖산 ≥2 mmol/L<\/strong> (인체 사망률 &gt;40%). 수의학에서는 3단계 합의 재정립이 진행 중.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Deriving Consensus Definition)", "loc": "", "quote": ""}, {"src": "Frontiers Vet Sci 2021 (Sepsis_Fluid therapy.pdf)", "loc": "", "quote": ""}]}, {"title": "② 종별 SIRS 기준 · 임상 양상 차이 출처", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>항목<\/th><th><span>개 전용<\/span><\/th><th><span>고양이 전용<\/span><\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td>체온<\/td><td>&gt;102.6°F (&gt;39.2°C) 또는 &lt;99.0°F (&lt;37.2°C)<\/td><td>&gt;103.5°F (&gt;39.7°C) 또는 &lt;100.0°F (&lt;37.8°C)<\/td><\/tr>\n<tr><td>심박수(bpm)<\/td><td>&gt;140<\/td><td><strong>&gt;225 또는 &lt;140<\/strong><\/td><\/tr>\n<tr><td>호흡수(rpm)<\/td><td>&gt;40<\/td><td>&gt;40<\/td><\/tr>\n<tr><td>WBC / band<\/td><td>&gt;19,500 또는 &lt;5,000/μL, 또는 band &gt;5%<\/td><td>&gt;19,500 또는 &lt;5,000/μL, 또는 band &gt;5%<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div>\n<strong>[고양이 전용] 주의<\/strong>: 고양이는 개와 달리 <strong>서맥(HR &lt;140) · 저체온 · 복통<\/strong>이 특징적·비전형적으로 잘 나타나며, 발열·빈맥이 없더라도 패혈증을 배제하면 안 됨.\n        <\/div>\n<p>※ 참고: Ettinger Table 128.1 원문 인쇄본은 화씨(&gt;102.6°F / &lt;99°F)는 정확하나 괄호 속 섭씨 표기가 상호 전치되어 있어 실제 환산치(&gt;39.2°C / &lt;37.2°C)로 바로잡아 표기함.<\/p>\n<div>\n<table>\n<thead><tr><th>악화 경고 범주 (SACCM 3e Table 1.1·1.2)<\/th><th>개·고양이 정량 컷오프<\/th><th>임상 해석 및 처치 포인트<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>순환·관류<\/strong><\/td><td>Doppler SBP &lt;90 mmHg · Lactate &gt;2.5 mmol/L<\/td><td><strong>Shock Index (HR÷SBP)<\/strong>: 개 <strong>&gt;1.0<\/strong>, 고양이 <strong>&gt;1.6<\/strong> 시 초기 보상성 쇼크 의심<\/td><\/tr>\n<tr><td><strong>호흡·산염기<\/strong><\/td><td>SpO₂ &lt;95% / PaO₂ &lt;80 · PaCO₂ &gt;50 · pH &lt;7.35<\/td><td>빈호흡 개 &gt;20, 고양이 &gt;40 회/분 (Base deficit 지표 병행 평가)<\/td><\/tr>\n<tr><td><strong>대사·신장·혈액<\/strong><\/td><td>BG &lt;60 / &gt;180 · iCa &lt;0.8 · Cr ≥+0.3 mg/dL · WBC &lt;6 / &gt;16k(&gt;3% bands)<\/td><td>혈소판감소증, PT/PTT <strong>&gt;25% 연장<\/strong>은 조기 응고장애/DIC 신호<\/td><\/tr>\n<tr><td><strong>저알부민혈증·교질액<\/strong><\/td><td>Refractometer TS 저하 · POCUS 체강 저류 평가<\/td><td><strong>HES(합성 교질액) 투여 시 굴절계 TS 간섭<\/strong> 가능 → 혈청 알부민 또는 COP 직접 측정 권장<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Clinical Applications in Sepsis)", "loc": "", "quote": ""}]}, {"title": "③ 진단 · 배양 · 바이오마커 출처", "bodyHtml": "<div>\n<h3>균혈증 &amp; 혈액배양 (Nelson &amp; Couto)<\/h3>\n<ul>\n<li><span>개·고양이 공통<\/span> 균혈증은 일과성(치과 처치 등)·간헐성(비뇨생식기·위장관 유래)·지속성(심내막염)으로 구분.<\/li>\n<li><strong>혈액배양 채취 원칙<\/strong>: 외과적 무균 소독 후 큰 정맥에서 <strong>5 mL씩 3회<\/strong> 채취(안정 환자 24시간 내, <strong>패혈증 환자 1–3시간 간격<\/strong>). 단, <strong>항생제 투여를 배양 결과 대기 때문에 지연해서는 안 됨<\/strong>.<\/li>\n<\/ul>\n<h3>신속 동정 &amp; 바이오마커<\/h3>\n<ul>\n<li><strong>젖산(Lactate) + qSOFA<\/strong>: ICU 입원 개에서 qSOFA에 혈중 젖산을 결합하면 사망률 예측력이 향상됨.<\/li>\n<li><strong>급성기 단백(CRP · SAA)<\/strong>: 개 패혈증에서 상승하지만 <strong>예후 예측력은 제한적<\/strong>(VIN 2017).<\/li>\n<li><strong>차세대 지표<\/strong>: PCT(프로칼시토닌), <strong>NETs · 세포유리 DNA(cfDNA)<\/strong>, NLR(호중구/림프구 비), MALDI-TOF 신속 균주 동정이 연구·적용 중.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Clinical Applications in Sepsis)", "loc": "", "quote": ""}, {"src": "ACVIM 2017 VIN (NETs, cfDNA & Biomarkers)", "loc": "", "quote": ""}]}, {"title": "④ 응급 수액 소생 · 승압제 · 강심제 출처", "bodyHtml": "<div>\n<h3>1) 균형 정질액 볼루스 &amp; 재평가<\/h3>\n<ul>\n<li><strong>균형 정질액 우선<\/strong>(예: Plasma-Lyte): 0.9% NaCl은 개에서 신혈류량·GFR 감소 및 AKI 위험을 높일 수 있어 지양(Ettinger 128).<\/li>\n<li><span>개 전용<\/span> <strong>AAHA 2024<\/strong>: <strong>15–20 mL/kg IV<\/strong> over 15–30분 (Ettinger 121: 총 혈액량 90 mL/kg의 20–25%를 10–20분간).<\/li>\n<li><span>고양이 전용<\/span> <strong>AAHA 2024<\/strong>: <strong>5–10 mL/kg IV<\/strong> over 15–30분 (Ettinger 121: 총 혈액량 50 mL/kg의 20–25%를 10–20분간).<\/li>\n<li>매 볼루스 직후 관류 지표·혈압·폐부종 여부를 재평가. 교질액 적응 시 <strong>2–5 mL/kg IV over 10분<\/strong>.<\/li>\n<\/ul>\n<h3>2) 승압제 · 강심제 (수액 불응성 쇼크)<\/h3>\n<div>\n<table>\n<thead><tr><th>약물<\/th><th>CRI 용량 (CC 3e Part 18)<\/th><th>역할 · 주의<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>Norepinephrine<\/strong><\/td><td><strong>0.05–1 mcg/kg/min<\/strong><\/td><td>1차 선택 승압제(α1 강·β1 약)<\/td><\/tr>\n<tr><td><strong>Vasopressin (AVP)<\/strong><\/td><td><strong>0.5–5 mU/kg/min<\/strong> <span>개<\/span><\/td><td>NE 불응성 혈관확장 쇼크 보조<\/td><\/tr>\n<tr><td><strong>Phenylephrine<\/strong><\/td><td>0.5–5 mcg/kg/min<\/td><td>순수 α1 작용(심박출량 저하 가능)<\/td><\/tr>\n<tr><td><strong>Dobutamine<\/strong><\/td><td>POCUS로 저심박출 확인 시<\/td><td>강심제(Ettinger 128)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p>소생 목표: MAP ≥65 mmHg, 요량 &gt;1 mL/kg/h, 젖산 정상화, ScvO2 ≥70%(또는 혼합정맥혈 ≥65%).<\/p>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch 121 (Circulatory Shock)", "loc": "", "quote": ""}, {"src": "AAHA Fluid Therapy 2024 (AAHA_Fluid (2024).pdf)", "loc": "", "quote": ""}, {"src": "Critical Care 3e Part 18 (Pharmacology)", "loc": "", "quote": ""}]}, {"title": "⑤ 항생제 타이밍 · 감염원 제거 · 보조 치료 출처", "bodyHtml": "<div>\n<ul>\n<li><strong>골든 아워(30–60분)<\/strong>: 패혈성 쇼크·중증 패혈증에서 첫 <strong>1시간 이내<\/strong> 적절한 정맥 살균성 광범위 항생제 투여가 생존율을 크게 좌우함.<\/li>\n<li><strong>경험적 IV 조합 (Nelson &amp; Ettinger)<\/strong>: 그람양성·음성·혐기성 포괄 — 예: <strong>페니실린계(ampicillin 등) + 플루오로퀴놀론(enrofloxacin)<\/strong> 또는 아미노글리코사이드, 필요 시 <strong>metronidazole<\/strong> 추가 후 배양·감수성 결과에 따라 단계적 축소(de-escalation).<\/li>\n<li><strong>PK/PD &amp; ARC 주의<\/strong>: 아미노글리코사이드는 농도의존적(<strong>Cmax/MIC 8–10<\/strong>, AUC24/MIC &gt;75). 중환자에서는 신배설 증가(<strong>augmented renal clearance<\/strong>)로 치료 실패 위험이 있음.<\/li>\n<li><strong>감염원 제거(Source control)<\/strong>: 농양·자궁축농증·복막염 등 외과적 배농·괴사조직 제거가 항생제만큼 필수적.<\/li>\n<li><strong>보조 관리<\/strong>: 저혈당·전해질 교정, 6시간 이상 불응성 쇼크 시 <strong>상대적 부신부전(hydrocortisone)<\/strong> 고려, 구토(ondansetron/maropitant)·장운동 저하 관리, 산소 공급.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "Critical Care 3e Part 19 (Antimicrobial Therapy)", "loc": "", "quote": ""}]}, {"title": "⑥ 참고 문헌 · 출처 투명성 핵심", "bodyHtml": "<div>\n<h3>직접 열람·인용 파일 (총 10종)<\/h3>\n<ul>\n<li><strong>Nelson &amp; Couto<\/strong>: <code>14 Infectious Diseases.pdf<\/code> (균혈증·혈액배양·경험적 IV 항생제)<\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>128_-_Sepsis_and_the_Systemic_Inflammatory_Response_Syndrome.pdf<\/code><\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>121_-_Circulatory_Shock_Identification_and_Management.pdf<\/code><\/li>\n<li><code>Deriving a Consensus Definition for Sepsis in Small Animals (2025).pdf<\/code> (ACVIM 2025)<\/li>\n<li><code>Clinical Applications of Recent Developments in Sepsis (2025).pdf<\/code> (ACVIM 2025)<\/li>\n<li><code>Sepsis_Fluid therapy.pdf<\/code> (Frontiers Vet Sci, 2021)<\/li>\n<li><code>AAHA_Fluid (2024).pdf<\/code><\/li>\n<li><code>PART 18 Pharmacology.pdf<\/code> (Critical Care Medicine 3e)<\/li>\n<li><code>PART 19 Antimicrobial Therapy.pdf<\/code> (Critical Care Medicine 3e)<\/li>\n<li><code>NETs, Cell-Free DNA and Biomarker-Guided Therapy in Sepsis - ACVIM 2017 - VIN.pdf<\/code><\/li>\n<\/ul>\n<div>\n<strong>대용량 미열람 안내(10 MB 초과)<\/strong>: <code>Sepsis_and_Septic_Shock.pdf<\/code> (67.6 MB), <code>PART 01 Key Critical Care Concepts.pdf<\/code> (17.1 MB), <code>18.쇼크_조유재.pdf<\/code> (16.2 MB)는 10 MB 초과로 직접 열람하지 않고 상기 10종으로 교차 검증함.\n        <\/div>\n<ul>\n<li><strong>Small Animal Critical Care Medicine 3e PART 01 (Ch. 1, pp. 1–4, Erica L. Reineke):<\/strong> Table 1.1·1.2 중환자 악화 경고 지표, Shock Index 기준, 합성 교질액(HES) Refractometer TS 간섭 주의.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Deriving Consensus Definition)", "loc": "", "quote": ""}]}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "1. 패혈증의 본질: 면역 조절 장애", "bodyHtml": "b-both"}, {"kicker": "SLIDE 2 / 10", "title": "2. Sepsis-3와 수의 합의(ACVIM 2025)", "bodyHtml": "b-both"}, {"kicker": "SLIDE 3 / 10", "title": "3. 개 SIRS 기준 (Ettinger 128)", "bodyHtml": "b-dog"}, {"kicker": "SLIDE 4 / 10", "title": "4. 고양이 SIRS &amp; 비전형 3징", "bodyHtml": "b-cat"}, {"kicker": "SLIDE 5 / 10", "title": "5. 균혈증 &amp; 혈액배양 (Nelson)", "bodyHtml": "b-both"}, {"kicker": "SLIDE 6 / 10", "title": "6. 바이오마커 &amp; 신속 동정", "bodyHtml": "b-both"}, {"kicker": "SLIDE 7 / 10", "title": "7. 초기 수액 소생 전략", "bodyHtml": "b-both"}, {"kicker": "SLIDE 8 / 10", "title": "8. 승압제 · 강심제 (CC 3e Part 18)", "bodyHtml": "b-both"}, {"kicker": "SLIDE 9 / 10", "title": "9. 항생제 골든아워 &amp; 감염원 제거", "bodyHtml": "b-both"}, {"kicker": "SLIDE 10 / 10", "title": "10. 소생 목표 &amp; 보조 관리", "bodyHtml": "b-both"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Sepsis and Septic Shock 1시간 번들 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 690\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<lineargradient id=\"hdr\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\">\n<stop offset=\"0%\" stop-color=\"#c83e3b\"><\/stop>\n<stop offset=\"100%\" stop-color=\"#7f1d1d\"><\/stop>\n<\/lineargradient>\n<\/defs>\n<rect fill=\"var(--surface-alt)\" height=\"690\" rx=\"18\" width=\"360\" x=\"0\" y=\"0\"><\/rect>\n<rect fill=\"url(#hdr)\" height=\"72\" rx=\"14\" width=\"336\" x=\"12\" y=\"12\"><\/rect>\n<text fill=\"#fff\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"42\">SEPSIS &amp; SEPTIC SHOCK<\/text>\n<text fill=\"#fecaca\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" x=\"180\" y=\"64\">개·고양이 핵심 응급 프로토콜 (1시간 번들)<\/text>\n<!-- Step 1 -->\n<rect fill=\"var(--surface)\" height=\"106\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"100\"><\/rect>\n<rect fill=\"#c83e3b\" height=\"20\" rx=\"10\" width=\"66\" x=\"26\" y=\"110\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"59\" y=\"124\">STEP 1 인지<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"102\" y=\"125\">종별 SIRS / Sepsis-3 기준<\/text>\n<text fill=\"var(--dog)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"148\">[개] T &gt;39.2 / &lt;37.2°C · HR &gt;140 · RR &gt;40<\/text>\n<text fill=\"var(--cat)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"166\">[고양이] T &gt;39.7 / &lt;37.8°C · HR &gt;225 또는 &lt;140<\/text>\n<text fill=\"var(--muted)\" font-size=\"10\" x=\"28\" y=\"186\">※ 고양이 서맥·저체온·복통 3징 주의 · WBC &gt;19.5k/&lt;5k, band &gt;5%<\/text>\n<!-- Arrow -->\n<path d=\"M180 206 L180 222\" stroke=\"#c83e3b\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#c83e3b\" points=\"175,219 185,219 180,226\"><\/polygon>\n<!-- Step 2 -->\n<rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"228\"><\/rect>\n<rect fill=\"#2563eb\" height=\"20\" rx=\"10\" width=\"66\" x=\"26\" y=\"238\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"59\" y=\"252\">STEP 2 진단<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"102\" y=\"253\">배양 · 젖산 · 바이오마커<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"276\">• 혈액배양: 5 mL × 3회 (패혈증 1–3시간 간격, 무균 채취)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"294\">• 젖산(≥2 mmol/L) + qSOFA → 사망률 예측 ↑ (CRP 예후 한계)<\/text>\n<path d=\"M180 316 L180 332\" stroke=\"#2563eb\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#2563eb\" points=\"175,329 185,329 180,336\"><\/polygon>\n<!-- Step 3 -->\n<rect fill=\"var(--surface)\" height=\"96\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"338\"><\/rect>\n<rect fill=\"#0f766e\" height=\"20\" rx=\"10\" width=\"66\" x=\"26\" y=\"348\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"59\" y=\"362\">STEP 3 수액<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"102\" y=\"363\">균형 정질액 볼루스 (Plasma-Lyte)<\/text>\n<text fill=\"var(--dog)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"386\">[개] 15–20 mL/kg IV over 15–30분 (AAHA 2024)<\/text>\n<text fill=\"var(--cat)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"404\">[고양이] 5–10 mL/kg IV over 15–30분 (AAHA 2024)<\/text>\n<text fill=\"var(--muted)\" font-size=\"10\" x=\"28\" y=\"422\">0.9% NaCl 지양(신혈류↓·AKI) · 매 볼루스 직후 관류 재평가<\/text>\n<path d=\"M180 434 L180 450\" stroke=\"#0f766e\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#0f766e\" points=\"175,447 185,447 180,454\"><\/polygon>\n<!-- Step 4 -->\n<rect fill=\"var(--surface)\" height=\"106\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"456\"><\/rect>\n<rect fill=\"#7c3aed\" height=\"20\" rx=\"10\" width=\"76\" x=\"26\" y=\"466\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"64\" y=\"480\">STEP 4 승압제<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"112\" y=\"481\">수액 불응성 저혈압 (MAP &lt;65)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"504\">• 1차: Norepinephrine 0.05–1 mcg/kg/min IV CRI<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"522\">• 보조: Vasopressin 0.5–5 mU/kg/min IV CRI [개]<\/text>\n<text fill=\"var(--muted)\" font-size=\"10\" x=\"28\" y=\"540\">저심박출(POCUS): Dobutamine · 6h↑ 불응: Hydrocortisone 고려<\/text>\n<path d=\"M180 562 L180 578\" stroke=\"#7c3aed\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#7c3aed\" points=\"175,575 185,575 180,582\"><\/polygon>\n<!-- Step 5 -->\n<rect fill=\"var(--surface)\" height=\"90\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"584\"><\/rect>\n<rect fill=\"#b45309\" height=\"20\" rx=\"10\" width=\"84\" x=\"26\" y=\"594\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"68\" y=\"608\">STEP 5 항생제<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"120\" y=\"609\">30–60분 내 IV + 감염원 제거<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"632\">• 광범위 살균 IV (페니실린계 + 플루오로퀴놀론 ± 메트로니다졸)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"650\">• 배양 결과로 de-escalation · 외과적 배농/제거 필수<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"28\" y=\"666\">목표: MAP ≥65 mmHg · 요량 &gt;1 mL/kg/h · 젖산 정상화 · ScvO2 ≥70%<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Deriving Consensus Definition)", "loc": "", "quote": ""}, {"src": "Frontiers Vet Sci 2021 (Sepsis_Fluid therapy.pdf)", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Clinical Applications in Sepsis)", "loc": "", "quote": ""}, {"src": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Clinical Applications in Sepsis)", "loc": "", "quote": ""}, {"src": "ACVIM 2017 VIN (NETs, cfDNA & Biomarkers)", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch 121 (Circulatory Shock)", "loc": "", "quote": ""}, {"src": "AAHA Fluid Therapy 2024 (AAHA_Fluid (2024).pdf)", "loc": "", "quote": ""}, {"src": "Critical Care 3e Part 18 (Pharmacology)", "loc": "", "quote": ""}, {"src": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "Critical Care 3e Part 19 (Antimicrobial Therapy)", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "quote": ""}, {"src": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM 2025 (Deriving Consensus Definition)", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Sepsis & Septic Shock", "subtitle": "감염에 대한 숙주 면역 조절 장애와 장기부전, 불응성 저혈압의 진단·소생·항생제·승압제 통합 정리.", "date": "2026-12-23 (오후)", "session": "오후", "system": "응급·중환자", "species": "", "rowNum": 26, "references": "Nelson 14 Infectious Diseases.pdf; Ettinger 9e Ch 128 (128_-_Sepsis_and_the_Systemic_Inflammatory_Response_Syndrome.pdf); Ettinger 9e Ch 121 (121_-_Circulatory_Shock_Identification_and_Management.pdf); Deriving a Consensus Definition for Sepsis in Small Animals (2025).pdf; Clinical Applications of Recent Developments in Sepsis (2025).pdf; Sepsis_Fluid therapy.pdf; AAHA_Fluid (2024).pdf; PART 18 Pharmacology.pdf; PART 19 Antimicrobial Therapy.pdf; NETs, Cell-Free DNA and Biomarker-Guided Therapy in Sepsis - ACVIM 2017 - VIN.pdf | [v14 보강 완료: _auto_split Critical Care 3e PART 01 Key Critical Care Concepts Ch. 1 (pp. 1–4, Erica L. Reineke)]", "cards": [{"tag": "", "q": "Sepsis-3 기준으로 Septic Shock을 진단하는 핵심 2가지 조건은?", "qHtml": "Sepsis-3 기준으로 Septic Shock을 진단하는 핵심 2가지 조건은?", "a": "충분한 수액 소생 후에도 (1) MAP ≥65 mmHg 유지를 위해 승압제가 필요하고, (2) 혈중 젖산 ≥2 mmol/L인 상태입니다. (인체 사망률 >40%)", "aHtml": "충분한 수액 소생 후에도 (1) MAP ≥65 mmHg 유지를 위해 승압제가 필요하고, (2) 혈중 젖산 ≥2 mmol/L인 상태입니다. (인체 사망률 &gt;40%)", "sub": "", "sources": []}, {"tag": "", "q": "고양이 패혈증에서 개와 달리 흔히 보이는 비전형 3징은?", "qHtml": "고양이 패혈증에서 개와 달리 흔히 보이는 비전형 3징은?", "a": "서맥(HR <140 bpm) · 저체온(<37.8°C) · 복통입니다. 발열이나 빈맥이 없어도 패혈증을 배제하면 안 됩니다.", "aHtml": "서맥(HR &lt;140 bpm) · 저체온(&lt;37.8°C) · 복통입니다. 발열이나 빈맥이 없어도 패혈증을 배제하면 안 됩니다.", "sub": "", "sources": []}, {"tag": "", "q": "개 vs 고양이 SIRS 심박수(HR)와 체온 기준 차이는?", "qHtml": "개 vs 고양이 SIRS 심박수(HR)와 체온 기준 차이는?", "a": "[개] T >39.2°C 또는 <37.2°C, HR >140.\n[고양이] T >39.7°C 또는 <37.8°C, HR >225 또는 <140.\n공통: RR >40, WBC >19.5k/<5k 또는 band >5%.", "aHtml": "[개] T &gt;39.2°C 또는 &lt;37.2°C, HR &gt;140.\n[고양이] T &gt;39.7°C 또는 &lt;37.8°C, HR &gt;225 또는 &lt;140.\n공통: RR &gt;40, WBC &gt;19.5k/&lt;5k 또는 band &gt;5%.", "sub": "", "sources": []}, {"tag": "", "q": "Nelson & Couto 기준 패혈증 환자의 혈액배양 채취 간격과 양은?", "qHtml": "Nelson &amp; Couto 기준 패혈증 환자의 혈액배양 채취 간격과 양은?", "a": "외과적 무균 소독 후 큰 정맥에서 5 mL씩 3회 채취합니다. 안정 환자는 24시간 내, 패혈증 환자는 1–3시간 간격으로 채취하되 항생제 투여를 지연하지 않습니다.", "aHtml": "외과적 무균 소독 후 큰 정맥에서 5 mL씩 3회 채취합니다. 안정 환자는 24시간 내, 패혈증 환자는 1–3시간 간격으로 채취하되 항생제 투여를 지연하지 않습니다.", "sub": "", "sources": []}, {"tag": "", "q": "패혈증 쇼크 초기 소생 시 0.9% NaCl보다 균형 정질액을 선호하는 이유는?", "qHtml": "패혈증 쇼크 초기 소생 시 0.9% NaCl보다 균형 정질액을 선호하는 이유는?", "a": "개에서 0.9% NaCl 투여 시 신혈류량과 GFR이 감소하여 AKI 위험을 높이기 때문입니다. Plasma-Lyte 같은 균형 정질액이 권장됩니다.", "aHtml": "개에서 0.9% NaCl 투여 시 신혈류량과 GFR이 감소하여 AKI 위험을 높이기 때문입니다. Plasma-Lyte 같은 균형 정질액이 권장됩니다.", "sub": "", "sources": []}, {"tag": "", "q": "AAHA 2024 기준 개·고양이 정질액 쇼크 볼루스 용량과 투여 시간은?", "qHtml": "AAHA 2024 기준 개·고양이 정질액 쇼크 볼루스 용량과 투여 시간은?", "a": "[개] 15–20 mL/kg IV over 15–30분.\n[고양이] 5–10 mL/kg IV over 15–30분.\n매 볼루스 직후 혈압·관류·폐부종을 재평가합니다.", "aHtml": "[개] 15–20 mL/kg IV over 15–30분.\n[고양이] 5–10 mL/kg IV over 15–30분.\n매 볼루스 직후 혈압·관류·폐부종을 재평가합니다.", "sub": "", "sources": []}, {"tag": "", "q": "패혈성 쇼크의 1차 승압제와 보조 승압제(개)의 IV CRI 용량은?", "qHtml": "패혈성 쇼크의 1차 승압제와 보조 승압제(개)의 IV CRI 용량은?", "a": "1차: Norepinephrine 0.05–1 mcg/kg/min.\n보조[개]: Vasopressin (AVP) 0.5–5 mU/kg/min.\n(저심박출 확인 시 Dobutamine 추가 고려)", "aHtml": "1차: Norepinephrine 0.05–1 mcg/kg/min.\n보조[개]: Vasopressin (AVP) 0.5–5 mU/kg/min.\n(저심박출 확인 시 Dobutamine 추가 고려)", "sub": "", "sources": []}, {"tag": "", "q": "중증 패혈증에서 적절한 IV 항생제는 언제까지 투여해야 하며, CRP의 한계는?", "qHtml": "중증 패혈증에서 적절한 IV 항생제는 언제까지 투여해야 하며, CRP의 한계는?", "a": "진단 의심 후 30–60분 이내 투여해야 생존율이 개선됩니다. CRP·SAA는 개 패혈증에서 상승하나 예후 예측력은 제한적입니다.", "aHtml": "진단 의심 후 30–60분 이내 투여해야 생존율이 개선됩니다. CRP·SAA는 개 패혈증에서 상승하나 예후 예측력은 제한적입니다.", "sub": "", "sources": []}], "summary": [{"title": "① 정의 · 병태생리 (Sepsis-3 vs SIRS) 출처", "bodyHtml": "<div>\n<ul>\n<li><span>개·고양이 공통<\/span> <strong>Sepsis<\/strong>: 감염이 유발한 <strong>면역 조절 장애(dysregulation)<\/strong>와 전신 염증·장기부전의 연속체. 단순 과염증이 아니라 <strong>SIRS · CARS · MARS · PICS<\/strong>가 동시·교차 진행됨.<\/li>\n<li><strong>그람음성 패혈증 기전<\/strong>: LPS(lipid A) → LBP 결합 → CD14 → TLR-4/MD-2 활성화 → TNF-α, IL-6, CXCL-8, HMGB-1, NO 분비(“cytokine storm”), 호중구 세포외 덫(<strong>NETs<\/strong>) 방출.<\/li>\n<li><strong>혈관·장기 손상<\/strong>: <strong>내피 당질층(endothelial glycocalyx)<\/strong> 손상 → 혈관투과성 증가·저알부민혈증·미세순환 장애·심근억제(myocardial depression) 및 MODS 진행.<\/li>\n<li><strong>Sepsis-3 전환 논의(ACVIM 2025)<\/strong>: 인체 Sepsis-3는 SIRS 대신 <strong>SOFA 변화량(≥2점)<\/strong> 및 간이 선별 <strong>qSOFA(“HAT”: SBP ≤100, GCS &lt;15, RR ≥22)<\/strong>를 도입. <strong>Septic shock<\/strong> = 충분한 수액 소생 후에도 <strong>MAP ≥65 mmHg 유지를 위해 승압제 필요 + 젖산 ≥2 mmol/L<\/strong> (인체 사망률 &gt;40%). 수의학에서는 3단계 합의 재정립이 진행 중.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2025 (Deriving Consensus Definition)", "loc": "", "excerpt": ""}, {"source": "Frontiers Vet Sci 2021 (Sepsis_Fluid therapy.pdf)", "loc": "", "excerpt": ""}]}, {"title": "② 종별 SIRS 기준 · 임상 양상 차이 출처", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>항목<\/th><th><span>개 전용<\/span><\/th><th><span>고양이 전용<\/span><\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td>체온<\/td><td>&gt;102.6°F (&gt;39.2°C) 또는 &lt;99.0°F (&lt;37.2°C)<\/td><td>&gt;103.5°F (&gt;39.7°C) 또는 &lt;100.0°F (&lt;37.8°C)<\/td><\/tr>\n<tr><td>심박수(bpm)<\/td><td>&gt;140<\/td><td><strong>&gt;225 또는 &lt;140<\/strong><\/td><\/tr>\n<tr><td>호흡수(rpm)<\/td><td>&gt;40<\/td><td>&gt;40<\/td><\/tr>\n<tr><td>WBC / band<\/td><td>&gt;19,500 또는 &lt;5,000/μL, 또는 band &gt;5%<\/td><td>&gt;19,500 또는 &lt;5,000/μL, 또는 band &gt;5%<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div>\n<strong>[고양이 전용] 주의<\/strong>: 고양이는 개와 달리 <strong>서맥(HR &lt;140) · 저체온 · 복통<\/strong>이 특징적·비전형적으로 잘 나타나며, 발열·빈맥이 없더라도 패혈증을 배제하면 안 됨.\n        <\/div>\n<p>※ 참고: Ettinger Table 128.1 원문 인쇄본은 화씨(&gt;102.6°F / &lt;99°F)는 정확하나 괄호 속 섭씨 표기가 상호 전치되어 있어 실제 환산치(&gt;39.2°C / &lt;37.2°C)로 바로잡아 표기함.<\/p>\n<div>\n<table>\n<thead><tr><th>악화 경고 범주 (SACCM 3e Table 1.1·1.2)<\/th><th>개·고양이 정량 컷오프<\/th><th>임상 해석 및 처치 포인트<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>순환·관류<\/strong><\/td><td>Doppler SBP &lt;90 mmHg · Lactate &gt;2.5 mmol/L<\/td><td><strong>Shock Index (HR÷SBP)<\/strong>: 개 <strong>&gt;1.0<\/strong>, 고양이 <strong>&gt;1.6<\/strong> 시 초기 보상성 쇼크 의심<\/td><\/tr>\n<tr><td><strong>호흡·산염기<\/strong><\/td><td>SpO₂ &lt;95% / PaO₂ &lt;80 · PaCO₂ &gt;50 · pH &lt;7.35<\/td><td>빈호흡 개 &gt;20, 고양이 &gt;40 회/분 (Base deficit 지표 병행 평가)<\/td><\/tr>\n<tr><td><strong>대사·신장·혈액<\/strong><\/td><td>BG &lt;60 / &gt;180 · iCa &lt;0.8 · Cr ≥+0.3 mg/dL · WBC &lt;6 / &gt;16k(&gt;3% bands)<\/td><td>혈소판감소증, PT/PTT <strong>&gt;25% 연장<\/strong>은 조기 응고장애/DIC 신호<\/td><\/tr>\n<tr><td><strong>저알부민혈증·교질액<\/strong><\/td><td>Refractometer TS 저하 · POCUS 체강 저류 평가<\/td><td><strong>HES(합성 교질액) 투여 시 굴절계 TS 간섭<\/strong> 가능 → 혈청 알부민 또는 COP 직접 측정 권장<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<\/div>", "sources": [{"source": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2025 (Clinical Applications in Sepsis)", "loc": "", "excerpt": ""}]}, {"title": "③ 진단 · 배양 · 바이오마커 출처", "bodyHtml": "<div>\n<h3>균혈증 &amp; 혈액배양 (Nelson &amp; Couto)<\/h3>\n<ul>\n<li><span>개·고양이 공통<\/span> 균혈증은 일과성(치과 처치 등)·간헐성(비뇨생식기·위장관 유래)·지속성(심내막염)으로 구분.<\/li>\n<li><strong>혈액배양 채취 원칙<\/strong>: 외과적 무균 소독 후 큰 정맥에서 <strong>5 mL씩 3회<\/strong> 채취(안정 환자 24시간 내, <strong>패혈증 환자 1–3시간 간격<\/strong>). 단, <strong>항생제 투여를 배양 결과 대기 때문에 지연해서는 안 됨<\/strong>.<\/li>\n<\/ul>\n<h3>신속 동정 &amp; 바이오마커<\/h3>\n<ul>\n<li><strong>젖산(Lactate) + qSOFA<\/strong>: ICU 입원 개에서 qSOFA에 혈중 젖산을 결합하면 사망률 예측력이 향상됨.<\/li>\n<li><strong>급성기 단백(CRP · SAA)<\/strong>: 개 패혈증에서 상승하지만 <strong>예후 예측력은 제한적<\/strong>(VIN 2017).<\/li>\n<li><strong>차세대 지표<\/strong>: PCT(프로칼시토닌), <strong>NETs · 세포유리 DNA(cfDNA)<\/strong>, NLR(호중구/림프구 비), MALDI-TOF 신속 균주 동정이 연구·적용 중.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2025 (Clinical Applications in Sepsis)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2017 VIN (NETs, cfDNA & Biomarkers)", "loc": "", "excerpt": ""}]}, {"title": "④ 응급 수액 소생 · 승압제 · 강심제 출처", "bodyHtml": "<div>\n<h3>1) 균형 정질액 볼루스 &amp; 재평가<\/h3>\n<ul>\n<li><strong>균형 정질액 우선<\/strong>(예: Plasma-Lyte): 0.9% NaCl은 개에서 신혈류량·GFR 감소 및 AKI 위험을 높일 수 있어 지양(Ettinger 128).<\/li>\n<li><span>개 전용<\/span> <strong>AAHA 2024<\/strong>: <strong>15–20 mL/kg IV<\/strong> over 15–30분 (Ettinger 121: 총 혈액량 90 mL/kg의 20–25%를 10–20분간).<\/li>\n<li><span>고양이 전용<\/span> <strong>AAHA 2024<\/strong>: <strong>5–10 mL/kg IV<\/strong> over 15–30분 (Ettinger 121: 총 혈액량 50 mL/kg의 20–25%를 10–20분간).<\/li>\n<li>매 볼루스 직후 관류 지표·혈압·폐부종 여부를 재평가. 교질액 적응 시 <strong>2–5 mL/kg IV over 10분<\/strong>.<\/li>\n<\/ul>\n<h3>2) 승압제 · 강심제 (수액 불응성 쇼크)<\/h3>\n<div>\n<table>\n<thead><tr><th>약물<\/th><th>CRI 용량 (CC 3e Part 18)<\/th><th>역할 · 주의<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>Norepinephrine<\/strong><\/td><td><strong>0.05–1 mcg/kg/min<\/strong><\/td><td>1차 선택 승압제(α1 강·β1 약)<\/td><\/tr>\n<tr><td><strong>Vasopressin (AVP)<\/strong><\/td><td><strong>0.5–5 mU/kg/min<\/strong> <span>개<\/span><\/td><td>NE 불응성 혈관확장 쇼크 보조<\/td><\/tr>\n<tr><td><strong>Phenylephrine<\/strong><\/td><td>0.5–5 mcg/kg/min<\/td><td>순수 α1 작용(심박출량 저하 가능)<\/td><\/tr>\n<tr><td><strong>Dobutamine<\/strong><\/td><td>POCUS로 저심박출 확인 시<\/td><td>강심제(Ettinger 128)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p>소생 목표: MAP ≥65 mmHg, 요량 &gt;1 mL/kg/h, 젖산 정상화, ScvO2 ≥70%(또는 혼합정맥혈 ≥65%).<\/p>\n<\/div>", "sources": [{"source": "Ettinger 9e Ch 121 (Circulatory Shock)", "loc": "", "excerpt": ""}, {"source": "AAHA Fluid Therapy 2024 (AAHA_Fluid (2024).pdf)", "loc": "", "excerpt": ""}, {"source": "Critical Care 3e Part 18 (Pharmacology)", "loc": "", "excerpt": ""}]}, {"title": "⑤ 항생제 타이밍 · 감염원 제거 · 보조 치료 출처", "bodyHtml": "<div>\n<ul>\n<li><strong>골든 아워(30–60분)<\/strong>: 패혈성 쇼크·중증 패혈증에서 첫 <strong>1시간 이내<\/strong> 적절한 정맥 살균성 광범위 항생제 투여가 생존율을 크게 좌우함.<\/li>\n<li><strong>경험적 IV 조합 (Nelson &amp; Ettinger)<\/strong>: 그람양성·음성·혐기성 포괄 — 예: <strong>페니실린계(ampicillin 등) + 플루오로퀴놀론(enrofloxacin)<\/strong> 또는 아미노글리코사이드, 필요 시 <strong>metronidazole<\/strong> 추가 후 배양·감수성 결과에 따라 단계적 축소(de-escalation).<\/li>\n<li><strong>PK/PD &amp; ARC 주의<\/strong>: 아미노글리코사이드는 농도의존적(<strong>Cmax/MIC 8–10<\/strong>, AUC24/MIC &gt;75). 중환자에서는 신배설 증가(<strong>augmented renal clearance<\/strong>)로 치료 실패 위험이 있음.<\/li>\n<li><strong>감염원 제거(Source control)<\/strong>: 농양·자궁축농증·복막염 등 외과적 배농·괴사조직 제거가 항생제만큼 필수적.<\/li>\n<li><strong>보조 관리<\/strong>: 저혈당·전해질 교정, 6시간 이상 불응성 쇼크 시 <strong>상대적 부신부전(hydrocortisone)<\/strong> 고려, 구토(ondansetron/maropitant)·장운동 저하 관리, 산소 공급.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "excerpt": ""}, {"source": "Critical Care 3e Part 19 (Antimicrobial Therapy)", "loc": "", "excerpt": ""}]}, {"title": "⑥ 참고 문헌 · 출처 투명성 핵심", "bodyHtml": "<div>\n<h3>직접 열람·인용 파일 (총 10종)<\/h3>\n<ul>\n<li><strong>Nelson &amp; Couto<\/strong>: <code>14 Infectious Diseases.pdf<\/code> (균혈증·혈액배양·경험적 IV 항생제)<\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>128_-_Sepsis_and_the_Systemic_Inflammatory_Response_Syndrome.pdf<\/code><\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>121_-_Circulatory_Shock_Identification_and_Management.pdf<\/code><\/li>\n<li><code>Deriving a Consensus Definition for Sepsis in Small Animals (2025).pdf<\/code> (ACVIM 2025)<\/li>\n<li><code>Clinical Applications of Recent Developments in Sepsis (2025).pdf<\/code> (ACVIM 2025)<\/li>\n<li><code>Sepsis_Fluid therapy.pdf<\/code> (Frontiers Vet Sci, 2021)<\/li>\n<li><code>AAHA_Fluid (2024).pdf<\/code><\/li>\n<li><code>PART 18 Pharmacology.pdf<\/code> (Critical Care Medicine 3e)<\/li>\n<li><code>PART 19 Antimicrobial Therapy.pdf<\/code> (Critical Care Medicine 3e)<\/li>\n<li><code>NETs, Cell-Free DNA and Biomarker-Guided Therapy in Sepsis - ACVIM 2017 - VIN.pdf<\/code><\/li>\n<\/ul>\n<div>\n<strong>대용량 미열람 안내(10 MB 초과)<\/strong>: <code>Sepsis_and_Septic_Shock.pdf<\/code> (67.6 MB), <code>PART 01 Key Critical Care Concepts.pdf<\/code> (17.1 MB), <code>18.쇼크_조유재.pdf<\/code> (16.2 MB)는 10 MB 초과로 직접 열람하지 않고 상기 10종으로 교차 검증함.\n        <\/div>\n<ul>\n<li><strong>Small Animal Critical Care Medicine 3e PART 01 (Ch. 1, pp. 1–4, Erica L. Reineke):<\/strong> Table 1.1·1.2 중환자 악화 경고 지표, Shock Index 기준, 합성 교질액(HES) Refractometer TS 간섭 주의.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2025 (Deriving Consensus Definition)", "loc": "", "excerpt": ""}]}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "1. 패혈증의 본질: 면역 조절 장애", "bodyHtml": "b-both"}, {"kicker": "SLIDE 2 / 10", "title": "2. Sepsis-3와 수의 합의(ACVIM 2025)", "bodyHtml": "b-both"}, {"kicker": "SLIDE 3 / 10", "title": "3. 개 SIRS 기준 (Ettinger 128)", "bodyHtml": "b-dog"}, {"kicker": "SLIDE 4 / 10", "title": "4. 고양이 SIRS &amp; 비전형 3징", "bodyHtml": "b-cat"}, {"kicker": "SLIDE 5 / 10", "title": "5. 균혈증 &amp; 혈액배양 (Nelson)", "bodyHtml": "b-both"}, {"kicker": "SLIDE 6 / 10", "title": "6. 바이오마커 &amp; 신속 동정", "bodyHtml": "b-both"}, {"kicker": "SLIDE 7 / 10", "title": "7. 초기 수액 소생 전략", "bodyHtml": "b-both"}, {"kicker": "SLIDE 8 / 10", "title": "8. 승압제 · 강심제 (CC 3e Part 18)", "bodyHtml": "b-both"}, {"kicker": "SLIDE 9 / 10", "title": "9. 항생제 골든아워 &amp; 감염원 제거", "bodyHtml": "b-both"}, {"kicker": "SLIDE 10 / 10", "title": "10. 소생 목표 &amp; 보조 관리", "bodyHtml": "b-both"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Sepsis and Septic Shock 1시간 번들 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 690\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<lineargradient id=\"hdr\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\">\n<stop offset=\"0%\" stop-color=\"#c83e3b\"><\/stop>\n<stop offset=\"100%\" stop-color=\"#7f1d1d\"><\/stop>\n<\/lineargradient>\n<\/defs>\n<rect fill=\"var(--surface-alt)\" height=\"690\" rx=\"18\" width=\"360\" x=\"0\" y=\"0\"><\/rect>\n<rect fill=\"url(#hdr)\" height=\"72\" rx=\"14\" width=\"336\" x=\"12\" y=\"12\"><\/rect>\n<text fill=\"#fff\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"42\">SEPSIS &amp; SEPTIC SHOCK<\/text>\n<text fill=\"#fecaca\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" x=\"180\" y=\"64\">개·고양이 핵심 응급 프로토콜 (1시간 번들)<\/text>\n<!-- Step 1 -->\n<rect fill=\"var(--surface)\" height=\"106\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"100\"><\/rect>\n<rect fill=\"#c83e3b\" height=\"20\" rx=\"10\" width=\"66\" x=\"26\" y=\"110\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"59\" y=\"124\">STEP 1 인지<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"102\" y=\"125\">종별 SIRS / Sepsis-3 기준<\/text>\n<text fill=\"var(--dog)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"148\">[개] T &gt;39.2 / &lt;37.2°C · HR &gt;140 · RR &gt;40<\/text>\n<text fill=\"var(--cat)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"166\">[고양이] T &gt;39.7 / &lt;37.8°C · HR &gt;225 또는 &lt;140<\/text>\n<text fill=\"var(--muted)\" font-size=\"10\" x=\"28\" y=\"186\">※ 고양이 서맥·저체온·복통 3징 주의 · WBC &gt;19.5k/&lt;5k, band &gt;5%<\/text>\n<!-- Arrow -->\n<path d=\"M180 206 L180 222\" stroke=\"#c83e3b\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#c83e3b\" points=\"175,219 185,219 180,226\"><\/polygon>\n<!-- Step 2 -->\n<rect fill=\"var(--surface)\" height=\"88\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"228\"><\/rect>\n<rect fill=\"#2563eb\" height=\"20\" rx=\"10\" width=\"66\" x=\"26\" y=\"238\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"59\" y=\"252\">STEP 2 진단<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"102\" y=\"253\">배양 · 젖산 · 바이오마커<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"276\">• 혈액배양: 5 mL × 3회 (패혈증 1–3시간 간격, 무균 채취)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"294\">• 젖산(≥2 mmol/L) + qSOFA → 사망률 예측 ↑ (CRP 예후 한계)<\/text>\n<path d=\"M180 316 L180 332\" stroke=\"#2563eb\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#2563eb\" points=\"175,329 185,329 180,336\"><\/polygon>\n<!-- Step 3 -->\n<rect fill=\"var(--surface)\" height=\"96\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"338\"><\/rect>\n<rect fill=\"#0f766e\" height=\"20\" rx=\"10\" width=\"66\" x=\"26\" y=\"348\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"59\" y=\"362\">STEP 3 수액<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"102\" y=\"363\">균형 정질액 볼루스 (Plasma-Lyte)<\/text>\n<text fill=\"var(--dog)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"386\">[개] 15–20 mL/kg IV over 15–30분 (AAHA 2024)<\/text>\n<text fill=\"var(--cat)\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"404\">[고양이] 5–10 mL/kg IV over 15–30분 (AAHA 2024)<\/text>\n<text fill=\"var(--muted)\" font-size=\"10\" x=\"28\" y=\"422\">0.9% NaCl 지양(신혈류↓·AKI) · 매 볼루스 직후 관류 재평가<\/text>\n<path d=\"M180 434 L180 450\" stroke=\"#0f766e\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#0f766e\" points=\"175,447 185,447 180,454\"><\/polygon>\n<!-- Step 4 -->\n<rect fill=\"var(--surface)\" height=\"106\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"456\"><\/rect>\n<rect fill=\"#7c3aed\" height=\"20\" rx=\"10\" width=\"76\" x=\"26\" y=\"466\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"64\" y=\"480\">STEP 4 승압제<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"112\" y=\"481\">수액 불응성 저혈압 (MAP &lt;65)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"504\">• 1차: Norepinephrine 0.05–1 mcg/kg/min IV CRI<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"522\">• 보조: Vasopressin 0.5–5 mU/kg/min IV CRI [개]<\/text>\n<text fill=\"var(--muted)\" font-size=\"10\" x=\"28\" y=\"540\">저심박출(POCUS): Dobutamine · 6h↑ 불응: Hydrocortisone 고려<\/text>\n<path d=\"M180 562 L180 578\" stroke=\"#7c3aed\" stroke-linecap=\"round\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"#7c3aed\" points=\"175,575 185,575 180,582\"><\/polygon>\n<!-- Step 5 -->\n<rect fill=\"var(--surface)\" height=\"90\" rx=\"12\" stroke=\"var(--border)\" width=\"328\" x=\"16\" y=\"584\"><\/rect>\n<rect fill=\"#b45309\" height=\"20\" rx=\"10\" width=\"84\" x=\"26\" y=\"594\"><\/rect>\n<text fill=\"#fff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"68\" y=\"608\">STEP 5 항생제<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" x=\"120\" y=\"609\">30–60분 내 IV + 감염원 제거<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"632\">• 광범위 살균 IV (페니실린계 + 플루오로퀴놀론 ± 메트로니다졸)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"28\" y=\"650\">• 배양 결과로 de-escalation · 외과적 배농/제거 필수<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"28\" y=\"666\">목표: MAP ≥65 mmHg · 요량 &gt;1 mL/kg/h · 젖산 정상화 · ScvO2 ≥70%<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "Ettinger 9e Ch 128 (Sepsis & SIRS)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2025 (Deriving Consensus Definition)", "loc": "", "excerpt": ""}, {"source": "Frontiers Vet Sci 2021 (Sepsis_Fluid therapy.pdf)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2025 (Clinical Applications in Sepsis)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto Ch 92 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "ACVIM 2017 VIN (NETs, cfDNA & Biomarkers)", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch 121 (Circulatory Shock)", "loc": "", "excerpt": ""}, {"source": "AAHA Fluid Therapy 2024 (AAHA_Fluid (2024).pdf)", "loc": "", "excerpt": ""}, {"source": "Critical Care 3e Part 18 (Pharmacology)", "loc": "", "excerpt": ""}, {"source": "Critical Care 3e Part 19 (Antimicrobial Therapy)", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Immune-Mediated Hemolytic Anemia (IMHA)", "subtitle": "ACVIM_IMHA_Diagnosis (2018).pdf; ACVIM_IMHA_Treatment (2019).pdf; 174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e Ch. 174); 13 Hematology.pdf (Nelson & Couto 6e Ch. 82); 11 Immune-Mediated Disorders.pdf (Nelson & Couto 6e Ch. 70); 28 Hematology and Immunology.pdf (The Cat Ch. 28)", "date": "2026-12-22", "session": "", "system": "혈액·면역", "species": "", "rowNum": 22, "references": "ACVIM_IMHA_Diagnosis (2018).pdf; ACVIM_IMHA_Treatment (2019).pdf; 174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e Ch. 174); 13 Hematology.pdf (Nelson & Couto 6e Ch. 82); 11 Immune-Mediated Disorders.pdf (Nelson & Couto 6e Ch. 70); 28 Hematology and Immunology.pdf (The Cat Ch. 28)", "cards": [{"tag": "개·고양이 공통", "q": "IgG vs IgM 자가항체가 유발하는 용혈 기전과 대표 도말 소견의 차이는?", "qHtml": "IgG vs IgM 자가항체가 유발하는 용혈 기전과 대표 도말 소견의 차이는?", "a": "IgG: 대식세포 Fc 수용체 매개 혈관외 용혈 (비장·간) → 구상적혈구 . IgM: 대식세포에 IgM Fc 수용체 없음 → 보체 활성화/MAC → 혈관내 용혈 → 혈색소혈증·혈색소뇨· 고스트 셀 .", "aHtml": "<strong>IgG:<\/strong> 대식세포 Fc 수용체 매개 <strong>혈관외 용혈<\/strong>(비장·간) → <strong>구상적혈구<\/strong>.<br/><strong>IgM:<\/strong> 대식세포에 IgM Fc 수용체 없음 → 보체 활성화/MAC → <strong>혈관내 용혈<\/strong> → 혈색소혈증·혈색소뇨·<strong>고스트 셀<\/strong>.", "sub": "", "sources": []}, {"tag": "개 전용", "q": "내원 시 비재생성 빈혈이라면 IMHA를 배제할 수 있나요?", "qHtml": "내원 시 비재생성 빈혈이라면 IMHA를 배제할 수 있나요?", "a": "배제 불가! ACVIM 2018 진단 합의안에 따르면 내원 당시 개의 약 30% 가 비재생성 빈혈로 내원합니다. (초기 골수 미반응 또는 전구세포 공격)", "aHtml": "<strong>배제 불가!<\/strong> ACVIM 2018 진단 합의안에 따르면 내원 당시 개의 약 <strong>30%<\/strong>가 비재생성 빈혈로 내원합니다. (초기 골수 미반응 또는 전구세포 공격)", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "왜 구상적혈구증(Spherocytosis)을 고양이 IMHA 진단 기준으로 쓰면 안 되나요?", "qHtml": "왜 구상적혈구증(Spherocytosis)을 고양이 IMHA 진단 기준으로 쓰면 안 되나요?", "a": "고양이 적혈구는 크기가 작고 중심 창백부(central pallor)가 일관되게 보이지 않기 때문 입니다. 개에서만 진단 기준으로 사용합니다 (≥5개/×100 유침시야 시 특이도 95%).", "aHtml": "고양이 적혈구는 크기가 작고 <strong>중심 창백부(central pallor)가 일관되게 보이지 않기 때문<\/strong>입니다. 개에서만 진단 기준으로 사용합니다 (≥5개/×100 유침시야 시 특이도 95%).", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "생리식염수 응집 검사(SAT)의 권장 희석 비율과 추가 세척이 필요한 경우는?", "qHtml": "생리식염수 응집 검사(SAT)의 권장 희석 비율과 추가 세척이 필요한 경우는?", "a": "1:4 (혈액 1방울 + 식염수 4방울) 권장 (빈혈 개 특이도 ~100%; 1:1은 85%로 위양성 우려). 결과가 애매하거나 고단백(FIP·골수종 등)·심한 연전현상 시 3회 세척 및 실온~37°C 식염수 사용.", "aHtml": "<strong>1:4 (혈액 1방울 + 식염수 4방울)<\/strong> 권장 (빈혈 개 특이도 ~100%; 1:1은 85%로 위양성 우려). 결과가 애매하거나 고단백(FIP·골수종 등)·심한 연전현상 시 <strong>3회 세척<\/strong> 및 실온~37°C 식염수 사용.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "ACVIM 2018 기준 IMHA 확진(Diagnostic) 공식은?", "qHtml": "ACVIM 2018 기준 IMHA 확진(Diagnostic) 공식은?", "a": "빈혈 확인 + 면역매개 파괴 지표 ≥2개 (또는 세척 후 SAT 지속 양성 ) + 용혈 증거 ≥1개 + 타 빈혈 원인 배제. (세척 후 응집 지속 시 DAT 생략 가능)", "aHtml": "빈혈 확인 + <strong>면역매개 파괴 지표 ≥2개<\/strong>(또는 <strong>세척 후 SAT 지속 양성<\/strong>) + <strong>용혈 증거 ≥1개<\/strong> + 타 빈혈 원인 배제. (세척 후 응집 지속 시 DAT 생략 가능)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "IMHA 환자의 수혈 제제 선택과 혈액형/교차시험 주의점은?", "qHtml": "IMHA 환자의 수혈 제제 선택과 혈액형/교차시험 주의점은?", "a": "등혈량성 빈혈이므로 전혈보다 농축적혈구(pRBC) 우선. 개는 자가응집으로 DEA 1.1 위양성 가능, 고양이는 Mik 항원 등 비정형 항원 방지를 위해 혈액형 확인 후에도 교차시험 권장.", "aHtml": "등혈량성 빈혈이므로 전혈보다 <strong>농축적혈구(pRBC)<\/strong> 우선. 개는 자가응집으로 <strong>DEA 1.1 위양성<\/strong> 가능, 고양이는 <strong>Mik 항원<\/strong> 등 비정형 항원 방지를 위해 혈액형 확인 후에도 <strong>교차시험<\/strong> 권장.", "sub": "", "sources": []}, {"tag": "개 전용", "q": "Nelson & Couto와 ACVIM 2019 합의안이 정반대로 말하는 2차 면역억제제는?", "qHtml": "Nelson &amp; Couto와 ACVIM 2019 합의안이 정반대로 말하는 2차 면역억제제는?", "a": "Cyclophosphamide! 교과서(Nelson & Couto p.1350)는 급성 악화 개에서 단회 투여를 언급하지만, ACVIM 2019는 개에서 투여 반대(Strong) 를 권고합니다(이득 없고 장기 예후 악화 우려).", "aHtml": "<strong>Cyclophosphamide!<\/strong> 교과서(Nelson &amp; Couto p.1350)는 급성 악화 개에서 단회 투여를 언급하지만, <strong>ACVIM 2019는 개에서 투여 반대(Strong)<\/strong>를 권고합니다(이득 없고 장기 예후 악화 우려).", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 IMHA에서 금기인 면역억제제와 스테로이드 선택 원칙은?", "qHtml": "고양이 IMHA에서 금기인 면역억제제와 스테로이드 선택 원칙은?", "a": "Azathioprine 금기 (심한 골수억제 유발 → Chlorambucil 또는 Cyclosporine 사용). 또한 장내 흡수·간 전환율 저하 우려로 프레드니손 대신 활성형 Prednisolone 우선 권장.", "aHtml": "<strong>Azathioprine 금기<\/strong>(심한 골수억제 유발 → Chlorambucil 또는 Cyclosporine 사용). 또한 장내 흡수·간 전환율 저하 우려로 프레드니손 대신 활성형 <strong>Prednisolone<\/strong> 우선 권장.", "sub": "", "sources": []}, {"tag": "개 전용", "q": "IMHA 개에서 첫 2주 사망 위험이 가장 높은 합병증과 항혈전제 우선순위는?", "qHtml": "IMHA 개에서 첫 2주 사망 위험이 가장 높은 합병증과 항혈전제 우선순위는?", "a": "폐혈전색전증(PTE) . 피브린 위주 정맥혈전이므로 항응고제 우선 (anti-Xa 조절 UFH > LMWH/리바록사반). 항혈소판제 선택 시 아스피린보다 Clopidogrel 우선. 앞대정맥 혈전 우려로 CVC 지양.", "aHtml": "<strong>폐혈전색전증(PTE)<\/strong>. 피브린 위주 정맥혈전이므로 <strong>항응고제 우선<\/strong>(anti-Xa 조절 UFH &gt; LMWH/리바록사반). 항혈소판제 선택 시 아스피린보다 <strong>Clopidogrel<\/strong> 우선. 앞대정맥 혈전 우려로 CVC 지양.", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 분류 · 개 vs 고양이 소인", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 제2형 과민반응으로 적혈구 표면 항원에 자가항체가 결합하여 조기 파괴되는 질환입니다. <\/p>\n<ul>\n<li><strong>IgG 매개(혈관외 용혈):<\/strong> 비장·간 대식세포의 Fc 수용체 식작용 → 막 일부 소실 시 <strong>구상적혈구(spherocyte)<\/strong> 형성<\/li>\n<li><strong>IgM 매개(혈관내 용혈):<\/strong> 대식세포는 IgM Fc 수용체가 없음 → 보체 활성화 → 막공격복합체(MAC) 형성 → 혈색소혈증·혈색소뇨·<strong>고스트 셀(ghost cell)<\/strong><\/li>\n<li><strong>비재생성 주의:<\/strong> 내원 시 <span>[개 전용]<\/span> 약 <strong>30%<\/strong>는 비재생성 빈혈로 내원하므로 망상적혈구 저하만으로 배제 불가 <\/li>\n<\/ul>\n<table>\n<thead><tr><th>구분<\/th><th>개 <span>[개 전용]<\/span><\/th><th>고양이 <span>[고양이 전용]<\/span><\/th><\/tr><\/thead>\n<tbody>\n<tr><td>주요 원인<\/td><td>원발성(비연관성) 우세 (순종 최대 90%)<\/td><td>이차성 배제 필수 (<i>M. haemofelis<\/i>, FeLV/FIV, 림프종, 메티마졸)<\/td><\/tr>\n<tr><td>품종/연령<\/td><td>중앙 연령 5–7세, 암컷 약간 우세 (코커·비숑·올드잉글리시 쉽독·푸들 등)<\/td><td>원발성은 2–6세 젊은 성묘 보고(명확한 품종/성별 소인 없음)<\/td><\/tr>\n<tr><td>동반 합병증<\/td><td>좌방이동 호중구증가증·DIC·PTE·Evans 증후군 빈번<\/td><td>PTE·DIC·Evans 증후군·좌방이동 호중구증가증 드묾<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p> <\/p>\n<\/div>", "sources": [{"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 2)", "loc": "", "quote": "Pathogenic autoantibodies target erythrocyte membrane epitopes, providing a mechanism for fraction crystallizable receptor-mediated extravascular hemolysis mediated by macrophages. Complement can interact with antibodies bound to erythrocytes, facilitating extravascular hemolysis or causing intravascular hemolysis by formation of the membrane attack complex."}, {"src": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Ch. 174)", "loc": "", "quote": "Since macrophages do not exhibit receptors for the Fc portion of IgM antibodies, the destruction of IgM-loaded RBCs is mediated by complement."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4)", "loc": "", "quote": "Lack of regeneration (as assessed by reticulocyte count) does not eliminate IMHA because approximately 30% of dogs have non-regenerative anemia at presentation."}, {"src": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Table 174.1)", "loc": "", "quote": "Non-associative IMHA occurs in dogs of all ages (median age 5-7 years)... A sex or breed predisposition has not been reported in cats; in one study, 12 of 19 cats were <3 years of age."}, {"src": "11 Immune-Mediated Disorders.pdf (Nelson & Couto, Table 70.2)", "loc": "", "quote": "Purebred dogs represent up to 90% of the cases of primary immune-mediated hemolytic anemia, further supporting a familial component to the immunopathologic disease."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "Young adult cats (2 to 6 years of age) are most likely to develop primary IMHA."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "pulmonary thromboembolism, so common in dogs with IMHA, is rare in cats... Lack of leukocytosis or neutrophilia with left shift in cats, Evans syndrome is rare in cats, DIC is uncommon in cats."}]}, {"title": "② 진단 알고리즘 (ACVIM 2018 Consensus)", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 빈혈 확인 후 ① <strong>면역매개 파괴 지표<\/strong>와 ② <strong>용혈 증거<\/strong>(고빌리루빈혈증·혈색소혈증·혈색소뇨·고스트 셀)를 단계적으로 평가합니다. 자동 혈구계산기 Hct는 응집 시 부정확하므로 <strong>원심분리 PCV<\/strong>로 확인합니다. <\/p>\n<ul>\n<li><strong>확진(Diagnostic):<\/strong> 파괴 지표 ≥2개(또는 <strong>세척 후 SAT 지속 양성<\/strong>) + 용혈 증거 ≥1개 + 타 원인 배제<\/li>\n<li><strong>구상적혈구증 <span>[개 전용]<\/span>:<\/strong> 고양이 RBC는 중심 창백부가 불명확해 진단 기준 사용 금지! 개 도말 단층 부위에서 <strong>≥5개/×100 유침시야<\/strong> 시 특이도 95%(민감도 63%). 아연·아세트아미노펜·사독·미세혈관병·저장혈 수혈 후 위양성 주의. <\/li>\n<li><strong>생리식염수 응집 검사(SAT) <span>[개·고양이 공통]<\/span>:<\/strong> 혈액:생리식염수 <strong>1:1<\/strong>은 빈혈 개에서 특이도 85%로 위양성 빈번 → <strong>1:4(혈액 1방울+식염수 4방울)<\/strong> 권장(특이도 ~100%). 고단백(FIP, 골수종 등)·심한 연전현상 시 <strong>3회 세척<\/strong> 및 <strong>실온~37°C<\/strong> 식염수 사용. <\/li>\n<li><strong>직접 쿰스 검사(DAT) <span>[개·고양이 공통]<\/span>:<\/strong> 민감도 개 61–82%, 고양이 82%(음성이라도 배제 불가). 세척 후 응집 지속 시 DAT 추가 불필요. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_IMHA_Diagnosis (2018).pdf (Fig. 2, p. 5)", "loc": "", "quote": "at least 2 should be present, or a positive SAT that persists with washing, to make a firm diagnosis of IMHA. Signs of hemolysis should then be assessed, at least 1 of which should be present for a firm diagnosis."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4–6)", "loc": "", "quote": "Spherocytes should be used as a diagnostic criterion only in dogs because feline erythrocytes do not consistently display central pallor... ≥5 spherocytes/×100 oil immersion field yielded 63% sensitivity and 95% specificity for IMHA in dogs."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "The hallmark of IMHA in dogs, spherocytosis, is unlikely to be identified in cats as feline RBCs are generally too small to consistently show central pallor."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "quote": "Saline agglutination testing performed by mixing 4 drops of saline with 1 drop of blood has a reported specificity of 100% (95% CI, 95%-100%) for IMHA in dogs. Mixing blood and saline 1:1 yielded a specificity of 95% (85% when only anemic dogs were considered)."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "quote": "For DAT, sensitivity ranged from 61 to 82% for dogs and 82% for cats... If the DAT cannot be performed because agglutination persists after washing, the combination of anemia, hemolysis, and persistent agglutination is sufficient for diagnosis of IMHA."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "Sensitivity of the direct Coombs’ test in cats is reported to be 82% and specificity to be 95% to 100%."}]}, {"title": "③ 수혈 및 혈액형 · 교차시험", "bodyHtml": "<div>\n<ul>\n<li><strong>수혈 적응증 <span>[개·고양이 공통]<\/span>:<\/strong> 단순 PCV 수치가 아닌 <strong>조직 산소 공급 저하 징후<\/strong>(호흡곤란·빈맥·기좌호흡·기력저하) 기준. IMHA는 등혈량성 빈혈이므로 전혈보다 <strong>농축적혈구(pRBC)<\/strong> 우선.<\/li>\n<li><strong>자가응집 오류 주의 <span>[개 전용]<\/span>:<\/strong> 응집으로 인해 혈액형 카드에서 <strong>DEA 1.1 위양성<\/strong> 가능. 키트 제조사 지침 확인 필수.<\/li>\n<li><strong>교차시험 <span>[고양이 전용]<\/span>:<\/strong> A/B/AB 혈액형을 알아도 <strong>Mik 항원<\/strong> 등 비정형 적혈구 항원 방지를 위해 수혈 전 교차시험 권장. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #2–3)", "loc": "", "quote": "We recommend administering packed red blood cells (pRBC) when dogs with IMHA display clinical features attributable to decreased tissue oxygen delivery. If pRBC are not available, administration of whole blood is a reasonable alternative."}, {"src": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "quote": "If available, 'universal donor' packed RBCs should be used instead of whole blood because they deliver a high oxygen-carrying capacity in a smaller volume; IHA is an isovolemic anemia."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 834)", "loc": "", "quote": "Even if the blood types are known, cross-matching should be performed before blood administration to prevent incompatible transfusions caused by untested or unknown erythrocyte antigens such as Mik."}]}, {"title": "④ 면역억제 치료 · 교과서 vs 합의안 대조", "bodyHtml": "<div>\n<p><strong>1차 선택(글루코코르티코이드):<\/strong> <\/p>\n<ul>\n<li><span>[개 전용]<\/span> 프레드니솔론/프레드니손 PO 2–3 mg/kg/일 (<strong>&gt;25 kg 대형견은 50–60 mg/m²/일<\/strong> 체표면적 감량). 경구 불가 시 덱사메타손 IV 0.2–0.4 mg/kg/일 임시 대체. 1–2주 내 반응 시 ≤2 mg/kg/일로 조기 하향.<\/li>\n<li><span>[고양이 전용]<\/span> 장내 흡수·간 전환율 저하 우려로 <strong>프레드니솔론(2–4 mg/kg/일)<\/strong> 우선 권장(넬슨&amp;쿠토 저자는 경구 덱사메타손 대안도 언급).<\/li>\n<\/ul>\n<p><strong>교과서 vs 최신 합의안 핵심 차이 (2차 면역억제제):<\/strong> <\/p>\n<table>\n<thead><tr><th>약물<\/th><th>Nelson &amp; Couto / The Cat<\/th><th>ACVIM 2019 (개)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>Cyclophosphamide<\/strong><\/td><td>급성 악화 개에서 단회 투여 언급 (p.1350)<\/td><td><strong>투여 반대(Strong)<\/strong> — 이득 없고 장기 예후 악화 우려<\/td><\/tr>\n<tr><td><strong>Azathioprine<\/strong><\/td><td><span>[고양이 전용]<\/span> <strong>심한 골수억제 금기!<\/strong><\/td><td>개 2차 선택지 (2 mg/kg 또는 50 mg/m² q24h → 2–3주 후 격일)<\/td><\/tr>\n<tr><td><strong>Cyclosporine / MMF<\/strong><\/td><td>고양이 대안: Chlorambucil 또는 Cyclosporine<\/td><td>개 2차 선택지: Cyclosporine (5 mg/kg q12h, TDM 권장), MMF (8–12 mg/kg q12h)<\/td><\/tr>\n<tr><td><strong>IVIG<\/strong><\/td><td>급성기 보조 고려<\/td><td>일상 투여 비권고; 2제 불응 시 구제 요법(0.5–1 g/kg 단회)만 고려<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>", "sources": [{"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #7–8)", "loc": "", "quote": "prednisolone or prednisone at an initial PO dosage of 2-3 mg/kg/day, or 50-60 mg/m2/day for dogs >25 kg... Dexamethasone (0.2-0.4 mg/kg/day) may be administered IV on a temporary basis if the patient initially will not tolerate PO drug treatment."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 839)", "loc": "", "quote": "There is some evidence that intestinal absorption or hepatic conversion of prednisone to prednisolone may be poor in cats, thus prednisolone is thought by some to be a better choice in cats."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #10–11)", "loc": "", "quote": "Where a second drug is administered for treatment of IMHA in dogs: Azathioprine 2 mg/kg (or 50 mg/m2) PO q24h, Cyclosporine 5 mg/kg PO q12h, or Mycophenolate mofetil 8-12 mg/kg PO q12h. We recommend that cyclophosphamide not be administered to dogs with IMHA."}, {"src": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1350–1351)", "loc": "", "quote": "In acute/peracute IHA... I use cyclophosphamide (200-300 mg/m2 PO/IV single dose)... In my experience, azathioprine causes pronounced myelosuppression in cats and should not be used."}, {"src": "28 Hematology and Immunology.pdf (The Cat, Table 28.2)", "loc": "", "quote": "Oral Immunosuppressive Drugs: Chlorambucil 0.1-0.2 mg/kg q24h (or 2 mg/cat q48-72h); Cyclosporine 3-4 mg/kg q12h or 5-7 mg/kg q24h."}]}, {"title": "⑤ 항혈전 예방 (PTE 방지) · 감량 · 모니터링", "bodyHtml": "<div>\n<p><span>[개 전용]<\/span> 사망 위험이 가장 높은 시기는 <strong>진단 후 첫 2주<\/strong>(폐혈전색전증 집중). 정맥혈전은 피브린 위주이므로 <strong>항응고제 우선<\/strong> 제안됩니다. <\/p>\n<ul>\n<li><strong>UFH (개별 조절 필수):<\/strong> 고정 용량(사망률 83%) vs <strong>anti-Xa 0.35–0.7 U/mL 맞춤 조절(사망률 13%, p=0.03)<\/strong>. 모니터링 불가 시 LMWH(달테파린 150–175 U/kg SC q8h, 에녹사파린 0.8–1.0 mg/kg SC q6–8h) 또는 리바록사반(1–2 mg/kg PO q24h).<\/li>\n<li><strong>항혈소판제:<\/strong> 아스피린(1–2 mg/kg q24h)보다 <strong>클로피도그렐(1.1–4.0 mg/kg PO q24h)<\/strong> 우선(부하 용량 최대 10 mg/kg 가능).<\/li>\n<li><strong>실전 금기:<\/strong> 앞대정맥 혈전·흉수 위험 때문에 <strong>중심정맥 카테터(CVC) 거치 지양<\/strong>(Nelson &amp; Couto p.1351).<\/li>\n<li><strong>감량 원칙:<\/strong> PCV/Hct <strong>&gt;30% 안정<\/strong> + 활성도 지표 호전 시 <strong>3주마다 25% 감량<\/strong>. 매 감량 전 PCV/Hct 필수 확인(초기 1–3주 간격). 평균 스테로이드 3–6개월, 전체 면역억제 4–8개월. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #39–42)", "loc": "", "quote": "thromboprophylaxis be initiated at the time of diagnosis... individually dose-adjusted UFH (anti-Xa 0.35-0.7 U/mL) preferred; otherwise LMWH (dalteparin/enoxaparin) or rivaroxaban (1-2 mg/kg PO q24h). If antiplatelet drugs are administered, clopidogrel (1.1-4.0 mg/kg PO q24h) is preferred over aspirin."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Table 5, Helmond 2010)", "loc": "", "quote": "Constant-dose UFH: 6/7 non-survivors (83% 6-mo mortality) vs. anti-Xa adjusted UFH (0.35-0.7 U/mL): 1/8 non-survivors (13% 6-mo mortality, p=0.03)."}, {"src": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "quote": "Because dogs with IHA are at high risk for thromboembolic events, I refrain from placing central venous lines; thrombosis of the anterior vena cava commonly leads to severe pleural effusion in these dogs."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #15, #17)", "loc": "", "quote": "Provided PCV/Hct remains stable and >30%, with improvement in the majority of measures of disease activity, decrease prednisone/prednisolone by 25% every 3 weeks. Typical duration 3-6 months for steroid, 4-8 months for all immunosuppressive treatment."}]}, {"title": "⑥ 참고 문헌 (교과서 및 합의안 6종)", "bodyHtml": "<div>\n<ol>\n<li><code>ACVIM_IMHA_Diagnosis (2018).pdf<\/code> — Garden OA et al., ACVIM consensus statement on the diagnosis of IMHA in dogs and cats (JVIM 2019;33:313–334)<\/li>\n<li><code>ACVIM_IMHA_Treatment (2019).pdf<\/code> — Swann JW et al., ACVIM consensus statement on the treatment of IMHA in dogs (JVIM 2019;33:1141–1172)<\/li>\n<li><code>174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf<\/code> — Ettinger's Textbook of Veterinary Internal Medicine, 9th ed., Ch. 174<\/li>\n<li><code>13 Hematology.pdf<\/code> — Nelson &amp; Couto, Small Animal Internal Medicine, 6th ed., Ch. 82 (Anemia / IHA)<\/li>\n<li><code>11 Immune-Mediated Disorders.pdf<\/code> — Nelson &amp; Couto, Small Animal Internal Medicine, 6th ed., Ch. 70 (Table 70.2)<\/li>\n<li><code>28 Hematology and Immunology.pdf<\/code> — Little, The Cat: Clinical Medicine and Management, Ch. 28 (IMHA &amp; Table 28.2)<\/li>\n<\/ol>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 12", "title": "1. IMHA 개요 & 병태생리", "bodyHtml": "<ul><li><strong>제2형 과민반응:<\/strong> 적혈구 표면 항원 자가항체 결합 → 조기 파괴<\/li><li><strong>IgG (혈관외):<\/strong> 대식세포 Fc 수용체 식작용 → 비장·간 파괴, <strong>구상적혈구<\/strong><\/li><li><strong>IgM (혈관내):<\/strong> 보체/MAC 활성화 → 혈색소혈증·혈색소뇨·<strong>고스트 셀<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 2 / 12", "title": "2. 원발성 vs 이차성 & 개·고양이 소인", "bodyHtml": "<ul><li><strong>개:<\/strong> 원발성 우세(순종 최대 90%), 중앙 5–7세, 코커·비숑·쉽독·푸들 등<\/li><li><strong>고양이:<\/strong> 이차성 배제 필수 (<i>M. haemofelis<\/i> PCR, FeLV/FIV, 림프종, 메티마졸)<\/li><li>원발성 고양이도 2–6세 젊은 성묘에서 보고<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 12", "title": "3. 초기 비재생성 빈혈의 함정", "bodyHtml": "<ul><li>내원 시 개의 <strong>약 30%는 비재생성 빈혈<\/strong>로 내원<\/li><li>골수 반응 시간 부족 또는 전구세포 공격 때문<\/li><li>자가응집 시 자동 Hct 부정확 → <strong>원심분리 PCV<\/strong>로 확인<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 12", "title": "4. 구상적혈구증 판독 기준 (개 전용)", "bodyHtml": "<ul><li><strong>개:<\/strong> 단층 부위 <strong>≥5개/×100 유침시야<\/strong> → 민감도 63%, 특이도 95%<\/li><li>위양성 원인: 아연·아세트아미노펜·사독·미세혈관병·저장혈 수혈<\/li><li><strong>고양이:<\/strong> 중심 창백부 불명확 → <strong>진단 기준 사용 불가!<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 5 / 12", "title": "5. 생리식염수 응집 검사(SAT) 프로토콜", "bodyHtml": "<ul><li><strong>1:1 희석:<\/strong> 빈혈 개 특이도 85% (위양성 주의)<\/li><li><strong>1:4 희석(권장):<\/strong> 혈액 1방울 + 식염수 4방울 → 특이도 <strong>~100%<\/strong><\/li><li>애매/고단백(FIP, 골수종) 시 <strong>3회 세척<\/strong> + 실온~37°C 식염수<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 12", "title": "6. 직접 쿰스 검사(DAT) & 확진 공식", "bodyHtml": "<ul><li>DAT 민감도: 개 61–82%, 고양이 82% (음성이라도 배제 불가)<\/li><li><strong>확진:<\/strong> 파괴 지표 ≥2개(또는 세척 SAT+) + <strong>용혈 증거 ≥1개<\/strong> + 타 원인 배제<\/li><li>세척 후 응집 지속 시 DAT 추가 불필요<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 12", "title": "7. 고양이 IMHA의 독특한 임상 특징", "bodyHtml": "<ul><li>매우 낮은 PCV에서도 겉보기 임상 상태가 의외로 양호할 수 있음<\/li><li>좌방이동 호중구증가증 <strong>드묾<\/strong><\/li><li><strong>Evans 증후군 · DIC · PTE<\/strong> 발생 빈도가 개보다 현저히 낮음<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 12", "title": "8. 수혈 및 혈액형 · 교차시험", "bodyHtml": "<ul><li>PCV 숫자보다 <strong>조직 산소 공급 저하 징후<\/strong>(호흡곤란·빈맥·기력저하) 기준<\/li><li>등혈량성 빈혈이므로 전혈보다 <strong>농축적혈구(pRBC)<\/strong> 우선<\/li><li>개: DEA 1.1 카드 위양성 주의 / 고양이: <strong>Mik 항원<\/strong> 대비 교차시험<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 12", "title": "9. 1차 면역억제제 (글루코코르티코이드)", "bodyHtml": "<ul><li><strong>개:<\/strong> Prednisolone/Prednisone PO 2–3 mg/kg/일 (<strong>&gt;25 kg은 50–60 mg/m²/일<\/strong>)<\/li><li>경구 불가 초기: Dexamethasone IV 0.2–0.4 mg/kg/일 임시 대체<\/li><li><strong>고양이:<\/strong> 흡수·간 전환율 저하 우려 → <strong>Prednisolone<\/strong> 우선(2–4 mg/kg/일)<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 12", "title": "10. 교과서 vs 합의안: 2차 면역억제제", "bodyHtml": "<ul><li><strong>Cyclophosphamide:<\/strong> Nelson은 단회 투여 언급 vs <strong>ACVIM 2019 개 투여 반대(Strong)<\/strong><\/li><li><strong>개 2차 선택지:<\/strong> Azathioprine / Cyclosporine / Mycophenolate mofetil<\/li><li><strong>고양이:<\/strong> <strong>Azathioprine 금기<\/strong>(골수억제) → Chlorambucil / Cyclosporine<\/li><\/ul>"}, {"kicker": "SLIDE 11 / 12", "title": "11. 항혈전 예방 (PTE 사망 방지)", "bodyHtml": "<ul><li>사망 위험 최고 시기: <strong>진단 후 첫 2주<\/strong><\/li><li><strong>항응고제 우선:<\/strong> UFH (<strong>anti-Xa 0.35–0.7 조절 시 사망률 13% vs 고정 83%<\/strong>), 대안 LMWH·리바록사반<\/li><li>항혈소판제: 아스피린보다 <strong>Clopidogrel<\/strong> 우선 / 앞대정맥 혈전 우려로 <strong>CVC 지양<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 12 / 12", "title": "12. 감량 프로토콜 & 모니터링", "bodyHtml": "<ul><li><strong>감량 시작 조건:<\/strong> PCV/Hct <strong>&gt;30% 안정<\/strong> + 활성도 지표 호전<\/li><li><strong>속도:<\/strong> 3주마다 <strong>25% 감량<\/strong> (매 감량 전 PCV/Hct 필수 확인)<\/li><li>평균 스테로이드 3–6개월, 전체 면역억제 치료 4–8개월 예상<\/li><\/ul>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"IMHA 진단 및 치료 핵심 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 640 370\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#f8fafc\" height=\"370\" rx=\"12\" width=\"640\" x=\"0\" y=\"0\"><\/rect>\n<!-- Header -->\n<rect fill=\"#9f1239\" height=\"34\" rx=\"8\" width=\"604\" x=\"18\" y=\"14\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"36\">Step 1. 빈혈 확인 (자동 Hct 오류 주의 → 원심분리 PCV 확인, 개 약 30%는 초기 비재생성!)<\/text>\n<!-- Step 2 Boxes -->\n<rect fill=\"#eff6ff\" height=\"122\" rx=\"10\" stroke=\"#93c5fd\" stroke-width=\"1.5\" width=\"292\" x=\"18\" y=\"64\"><\/rect>\n<text fill=\"#1d4ed8\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"164\" y=\"84\">면역매개 파괴 지표 (3가지 중 확인)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"32\" y=\"106\">• 구상적혈구증 (개 전용! ≥5개/×100)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"32\" y=\"126\">• SAT 1:4 희석 양성 (특이도 ~100%)<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"146\">  ↳ 애매·고단백 시 3회 세척 (실온~37°C)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"32\" y=\"168\">• DAT / Flow (민감도 개 61–82%, 고양이 82%)<\/text>\n<rect fill=\"#fffbeb\" height=\"122\" rx=\"10\" stroke=\"#fcd34d\" stroke-width=\"1.5\" width=\"292\" x=\"330\" y=\"64\"><\/rect>\n<text fill=\"#b45309\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"476\" y=\"84\">용혈 증거 (≥1가지 동반 확인)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"344\" y=\"106\">• 고빌리루빈혈증 (간담도 질환 배제)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"344\" y=\"126\">• 혈색소혈증 / 혈색소뇨 (혈관내 용혈)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"344\" y=\"146\">• 고스트 셀 (Ghost cells, 다수)<\/text>\n<text fill=\"#9f1239\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"344\" y=\"168\">확진 = 파괴 ≥2(또는 세척 SAT+) &amp; 용혈 ≥1<\/text>\n<!-- Arrows -->\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"164\" x2=\"164\" y1=\"48\" y2=\"64\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"476\" x2=\"476\" y1=\"48\" y2=\"64\"><\/line>\n<!-- Step 3: 3 Treatment Pillars -->\n<rect fill=\"#ffffff\" height=\"146\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"18\" y=\"206\"><\/rect>\n<rect fill=\"#0f766e\" height=\"28\" rx=\"10\" width=\"192\" x=\"18\" y=\"206\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"114\" y=\"225\">1. 수혈 · 지지요법<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"28\" y=\"253\">• PCV 숫자보다 임상 징후<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"28\" y=\"272\">• 전혈보다 pRBC 우선<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"28\" y=\"291\">• 개: DEA 1.1 위양성 주의<\/text>\n<text fill=\"#7e22ce\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"310\">• 고양이: Mik 등 교차시험<\/text>\n<text fill=\"#64748b\" font-family=\"sans-serif\" font-size=\"10\" x=\"28\" y=\"331\">• CVC 거치 지양(혈전 위험)<\/text>\n<rect fill=\"#ffffff\" height=\"146\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"224\" y=\"206\"><\/rect>\n<rect fill=\"#1d4ed8\" height=\"28\" rx=\"10\" width=\"192\" x=\"224\" y=\"206\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"225\">2. 면역억제 치료<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"234\" y=\"253\">• 1차: Prednisolone (고양이 필수)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"234\" y=\"272\">• 개 &gt;25kg: m² 기준 감량<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"234\" y=\"291\">• 개 2차: Aza / CsA / MMF<\/text>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"234\" y=\"310\">• 금기: 개 Cyclo / 고양이 Aza<\/text>\n<text fill=\"#64748b\" font-family=\"sans-serif\" font-size=\"10\" x=\"234\" y=\"331\">• PCV&gt;30% → 3주마다 25%↓<\/text>\n<rect fill=\"#ffffff\" height=\"146\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"430\" y=\"206\"><\/rect>\n<rect fill=\"#b91c1c\" height=\"28\" rx=\"10\" width=\"192\" x=\"430\" y=\"206\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"526\" y=\"225\">3. 항혈전 예방 (개 핵심)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"253\">• 첫 2주 PTE 사망 위험 최고<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"272\">• 항응고제 우선 (UFH 맞춤)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"291\">• 대안: LMWH / Rivaroxaban<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"310\">• 항혈소판: Clopidogrel 우선<\/text>\n<text fill=\"#64748b\" font-family=\"sans-serif\" font-size=\"10\" x=\"440\" y=\"331\">• 고양이: PTE/DIC 비교적 드묾<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 2)", "loc": "", "quote": "Pathogenic autoantibodies target erythrocyte membrane epitopes, providing a mechanism for fraction crystallizable receptor-mediated extravascular hemolysis mediated by macrophages. Complement can interact with antibodies bound to erythrocytes, facilitating extravascular hemolysis or causing intravascular hemolysis by formation of the membrane attack complex."}, {"src": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Ch. 174)", "loc": "", "quote": "Since macrophages do not exhibit receptors for the Fc portion of IgM antibodies, the destruction of IgM-loaded RBCs is mediated by complement."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4)", "loc": "", "quote": "Lack of regeneration (as assessed by reticulocyte count) does not eliminate IMHA because approximately 30% of dogs have non-regenerative anemia at presentation."}, {"src": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Table 174.1)", "loc": "", "quote": "Non-associative IMHA occurs in dogs of all ages (median age 5-7 years)... A sex or breed predisposition has not been reported in cats; in one study, 12 of 19 cats were <3 years of age."}, {"src": "11 Immune-Mediated Disorders.pdf (Nelson & Couto, Table 70.2)", "loc": "", "quote": "Purebred dogs represent up to 90% of the cases of primary immune-mediated hemolytic anemia, further supporting a familial component to the immunopathologic disease."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "Young adult cats (2 to 6 years of age) are most likely to develop primary IMHA."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "pulmonary thromboembolism, so common in dogs with IMHA, is rare in cats... Lack of leukocytosis or neutrophilia with left shift in cats, Evans syndrome is rare in cats, DIC is uncommon in cats."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (Fig. 2, p. 5)", "loc": "", "quote": "at least 2 should be present, or a positive SAT that persists with washing, to make a firm diagnosis of IMHA. Signs of hemolysis should then be assessed, at least 1 of which should be present for a firm diagnosis."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4–6)", "loc": "", "quote": "Spherocytes should be used as a diagnostic criterion only in dogs because feline erythrocytes do not consistently display central pallor... ≥5 spherocytes/×100 oil immersion field yielded 63% sensitivity and 95% specificity for IMHA in dogs."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "The hallmark of IMHA in dogs, spherocytosis, is unlikely to be identified in cats as feline RBCs are generally too small to consistently show central pallor."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "quote": "Saline agglutination testing performed by mixing 4 drops of saline with 1 drop of blood has a reported specificity of 100% (95% CI, 95%-100%) for IMHA in dogs. Mixing blood and saline 1:1 yielded a specificity of 95% (85% when only anemic dogs were considered)."}, {"src": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "quote": "For DAT, sensitivity ranged from 61 to 82% for dogs and 82% for cats... If the DAT cannot be performed because agglutination persists after washing, the combination of anemia, hemolysis, and persistent agglutination is sufficient for diagnosis of IMHA."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "quote": "Sensitivity of the direct Coombs’ test in cats is reported to be 82% and specificity to be 95% to 100%."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #2–3)", "loc": "", "quote": "We recommend administering packed red blood cells (pRBC) when dogs with IMHA display clinical features attributable to decreased tissue oxygen delivery. If pRBC are not available, administration of whole blood is a reasonable alternative."}, {"src": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "quote": "If available, 'universal donor' packed RBCs should be used instead of whole blood because they deliver a high oxygen-carrying capacity in a smaller volume; IHA is an isovolemic anemia."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 834)", "loc": "", "quote": "Even if the blood types are known, cross-matching should be performed before blood administration to prevent incompatible transfusions caused by untested or unknown erythrocyte antigens such as Mik."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #7–8)", "loc": "", "quote": "prednisolone or prednisone at an initial PO dosage of 2-3 mg/kg/day, or 50-60 mg/m2/day for dogs >25 kg... Dexamethasone (0.2-0.4 mg/kg/day) may be administered IV on a temporary basis if the patient initially will not tolerate PO drug treatment."}, {"src": "28 Hematology and Immunology.pdf (The Cat, p. 839)", "loc": "", "quote": "There is some evidence that intestinal absorption or hepatic conversion of prednisone to prednisolone may be poor in cats, thus prednisolone is thought by some to be a better choice in cats."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #10–11)", "loc": "", "quote": "Where a second drug is administered for treatment of IMHA in dogs: Azathioprine 2 mg/kg (or 50 mg/m2) PO q24h, Cyclosporine 5 mg/kg PO q12h, or Mycophenolate mofetil 8-12 mg/kg PO q12h. We recommend that cyclophosphamide not be administered to dogs with IMHA."}, {"src": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1350–1351)", "loc": "", "quote": "In acute/peracute IHA... I use cyclophosphamide (200-300 mg/m2 PO/IV single dose)... In my experience, azathioprine causes pronounced myelosuppression in cats and should not be used."}, {"src": "28 Hematology and Immunology.pdf (The Cat, Table 28.2)", "loc": "", "quote": "Oral Immunosuppressive Drugs: Chlorambucil 0.1-0.2 mg/kg q24h (or 2 mg/cat q48-72h); Cyclosporine 3-4 mg/kg q12h or 5-7 mg/kg q24h."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #39–42)", "loc": "", "quote": "thromboprophylaxis be initiated at the time of diagnosis... individually dose-adjusted UFH (anti-Xa 0.35-0.7 U/mL) preferred; otherwise LMWH (dalteparin/enoxaparin) or rivaroxaban (1-2 mg/kg PO q24h). If antiplatelet drugs are administered, clopidogrel (1.1-4.0 mg/kg PO q24h) is preferred over aspirin."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Table 5, Helmond 2010)", "loc": "", "quote": "Constant-dose UFH: 6/7 non-survivors (83% 6-mo mortality) vs. anti-Xa adjusted UFH (0.35-0.7 U/mL): 1/8 non-survivors (13% 6-mo mortality, p=0.03)."}, {"src": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "quote": "Because dogs with IHA are at high risk for thromboembolic events, I refrain from placing central venous lines; thrombosis of the anterior vena cava commonly leads to severe pleural effusion in these dogs."}, {"src": "ACVIM_IMHA_Treatment (2019).pdf (Rec #15, #17)", "loc": "", "quote": "Provided PCV/Hct remains stable and >30%, with improvement in the majority of measures of disease activity, decrease prednisone/prednisolone by 25% every 3 weeks. Typical duration 3-6 months for steroid, 4-8 months for all immunosuppressive treatment."}]};
+    const TOPIC_DATA = {"title": "Immune-Mediated Hemolytic Anemia (IMHA)", "subtitle": "ACVIM_IMHA_Diagnosis (2018).pdf; ACVIM_IMHA_Treatment (2019).pdf; 174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e Ch. 174); 13 Hematology.pdf (Nelson & Couto 6e Ch. 82); 11 Immune-Mediated Disorders.pdf (Nelson & Couto 6e Ch. 70); 28 Hematology and Immunology.pdf (The Cat Ch. 28)", "date": "2026-12-22", "session": "", "system": "혈액·면역", "species": "", "rowNum": 22, "references": "ACVIM_IMHA_Diagnosis (2018).pdf; ACVIM_IMHA_Treatment (2019).pdf; 174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e Ch. 174); 13 Hematology.pdf (Nelson & Couto 6e Ch. 82); 11 Immune-Mediated Disorders.pdf (Nelson & Couto 6e Ch. 70); 28 Hematology and Immunology.pdf (The Cat Ch. 28)", "cards": [{"tag": "개·고양이 공통", "q": "IgG vs IgM 자가항체가 유발하는 용혈 기전과 대표 도말 소견의 차이는?", "qHtml": "IgG vs IgM 자가항체가 유발하는 용혈 기전과 대표 도말 소견의 차이는?", "a": "IgG: 대식세포 Fc 수용체 매개 혈관외 용혈 (비장·간) → 구상적혈구 . IgM: 대식세포에 IgM Fc 수용체 없음 → 보체 활성화/MAC → 혈관내 용혈 → 혈색소혈증·혈색소뇨· 고스트 셀 .", "aHtml": "<strong>IgG:<\/strong> 대식세포 Fc 수용체 매개 <strong>혈관외 용혈<\/strong>(비장·간) → <strong>구상적혈구<\/strong>.<br/><strong>IgM:<\/strong> 대식세포에 IgM Fc 수용체 없음 → 보체 활성화/MAC → <strong>혈관내 용혈<\/strong> → 혈색소혈증·혈색소뇨·<strong>고스트 셀<\/strong>.", "sub": "", "sources": []}, {"tag": "개 전용", "q": "내원 시 비재생성 빈혈이라면 IMHA를 배제할 수 있나요?", "qHtml": "내원 시 비재생성 빈혈이라면 IMHA를 배제할 수 있나요?", "a": "배제 불가! ACVIM 2018 진단 합의안에 따르면 내원 당시 개의 약 30% 가 비재생성 빈혈로 내원합니다. (초기 골수 미반응 또는 전구세포 공격)", "aHtml": "<strong>배제 불가!<\/strong> ACVIM 2018 진단 합의안에 따르면 내원 당시 개의 약 <strong>30%<\/strong>가 비재생성 빈혈로 내원합니다. (초기 골수 미반응 또는 전구세포 공격)", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "왜 구상적혈구증(Spherocytosis)을 고양이 IMHA 진단 기준으로 쓰면 안 되나요?", "qHtml": "왜 구상적혈구증(Spherocytosis)을 고양이 IMHA 진단 기준으로 쓰면 안 되나요?", "a": "고양이 적혈구는 크기가 작고 중심 창백부(central pallor)가 일관되게 보이지 않기 때문 입니다. 개에서만 진단 기준으로 사용합니다 (≥5개/×100 유침시야 시 특이도 95%).", "aHtml": "고양이 적혈구는 크기가 작고 <strong>중심 창백부(central pallor)가 일관되게 보이지 않기 때문<\/strong>입니다. 개에서만 진단 기준으로 사용합니다 (≥5개/×100 유침시야 시 특이도 95%).", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "생리식염수 응집 검사(SAT)의 권장 희석 비율과 추가 세척이 필요한 경우는?", "qHtml": "생리식염수 응집 검사(SAT)의 권장 희석 비율과 추가 세척이 필요한 경우는?", "a": "1:4 (혈액 1방울 + 식염수 4방울) 권장 (빈혈 개 특이도 ~100%; 1:1은 85%로 위양성 우려). 결과가 애매하거나 고단백(FIP·골수종 등)·심한 연전현상 시 3회 세척 및 실온~37°C 식염수 사용.", "aHtml": "<strong>1:4 (혈액 1방울 + 식염수 4방울)<\/strong> 권장 (빈혈 개 특이도 ~100%; 1:1은 85%로 위양성 우려). 결과가 애매하거나 고단백(FIP·골수종 등)·심한 연전현상 시 <strong>3회 세척<\/strong> 및 실온~37°C 식염수 사용.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "ACVIM 2018 기준 IMHA 확진(Diagnostic) 공식은?", "qHtml": "ACVIM 2018 기준 IMHA 확진(Diagnostic) 공식은?", "a": "빈혈 확인 + 면역매개 파괴 지표 ≥2개 (또는 세척 후 SAT 지속 양성 ) + 용혈 증거 ≥1개 + 타 빈혈 원인 배제. (세척 후 응집 지속 시 DAT 생략 가능)", "aHtml": "빈혈 확인 + <strong>면역매개 파괴 지표 ≥2개<\/strong>(또는 <strong>세척 후 SAT 지속 양성<\/strong>) + <strong>용혈 증거 ≥1개<\/strong> + 타 빈혈 원인 배제. (세척 후 응집 지속 시 DAT 생략 가능)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "IMHA 환자의 수혈 제제 선택과 혈액형/교차시험 주의점은?", "qHtml": "IMHA 환자의 수혈 제제 선택과 혈액형/교차시험 주의점은?", "a": "등혈량성 빈혈이므로 전혈보다 농축적혈구(pRBC) 우선. 개는 자가응집으로 DEA 1.1 위양성 가능, 고양이는 Mik 항원 등 비정형 항원 방지를 위해 혈액형 확인 후에도 교차시험 권장.", "aHtml": "등혈량성 빈혈이므로 전혈보다 <strong>농축적혈구(pRBC)<\/strong> 우선. 개는 자가응집으로 <strong>DEA 1.1 위양성<\/strong> 가능, 고양이는 <strong>Mik 항원<\/strong> 등 비정형 항원 방지를 위해 혈액형 확인 후에도 <strong>교차시험<\/strong> 권장.", "sub": "", "sources": []}, {"tag": "개 전용", "q": "Nelson & Couto와 ACVIM 2019 합의안이 정반대로 말하는 2차 면역억제제는?", "qHtml": "Nelson &amp; Couto와 ACVIM 2019 합의안이 정반대로 말하는 2차 면역억제제는?", "a": "Cyclophosphamide! 교과서(Nelson & Couto p.1350)는 급성 악화 개에서 단회 투여를 언급하지만, ACVIM 2019는 개에서 투여 반대(Strong) 를 권고합니다(이득 없고 장기 예후 악화 우려).", "aHtml": "<strong>Cyclophosphamide!<\/strong> 교과서(Nelson &amp; Couto p.1350)는 급성 악화 개에서 단회 투여를 언급하지만, <strong>ACVIM 2019는 개에서 투여 반대(Strong)<\/strong>를 권고합니다(이득 없고 장기 예후 악화 우려).", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 IMHA에서 금기인 면역억제제와 스테로이드 선택 원칙은?", "qHtml": "고양이 IMHA에서 금기인 면역억제제와 스테로이드 선택 원칙은?", "a": "Azathioprine 금기 (심한 골수억제 유발 → Chlorambucil 또는 Cyclosporine 사용). 또한 장내 흡수·간 전환율 저하 우려로 프레드니손 대신 활성형 Prednisolone 우선 권장.", "aHtml": "<strong>Azathioprine 금기<\/strong>(심한 골수억제 유발 → Chlorambucil 또는 Cyclosporine 사용). 또한 장내 흡수·간 전환율 저하 우려로 프레드니손 대신 활성형 <strong>Prednisolone<\/strong> 우선 권장.", "sub": "", "sources": []}, {"tag": "개 전용", "q": "IMHA 개에서 첫 2주 사망 위험이 가장 높은 합병증과 항혈전제 우선순위는?", "qHtml": "IMHA 개에서 첫 2주 사망 위험이 가장 높은 합병증과 항혈전제 우선순위는?", "a": "폐혈전색전증(PTE) . 피브린 위주 정맥혈전이므로 항응고제 우선 (anti-Xa 조절 UFH > LMWH/리바록사반). 항혈소판제 선택 시 아스피린보다 Clopidogrel 우선. 앞대정맥 혈전 우려로 CVC 지양.", "aHtml": "<strong>폐혈전색전증(PTE)<\/strong>. 피브린 위주 정맥혈전이므로 <strong>항응고제 우선<\/strong>(anti-Xa 조절 UFH &gt; LMWH/리바록사반). 항혈소판제 선택 시 아스피린보다 <strong>Clopidogrel<\/strong> 우선. 앞대정맥 혈전 우려로 CVC 지양.", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 분류 · 개 vs 고양이 소인", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 제2형 과민반응으로 적혈구 표면 항원에 자가항체가 결합하여 조기 파괴되는 질환입니다. <\/p>\n<ul>\n<li><strong>IgG 매개(혈관외 용혈):<\/strong> 비장·간 대식세포의 Fc 수용체 식작용 → 막 일부 소실 시 <strong>구상적혈구(spherocyte)<\/strong> 형성<\/li>\n<li><strong>IgM 매개(혈관내 용혈):<\/strong> 대식세포는 IgM Fc 수용체가 없음 → 보체 활성화 → 막공격복합체(MAC) 형성 → 혈색소혈증·혈색소뇨·<strong>고스트 셀(ghost cell)<\/strong><\/li>\n<li><strong>비재생성 주의:<\/strong> 내원 시 <span>[개 전용]<\/span> 약 <strong>30%<\/strong>는 비재생성 빈혈로 내원하므로 망상적혈구 저하만으로 배제 불가 <\/li>\n<\/ul>\n<table>\n<thead><tr><th>구분<\/th><th>개 <span>[개 전용]<\/span><\/th><th>고양이 <span>[고양이 전용]<\/span><\/th><\/tr><\/thead>\n<tbody>\n<tr><td>주요 원인<\/td><td>원발성(비연관성) 우세 (순종 최대 90%)<\/td><td>이차성 배제 필수 (<i>M. haemofelis<\/i>, FeLV/FIV, 림프종, 메티마졸)<\/td><\/tr>\n<tr><td>품종/연령<\/td><td>중앙 연령 5–7세, 암컷 약간 우세 (코커·비숑·올드잉글리시 쉽독·푸들 등)<\/td><td>원발성은 2–6세 젊은 성묘 보고(명확한 품종/성별 소인 없음)<\/td><\/tr>\n<tr><td>동반 합병증<\/td><td>좌방이동 호중구증가증·DIC·PTE·Evans 증후군 빈번<\/td><td>PTE·DIC·Evans 증후군·좌방이동 호중구증가증 드묾<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p> <\/p>\n<\/div>", "sources": [{"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 2)", "loc": "", "excerpt": "Pathogenic autoantibodies target erythrocyte membrane epitopes, providing a mechanism for fraction crystallizable receptor-mediated extravascular hemolysis mediated by macrophages. Complement can interact with antibodies bound to erythrocytes, facilitating extravascular hemolysis or causing intravascular hemolysis by formation of the membrane attack complex."}, {"source": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Ch. 174)", "loc": "", "excerpt": "Since macrophages do not exhibit receptors for the Fc portion of IgM antibodies, the destruction of IgM-loaded RBCs is mediated by complement."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4)", "loc": "", "excerpt": "Lack of regeneration (as assessed by reticulocyte count) does not eliminate IMHA because approximately 30% of dogs have non-regenerative anemia at presentation."}, {"source": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Table 174.1)", "loc": "", "excerpt": "Non-associative IMHA occurs in dogs of all ages (median age 5-7 years)... A sex or breed predisposition has not been reported in cats; in one study, 12 of 19 cats were <3 years of age."}, {"source": "11 Immune-Mediated Disorders.pdf (Nelson & Couto, Table 70.2)", "loc": "", "excerpt": "Purebred dogs represent up to 90% of the cases of primary immune-mediated hemolytic anemia, further supporting a familial component to the immunopathologic disease."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "Young adult cats (2 to 6 years of age) are most likely to develop primary IMHA."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "pulmonary thromboembolism, so common in dogs with IMHA, is rare in cats... Lack of leukocytosis or neutrophilia with left shift in cats, Evans syndrome is rare in cats, DIC is uncommon in cats."}]}, {"title": "② 진단 알고리즘 (ACVIM 2018 Consensus)", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 빈혈 확인 후 ① <strong>면역매개 파괴 지표<\/strong>와 ② <strong>용혈 증거<\/strong>(고빌리루빈혈증·혈색소혈증·혈색소뇨·고스트 셀)를 단계적으로 평가합니다. 자동 혈구계산기 Hct는 응집 시 부정확하므로 <strong>원심분리 PCV<\/strong>로 확인합니다. <\/p>\n<ul>\n<li><strong>확진(Diagnostic):<\/strong> 파괴 지표 ≥2개(또는 <strong>세척 후 SAT 지속 양성<\/strong>) + 용혈 증거 ≥1개 + 타 원인 배제<\/li>\n<li><strong>구상적혈구증 <span>[개 전용]<\/span>:<\/strong> 고양이 RBC는 중심 창백부가 불명확해 진단 기준 사용 금지! 개 도말 단층 부위에서 <strong>≥5개/×100 유침시야<\/strong> 시 특이도 95%(민감도 63%). 아연·아세트아미노펜·사독·미세혈관병·저장혈 수혈 후 위양성 주의. <\/li>\n<li><strong>생리식염수 응집 검사(SAT) <span>[개·고양이 공통]<\/span>:<\/strong> 혈액:생리식염수 <strong>1:1<\/strong>은 빈혈 개에서 특이도 85%로 위양성 빈번 → <strong>1:4(혈액 1방울+식염수 4방울)<\/strong> 권장(특이도 ~100%). 고단백(FIP, 골수종 등)·심한 연전현상 시 <strong>3회 세척<\/strong> 및 <strong>실온~37°C<\/strong> 식염수 사용. <\/li>\n<li><strong>직접 쿰스 검사(DAT) <span>[개·고양이 공통]<\/span>:<\/strong> 민감도 개 61–82%, 고양이 82%(음성이라도 배제 불가). 세척 후 응집 지속 시 DAT 추가 불필요. <\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM_IMHA_Diagnosis (2018).pdf (Fig. 2, p. 5)", "loc": "", "excerpt": "at least 2 should be present, or a positive SAT that persists with washing, to make a firm diagnosis of IMHA. Signs of hemolysis should then be assessed, at least 1 of which should be present for a firm diagnosis."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4–6)", "loc": "", "excerpt": "Spherocytes should be used as a diagnostic criterion only in dogs because feline erythrocytes do not consistently display central pallor... ≥5 spherocytes/×100 oil immersion field yielded 63% sensitivity and 95% specificity for IMHA in dogs."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "The hallmark of IMHA in dogs, spherocytosis, is unlikely to be identified in cats as feline RBCs are generally too small to consistently show central pallor."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "excerpt": "Saline agglutination testing performed by mixing 4 drops of saline with 1 drop of blood has a reported specificity of 100% (95% CI, 95%-100%) for IMHA in dogs. Mixing blood and saline 1:1 yielded a specificity of 95% (85% when only anemic dogs were considered)."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "excerpt": "For DAT, sensitivity ranged from 61 to 82% for dogs and 82% for cats... If the DAT cannot be performed because agglutination persists after washing, the combination of anemia, hemolysis, and persistent agglutination is sufficient for diagnosis of IMHA."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "Sensitivity of the direct Coombs’ test in cats is reported to be 82% and specificity to be 95% to 100%."}]}, {"title": "③ 수혈 및 혈액형 · 교차시험", "bodyHtml": "<div>\n<ul>\n<li><strong>수혈 적응증 <span>[개·고양이 공통]<\/span>:<\/strong> 단순 PCV 수치가 아닌 <strong>조직 산소 공급 저하 징후<\/strong>(호흡곤란·빈맥·기좌호흡·기력저하) 기준. IMHA는 등혈량성 빈혈이므로 전혈보다 <strong>농축적혈구(pRBC)<\/strong> 우선.<\/li>\n<li><strong>자가응집 오류 주의 <span>[개 전용]<\/span>:<\/strong> 응집으로 인해 혈액형 카드에서 <strong>DEA 1.1 위양성<\/strong> 가능. 키트 제조사 지침 확인 필수.<\/li>\n<li><strong>교차시험 <span>[고양이 전용]<\/span>:<\/strong> A/B/AB 혈액형을 알아도 <strong>Mik 항원<\/strong> 등 비정형 적혈구 항원 방지를 위해 수혈 전 교차시험 권장. <\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #2–3)", "loc": "", "excerpt": "We recommend administering packed red blood cells (pRBC) when dogs with IMHA display clinical features attributable to decreased tissue oxygen delivery. If pRBC are not available, administration of whole blood is a reasonable alternative."}, {"source": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "excerpt": "If available, 'universal donor' packed RBCs should be used instead of whole blood because they deliver a high oxygen-carrying capacity in a smaller volume; IHA is an isovolemic anemia."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 834)", "loc": "", "excerpt": "Even if the blood types are known, cross-matching should be performed before blood administration to prevent incompatible transfusions caused by untested or unknown erythrocyte antigens such as Mik."}]}, {"title": "④ 면역억제 치료 · 교과서 vs 합의안 대조", "bodyHtml": "<div>\n<p><strong>1차 선택(글루코코르티코이드):<\/strong> <\/p>\n<ul>\n<li><span>[개 전용]<\/span> 프레드니솔론/프레드니손 PO 2–3 mg/kg/일 (<strong>&gt;25 kg 대형견은 50–60 mg/m²/일<\/strong> 체표면적 감량). 경구 불가 시 덱사메타손 IV 0.2–0.4 mg/kg/일 임시 대체. 1–2주 내 반응 시 ≤2 mg/kg/일로 조기 하향.<\/li>\n<li><span>[고양이 전용]<\/span> 장내 흡수·간 전환율 저하 우려로 <strong>프레드니솔론(2–4 mg/kg/일)<\/strong> 우선 권장(넬슨&amp;쿠토 저자는 경구 덱사메타손 대안도 언급).<\/li>\n<\/ul>\n<p><strong>교과서 vs 최신 합의안 핵심 차이 (2차 면역억제제):<\/strong> <\/p>\n<table>\n<thead><tr><th>약물<\/th><th>Nelson &amp; Couto / The Cat<\/th><th>ACVIM 2019 (개)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>Cyclophosphamide<\/strong><\/td><td>급성 악화 개에서 단회 투여 언급 (p.1350)<\/td><td><strong>투여 반대(Strong)<\/strong> — 이득 없고 장기 예후 악화 우려<\/td><\/tr>\n<tr><td><strong>Azathioprine<\/strong><\/td><td><span>[고양이 전용]<\/span> <strong>심한 골수억제 금기!<\/strong><\/td><td>개 2차 선택지 (2 mg/kg 또는 50 mg/m² q24h → 2–3주 후 격일)<\/td><\/tr>\n<tr><td><strong>Cyclosporine / MMF<\/strong><\/td><td>고양이 대안: Chlorambucil 또는 Cyclosporine<\/td><td>개 2차 선택지: Cyclosporine (5 mg/kg q12h, TDM 권장), MMF (8–12 mg/kg q12h)<\/td><\/tr>\n<tr><td><strong>IVIG<\/strong><\/td><td>급성기 보조 고려<\/td><td>일상 투여 비권고; 2제 불응 시 구제 요법(0.5–1 g/kg 단회)만 고려<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>", "sources": [{"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #7–8)", "loc": "", "excerpt": "prednisolone or prednisone at an initial PO dosage of 2-3 mg/kg/day, or 50-60 mg/m2/day for dogs >25 kg... Dexamethasone (0.2-0.4 mg/kg/day) may be administered IV on a temporary basis if the patient initially will not tolerate PO drug treatment."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 839)", "loc": "", "excerpt": "There is some evidence that intestinal absorption or hepatic conversion of prednisone to prednisolone may be poor in cats, thus prednisolone is thought by some to be a better choice in cats."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #10–11)", "loc": "", "excerpt": "Where a second drug is administered for treatment of IMHA in dogs: Azathioprine 2 mg/kg (or 50 mg/m2) PO q24h, Cyclosporine 5 mg/kg PO q12h, or Mycophenolate mofetil 8-12 mg/kg PO q12h. We recommend that cyclophosphamide not be administered to dogs with IMHA."}, {"source": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1350–1351)", "loc": "", "excerpt": "In acute/peracute IHA... I use cyclophosphamide (200-300 mg/m2 PO/IV single dose)... In my experience, azathioprine causes pronounced myelosuppression in cats and should not be used."}, {"source": "28 Hematology and Immunology.pdf (The Cat, Table 28.2)", "loc": "", "excerpt": "Oral Immunosuppressive Drugs: Chlorambucil 0.1-0.2 mg/kg q24h (or 2 mg/cat q48-72h); Cyclosporine 3-4 mg/kg q12h or 5-7 mg/kg q24h."}]}, {"title": "⑤ 항혈전 예방 (PTE 방지) · 감량 · 모니터링", "bodyHtml": "<div>\n<p><span>[개 전용]<\/span> 사망 위험이 가장 높은 시기는 <strong>진단 후 첫 2주<\/strong>(폐혈전색전증 집중). 정맥혈전은 피브린 위주이므로 <strong>항응고제 우선<\/strong> 제안됩니다. <\/p>\n<ul>\n<li><strong>UFH (개별 조절 필수):<\/strong> 고정 용량(사망률 83%) vs <strong>anti-Xa 0.35–0.7 U/mL 맞춤 조절(사망률 13%, p=0.03)<\/strong>. 모니터링 불가 시 LMWH(달테파린 150–175 U/kg SC q8h, 에녹사파린 0.8–1.0 mg/kg SC q6–8h) 또는 리바록사반(1–2 mg/kg PO q24h).<\/li>\n<li><strong>항혈소판제:<\/strong> 아스피린(1–2 mg/kg q24h)보다 <strong>클로피도그렐(1.1–4.0 mg/kg PO q24h)<\/strong> 우선(부하 용량 최대 10 mg/kg 가능).<\/li>\n<li><strong>실전 금기:<\/strong> 앞대정맥 혈전·흉수 위험 때문에 <strong>중심정맥 카테터(CVC) 거치 지양<\/strong>(Nelson &amp; Couto p.1351).<\/li>\n<li><strong>감량 원칙:<\/strong> PCV/Hct <strong>&gt;30% 안정<\/strong> + 활성도 지표 호전 시 <strong>3주마다 25% 감량<\/strong>. 매 감량 전 PCV/Hct 필수 확인(초기 1–3주 간격). 평균 스테로이드 3–6개월, 전체 면역억제 4–8개월. <\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #39–42)", "loc": "", "excerpt": "thromboprophylaxis be initiated at the time of diagnosis... individually dose-adjusted UFH (anti-Xa 0.35-0.7 U/mL) preferred; otherwise LMWH (dalteparin/enoxaparin) or rivaroxaban (1-2 mg/kg PO q24h). If antiplatelet drugs are administered, clopidogrel (1.1-4.0 mg/kg PO q24h) is preferred over aspirin."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Table 5, Helmond 2010)", "loc": "", "excerpt": "Constant-dose UFH: 6/7 non-survivors (83% 6-mo mortality) vs. anti-Xa adjusted UFH (0.35-0.7 U/mL): 1/8 non-survivors (13% 6-mo mortality, p=0.03)."}, {"source": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "excerpt": "Because dogs with IHA are at high risk for thromboembolic events, I refrain from placing central venous lines; thrombosis of the anterior vena cava commonly leads to severe pleural effusion in these dogs."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #15, #17)", "loc": "", "excerpt": "Provided PCV/Hct remains stable and >30%, with improvement in the majority of measures of disease activity, decrease prednisone/prednisolone by 25% every 3 weeks. Typical duration 3-6 months for steroid, 4-8 months for all immunosuppressive treatment."}]}, {"title": "⑥ 참고 문헌 (교과서 및 합의안 6종)", "bodyHtml": "<div>\n<ol>\n<li><code>ACVIM_IMHA_Diagnosis (2018).pdf<\/code> — Garden OA et al., ACVIM consensus statement on the diagnosis of IMHA in dogs and cats (JVIM 2019;33:313–334)<\/li>\n<li><code>ACVIM_IMHA_Treatment (2019).pdf<\/code> — Swann JW et al., ACVIM consensus statement on the treatment of IMHA in dogs (JVIM 2019;33:1141–1172)<\/li>\n<li><code>174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf<\/code> — Ettinger's Textbook of Veterinary Internal Medicine, 9th ed., Ch. 174<\/li>\n<li><code>13 Hematology.pdf<\/code> — Nelson &amp; Couto, Small Animal Internal Medicine, 6th ed., Ch. 82 (Anemia / IHA)<\/li>\n<li><code>11 Immune-Mediated Disorders.pdf<\/code> — Nelson &amp; Couto, Small Animal Internal Medicine, 6th ed., Ch. 70 (Table 70.2)<\/li>\n<li><code>28 Hematology and Immunology.pdf<\/code> — Little, The Cat: Clinical Medicine and Management, Ch. 28 (IMHA &amp; Table 28.2)<\/li>\n<\/ol>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 12", "title": "1. IMHA 개요 & 병태생리", "bodyHtml": "<ul><li><strong>제2형 과민반응:<\/strong> 적혈구 표면 항원 자가항체 결합 → 조기 파괴<\/li><li><strong>IgG (혈관외):<\/strong> 대식세포 Fc 수용체 식작용 → 비장·간 파괴, <strong>구상적혈구<\/strong><\/li><li><strong>IgM (혈관내):<\/strong> 보체/MAC 활성화 → 혈색소혈증·혈색소뇨·<strong>고스트 셀<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 2 / 12", "title": "2. 원발성 vs 이차성 & 개·고양이 소인", "bodyHtml": "<ul><li><strong>개:<\/strong> 원발성 우세(순종 최대 90%), 중앙 5–7세, 코커·비숑·쉽독·푸들 등<\/li><li><strong>고양이:<\/strong> 이차성 배제 필수 (<i>M. haemofelis<\/i> PCR, FeLV/FIV, 림프종, 메티마졸)<\/li><li>원발성 고양이도 2–6세 젊은 성묘에서 보고<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 12", "title": "3. 초기 비재생성 빈혈의 함정", "bodyHtml": "<ul><li>내원 시 개의 <strong>약 30%는 비재생성 빈혈<\/strong>로 내원<\/li><li>골수 반응 시간 부족 또는 전구세포 공격 때문<\/li><li>자가응집 시 자동 Hct 부정확 → <strong>원심분리 PCV<\/strong>로 확인<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 12", "title": "4. 구상적혈구증 판독 기준 (개 전용)", "bodyHtml": "<ul><li><strong>개:<\/strong> 단층 부위 <strong>≥5개/×100 유침시야<\/strong> → 민감도 63%, 특이도 95%<\/li><li>위양성 원인: 아연·아세트아미노펜·사독·미세혈관병·저장혈 수혈<\/li><li><strong>고양이:<\/strong> 중심 창백부 불명확 → <strong>진단 기준 사용 불가!<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 5 / 12", "title": "5. 생리식염수 응집 검사(SAT) 프로토콜", "bodyHtml": "<ul><li><strong>1:1 희석:<\/strong> 빈혈 개 특이도 85% (위양성 주의)<\/li><li><strong>1:4 희석(권장):<\/strong> 혈액 1방울 + 식염수 4방울 → 특이도 <strong>~100%<\/strong><\/li><li>애매/고단백(FIP, 골수종) 시 <strong>3회 세척<\/strong> + 실온~37°C 식염수<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 12", "title": "6. 직접 쿰스 검사(DAT) & 확진 공식", "bodyHtml": "<ul><li>DAT 민감도: 개 61–82%, 고양이 82% (음성이라도 배제 불가)<\/li><li><strong>확진:<\/strong> 파괴 지표 ≥2개(또는 세척 SAT+) + <strong>용혈 증거 ≥1개<\/strong> + 타 원인 배제<\/li><li>세척 후 응집 지속 시 DAT 추가 불필요<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 12", "title": "7. 고양이 IMHA의 독특한 임상 특징", "bodyHtml": "<ul><li>매우 낮은 PCV에서도 겉보기 임상 상태가 의외로 양호할 수 있음<\/li><li>좌방이동 호중구증가증 <strong>드묾<\/strong><\/li><li><strong>Evans 증후군 · DIC · PTE<\/strong> 발생 빈도가 개보다 현저히 낮음<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 12", "title": "8. 수혈 및 혈액형 · 교차시험", "bodyHtml": "<ul><li>PCV 숫자보다 <strong>조직 산소 공급 저하 징후<\/strong>(호흡곤란·빈맥·기력저하) 기준<\/li><li>등혈량성 빈혈이므로 전혈보다 <strong>농축적혈구(pRBC)<\/strong> 우선<\/li><li>개: DEA 1.1 카드 위양성 주의 / 고양이: <strong>Mik 항원<\/strong> 대비 교차시험<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 12", "title": "9. 1차 면역억제제 (글루코코르티코이드)", "bodyHtml": "<ul><li><strong>개:<\/strong> Prednisolone/Prednisone PO 2–3 mg/kg/일 (<strong>&gt;25 kg은 50–60 mg/m²/일<\/strong>)<\/li><li>경구 불가 초기: Dexamethasone IV 0.2–0.4 mg/kg/일 임시 대체<\/li><li><strong>고양이:<\/strong> 흡수·간 전환율 저하 우려 → <strong>Prednisolone<\/strong> 우선(2–4 mg/kg/일)<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 12", "title": "10. 교과서 vs 합의안: 2차 면역억제제", "bodyHtml": "<ul><li><strong>Cyclophosphamide:<\/strong> Nelson은 단회 투여 언급 vs <strong>ACVIM 2019 개 투여 반대(Strong)<\/strong><\/li><li><strong>개 2차 선택지:<\/strong> Azathioprine / Cyclosporine / Mycophenolate mofetil<\/li><li><strong>고양이:<\/strong> <strong>Azathioprine 금기<\/strong>(골수억제) → Chlorambucil / Cyclosporine<\/li><\/ul>"}, {"kicker": "SLIDE 11 / 12", "title": "11. 항혈전 예방 (PTE 사망 방지)", "bodyHtml": "<ul><li>사망 위험 최고 시기: <strong>진단 후 첫 2주<\/strong><\/li><li><strong>항응고제 우선:<\/strong> UFH (<strong>anti-Xa 0.35–0.7 조절 시 사망률 13% vs 고정 83%<\/strong>), 대안 LMWH·리바록사반<\/li><li>항혈소판제: 아스피린보다 <strong>Clopidogrel<\/strong> 우선 / 앞대정맥 혈전 우려로 <strong>CVC 지양<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 12 / 12", "title": "12. 감량 프로토콜 & 모니터링", "bodyHtml": "<ul><li><strong>감량 시작 조건:<\/strong> PCV/Hct <strong>&gt;30% 안정<\/strong> + 활성도 지표 호전<\/li><li><strong>속도:<\/strong> 3주마다 <strong>25% 감량<\/strong> (매 감량 전 PCV/Hct 필수 확인)<\/li><li>평균 스테로이드 3–6개월, 전체 면역억제 치료 4–8개월 예상<\/li><\/ul>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"IMHA 진단 및 치료 핵심 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 640 370\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#f8fafc\" height=\"370\" rx=\"12\" width=\"640\" x=\"0\" y=\"0\"><\/rect>\n<!-- Header -->\n<rect fill=\"#9f1239\" height=\"34\" rx=\"8\" width=\"604\" x=\"18\" y=\"14\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"36\">Step 1. 빈혈 확인 (자동 Hct 오류 주의 → 원심분리 PCV 확인, 개 약 30%는 초기 비재생성!)<\/text>\n<!-- Step 2 Boxes -->\n<rect fill=\"#eff6ff\" height=\"122\" rx=\"10\" stroke=\"#93c5fd\" stroke-width=\"1.5\" width=\"292\" x=\"18\" y=\"64\"><\/rect>\n<text fill=\"#1d4ed8\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"164\" y=\"84\">면역매개 파괴 지표 (3가지 중 확인)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"32\" y=\"106\">• 구상적혈구증 (개 전용! ≥5개/×100)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"32\" y=\"126\">• SAT 1:4 희석 양성 (특이도 ~100%)<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"146\">  ↳ 애매·고단백 시 3회 세척 (실온~37°C)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"32\" y=\"168\">• DAT / Flow (민감도 개 61–82%, 고양이 82%)<\/text>\n<rect fill=\"#fffbeb\" height=\"122\" rx=\"10\" stroke=\"#fcd34d\" stroke-width=\"1.5\" width=\"292\" x=\"330\" y=\"64\"><\/rect>\n<text fill=\"#b45309\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"476\" y=\"84\">용혈 증거 (≥1가지 동반 확인)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"344\" y=\"106\">• 고빌리루빈혈증 (간담도 질환 배제)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"344\" y=\"126\">• 혈색소혈증 / 혈색소뇨 (혈관내 용혈)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"11\" x=\"344\" y=\"146\">• 고스트 셀 (Ghost cells, 다수)<\/text>\n<text fill=\"#9f1239\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"344\" y=\"168\">확진 = 파괴 ≥2(또는 세척 SAT+) &amp; 용혈 ≥1<\/text>\n<!-- Arrows -->\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"164\" x2=\"164\" y1=\"48\" y2=\"64\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"476\" x2=\"476\" y1=\"48\" y2=\"64\"><\/line>\n<!-- Step 3: 3 Treatment Pillars -->\n<rect fill=\"#ffffff\" height=\"146\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"18\" y=\"206\"><\/rect>\n<rect fill=\"#0f766e\" height=\"28\" rx=\"10\" width=\"192\" x=\"18\" y=\"206\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"114\" y=\"225\">1. 수혈 · 지지요법<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"28\" y=\"253\">• PCV 숫자보다 임상 징후<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"28\" y=\"272\">• 전혈보다 pRBC 우선<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"28\" y=\"291\">• 개: DEA 1.1 위양성 주의<\/text>\n<text fill=\"#7e22ce\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"28\" y=\"310\">• 고양이: Mik 등 교차시험<\/text>\n<text fill=\"#64748b\" font-family=\"sans-serif\" font-size=\"10\" x=\"28\" y=\"331\">• CVC 거치 지양(혈전 위험)<\/text>\n<rect fill=\"#ffffff\" height=\"146\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"224\" y=\"206\"><\/rect>\n<rect fill=\"#1d4ed8\" height=\"28\" rx=\"10\" width=\"192\" x=\"224\" y=\"206\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"225\">2. 면역억제 치료<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"234\" y=\"253\">• 1차: Prednisolone (고양이 필수)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"234\" y=\"272\">• 개 &gt;25kg: m² 기준 감량<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"234\" y=\"291\">• 개 2차: Aza / CsA / MMF<\/text>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\" x=\"234\" y=\"310\">• 금기: 개 Cyclo / 고양이 Aza<\/text>\n<text fill=\"#64748b\" font-family=\"sans-serif\" font-size=\"10\" x=\"234\" y=\"331\">• PCV&gt;30% → 3주마다 25%↓<\/text>\n<rect fill=\"#ffffff\" height=\"146\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"430\" y=\"206\"><\/rect>\n<rect fill=\"#b91c1c\" height=\"28\" rx=\"10\" width=\"192\" x=\"430\" y=\"206\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"526\" y=\"225\">3. 항혈전 예방 (개 핵심)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"253\">• 첫 2주 PTE 사망 위험 최고<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"272\">• 항응고제 우선 (UFH 맞춤)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"291\">• 대안: LMWH / Rivaroxaban<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"440\" y=\"310\">• 항혈소판: Clopidogrel 우선<\/text>\n<text fill=\"#64748b\" font-family=\"sans-serif\" font-size=\"10\" x=\"440\" y=\"331\">• 고양이: PTE/DIC 비교적 드묾<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 2)", "loc": "", "excerpt": "Pathogenic autoantibodies target erythrocyte membrane epitopes, providing a mechanism for fraction crystallizable receptor-mediated extravascular hemolysis mediated by macrophages. Complement can interact with antibodies bound to erythrocytes, facilitating extravascular hemolysis or causing intravascular hemolysis by formation of the membrane attack complex."}, {"source": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Ch. 174)", "loc": "", "excerpt": "Since macrophages do not exhibit receptors for the Fc portion of IgM antibodies, the destruction of IgM-loaded RBCs is mediated by complement."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4)", "loc": "", "excerpt": "Lack of regeneration (as assessed by reticulocyte count) does not eliminate IMHA because approximately 30% of dogs have non-regenerative anemia at presentation."}, {"source": "174_-_Immune-Mediated_Hemolytic_Anemia_and_Other_Regenerative_Anemias.pdf (Ettinger 9e, Table 174.1)", "loc": "", "excerpt": "Non-associative IMHA occurs in dogs of all ages (median age 5-7 years)... A sex or breed predisposition has not been reported in cats; in one study, 12 of 19 cats were <3 years of age."}, {"source": "11 Immune-Mediated Disorders.pdf (Nelson & Couto, Table 70.2)", "loc": "", "excerpt": "Purebred dogs represent up to 90% of the cases of primary immune-mediated hemolytic anemia, further supporting a familial component to the immunopathologic disease."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "Young adult cats (2 to 6 years of age) are most likely to develop primary IMHA."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "pulmonary thromboembolism, so common in dogs with IMHA, is rare in cats... Lack of leukocytosis or neutrophilia with left shift in cats, Evans syndrome is rare in cats, DIC is uncommon in cats."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (Fig. 2, p. 5)", "loc": "", "excerpt": "at least 2 should be present, or a positive SAT that persists with washing, to make a firm diagnosis of IMHA. Signs of hemolysis should then be assessed, at least 1 of which should be present for a firm diagnosis."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 4–6)", "loc": "", "excerpt": "Spherocytes should be used as a diagnostic criterion only in dogs because feline erythrocytes do not consistently display central pallor... ≥5 spherocytes/×100 oil immersion field yielded 63% sensitivity and 95% specificity for IMHA in dogs."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "The hallmark of IMHA in dogs, spherocytosis, is unlikely to be identified in cats as feline RBCs are generally too small to consistently show central pallor."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "excerpt": "Saline agglutination testing performed by mixing 4 drops of saline with 1 drop of blood has a reported specificity of 100% (95% CI, 95%-100%) for IMHA in dogs. Mixing blood and saline 1:1 yielded a specificity of 95% (85% when only anemic dogs were considered)."}, {"source": "ACVIM_IMHA_Diagnosis (2018).pdf (p. 6)", "loc": "", "excerpt": "For DAT, sensitivity ranged from 61 to 82% for dogs and 82% for cats... If the DAT cannot be performed because agglutination persists after washing, the combination of anemia, hemolysis, and persistent agglutination is sufficient for diagnosis of IMHA."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 838)", "loc": "", "excerpt": "Sensitivity of the direct Coombs’ test in cats is reported to be 82% and specificity to be 95% to 100%."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #2–3)", "loc": "", "excerpt": "We recommend administering packed red blood cells (pRBC) when dogs with IMHA display clinical features attributable to decreased tissue oxygen delivery. If pRBC are not available, administration of whole blood is a reasonable alternative."}, {"source": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "excerpt": "If available, 'universal donor' packed RBCs should be used instead of whole blood because they deliver a high oxygen-carrying capacity in a smaller volume; IHA is an isovolemic anemia."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 834)", "loc": "", "excerpt": "Even if the blood types are known, cross-matching should be performed before blood administration to prevent incompatible transfusions caused by untested or unknown erythrocyte antigens such as Mik."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #7–8)", "loc": "", "excerpt": "prednisolone or prednisone at an initial PO dosage of 2-3 mg/kg/day, or 50-60 mg/m2/day for dogs >25 kg... Dexamethasone (0.2-0.4 mg/kg/day) may be administered IV on a temporary basis if the patient initially will not tolerate PO drug treatment."}, {"source": "28 Hematology and Immunology.pdf (The Cat, p. 839)", "loc": "", "excerpt": "There is some evidence that intestinal absorption or hepatic conversion of prednisone to prednisolone may be poor in cats, thus prednisolone is thought by some to be a better choice in cats."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #10–11)", "loc": "", "excerpt": "Where a second drug is administered for treatment of IMHA in dogs: Azathioprine 2 mg/kg (or 50 mg/m2) PO q24h, Cyclosporine 5 mg/kg PO q12h, or Mycophenolate mofetil 8-12 mg/kg PO q12h. We recommend that cyclophosphamide not be administered to dogs with IMHA."}, {"source": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1350–1351)", "loc": "", "excerpt": "In acute/peracute IHA... I use cyclophosphamide (200-300 mg/m2 PO/IV single dose)... In my experience, azathioprine causes pronounced myelosuppression in cats and should not be used."}, {"source": "28 Hematology and Immunology.pdf (The Cat, Table 28.2)", "loc": "", "excerpt": "Oral Immunosuppressive Drugs: Chlorambucil 0.1-0.2 mg/kg q24h (or 2 mg/cat q48-72h); Cyclosporine 3-4 mg/kg q12h or 5-7 mg/kg q24h."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #39–42)", "loc": "", "excerpt": "thromboprophylaxis be initiated at the time of diagnosis... individually dose-adjusted UFH (anti-Xa 0.35-0.7 U/mL) preferred; otherwise LMWH (dalteparin/enoxaparin) or rivaroxaban (1-2 mg/kg PO q24h). If antiplatelet drugs are administered, clopidogrel (1.1-4.0 mg/kg PO q24h) is preferred over aspirin."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Table 5, Helmond 2010)", "loc": "", "excerpt": "Constant-dose UFH: 6/7 non-survivors (83% 6-mo mortality) vs. anti-Xa adjusted UFH (0.35-0.7 U/mL): 1/8 non-survivors (13% 6-mo mortality, p=0.03)."}, {"source": "13 Hematology.pdf (Nelson & Couto, Ch. 82, p. 1351)", "loc": "", "excerpt": "Because dogs with IHA are at high risk for thromboembolic events, I refrain from placing central venous lines; thrombosis of the anterior vena cava commonly leads to severe pleural effusion in these dogs."}, {"source": "ACVIM_IMHA_Treatment (2019).pdf (Rec #15, #17)", "loc": "", "excerpt": "Provided PCV/Hct remains stable and >30%, with improvement in the majority of measures of disease activity, decrease prednisone/prednisolone by 25% every 3 weeks. Typical duration 3-6 months for steroid, 4-8 months for all immunosuppressive treatment."}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

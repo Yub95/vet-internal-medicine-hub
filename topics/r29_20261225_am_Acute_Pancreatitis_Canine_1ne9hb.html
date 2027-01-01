@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -774,6 +773,7 @@
     const TOPIC_DATA = {"title": "Acute Pancreatitis (Canine)", "subtitle": "Ettinger Ch. 276 (276_-Pancreatitis_Etiology_Pathogenesis_and_Pathophysiologic_Consequences.pdf), Ettinger Ch. 277 (277_-Pancreatitis_in_Dogs_Diagnosis_and_Management.pdf), Ettinger Ch. 153 (153_-_Nutritional_Management_of_Exocrine_Pancreatic_Disease.pdf), Pancreatitis_Advances in the diagnosis of acute pancreatitis in dogs.pdf (Cridge et al., JVIM 2021), Pancreatitis_New insights (2022 Cridge).pdf (JVIM 2022), Pancreatitis Lipase (2025).pdf (Kook, JVIM 2025;39:e70188), Pancreatitis_Steroid (2019 Okanishi).pdf (JSAP 2019), Pancreatitis_Steroid (2021 Nelsen).pdf (Bjørnkjær-Nielsen & Bjørnvad, Acta Vet Scand 2021), Pancreatitis - VINcyclopedia of Diseases - VIN.pdf (rev. 7/16/2024), Practical Management of Acute Pancreatitis in Dogs - Fetch SD 2022 - VIN.pdf (Byers 2022) | [v14 보강 완료: _auto_split Nelson & Couto 6e Ch. 37 (pp. 620–627)]", "date": "2026-12-25 (오전)", "session": "오전", "system": "간담도·췌장", "species": "개 전용", "rowNum": 29, "references": "Ettinger Ch. 276 (276_-Pancreatitis_Etiology_Pathogenesis_and_Pathophysiologic_Consequences.pdf), Ettinger Ch. 277 (277_-Pancreatitis_in_Dogs_Diagnosis_and_Management.pdf), Ettinger Ch. 153 (153_-_Nutritional_Management_of_Exocrine_Pancreatic_Disease.pdf), Pancreatitis_Advances in the diagnosis of acute pancreatitis in dogs.pdf (Cridge et al., JVIM 2021), Pancreatitis_New insights (2022 Cridge).pdf (JVIM 2022), Pancreatitis Lipase (2025).pdf (Kook, JVIM 2025;39:e70188), Pancreatitis_Steroid (2019 Okanishi).pdf (JSAP 2019), Pancreatitis_Steroid (2021 Nelsen).pdf (Bjørnkjær-Nielsen & Bjørnvad, Acta Vet Scand 2021), Pancreatitis - VINcyclopedia of Diseases - VIN.pdf (rev. 7/16/2024), Practical Management of Acute Pancreatitis in Dogs - Fetch SD 2022 - VIN.pdf (Byers 2022) | [v14 보강 완료: _auto_split Nelson & Couto 6e Ch. 37 (pp. 620–627)]", "cards": [{"tag": "병태생리", "q": "[개 전용] 정상 선세포 보호 기전 SPINK1이 무너지는 세포 내 trypsinogen 활성화 임계치는?", "qHtml": "[개 전용] 정상 선세포 보호 기전 SPINK1이 무너지는 세포 내 trypsinogen 활성화 임계치는?", "a": "세포 내 trypsinogen의 10% 초과가 활성화되거나 SPINK1 유전자 변이가 존재하면 억제 용량을 초과해 연쇄 활성화와 췌장 괴사가 시작됩니다. (Ettinger Ch. 276)", "aHtml": "세포 내 trypsinogen의 10% 초과가 활성화되거나 SPINK1 유전자 변이가 존재하면 억제 용량을 초과해 연쇄 활성화와 췌장 괴사가 시작됩니다. (Ettinger Ch. 276)", "sub": "", "sources": []}, {"tag": "위험 인자", "q": "[개 전용] 항경련제 중 췌장염 및 cPLI 상승과 연관된 대표 조합은?", "qHtml": "[개 전용] 항경련제 중 췌장염 및 cPLI 상승과 연관된 대표 조합은?", "a": "Phenobarbital + potassium bromide 병용입니다. 그 외 비만·고중성지방혈증·쓰레기/식탁 음식 섭취·마취 저혈압도 위험 인자이며, 췌장 생검 자체는 위험을 높이지 않습니다.", "aHtml": "Phenobarbital + potassium bromide 병용입니다. 그 외 비만·고중성지방혈증·쓰레기/식탁 음식 섭취·마취 저혈압도 위험 인자이며, 췌장 생검 자체는 위험을 높이지 않습니다.", "sub": "", "sources": []}, {"tag": "임상증상", "q": "[개 전용] 급성 췌장염 임상 연구에서 가장 흔한 4가지 증상과 빈도는?", "qHtml": "[개 전용] 급성 췌장염 임상 연구에서 가장 흔한 4가지 증상과 빈도는?", "a": "기력저하 88%, 식욕부진 86%, 구토 83%, 복통 59%입니다. 중증 부검군 신체검사에서는 탈수 97%, 복통 58%, 발열 32%, 황달 26% 순으로 보고됩니다. (Ettinger Ch. 277)", "aHtml": "기력저하 88%, 식욕부진 86%, 구토 83%, 복통 59%입니다. 중증 부검군 신체검사에서는 탈수 97%, 복통 58%, 발열 32%, 황달 26% 순으로 보고됩니다. (Ettinger Ch. 277)", "sub": "", "sources": []}, {"tag": "진단 검사", "q": "SNAP cPL이 정상일 때와 비정상일 때 임상적 해석 차이는?", "qHtml": "SNAP cPL이 정상일 때와 비정상일 때 임상적 해석 차이는?", "a": "SNAP cPL 민감도는 91~94%로 정상 결과는 췌장염 배제에 유용합니다. 다만 특이도가 71~78%이므로 비정상 시 반드시 Spec cPL 정량 검사(≥400 μg/L)로 확진해야 합니다.", "aHtml": "SNAP cPL 민감도는 91~94%로 정상 결과는 췌장염 배제에 유용합니다. 다만 특이도가 71~78%이므로 비정상 시 반드시 Spec cPL 정량 검사(≥400 μg/L)로 확진해야 합니다.", "sub": "", "sources": []}, {"tag": "복부 초음파", "q": "복부 초음파가 초기 정상이더라도 재검을 고려해야 하는 시점과 근거는?", "qHtml": "복부 초음파가 초기 정상이더라도 재검을 고려해야 하는 시점과 근거는?", "a": "40~52시간 뒤 재검에서 37%(14/38두)가 지연성 소견을 보였습니다. 엄격 기준 적용 시 특이도 92%이나 민감도 43%이므로 초기 정상만으로 배제할 수 없습니다.", "aHtml": "40~52시간 뒤 재검에서 37%(14/38두)가 지연성 소견을 보였습니다. 엄격 기준 적용 시 특이도 92%이나 민감도 43%이므로 초기 정상만으로 배제할 수 없습니다.", "sub": "", "sources": []}, {"tag": "초기 치료", "q": "구토가 없는 식욕부진 급성 췌장염 개에서 표준 영양 공급 시점과 경로는?", "qHtml": "구토가 없는 식욕부진 급성 췌장염 개에서 표준 영양 공급 시점과 경로는?", "a": "48시간 이내 조기 경장영양이 표준이며 post-pyloric 급여는 근거가 없습니다. 경구 또는 NE/E-tube 위내 급여로 3~4일에 걸쳐 RER까지 증량합니다.", "aHtml": "48시간 이내 조기 경장영양이 표준이며 post-pyloric 급여는 근거가 없습니다. 경구 또는 NE/E-tube 위내 급여로 3~4일에 걸쳐 RER까지 증량합니다.", "sub": "", "sources": []}, {"tag": "논쟁 약물", "q": "Okanishi(2019) 연구에서 급성 췌장염 개에 사용한 예외적 스테로이드 용량과 결과는?", "qHtml": "Okanishi(2019) 연구에서 급성 췌장염 개에 사용한 예외적 스테로이드 용량과 결과는?", "a": "Prednisolone 1 mg/kg/일 SC 병용군(n=45)이 비투여군(n=20)보다 1개월 사망률이 낮았으나(11.3% vs 46.1%), 비무작위·비눈가림 연구로 대규모 RCT 전까지 일상 권고는 보류됩니다.", "aHtml": "Prednisolone 1 mg/kg/일 SC 병용군(n=45)이 비투여군(n=20)보다 1개월 사망률이 낮았으나(11.3% vs 46.1%), 비무작위·비눈가림 연구로 대규모 RCT 전까지 일상 권고는 보류됩니다.", "sub": "", "sources": []}, {"tag": "최신 추적 (2025)", "q": "퇴원 2주 후 여전히 고리파아제혈증이 있는 개 중 무증상/경미(CDAS 0~3) 비율은?", "qHtml": "퇴원 2주 후 여전히 고리파아제혈증이 있는 개 중 무증상/경미(CDAS 0~3) 비율은?", "a": "79.2%입니다(Kook, JVIM 2025; n=106). 임상적으로 회복된 고령 개체에서 리파아제/Spec cPL 상승이 지속될 수 있어 수치만으로 악화·재발로 오진하지 않아야 합니다.", "aHtml": "79.2%입니다(Kook, JVIM 2025; n=106). 임상적으로 회복된 고령 개체에서 리파아제/Spec cPL 상승이 지속될 수 있어 수치만으로 악화·재발로 오진하지 않아야 합니다.", "sub": "", "sources": []}], "summary": [], "slides": [{"kicker": "SLIDE 1 / 10", "title": "Acute Pancreatitis (Canine) 한눈에 보기", "bodyHtml": "<div>\n<ul>\n<li><span>[개 전용]<\/span> 가역적 외분비 췌장 염증(호중구·부종·괴사, 섬유화·위축 없음)<\/li>\n<li>만성 췌장염이 실제 빈도는 높으나 급성 형태가 임상적으로 더 중증<\/li>\n<li><strong>교차검증 10편<\/strong>: Ettinger Ch. 153·276·277 + JVIM 2021·2022·2025 + Steroid 2019·2021 + VIN·Fetch 2022<\/li>\n<li>사망률: 중증 급성 췌장염 <strong>20~42%<\/strong><\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 2 / 10", "title": "병태생리: SPINK1과 Critical Threshold", "bodyHtml": "<div>\n<ul>\n<li>세포 내 trypsinogen <strong>&gt;10% 활성화<\/strong> 시 SPINK1 억제 능력 초과 → 연쇄 활성화<\/li>\n<li>Cridge 2022 임계치 이론: 스트레스(허혈·고TG·Ca²⁺ 이상·ER stress·자가포식 장애) vs 보호 기전<\/li>\n<li>4단계 진행: 초기 선세포 손상 → 국소 염증 → SIRS/MODS → 괴사 감염<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 3 / 10", "title": "주요 위험 인자 & 약물 주의", "bodyHtml": "<div>\n<ul>\n<li>품종·신체: Miniature Schnauzer, 테리어계, 중성화, 비만, 고중성지방혈증<\/li>\n<li>외인성: 음식 부주의(쓰레기·식탁 음식), 마취/수술 저혈압(췌장 생검 자체는 안전)<\/li>\n<li>약물: <strong>phenobarbital + potassium bromide<\/strong>, potentiated sulfonamides, azathioprine, L-asparaginase<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 4 / 10", "title": "임상증상 및 신체검사 빈도", "bodyHtml": "<div>\n<ul>\n<li>임상증상: 기력저하 <strong>88%<\/strong> · 식욕부진 <strong>86%<\/strong> · 구토 <strong>83%<\/strong> · 복통 <strong>59%<\/strong><\/li>\n<li>중증 신체검사: 탈수 <strong>97%<\/strong> · 복통 <strong>58%<\/strong> · 발열 <strong>32%<\/strong> · 황달 <strong>26%<\/strong><\/li>\n<li>단일 특이 소견 없음 → 기본 CBC/화학/요검사(저칼륨·질소혈증·간효소·TG) 필수<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 5 / 10", "title": "진단 핵심: Spec cPL vs DGGR vs 현장검사", "bodyHtml": "<div>\n<ul>\n<li><strong>Spec cPL ≥400 μg/L<\/strong>: 임상 민감도 72~78%(중등도~중증 부검 91%) · 특이도 81~100%<\/li>\n<li><strong>SNAP cPL<\/strong>: 민감도 91~94% → 정상 시 배제용, 비정상은 정량 확인<\/li>\n<li><strong>DGGR vs cPL<\/strong>: Ettinger는 비특이 가수분해 경고 vs Kook 2025는 Roche LIPC와 높은 상관(r<sub>s<\/sub> 0.863~0.937)<\/li>\n<li>Laboklin/VetScan/VCheck cPL: 분석적 검증 한계 주의<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 6 / 10", "title": "복부 초음파 & 지연성 변화", "bodyHtml": "<div>\n<ul>\n<li>1개 소견 기준: 민감도 <strong>89%<\/strong> · 특이도 <strong>43%<\/strong><\/li>\n<li>엄격 기준(종대+저에코 괴사+고에코 장간막): 민감도 <strong>43%<\/strong> · 특이도 <strong>92%<\/strong><\/li>\n<li><strong>40~52시간 재검<\/strong>에서 37%(14/38두) 지연성 소견 출현 → 초기 정상으로 배제 금지<\/li>\n<li>초음파 유도 FNA: 안전, 진단율 74%, 조직학 일치율 91%<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 7 / 10", "title": "초기 처치: 수액·진통·항구토", "bodyHtml": "<div>\n<ul>\n<li><strong>수액<\/strong>: 정질액(LRS 우선) 관류 회복, 과수액(AKI/ARDS) 금지, K⁺ 보정, FFP 일상 투여 비권장<\/li>\n<li><strong>진통<\/strong>: 통증 불명확해도 오피오이드 필수, <strong>NSAID 회피<\/strong><\/li>\n<li><strong>항구토·식욕<\/strong>: Maropitant 1차(진통·항염 부가효과 가능) ± ondansetron, capromorelin<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 8 / 10", "title": "조기 경장영양 패러다임 전환", "bodyHtml": "<div>\n<ul>\n<li><strong>48시간 이내<\/strong> 위내(pre-pyloric) 경장영양 시작이 표준(post-pyloric 근거 없음)<\/li>\n<li>구토 조절 시 경구 또는 NE/E-tube 급여 → 3~4일에 걸쳐 RER 증량<\/li>\n<li>유지기 저지방 식이: <strong>&lt;15% ME<\/strong> (Ch. 153) / <strong>&lt;20 g/1000 kcal<\/strong> (Ch. 277)<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 9 / 10", "title": "논쟁 치료: 스테로이드·항생제·Fuzapladib", "bodyHtml": "<div>\n<ul>\n<li><strong>스테로이드<\/strong>: Okanishi 2019(PSL 1 mg/kg/일, 1개월 사망률 11.3% vs 46.1%)·2021 리뷰 유망하나 대규모 RCT 부족으로 일상 사용 미권고<\/li>\n<li><strong>항생제/위산억제제<\/strong>: 감염 합병증·궤양 증거 있을 때만 선별 사용(ACVIM 2018)<\/li>\n<li><strong>EHBDO<\/strong>: 94% 내과 치료로 생존 · <strong>Fuzapladib<\/strong>(LFA-1 길항제): 추가 원저 RCT 대기<\/li>\n<\/ul>\n<\/div>"}, {"kicker": "SLIDE 10 / 10", "title": "퇴원 후 추적 해석 (Kook, JVIM 2025)", "bodyHtml": "<div>\n<ul>\n<li>퇴원 2주(22.6%)·6주(37.5%)에도 고리파아제혈증 지속 가능(고령군 유의)<\/li>\n<li><strong>2주 시점 79.2%는 무증상/경미(CDAS 0~3)<\/strong><\/li>\n<li>임상 호전 시 수치만으로 재발·악화 단정 금지, 저지방·TG·동반질환 관리 지속<\/li>\n<\/ul>\n<\/div>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"개 급성 췌장염 진단 및 치료 흐름도\" class=\"diag\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 820 310\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"var(--info-soft)\" height=\"82\" rx=\"14\" stroke=\"var(--info)\" stroke-width=\"2\" width=\"180\" x=\"8\" y=\"12\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"98\" y=\"39\">1. 임상 의심<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"98\" y=\"59\">기력저하 88% · 식욕부진 86%<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"98\" y=\"76\">구토 83% · 복통 59%<\/text>\n<line stroke=\"var(--accent)\" stroke-width=\"2.5\" x1=\"188\" x2=\"222\" y1=\"53\" y2=\"53\"><\/line>\n<polygon fill=\"var(--accent)\" points=\"222,48 232,53 222,58\"><\/polygon>\n<rect fill=\"var(--accent-soft)\" height=\"82\" rx=\"14\" stroke=\"var(--accent)\" stroke-width=\"2\" width=\"210\" x=\"234\" y=\"12\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"339\" y=\"39\">2. 통합 진단<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"339\" y=\"59\">Spec cPL ≥400 μg/L (특이 81~100%)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"339\" y=\"76\">US 엄격기준 + 40~52h 재검 고려<\/text>\n<line stroke=\"var(--accent)\" stroke-width=\"2.5\" x1=\"444\" x2=\"478\" y1=\"53\" y2=\"53\"><\/line>\n<polygon fill=\"var(--accent)\" points=\"478,48 488,53 478,58\"><\/polygon>\n<rect fill=\"var(--accent-2-soft)\" height=\"82\" rx=\"14\" stroke=\"var(--accent-2)\" stroke-width=\"2\" width=\"322\" x=\"490\" y=\"12\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"651\" y=\"39\">3. 초기 48h 지지치료<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"651\" y=\"59\">정질액(과수액 주의) · K⁺ 보정 · 오피오이드 진통<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"651\" y=\"76\">Maropitant 1차 · 조기 경장영양(&lt;48h, 위내)<\/text>\n<line stroke=\"var(--accent-2)\" stroke-width=\"2.5\" x1=\"651\" x2=\"651\" y1=\"94\" y2=\"128\"><\/line>\n<polygon fill=\"var(--accent-2)\" points=\"646,128 651,138 656,128\"><\/polygon>\n<rect fill=\"var(--danger-soft)\" height=\"72\" rx=\"14\" stroke=\"var(--danger)\" stroke-width=\"2\" width=\"250\" x=\"8\" y=\"140\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"133\" y=\"167\">일상 사용 비권장<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"133\" y=\"187\">NSAID · FFP · 예방적 항생제<\/text>\n<text fill=\"var(--muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"133\" y=\"202\">위산억제제(궤양 없을 시, ACVIM 2018)<\/text>\n<rect fill=\"var(--surface-2)\" height=\"72\" rx=\"14\" stroke=\"var(--border)\" stroke-width=\"2\" width=\"250\" x=\"285\" y=\"140\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"410\" y=\"167\">논쟁·추가 근거 대기<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"410\" y=\"187\">Prednisolone 1 mg/kg/일 (RCT 부족)<\/text>\n<text fill=\"var(--muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"410\" y=\"202\">Fuzapladib(LFA-1 길항제, 출판 대기)<\/text>\n<rect fill=\"var(--accent-soft)\" height=\"72\" rx=\"14\" stroke=\"var(--accent)\" stroke-width=\"2\" width=\"250\" x=\"562\" y=\"140\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"12.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"687\" y=\"167\">퇴원 2주 추적 (Kook 2025)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"687\" y=\"187\">고리파아제혈증 지속 22.6%<\/text>\n<text fill=\"var(--muted)\" font-size=\"10.5\" text-anchor=\"middle\" x=\"687\" y=\"202\">그중 79.2% 무증상/경미 (CDAS 0~3)<\/text>\n<text fill=\"var(--text)\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" x=\"410\" y=\"248\">진단 검사 민감도(%) vs 특이도(%) 비교 (Ettinger Ch. 277)<\/text>\n<!-- bars -->\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"end\" x=\"145\" y=\"274\">Spec cPL (임상)<\/text>\n<rect fill=\"var(--accent)\" height=\"12\" rx=\"4\" width=\"225\" x=\"155\" y=\"263\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"386\" y=\"273\">민감 72~78%<\/text>\n<rect fill=\"var(--info)\" height=\"12\" rx=\"4\" width=\"265\" x=\"495\" y=\"263\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"766\" y=\"273\">특이 81~100%<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"end\" x=\"145\" y=\"298\">US 엄격기준<\/text>\n<rect fill=\"var(--accent)\" height=\"12\" rx=\"4\" width=\"129\" x=\"155\" y=\"287\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"290\" y=\"297\">민감 43%<\/text>\n<rect fill=\"var(--info)\" height=\"12\" rx=\"4\" width=\"276\" x=\"495\" y=\"287\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"10.5\" x=\"777\" y=\"297\">특이 92%<\/text>\n<\/svg>", "caption": ""}], "sources": []};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

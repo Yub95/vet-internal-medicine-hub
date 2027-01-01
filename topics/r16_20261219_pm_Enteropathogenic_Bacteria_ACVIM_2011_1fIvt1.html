@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Enteropathogenic Bacteria (ACVIM 2011)", "subtitle": "Nelson 6e·Ettinger 9e·ACVIM·2025·AAHA 종합 (7종) · 2026-12-21", "date": "2026-12-19 (오후)", "session": "오후", "system": "소화기", "species": "", "rowNum": 16, "references": "Nelson & Couto 6e (03 Digestive System Disorders.pdf), Ettinger 9e (49_-_Diarrhea.pdf), ACVIM_Enteropathogenic Bacteria (2011).pdf (Marks et al., JVIM 2011;25:1195-1208), Veterinary Internal Medicine - 2025 - Bogedale (Cats), CIE_Microbiota alterations...pdf (Honneffer et al.), AAHA_Antimicrobial (2022).pdf, Small Animal Medical Differential Diagnosis 4e", "cards": [{"tag": "", "q": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "qHtml": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "a": "고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다. ISCAID 2019 & SA Diff Dx 4e: 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.", "aHtml": "<ul><li>고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다.<\/li><li><strong>ISCAID 2019 &amp; SA Diff Dx 4e:<\/strong> 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "qHtml": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "a": "고양이 당뇨병 , 개 쿠싱병 에서 요로감염 취약성이 높다. 요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 무증상 세균뇨 와 진성 감염을 구별할 수 없다.", "aHtml": "<ul><li><span>고양이<\/span> <strong>당뇨병<\/strong>, <span>개<\/span> <strong>쿠싱병<\/strong>에서 요로감염 취약성이 높다.<\/li><li>요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 <strong>무증상 세균뇨<\/strong>와 진성 감염을 구별할 수 없다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "qHtml": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "a": "산발성 방광염: 7–10일 → 3–5일 (증상 소실 시 재요배양 비권고) 신우신염: 4–6주 → 10–14일 (종료 1–2주 후 크레아티닌·요배양 재검)", "aHtml": "<ul><li><strong>산발성 방광염:<\/strong> 7–10일 → <strong>3–5일<\/strong> (증상 소실 시 재요배양 비권고)<\/li><li><strong>신우신염:<\/strong> 4–6주 → <strong>10–14일<\/strong> (종료 1–2주 후 크레아티닌·요배양 재검)<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "qHtml": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "a": "하부 UTI: 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상. 신우신염: PU/PD·발열·신장통· 세포/과립 원주 ·신우 확장(만성 시 사구체신염 유발 가능). 전립선염(개): 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.", "aHtml": "<ul><li><strong>하부 UTI:<\/strong> 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상.<\/li><li><strong>신우신염:<\/strong> PU/PD·발열·신장통·<strong>세포/과립 원주<\/strong>·신우 확장(만성 시 사구체신염 유발 가능).<\/li><li><strong>전립선염(개):<\/strong> 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "qHtml": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "a": "경구 시프로플록사신은 개에서 생체이용률이 예측 불가능하고 전립선 침투가 낮다. 수의용 FQ 또는 TMS 사용. 급성 4주, 만성 4–6주 (+ 비번식견 중성화 권고).", "aHtml": "<ul><li>경구 시프로플록사신은 개에서 <strong>생체이용률이 예측 불가능하고 전립선 침투가 낮다.<\/strong><\/li><li>수의용 FQ 또는 TMS 사용. <strong>급성 4주, 만성 4–6주<\/strong> (+ 비번식견 중성화 권고).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "qHtml": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "a": "엔로플록사신: 망막변성 위험 → 가급적 지양, 불가피 시 ≤5 mg/kg/day 엄수. 포스포마이신: 고양이 사용 금지 (개 MDR 보류 약제).", "aHtml": "<ul><li><strong>엔로플록사신:<\/strong> 망막변성 위험 → 가급적 지양, 불가피 시 <strong>≤5 mg/kg/day<\/strong> 엄수.<\/li><li><strong>포스포마이신:<\/strong> <strong>고양이 사용 금지<\/strong>(개 MDR 보류 약제).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "qHtml": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "a": "ISCAID 2019: 시작 ≤60분 전 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단. ACVIM UI 2024 (AUS/중재술): 마취 유도 20분 이내 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.", "aHtml": "<ul><li><strong>ISCAID 2019:<\/strong> 시작 <strong>≤60분 전<\/strong> 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단.<\/li><li><strong>ACVIM UI 2024 (AUS/중재술):<\/strong> 마취 유도 <strong>20분 이내<\/strong> 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "qHtml": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "a": "팁 집락화율이 42–56% 에 달하며 방광염을 예측하지 못한다. 감염 의심 시 기존 카테터 제거 → 방광천자 (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).", "aHtml": "<ul><li>팁 집락화율이 <strong>42–56%<\/strong>에 달하며 방광염을 예측하지 못한다.<\/li><li>감염 의심 시 기존 카테터 제거 → <strong>방광천자<\/strong> (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).<\/li><\/ul>", "sub": "", "sources": []}], "summary": [{"title": "① 정의 · 5대 주요 장병원성 세균 · 종별 특성", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> <strong>ACVIM 2011<\/strong> 합의문은 <em>C. difficile<\/em>, <em>C. perfringens<\/em>, <em>Campylobacter spp.<\/em>, <em>Salmonella spp.<\/em>, 그리고 복서 육아종성 대장염(AIEC)을 핵심 장병원성 세균 범주로 다룬다. <em>Salmonella<\/em>와 <em>Campylobacter<\/em>는 인수공통감염(zoonosis) 위험이 있지만, 단순 감염에서는 항생제가 해로울 수 있다. <\/p>\n<p><span>고양이 전용<\/span> 최신 <strong>Bogedale et al. (2025, 234두)<\/strong> 연구에서 다두 사육 고양이의 설사율은 <strong>9.8% (23/234)<\/strong>였으나 <em>cpa<\/em>(q=0.10), <em>cpe<\/em>(q=0.20), <em>C. jejuni<\/em>(q=0.70) 모두 설사와 유의한 관련이 없었다. 따라서 고양이의 단순 PCR 양성만으로 항생제를 투여해서는 안 된다. <\/p>\n<\/div>", "sources": [{"src": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "quote": "Salmonella and Campylobacter are well-documented zoonoses, but antimicrobial administration is not routinely advocated in uncomplicated cases."}, {"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "Salmonella spp. (uncommon), Clostridium perfringens (common and important in large bowel diarrheas)."}, {"src": "Bogedale et al., JVIM 2025 (Cats)", "loc": "", "quote": "None of the selected bacteria were significantly associated with diarrhea (cpa: q = 0.10, cpe: q = 0.20, C. jejuni: q = 0.70)."}]}, {"title": "② 임상증상 · 감별진단 · 집단발병 고려", "bodyHtml": "<div>\n<p>대부분 급성 소장/대장 설사로 발현하나, 발열·심한 백혈구 이상·출혈성 쇼크·면역억제 환자 등 전신 침범 징후가 있으면 패혈증 위험을 평가한다. <strong>Ettinger 9e (Ch. 49)<\/strong>와 <strong>Small Animal Medical Differential Diagnosis 4e<\/strong>는 기생충·식이 불내성·바이러스(파보 등)·이물·만성 장병증을 우선 감별한다. <\/p>\n<\/div>", "sources": [{"src": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "quote": "Diagnostic algorithm for dogs and cats with chronic diarrhea... fecal enteropathogen PCR panel most useful in outbreak situations."}]}, {"title": "③ 진단 알고리즘 · PCR/배양 해석 원칙", "bodyHtml": "<div>\n<p><strong>Ettinger 9e (Ch. 49)<\/strong>는 분변 PCR 패널 및 세균 배양이 <strong>무증상 보균자에서도 양성<\/strong>을 낼 수 있음을 강하게 경고한다. 임상적으로 <em>Salmonella<\/em> 감염증 추정 시에는 단순 균 검출뿐 아니라 일치하는 임상증상 및 독소/전신 징후를 함께 확인해야 한다(Nelson Ch. 03). <\/p>\n<\/div>", "sources": [{"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "Tentative diagnosis of clinical salmonellosis requires finding the organism, having clinical signs consistent with salmonellosis..."}, {"src": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "quote": "Potential for positive results which do not explain patient’s diarrhea."}]}, {"title": "④ 치료 프로토콜 · 항생제 스튜어드십", "bodyHtml": "<div>\n<ul>\n<li><strong>단순·비발열성 설사 (1차 원칙)<\/strong>: 수액·식이·프로바이오틱스 등 <strong>대증요법만 시행<\/strong>. 항생제는 임상 회복을 앞당기지 못함(<strong>AAHA 2022<\/strong>, <strong>ACVIM 2011<\/strong>). <\/li>\n<li><strong>전신/중증 <em>Campylobacter<\/em> 의심 (적응증 한정)<\/strong>: <strong>erythromycin 11–15 mg/kg PO q8h<\/strong> 또는 <strong>enrofloxacin 5 mg/kg PO q24h<\/strong>(고양이 망막독성 주의) (Nelson Ch. 03).<\/li>\n<li><strong>장내 미생물 보존<\/strong>: <strong>CIE Microbiota<\/strong> 종설에 따라 불필요한 항생제로 인한 dysbiosis 악화를 예방한다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "AAHA_Antimicrobial (2022).pdf", "loc": "", "quote": "antimicrobials are not indicated, do not hasten time to clinical resolution for acute, nonfebrile diarrhea."}]}, {"title": "⑤ 합병증 · 인수공통감염 · 위생 관리", "bodyHtml": "<div>\n<p><em>Salmonella<\/em>·<em>Campylobacter<\/em> 보균 또는 감염 환자의 분변은 면역저하자·유아·고령자 보호자에게 전파될 수 있다. <strong>ACVIM 2011<\/strong>은 단순 보균 상태에서 균 제거 목적의 항생제 투여를 권장하지 않고 철저한 손 위생·배변 처리·격리 위생 수칙을 강조한다. <\/p>\n<\/div>", "sources": [{"src": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "quote": "Salmonella and Campylobacter are well-documented zoonoses... Basic preventive hygiene measures."}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 (7종 교차 검증)", "bodyHtml": "<div>\n<ul>\n<li><strong>Nelson &amp; Couto 6e (분할)<\/strong> — <code>03 Digestive System Disorders.pdf<\/code><\/li>\n<li><strong>Ettinger 9e (분할)<\/strong> — <code>49_-_Diarrhea.pdf<\/code> (Ch. 49)<\/li>\n<li><strong>ACVIM Consensus (2011)<\/strong> — <code>ACVIM_Enteropathogenic Bacteria (2011).pdf<\/code> (Marks et al., JVIM 2011;25:1195–1208)<\/li>\n<li><strong>2025 Primary Study (Cats)<\/strong> — <code>Veterinary Internal Medicine - 2025 - Bogedale - Presence of Potential Enteropathogenic Bacteria in Cats...pdf<\/code><\/li>\n<li><strong>Microbiota Review<\/strong> — <code>CIE_Microbiota alterations in acute and chronic gastrointestinal inflammation of cats and dogs.pdf<\/code> (Honneffer, Minamoto, Suchodolski)<\/li>\n<li><strong>AAHA Guidelines (2022)<\/strong> — <code>AAHA_Antimicrobial (2022).pdf<\/code><\/li>\n<li><strong>Small Animal Medical Differential Diagnosis, 4th ed.<\/strong><\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [], "infographics": [{"title": "인포그래픽 1", "html": "<svg font-family=\"sans-serif\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 390\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"var(--surface-2)\" height=\"374\" rx=\"16\" stroke=\"var(--border)\" width=\"344\" x=\"8\" y=\"8\"><\/rect>\n<rect fill=\"var(--primary)\" height=\"46\" rx=\"10\" width=\"312\" x=\"24\" y=\"24\"><\/rect>\n<text fill=\"#fff\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"52\">Enteropathogenic Bacteria 의사결정<\/text>\n<rect fill=\"var(--surface)\" height=\"58\" rx=\"10\" stroke=\"var(--primary)\" width=\"312\" x=\"24\" y=\"86\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"109\">1. PCR / 배양 양성 해석 주의<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"180\" y=\"128\">무증상 보균 흔함 · 고양이 234두 유의성 X (2025)<\/text>\n<rect fill=\"var(--surface)\" height=\"80\" rx=\"10\" stroke=\"var(--primary)\" width=\"148\" x=\"24\" y=\"158\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"98\" y=\"182\">단순·비발열성<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"98\" y=\"200\">대증요법만 시행<\/text>\n<text fill=\"var(--muted)\" font-size=\"9\" text-anchor=\"middle\" x=\"98\" y=\"218\">항생제 미권장 (AAHA)<\/text>\n<rect fill=\"var(--surface)\" height=\"80\" rx=\"10\" stroke=\"var(--danger)\" width=\"148\" x=\"188\" y=\"158\"><\/rect>\n<text fill=\"var(--danger)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"262\" y=\"182\">발열 · 패혈증<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"262\" y=\"200\">선별적 항생제 고려<\/text>\n<text fill=\"var(--muted)\" font-size=\"9\" text-anchor=\"middle\" x=\"262\" y=\"218\">Nelson 용량 참고<\/text>\n<rect fill=\"var(--surface)\" height=\"58\" rx=\"10\" stroke=\"var(--accent)\" width=\"312\" x=\"24\" y=\"252\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"275\">장내 미생물(Dysbiosis) 보호<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"180\" y=\"294\">불필요한 항생제는 정상 균총 회복 지연<\/text>\n<rect fill=\"var(--primary-light)\" height=\"42\" rx=\"8\" width=\"312\" x=\"24\" y=\"324\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"349\">인수공통감염 예방: 손 위생 · 배변 관리 · 환경 소독<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "quote": "Salmonella and Campylobacter are well-documented zoonoses, but antimicrobial administration is not routinely advocated in uncomplicated cases."}, {"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "Salmonella spp. (uncommon), Clostridium perfringens (common and important in large bowel diarrheas)."}, {"src": "Bogedale et al., JVIM 2025 (Cats)", "loc": "", "quote": "None of the selected bacteria were significantly associated with diarrhea (cpa: q = 0.10, cpe: q = 0.20, C. jejuni: q = 0.70)."}, {"src": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "quote": "Diagnostic algorithm for dogs and cats with chronic diarrhea... fecal enteropathogen PCR panel most useful in outbreak situations."}, {"src": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "quote": "Tentative diagnosis of clinical salmonellosis requires finding the organism, having clinical signs consistent with salmonellosis..."}, {"src": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "quote": "Potential for positive results which do not explain patient’s diarrhea."}, {"src": "AAHA_Antimicrobial (2022).pdf", "loc": "", "quote": "antimicrobials are not indicated, do not hasten time to clinical resolution for acute, nonfebrile diarrhea."}, {"src": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "quote": "Salmonella and Campylobacter are well-documented zoonoses... Basic preventive hygiene measures."}]};
+    const TOPIC_DATA = {"title": "Enteropathogenic Bacteria (ACVIM 2011)", "subtitle": "Nelson 6e·Ettinger 9e·ACVIM·2025·AAHA 종합 (7종) · 2026-12-21", "date": "2026-12-19 (오후)", "session": "오후", "system": "소화기", "species": "", "rowNum": 16, "references": "Nelson & Couto 6e (03 Digestive System Disorders.pdf), Ettinger 9e (49_-_Diarrhea.pdf), ACVIM_Enteropathogenic Bacteria (2011).pdf (Marks et al., JVIM 2011;25:1195-1208), Veterinary Internal Medicine - 2025 - Bogedale (Cats), CIE_Microbiota alterations...pdf (Honneffer et al.), AAHA_Antimicrobial (2022).pdf, Small Animal Medical Differential Diagnosis 4e", "cards": [{"tag": "", "q": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "qHtml": "LUTS 고양이에서 개와 달리 초기 항생제 투여를 보류하고 항상 요배양 확진을 권고하는 이유는?", "a": "고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다. ISCAID 2019 & SA Diff Dx 4e: 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.", "aHtml": "<ul><li>고양이(특히 젊은 고양이) LUTS 대부분은 비세균성(FIC·요석증)이다.<\/li><li><strong>ISCAID 2019 &amp; SA Diff Dx 4e:<\/strong> 모든 고양이 호기성 요배양 확진 후, 중증이 아니면 결과 확인까지 항생제 보류가 합리적이다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "qHtml": "AAFP/AAHA 2022에서 제시하는 요로감염 소인(내분비 질환)과 요 농축능 저하의 의미는?", "a": "고양이 당뇨병 , 개 쿠싱병 에서 요로감염 취약성이 높다. 요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 무증상 세균뇨 와 진성 감염을 구별할 수 없다.", "aHtml": "<ul><li><span>고양이<\/span> <strong>당뇨병<\/strong>, <span>개<\/span> <strong>쿠싱병<\/strong>에서 요로감염 취약성이 높다.<\/li><li>요 농축능 저하 자체가 세균뇨의 위험 인자이나, 임상 증상 없이는 <strong>무증상 세균뇨<\/strong>와 진성 감염을 구별할 수 없다.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "qHtml": "ISCAID 2019에서 산발성 방광염과 신우신염의 권장 치료 기간 변화(2011 → 2019)는?", "a": "산발성 방광염: 7–10일 → 3–5일 (증상 소실 시 재요배양 비권고) 신우신염: 4–6주 → 10–14일 (종료 1–2주 후 크레아티닌·요배양 재검)", "aHtml": "<ul><li><strong>산발성 방광염:<\/strong> 7–10일 → <strong>3–5일<\/strong> (증상 소실 시 재요배양 비권고)<\/li><li><strong>신우신염:<\/strong> 4–6주 → <strong>10–14일<\/strong> (종료 1–2주 후 크레아티닌·요배양 재검)<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "qHtml": "하부 UTI, 상부 UTI(신우신염), 급성 전립선염의 대표 임상 소견 차이는? (SA Diff Dx 4e)", "a": "하부 UTI: 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상. 신우신염: PU/PD·발열·신장통· 세포/과립 원주 ·신우 확장(만성 시 사구체신염 유발 가능). 전립선염(개): 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.", "aHtml": "<ul><li><strong>하부 UTI:<\/strong> 배뇨곤란·빈뇨·배뇨 말기 혈뇨, CBC 정상.<\/li><li><strong>신우신염:<\/strong> PU/PD·발열·신장통·<strong>세포/과립 원주<\/strong>·신우 확장(만성 시 사구체신염 유발 가능).<\/li><li><strong>전립선염(개):<\/strong> 배뇨 무관 요도 분비물·이급후증·전립선 압통/비대칭.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "qHtml": "중성화 전 수컷 개 전립선염에서 시프로플록사신을 금지하는 이유와 권장 기간은?", "a": "경구 시프로플록사신은 개에서 생체이용률이 예측 불가능하고 전립선 침투가 낮다. 수의용 FQ 또는 TMS 사용. 급성 4주, 만성 4–6주 (+ 비번식견 중성화 권고).", "aHtml": "<ul><li>경구 시프로플록사신은 개에서 <strong>생체이용률이 예측 불가능하고 전립선 침투가 낮다.<\/strong><\/li><li>수의용 FQ 또는 TMS 사용. <strong>급성 4주, 만성 4–6주<\/strong> (+ 비번식견 중성화 권고).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "qHtml": "고양이에서 엔로플록사신 안전 상한선과 포스포마이신 사용 가능 여부는?", "a": "엔로플록사신: 망막변성 위험 → 가급적 지양, 불가피 시 ≤5 mg/kg/day 엄수. 포스포마이신: 고양이 사용 금지 (개 MDR 보류 약제).", "aHtml": "<ul><li><strong>엔로플록사신:<\/strong> 망막변성 위험 → 가급적 지양, 불가피 시 <strong>≤5 mg/kg/day<\/strong> 엄수.<\/li><li><strong>포스포마이신:<\/strong> <strong>고양이 사용 금지<\/strong>(개 MDR 보류 약제).<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "qHtml": "요로계 진입 수술 전 예방적 항생제 타이밍: ISCAID 2019와 ACVIM UI 2024의 차이는?", "a": "ISCAID 2019: 시작 ≤60분 전 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단. ACVIM UI 2024 (AUS/중재술): 마취 유도 20분 이내 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.", "aHtml": "<ul><li><strong>ISCAID 2019:<\/strong> 시작 <strong>≤60분 전<\/strong> 1/2세대 세파 IV → 2반감기마다 재투여 → 24h 내 중단.<\/li><li><strong>ACVIM UI 2024 (AUS/중재술):<\/strong> 마취 유도 <strong>20분 이내<\/strong> 1세대 세파 IV, 사전 감염 없으면 술 후 투여 근거 없음.<\/li><\/ul>", "sub": "", "sources": []}, {"tag": "", "q": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "qHtml": "유치 도뇨관 제거 시 카테터 팁 배양을 금지하는 이유와 올바른 채취법은?", "a": "팁 집락화율이 42–56% 에 달하며 방광염을 예측하지 못한다. 감염 의심 시 기존 카테터 제거 → 방광천자 (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).", "aHtml": "<ul><li>팁 집락화율이 <strong>42–56%<\/strong>에 달하며 방광염을 예측하지 못한다.<\/li><li>감염 의심 시 기존 카테터 제거 → <strong>방광천자<\/strong> (불가 시 새 카테터 초기 3–5 mL 폐기 후 채취).<\/li><\/ul>", "sub": "", "sources": []}], "summary": [{"title": "① 정의 · 5대 주요 장병원성 세균 · 종별 특성", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> <strong>ACVIM 2011<\/strong> 합의문은 <em>C. difficile<\/em>, <em>C. perfringens<\/em>, <em>Campylobacter spp.<\/em>, <em>Salmonella spp.<\/em>, 그리고 복서 육아종성 대장염(AIEC)을 핵심 장병원성 세균 범주로 다룬다. <em>Salmonella<\/em>와 <em>Campylobacter<\/em>는 인수공통감염(zoonosis) 위험이 있지만, 단순 감염에서는 항생제가 해로울 수 있다. <\/p>\n<p><span>고양이 전용<\/span> 최신 <strong>Bogedale et al. (2025, 234두)<\/strong> 연구에서 다두 사육 고양이의 설사율은 <strong>9.8% (23/234)<\/strong>였으나 <em>cpa<\/em>(q=0.10), <em>cpe<\/em>(q=0.20), <em>C. jejuni<\/em>(q=0.70) 모두 설사와 유의한 관련이 없었다. 따라서 고양이의 단순 PCR 양성만으로 항생제를 투여해서는 안 된다. <\/p>\n<\/div>", "sources": [{"source": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "excerpt": "Salmonella and Campylobacter are well-documented zoonoses, but antimicrobial administration is not routinely advocated in uncomplicated cases."}, {"source": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "excerpt": "Salmonella spp. (uncommon), Clostridium perfringens (common and important in large bowel diarrheas)."}, {"source": "Bogedale et al., JVIM 2025 (Cats)", "loc": "", "excerpt": "None of the selected bacteria were significantly associated with diarrhea (cpa: q = 0.10, cpe: q = 0.20, C. jejuni: q = 0.70)."}]}, {"title": "② 임상증상 · 감별진단 · 집단발병 고려", "bodyHtml": "<div>\n<p>대부분 급성 소장/대장 설사로 발현하나, 발열·심한 백혈구 이상·출혈성 쇼크·면역억제 환자 등 전신 침범 징후가 있으면 패혈증 위험을 평가한다. <strong>Ettinger 9e (Ch. 49)<\/strong>와 <strong>Small Animal Medical Differential Diagnosis 4e<\/strong>는 기생충·식이 불내성·바이러스(파보 등)·이물·만성 장병증을 우선 감별한다. <\/p>\n<\/div>", "sources": [{"source": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "excerpt": "Diagnostic algorithm for dogs and cats with chronic diarrhea... fecal enteropathogen PCR panel most useful in outbreak situations."}]}, {"title": "③ 진단 알고리즘 · PCR/배양 해석 원칙", "bodyHtml": "<div>\n<p><strong>Ettinger 9e (Ch. 49)<\/strong>는 분변 PCR 패널 및 세균 배양이 <strong>무증상 보균자에서도 양성<\/strong>을 낼 수 있음을 강하게 경고한다. 임상적으로 <em>Salmonella<\/em> 감염증 추정 시에는 단순 균 검출뿐 아니라 일치하는 임상증상 및 독소/전신 징후를 함께 확인해야 한다(Nelson Ch. 03). <\/p>\n<\/div>", "sources": [{"source": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "excerpt": "Tentative diagnosis of clinical salmonellosis requires finding the organism, having clinical signs consistent with salmonellosis..."}, {"source": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "excerpt": "Potential for positive results which do not explain patient’s diarrhea."}]}, {"title": "④ 치료 프로토콜 · 항생제 스튜어드십", "bodyHtml": "<div>\n<ul>\n<li><strong>단순·비발열성 설사 (1차 원칙)<\/strong>: 수액·식이·프로바이오틱스 등 <strong>대증요법만 시행<\/strong>. 항생제는 임상 회복을 앞당기지 못함(<strong>AAHA 2022<\/strong>, <strong>ACVIM 2011<\/strong>). <\/li>\n<li><strong>전신/중증 <em>Campylobacter<\/em> 의심 (적응증 한정)<\/strong>: <strong>erythromycin 11–15 mg/kg PO q8h<\/strong> 또는 <strong>enrofloxacin 5 mg/kg PO q24h<\/strong>(고양이 망막독성 주의) (Nelson Ch. 03).<\/li>\n<li><strong>장내 미생물 보존<\/strong>: <strong>CIE Microbiota<\/strong> 종설에 따라 불필요한 항생제로 인한 dysbiosis 악화를 예방한다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "AAHA_Antimicrobial (2022).pdf", "loc": "", "excerpt": "antimicrobials are not indicated, do not hasten time to clinical resolution for acute, nonfebrile diarrhea."}]}, {"title": "⑤ 합병증 · 인수공통감염 · 위생 관리", "bodyHtml": "<div>\n<p><em>Salmonella<\/em>·<em>Campylobacter<\/em> 보균 또는 감염 환자의 분변은 면역저하자·유아·고령자 보호자에게 전파될 수 있다. <strong>ACVIM 2011<\/strong>은 단순 보균 상태에서 균 제거 목적의 항생제 투여를 권장하지 않고 철저한 손 위생·배변 처리·격리 위생 수칙을 강조한다. <\/p>\n<\/div>", "sources": [{"source": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "excerpt": "Salmonella and Campylobacter are well-documented zoonoses... Basic preventive hygiene measures."}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 (7종 교차 검증)", "bodyHtml": "<div>\n<ul>\n<li><strong>Nelson &amp; Couto 6e (분할)<\/strong> — <code>03 Digestive System Disorders.pdf<\/code><\/li>\n<li><strong>Ettinger 9e (분할)<\/strong> — <code>49_-_Diarrhea.pdf<\/code> (Ch. 49)<\/li>\n<li><strong>ACVIM Consensus (2011)<\/strong> — <code>ACVIM_Enteropathogenic Bacteria (2011).pdf<\/code> (Marks et al., JVIM 2011;25:1195–1208)<\/li>\n<li><strong>2025 Primary Study (Cats)<\/strong> — <code>Veterinary Internal Medicine - 2025 - Bogedale - Presence of Potential Enteropathogenic Bacteria in Cats...pdf<\/code><\/li>\n<li><strong>Microbiota Review<\/strong> — <code>CIE_Microbiota alterations in acute and chronic gastrointestinal inflammation of cats and dogs.pdf<\/code> (Honneffer, Minamoto, Suchodolski)<\/li>\n<li><strong>AAHA Guidelines (2022)<\/strong> — <code>AAHA_Antimicrobial (2022).pdf<\/code><\/li>\n<li><strong>Small Animal Medical Differential Diagnosis, 4th ed.<\/strong><\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [], "infographics": [{"title": "인포그래픽 1", "html": "<svg font-family=\"sans-serif\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 390\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"var(--surface-2)\" height=\"374\" rx=\"16\" stroke=\"var(--border)\" width=\"344\" x=\"8\" y=\"8\"><\/rect>\n<rect fill=\"var(--primary)\" height=\"46\" rx=\"10\" width=\"312\" x=\"24\" y=\"24\"><\/rect>\n<text fill=\"#fff\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"52\">Enteropathogenic Bacteria 의사결정<\/text>\n<rect fill=\"var(--surface)\" height=\"58\" rx=\"10\" stroke=\"var(--primary)\" width=\"312\" x=\"24\" y=\"86\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"109\">1. PCR / 배양 양성 해석 주의<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"180\" y=\"128\">무증상 보균 흔함 · 고양이 234두 유의성 X (2025)<\/text>\n<rect fill=\"var(--surface)\" height=\"80\" rx=\"10\" stroke=\"var(--primary)\" width=\"148\" x=\"24\" y=\"158\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"98\" y=\"182\">단순·비발열성<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"98\" y=\"200\">대증요법만 시행<\/text>\n<text fill=\"var(--muted)\" font-size=\"9\" text-anchor=\"middle\" x=\"98\" y=\"218\">항생제 미권장 (AAHA)<\/text>\n<rect fill=\"var(--surface)\" height=\"80\" rx=\"10\" stroke=\"var(--danger)\" width=\"148\" x=\"188\" y=\"158\"><\/rect>\n<text fill=\"var(--danger)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"262\" y=\"182\">발열 · 패혈증<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"262\" y=\"200\">선별적 항생제 고려<\/text>\n<text fill=\"var(--muted)\" font-size=\"9\" text-anchor=\"middle\" x=\"262\" y=\"218\">Nelson 용량 참고<\/text>\n<rect fill=\"var(--surface)\" height=\"58\" rx=\"10\" stroke=\"var(--accent)\" width=\"312\" x=\"24\" y=\"252\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"275\">장내 미생물(Dysbiosis) 보호<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" text-anchor=\"middle\" x=\"180\" y=\"294\">불필요한 항생제는 정상 균총 회복 지연<\/text>\n<rect fill=\"var(--primary-light)\" height=\"42\" rx=\"8\" width=\"312\" x=\"24\" y=\"324\"><\/rect>\n<text fill=\"var(--primary)\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"349\">인수공통감염 예방: 손 위생 · 배변 관리 · 환경 소독<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "excerpt": "Salmonella and Campylobacter are well-documented zoonoses, but antimicrobial administration is not routinely advocated in uncomplicated cases."}, {"source": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "excerpt": "Salmonella spp. (uncommon), Clostridium perfringens (common and important in large bowel diarrheas)."}, {"source": "Bogedale et al., JVIM 2025 (Cats)", "loc": "", "excerpt": "None of the selected bacteria were significantly associated with diarrhea (cpa: q = 0.10, cpe: q = 0.20, C. jejuni: q = 0.70)."}, {"source": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "excerpt": "Diagnostic algorithm for dogs and cats with chronic diarrhea... fecal enteropathogen PCR panel most useful in outbreak situations."}, {"source": "Nelson & Couto 6e (03 Digestive System Disorders.pdf)", "loc": "", "excerpt": "Tentative diagnosis of clinical salmonellosis requires finding the organism, having clinical signs consistent with salmonellosis..."}, {"source": "Ettinger 9e (49_-_Diarrhea.pdf)", "loc": "", "excerpt": "Potential for positive results which do not explain patient’s diarrhea."}, {"source": "AAHA_Antimicrobial (2022).pdf", "loc": "", "excerpt": "antimicrobials are not indicated, do not hasten time to clinical resolution for acute, nonfebrile diarrhea."}, {"source": "ACVIM_Enteropathogenic Bacteria (2011).pdf", "loc": "", "excerpt": "Salmonella and Campylobacter are well-documented zoonoses... Basic preventive hygiene measures."}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

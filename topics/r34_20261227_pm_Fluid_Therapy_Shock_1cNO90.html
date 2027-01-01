@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Fluid Therapy & Shock", "subtitle": "카드를 눌러 정답과 임상 근거를 확인하세요. 저혈량·쇼크 소생부터 전해질 안전 한계까지 핵심만 정리했습니다.", "date": "2026-12-27 (오후)", "session": "오후", "system": "응급·중환자", "species": "", "rowNum": 34, "references": "07 Metabolic and Electrolyte Disorders.pdf (Nelson & Couto 6e, Part VII, 2.44 MB); 120_-_Fluid_Therapy.pdf (Ettinger 9e, Ch. 120, 1.07 MB); 121_-_Circulatory_Shock_Identification_and_Management.pdf (Ettinger 9e, Ch. 121, 1.00 MB); AAHA_Fluid (2024).pdf (2024 AAHA Fluid Therapy Guidelines, AAFP endorsed, 2.98 MB); PART 06 Fluid Therapy.pdf (SACCM 3e, Part VI, 3.39 MB) | [v14 보강 완료: _auto_split Advances in Fluid, Electrolyte, and Acid-base Disorders (VCNA 2017, 11파트 분할본 중 part01·part02·part09·part11)]", "cards": [{"tag": "개·고양이 공통", "q": "저혈량(Hypovolemia)과 탈수(Dehydration)가 동시에 있을 때 무엇을 먼저 교정하며, 신체검사로 감지 가능한 최소 탈수율은?", "qHtml": "저혈량(Hypovolemia)과 탈수(Dehydration)가 동시에 있을 때 무엇을 먼저 교정하며, 신체검사로 감지 가능한 최소 탈수율은?", "a": "혈관내 저혈량 소생을 항상 최우선 으로 시행합니다. 간질액(ISF) 결핍을 반영하는 탈수는 보통 5% 이상 부터 점막 건조·피부 탄력 저하로 감지됩니다. (Ettinger Ch.120, SACCM 3e)", "aHtml": "<strong>혈관내 저혈량 소생을 항상 최우선<\/strong>으로 시행합니다. 간질액(ISF) 결핍을 반영하는 탈수는 보통 <strong>5% 이상<\/strong>부터 점막 건조·피부 탄력 저하로 감지됩니다. (Ettinger Ch.120, SACCM 3e)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "AAHA 2024 기준 등장성 정질액의 초기 쇼크 볼루스 용량과 투여 시간은 개와 고양이에서 각각 얼마인가요?", "qHtml": "AAHA 2024 기준 등장성 정질액의 초기 쇼크 볼루스 용량과 투여 시간은 개와 고양이에서 각각 얼마인가요?", "a": "개: 15–20 mL/kg , 고양이: 5–10 mL/kg 을 15–30분에 걸쳐 IV 분할 투여하고 매 볼루스 후 혈역학 지표(HR, BP, CRT, 젖산)를 재평가합니다.", "aHtml": "<strong>개: 15–20 mL/kg<\/strong>, <strong>고양이: 5–10 mL/kg<\/strong>을 <strong>15–30분에 걸쳐 IV<\/strong> 분할 투여하고 매 볼루스 후 혈역학 지표(HR, BP, CRT, 젖산)를 재평가합니다.", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 패혈성/분포성 쇼크가 개와 임상적으로 가장 뚜렷하게 다른 점은?", "qHtml": "고양이 패혈성/분포성 쇼크가 개와 임상적으로 가장 뚜렷하게 다른 점은?", "a": "고양이는 개와 달리 붉은 점막·빈맥·고심박출량의 과역동(hyperdynamic) 단계를 거의 보이지 않고 저체온·서맥·저혈압 3징으로 진행하기 쉽습니다. (Ettinger Ch.121)", "aHtml": "고양이는 개와 달리 붉은 점막·빈맥·고심박출량의 <strong>과역동(hyperdynamic) 단계를 거의 보이지 않고<\/strong> 저체온·서맥·저혈압 3징으로 진행하기 쉽습니다. (Ettinger Ch.121)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "건강한 환자의 마취 중 수액 유지 속도(AAHA 2024)는 개와 고양이에서 각각 얼마인가요?", "qHtml": "건강한 환자의 마취 중 수액 유지 속도(AAHA 2024)는 개와 고양이에서 각각 얼마인가요?", "a": "개: 5 mL/kg/hr , 고양이: 3 mL/kg/hr 로 과거보다 감량된 속도가 권장됩니다.", "aHtml": "<strong>개: 5 mL/kg/hr<\/strong>, <strong>고양이: 3 mL/kg/hr<\/strong>로 과거보다 감량된 속도가 권장됩니다.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "정맥 KCl 보충의 절대 최대 속도(Kmax)와 난치성 저칼륨혈증 시 반드시 확인할 전해질은?", "qHtml": "정맥 KCl 보충의 절대 최대 속도(Kmax)와 난치성 저칼륨혈증 시 반드시 확인할 전해질은?", "a": "0.5 mEq/kg/hr 초과 금지 (KCl 첨가 수액 볼루스 절대 금지, 펌프 투여·혼합 필수). 반응 없는 저칼륨혈증 시 마그네슘(Mg²⁺) 을 확인합니다.", "aHtml": "<strong>0.5 mEq/kg/hr 초과 금지<\/strong>(KCl 첨가 수액 볼루스 절대 금지, 펌프 투여·혼합 필수). 반응 없는 저칼륨혈증 시 <strong>마그네슘(Mg²⁺)<\/strong>을 확인합니다.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "만성(24–48시간 초과) 나트륨 이상을 교정할 때 삼투성 탈수초화 증후군(ODS)을 예방하기 위한 안전 속도는?", "qHtml": "만성(24–48시간 초과) 나트륨 이상을 교정할 때 삼투성 탈수초화 증후군(ODS)을 예방하기 위한 안전 속도는?", "a": "시간당 0.5 mEq/L/hr 이하 , 24시간 기준 최대 10–12 mEq/L 이하 로 제한합니다. (AAHA 2024, Nelson Ch.53)", "aHtml": "시간당 <strong>0.5 mEq/L/hr 이하<\/strong>, 24시간 기준 <strong>최대 10–12 mEq/L 이하<\/strong>로 제한합니다. (AAHA 2024, Nelson Ch.53)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "고칼륨혈증에서 10% Calcium gluconate의 용량과 핵심 주의점은?", "qHtml": "고칼륨혈증에서 10% Calcium gluconate의 용량과 핵심 주의점은?", "a": "0.5–1.5 mL/kg IV (5–10분, ECG 감시) . 심근 세포막을 안정화하지만 혈중 K⁺ 농도는 낮추지 않으므로 Regular insulin + dextrose 등으로 세포내 이동을 유도해야 합니다. (Nelson Ch.53)", "aHtml": "<strong>0.5–1.5 mL/kg IV (5–10분, ECG 감시)<\/strong>. 심근 세포막을 안정화하지만 <strong>혈중 K⁺ 농도는 낮추지 않으므로<\/strong> Regular insulin + dextrose 등으로 세포내 이동을 유도해야 합니다. (Nelson Ch.53)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "수액에 불응하는 패혈성/혈관확장성 쇼크에서 1차 선택 승압제와 난치성 보조 약물은?", "qHtml": "수액에 불응하는 패혈성/혈관확장성 쇼크에서 1차 선택 승압제와 난치성 보조 약물은?", "a": "Norepinephrine 0.05–2 mcg/kg/min (1차 선택)이며, 불응 시 Vasopressin 0.5–5 mU/kg/min 또는 Hydrocortisone (0.25–1 mg/kg q6h 또는 0.1–0.16 mg/kg/h)을 병용합니다. (Ettinger Ch.121)", "aHtml": "<strong>Norepinephrine 0.05–2 mcg/kg/min<\/strong> (1차 선택)이며, 불응 시 <strong>Vasopressin 0.5–5 mU/kg/min<\/strong> 또는 <strong>Hydrocortisone<\/strong>(0.25–1 mg/kg q6h 또는 0.1–0.16 mg/kg/h)을 병용합니다. (Ettinger Ch.121)", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 체액 구획 및 쇼크 분류", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span><strong>저혈량(Hypovolemia) vs 탈수(Dehydration)<\/strong>는 반드시 구분해야 합니다.\n          \n<\/p>\n<ul>\n<li><strong>저혈량<\/strong>: 혈관내 구획(IV) 용적 감소로 조직 관류 저하 및 쇼크를 유발하며, <strong>탈수 교정보다 항상 우선<\/strong> 소생해야 합니다.<\/li>\n<li><strong>탈수<\/strong>: 간질액(ISF) 중심의 총체수분(TBW) 감소이며, 신체검사로 감지 가능한 최소 탈수율은 <strong>5%<\/strong> 이상입니다.<\/li>\n<li><strong>Modified Starling 법칙<\/strong>: 모세혈관벽 수분 이동은 정수압과 교질삼투압 차(당질피질 글리코칼릭스 포함)가 결정하며, 혈장 삼투질농도(주 결정인자 Na⁺)는 세포내·외(ICF↔ECF) 수분 이동을 좌우합니다.<\/li>\n<\/ul>\n<h4>순환 쇼크의 단계와 종차<\/h4>\n<ul>\n<li><strong>보상성 쇼크<\/strong>: 교감신경·RAAS·바소프레신 활성화로 심박출량과 혈압을 유지(빈맥, 창백/붉은 점막, 정상~단축 CRT).<\/li>\n<li><strong>비보상성(진행성) 쇼크<\/strong>: 보상 기전 실패, 심근 억제·혈관 확장(vasoplegia), 저혈압, 창백 점막, 맥박 미약/소실, CRT 연장, 의식 저하.<\/li>\n<li><span>고양이 전용<\/span><strong>분포성/패혈성 쇼크<\/strong>에서 고양이는 개와 달리 <strong>과역동(hyperdynamic) 단계를 거의 보이지 않고<\/strong> 저체온·서맥·저혈압 3징(feline triad)으로 내원하기 쉽습니다.\n            \n<\/li>\n<\/ul>\n<p><strong>체액 구획 기준 (VCNA 2017, part11):<\/strong> 정상 체수분 내 ICF는 <strong>66%<\/strong>, ECF는 <strong>33%<\/strong>(간질 ISF 75%, 혈관 내 IV 25%; 개 혈액량은 체중 약 <strong>8%<\/strong>, 고양이 약 <strong>6.5%<\/strong>)입니다.<\/p>\n<\/div>", "sources": [{"src": "120_-_Fluid_Therapy.pdf", "loc": "", "quote": ""}, {"src": "PART 06 Fluid Therapy.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "quote": ""}]}, {"title": "② 진단 · 관류 지표 및 탈수 평가", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>탈수율(%)<\/th><th>주요 신체검사 소견 (간질액 결핍 추정)<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>&lt;5%<\/strong><\/td><td>병력상 체액 손실 있으나 신체검사로 감지 불가<\/td><\/tr>\n<tr><td><strong>5–6%<\/strong><\/td><td>점막 건조, 미세한 피부 탄력(skin turgor) 저하<\/td><\/tr>\n<tr><td><strong>6–8%<\/strong><\/td><td>명확한 피부 탄력 저하, 건조한 점막, 가벼운 안구 함몰<\/td><\/tr>\n<tr><td><strong>10–12%<\/strong><\/td><td>심한 피부 텐팅, 각막 건조, 안구 함몰, 저혈량 쇼크 동반 위험<\/td><\/tr>\n<tr><td><strong>&gt;12%<\/strong><\/td><td>극심한 쇼크, 허탈, 사망 임박<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p>※ AKI·CKD 환자는 탈수가 없어도 구강 건조(xerostomia)가 나타날 수 있어 종합 해석해야 합니다. <\/p>\n<h4>핵심 모니터링 지표<\/h4>\n<ul>\n<li><strong>혈압<\/strong>: 패혈성/순환 쇼크에서 수축기 혈압(SAP) &lt;90 mmHg는 즉시 적극적 평가·소생 기준입니다.<\/li>\n<li><strong>혈중 젖산(Lactate)<\/strong>: 조직 저관류 및 혐기성 대사 지표. 단회 수치보다 <strong>연속 측정(clearance)<\/strong>이 위확장염전(GDV) 등 폐쇄성·순환 쇼크 예후 예측에 유용합니다.<\/li>\n<li><strong>전해질·산염기<\/strong>: Na⁺, K⁺, Cl⁻, HCO₃⁻, 혈당, Ca²⁺ 및 요비중(USG)·소변 삼투질농도 동시 확인.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "PART 06 Fluid Therapy.pdf", "loc": "", "quote": ""}]}, {"title": "③ 치료 · 소생 수액, 재수화, 마취 수액", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>구분<\/th><th><span>개 전용<\/span><\/th><th><span>고양이 전용<\/span><\/th><\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>총 쇼크 용량 (참고)<\/strong><\/td>\n<td>~90 mL/kg<\/td>\n<td>~50–60 mL/kg<\/td>\n<\/tr>\n<tr>\n<td><strong>등장성 정질액 볼루스<\/strong><br/>(15–30분 분할 투여)<\/td>\n<td><strong>15–20 mL/kg<\/strong> IV<br/>(혈역학 목표 미달 시 재평가 후 반복)<\/td>\n<td><strong>5–10 mL/kg<\/strong> IV<br/>(체액과부하 민감, 10–20분 간격 소량 반복)<\/td>\n<\/tr>\n<tr>\n<td><strong>마취 중 수액 속도<\/strong><br/>(정상 혈량·건강 환자)<\/td>\n<td><strong>5 mL/kg/hr<\/strong> IV<\/td>\n<td><strong>3 mL/kg/hr<\/strong> IV<\/td>\n<\/tr>\n<tr>\n<td><strong>7% 고장성 식염수(HTS)<\/strong><\/td>\n<td colspan=\"2\"><span>공통<\/span> <strong>3–4 mL/kg<\/strong> IV over 10–15 min (뇌부종·저혈량 급성 소생)<\/td>\n<\/tr>\n<tr>\n<td><strong>6% HES (tetrastarch)<\/strong><\/td>\n<td colspan=\"2\"><span>공통<\/span> 5–10 mL/kg 신속 IV (최대 40–50 mL/kg; AKI·응고장애 주의)<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<h4>탈수 보충 및 KCl 안전 한계<\/h4>\n<ul>\n<li><strong>탈수 결핍량(mL)<\/strong> = 체중(kg) × 탈수율(%) × 10 (대부분 12–24시간에 걸쳐 유지량·지속 손실량과 합산 투여).<\/li>\n<li><strong>KCl 절대 상한(Kmax)<\/strong>: <strong>0.5 mEq/kg/hr 초과 금지<\/strong>. KCl이 첨가된 수액은 <strong>절대 볼루스 투여 금지<\/strong>, 백을 충분히 뒤집어 혼합 후 펌프/주사기 펌프로 투여합니다.<\/li>\n<li>난치성 저칼륨혈증 시 <strong>저마그네슘혈증(Mg²⁺)<\/strong>을 반드시 확인합니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "quote": ""}, {"src": "120_-_Fluid_Therapy.pdf", "loc": "", "quote": ""}]}, {"title": "④ 응급 약물 · 승압제·강심제·전해질 응급 교정", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>약물<\/th><th>작용 / 적응증<\/th><th>IV CRI 용량<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Norepinephrine<\/strong><\/td><td>α₁ 우세 (+약한 β₁) / 패혈성 쇼크 1차 선택<\/td><td><strong>0.05–2 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Vasopressin<\/strong><\/td><td>V₁ 작용 / 패혈성 쇼크 2차 병용<\/td><td><strong>0.5–5 mU/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Dopamine<\/strong><\/td><td>저용량 β₁, 고용량 α₁ / 패혈성·고양이 심인성<\/td><td><strong>5–20 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Epinephrine<\/strong><\/td><td>α+β / 아나필락시스·2차 승압제<\/td><td><strong>0.05–1 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Dobutamine<\/strong><\/td><td>β₁ 강심 / 수축력 저하 심인성 쇼크<\/td><td><strong>5–20 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Pimobendan<\/strong><\/td><td>Ca²⁺ 감작+PDE-III 억제 (경구)<\/td><td>0.25 mg/kg PO q8–12h<\/td><\/tr>\n<tr><td><strong>Hydrocortisone<\/strong><\/td><td>난치성 패혈성 쇼크 (카테콜아민 반응 증가)<\/td><td>0.25–1 mg/kg q6h 또는 0.1–0.16 mg/kg/h<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<div>\n<strong>고칼륨혈증 심근 보호 응급 처치<\/strong> (Nelson Ch.53): <strong>10% Calcium gluconate 0.5–1.5 mL/kg IV<\/strong> over 5–10분 (ECG 모니터링 필수, 혈중 K⁺는 낮추지 않으나 세포막 안정화). 혈관 외 누출 시 괴사가 적어 calcium chloride보다 선호됩니다. K⁺ 세포내 이동은 Regular insulin (0.5–1 U/kg + dextrose) 병용으로 유도합니다.\n          \n<\/div>\n<\/div>", "sources": [{"src": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "quote": ""}, {"src": "07 Metabolic and Electrolyte Disorders.pdf", "loc": "", "quote": ""}]}, {"title": "⑤ 합병증 · 체액과부하·삼투성 탈수초화·뇌손상", "bodyHtml": "<div>\n<ul>\n<li><strong>만성 나트륨 이상(24–48시간 초과) 교정 한계<\/strong>: 교정 속도가 <strong>0.5 mEq/L/hr<\/strong> 또는 하루 <strong>10–12 mEq/L<\/strong>를 초과하면 <strong>삼투성 탈수초화 증후군(ODS)<\/strong> 또는 뇌부종 위험이 급증합니다. <\/li>\n<li><strong>고나트륨혈증(&gt;160 mEq/L, 신경증상은 주로 &gt;170 mEq/L / &gt;350 mOsm/kg)<\/strong>: 세포내 탈수로 뇌 수축 및 CNS 증상(기력 저하, 근섬유속수축, 경련) 유발.<\/li>\n<li><strong>체액과부하(Fluid Overload)<\/strong>: 폐부종, 흉수/복수, 결막부종(chemosis), 장기 기능 저하를 유발하며, 특히 <span>고양이 전용<\/span> 및 심부전·저알부민혈증 환자에서 취약합니다.<\/li>\n<li><strong>이뇨제 사용 전제<\/strong>: 부종이 있어도 <strong>정상 혈압·정상 혈량<\/strong> 환자에서만 저용량 이뇨제를 고려합니다.<\/li>\n<li><strong>외상성 뇌손상(TBI)<\/strong>: 뇌관류압(CPP) 유지가 핵심이며 인의 가이드라인 기준 수축기 혈압(SAP) <strong>100–110 mmHg<\/strong> 유지 권장.<\/li>\n<\/ul>\n<ul>\n<li><strong>산-염기 보상 공식 (VCNA 2017, part01):<\/strong> 급성 호흡성 알칼리증 PaCO₂ 1 mmHg↓당 HCO₃⁻ <strong>0.25<\/strong> mEq/L↓(만성 <strong>0.55<\/strong>), 급성 호흡성 산증 PaCO₂ 1 mmHg↑당 HCO₃⁻ <strong>0.15<\/strong> mEq/L↑(만성 <strong>0.35<\/strong>), 대사성 알칼리증 HCO₃⁻ 1 mEq/L↑당 PCO₂ <strong>0.7<\/strong> mmHg↑.<\/li>\n<li><strong>Anion Gap (AG) &amp; SIG:<\/strong> 정상 AG는 <strong>12–24 mEq/L(개)<\/strong> / <strong>13–27 mEq/L(고양이)<\/strong>이며, High AG 대사성 산증(&gt;24 개 / &gt;27 고양이)은 요독·고인산·케톤·젖산·독성(EG, 살리실산)을 우선 감별합니다. 저알부민혈증·고인산혈증 시 반드시 AG/SIG를 보정해야 합니다.<\/li>\n<li><strong>저알부민혈증·부종 접근 (part09):<\/strong> 부종·삼출이 동반되지 않거나 원인 질환이 미치료 상태라면 알부민 단독 보충의 이점은 제한적입니다. 원인 교정과 영양 공급(장관/비경구)을 선행한 뒤 필요 시 CSA·HSA·FFP·합성 교질을 검토합니다.<\/li>\n<li><strong>전해질 감별 함정 (part02):<\/strong> 총 칼슘(tCa) 상승 시 보정 공식을 사용하지 말고 <strong>이온화 칼슘(iCa)<\/strong>으로 확진합니다(참고 4.7–5.4 mg/dL). 고칼륨혈증은 가성고칼륨혈증(혈소판 &gt;1,000,000/μL, Akita/Shiba HK RBC 용혈)을 배제한 뒤 약물·요로폐색·부신피질기능저하를 평가합니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "07 Metabolic and Electrolyte Disorders.pdf", "loc": "", "quote": ""}]}, {"title": "⑥ 예후 및 참고 출처 목록", "bodyHtml": "<div>\n<p>순환 쇼크의 예후는 쇼크 유형과 기저질환에 좌우되며, <strong>조기 인지 및 목표 지향적 소생술<\/strong>과 기저질환(감염원 제거·조기 항생제·지혈·전해질 교정)의 신속한 치료가 생존율을 결정합니다.<\/p>\n<h4>인용 원문 파일 (참고 문헌)<\/h4>\n<ul>\n<li><code>07 Metabolic and Electrolyte Disorders.pdf<\/code> (Nelson &amp; Couto 6e, Part VII, 2.44 MB — <code>분할/Nelson<\/code>)<\/li>\n<li><code>120_-_Fluid_Therapy.pdf<\/code> (Ettinger 9e Ch. 120, 1.07 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>121_-_Circulatory_Shock_Identification_and_Management.pdf<\/code> (Ettinger 9e Ch. 121, 1.00 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>AAHA_Fluid (2024).pdf<\/code> (2024 AAHA Fluid Therapy Guidelines, AAFP endorsed, 2.98 MB — <code>교과서/Consensus<\/code>)<\/li>\n<li><code>PART 06 Fluid Therapy.pdf<\/code> (SACCM 3e, Part VI, 3.39 MB — <code>분할/Critical Care<\/code>)<\/li>\n<\/ul>\n<p>Advances in Fluid, Electrolyte, and Acid-base Disorders (VCNA 2017, part01·part02·part09·part11) 교차 검증 완료.<\/p>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "1. Fluid Therapy & Shock 개요", "bodyHtml": "<ul><li>응급·중환자 3대 핵심: <strong>혈관내 소생 → 탈수 보충 → 유지·지속 손실<\/strong><\/li><li>필수 교차 출처: Nelson &amp; Couto 6e, Ettinger 9e Ch.120·121, AAHA 2024, SACCM 3e<\/li><li>핵심 원칙: 개와 고양이의 혈액량·체액과부하 민감도 차이를 엄격히 구분<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "2. 체액 구획과 Modified Starling", "bodyHtml": "<ul><li><strong>IV(혈관내) ↔ ISF(간질액)<\/strong>: 모세혈관벽 정수압·교질삼투압 차(글리코칼릭스 포함)<\/li><li><strong>ECF ↔ ICF<\/strong>: 유효 삼투질농도(주 결정인자 Na⁺)<\/li><li>저혈량 = IV 결핍 / 탈수 = ISF·TBW 결핍 (감지 한계 ≥5%)<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "3. 순환 쇼크 단계와 종차", "bodyHtml": "<ul><li>보상성: 교감신경·RAAS·ADH 활성화<\/li><li>비보상성: 심근 억제·혈관 마비(vasoplegia)·저혈압·의식 저하<\/li><li><span>고양이 전용<\/span> 과역동 단계 거의 없음 → 저체온·서맥·저혈압 주의<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "4. 관류 및 탈수 평가 지표", "bodyHtml": "<ul><li>SAP &lt;90 mmHg: 즉시 저혈량·쇼크 재평가<\/li><li><strong>혈중 젖산<\/strong>: 단회보다 연속 측정(clearance)이 GDV 등 예후 예측에 우수<\/li><li>탈수 5–6%(건조 점막), 6–8%(탄력 저하), 10–12%(안구 함몰·쇼크 위험)<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "5. 쇼크 소생 볼루스 (종별 비교)", "bodyHtml": "<ul><li><span>개 전용<\/span> 총 쇼크 용량 ~90 mL/kg → <strong>15–20 mL/kg<\/strong> (15–30분 IV 분할)<\/li><li><span>고양이 전용<\/span> 총 쇼크 용량 ~50–60 mL/kg → <strong>5–10 mL/kg<\/strong> (15–30분 IV 분할)<\/li><li>매 볼루스 후 청진·호흡·혈압·젖산 재평가 필수<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "6. 고장성 식염수·콜로이드·마취 수액", "bodyHtml": "<ul><li><strong>7% HTS<\/strong>: 3–4 mL/kg IV over 10–15분 (뇌부종·급성 저혈량)<\/li><li><strong>6% HES<\/strong>: 5–10 mL/kg IV (최대 40–50 mL/kg; AKI·응고장애 주의)<\/li><li><strong>마취 유지 속도<\/strong>: 개 5 mL/kg/hr / 고양이 3 mL/kg/hr<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "7. 승압제·강심제 정리", "bodyHtml": "<ul><li><strong>Norepinephrine<\/strong>: 0.05–2 mcg/kg/min (1차)<\/li><li><strong>Vasopressin<\/strong>: 0.5–5 mU/kg/min (2차)<\/li><li><strong>Dopamine<\/strong>: 5–20 mcg/kg/min / <strong>Epinephrine<\/strong>: 0.05–1 mcg/kg/min<\/li><li><strong>Dobutamine<\/strong>: 5–20 mcg/kg/min (심인성)<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "8. 칼륨(K⁺) 응급 관리", "bodyHtml": "<ul><li><strong>Kmax 절대 상한<\/strong>: ≤0.5 mEq/kg/hr (볼루스 금지·펌프 필수)<\/li><li>불응성 저칼륨혈증 → Mg²⁺ 결핍 확인<\/li><li>고칼륨혈증: <strong>10% Ca gluconate 0.5–1.5 mL/kg IV<\/strong> (5–10분, ECG) + Insulin/Dextrose<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "9. 나트륨(Na⁺) 교정 안전 한계", "bodyHtml": "<ul><li>만성(&gt;24–48h) 이상 시 <strong>≤0.5 mEq/L/hr<\/strong> 또는 <strong>10–12 mEq/L/일<\/strong><\/li><li>과교정 시 삼투성 탈수초화 증후군(ODS) 위험<\/li><li>고나트륨혈증 &gt;170 mEq/L(&gt;350 mOsm/kg)에서 뇌 수축·CNS 증상 뚜렷<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "10. 합병증 및 예후 핵심", "bodyHtml": "<ul><li><strong>체액과부하<\/strong>: 폐부종·흉복수·결막부종 (고양이·심장병 취약)<\/li><li>이뇨제는 정상 혈압·정상 혈량일 때만 저용량 고려<\/li><li>TBI: CPP 유지 위해 SAP 100–110 mmHg 목표<\/li><li>예후는 <strong>조기 소생 + 기저질환 제어<\/strong>가 결정<\/li><\/ul>"}], "infographics": [{"title": "쇼크 소생 볼루스 및 마취 수액 (개 vs 고양이)", "html": "<svg aria-label=\"개와 고양이 수액 용량 비교\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"none\" height=\"190\" rx=\"12\" width=\"360\" x=\"0\" y=\"0\"><\/rect>\n<!-- Legend -->\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"3\" width=\"12\" x=\"14\" y=\"10\"><\/rect>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"32\" y=\"20\">개 (Dog)<\/text>\n<rect fill=\"#be185d\" height=\"12\" rx=\"3\" width=\"12\" x=\"98\" y=\"10\"><\/rect>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"116\" y=\"20\">고양이 (Cat)<\/text>\n<!-- Row 1: Total Shock Volume -->\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"14\" y=\"48\">총 쇼크 용량 (참고, mL/kg)<\/text>\n<rect fill=\"#1d4ed8\" height=\"14\" rx=\"4\" width=\"270\" x=\"14\" y=\"54\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"10.5\" font-weight=\"800\" x=\"290\" y=\"65\">90<\/text>\n<rect fill=\"#be185d\" height=\"14\" rx=\"4\" width=\"165\" x=\"14\" y=\"71\"><\/rect>\n<text fill=\"#be185d\" font-size=\"10.5\" font-weight=\"800\" x=\"185\" y=\"82\">50–60<\/text>\n<!-- Row 2: Shock Bolus -->\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"14\" y=\"106\">분할 볼루스 (15–30분 IV, mL/kg)<\/text>\n<rect fill=\"#1d4ed8\" height=\"14\" rx=\"4\" width=\"120\" x=\"14\" y=\"112\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"10.5\" font-weight=\"800\" x=\"140\" y=\"123\">15–20 mL/kg<\/text>\n<rect fill=\"#be185d\" height=\"14\" rx=\"4\" width=\"60\" x=\"14\" y=\"129\"><\/rect>\n<text fill=\"#be185d\" font-size=\"10.5\" font-weight=\"800\" x=\"80\" y=\"140\">5–10 mL/kg<\/text>\n<!-- Row 3: Anesthesia Rate -->\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"14\" y=\"164\">마취 유지 속도 (mL/kg/hr)<\/text>\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"4\" width=\"90\" x=\"14\" y=\"170\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"800\" x=\"110\" y=\"180\">5<\/text>\n<rect fill=\"#be185d\" height=\"12\" rx=\"4\" width=\"54\" x=\"150\" y=\"170\"><\/rect>\n<text fill=\"#be185d\" font-size=\"10\" font-weight=\"800\" x=\"210\" y=\"180\">3<\/text>\n<\/svg>", "caption": ""}, {"title": "전해질 절대 안전 한계 (Red Lines)", "html": "<svg aria-label=\"전해질 안전 한계\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 156\" xmlns=\"http://www.w3.org/2000/svg\">\n<!-- Box 1: Kmax -->\n<rect fill=\"#fee2e2\" height=\"64\" rx=\"10\" stroke=\"#dc2626\" stroke-width=\"1.2\" width=\"166\" x=\"8\" y=\"8\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"10.5\" font-weight=\"800\" x=\"18\" y=\"28\">KCl 최대 속도 (Kmax)<\/text>\n<text fill=\"#dc2626\" font-size=\"16\" font-weight=\"900\" x=\"18\" y=\"50\">≤ 0.5 mEq/kg/hr<\/text>\n<text fill=\"#7f1d1d\" font-size=\"9.2\" x=\"18\" y=\"64\">볼루스 투여 절대 금지<\/text>\n<!-- Box 2: Na+ limit -->\n<rect fill=\"#fef3c7\" height=\"64\" rx=\"10\" stroke=\"#d97706\" stroke-width=\"1.2\" width=\"166\" x=\"186\" y=\"8\"><\/rect>\n<text fill=\"#92400e\" font-size=\"10.5\" font-weight=\"800\" x=\"196\" y=\"28\">만성 Na⁺ 교정 한계<\/text>\n<text fill=\"#b45309\" font-size=\"14\" font-weight=\"900\" x=\"196\" y=\"50\">≤ 0.5 mEq/L/hr<\/text>\n<text fill=\"#78350f\" font-size=\"9.2\" x=\"196\" y=\"64\">1일 최대 10–12 mEq/L<\/text>\n<!-- Box 3: Hyperkalemia -->\n<rect fill=\"#e6f7f5\" height=\"64\" rx=\"10\" stroke=\"#0d9488\" stroke-width=\"1.2\" width=\"344\" x=\"8\" y=\"82\"><\/rect>\n<text fill=\"#115e59\" font-size=\"10.5\" font-weight=\"800\" x=\"18\" y=\"102\">고칼륨혈증 응급 심근 보호 (10% Calcium gluconate)<\/text>\n<text fill=\"#0f766e\" font-size=\"14\" font-weight=\"900\" x=\"18\" y=\"123\">0.5–1.5 mL/kg IV (5–10분, ECG 감시)<\/text>\n<text fill=\"#134e4a\" font-size=\"9.2\" x=\"18\" y=\"138\">※ 혈중 K⁺는 낮추지 않음 → Regular insulin + dextrose 병용 시 세포내 이동<\/text>\n<\/svg>", "caption": ""}, {"title": "쇼크 평가 및 처치 알고리즘 요약", "html": "<svg aria-label=\"쇼크 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 124\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#dbeafe\" height=\"44\" rx=\"8\" stroke=\"#1d4ed8\" width=\"76\" x=\"6\" y=\"12\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"44\" y=\"31\">1. 저혈량 확인<\/text>\n<text fill=\"#1e40af\" font-size=\"8.5\" text-anchor=\"middle\" x=\"44\" y=\"45\">SAP &lt;90 / 젖산<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"82\" x2=\"98\" y1=\"34\" y2=\"34\"><\/line>\n<rect fill=\"#d1fae5\" height=\"44\" rx=\"8\" stroke=\"#047857\" width=\"78\" x=\"98\" y=\"12\"><\/rect>\n<text fill=\"#065f46\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"137\" y=\"31\">2. 분할 볼루스<\/text>\n<text fill=\"#065f46\" font-size=\"8.5\" text-anchor=\"middle\" x=\"137\" y=\"45\">개15–20 / 묘5–10<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"176\" x2=\"192\" y1=\"34\" y2=\"34\"><\/line>\n<rect fill=\"#fef3c7\" height=\"44\" rx=\"8\" stroke=\"#d97706\" width=\"74\" x=\"192\" y=\"12\"><\/rect>\n<text fill=\"#92400e\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"229\" y=\"31\">3. 재평가<\/text>\n<text fill=\"#92400e\" font-size=\"8.5\" text-anchor=\"middle\" x=\"229\" y=\"45\">HR·BP·CRT·젖산<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"266\" x2=\"282\" y1=\"34\" y2=\"34\"><\/line>\n<rect fill=\"#fee2e2\" height=\"44\" rx=\"8\" stroke=\"#dc2626\" width=\"72\" x=\"282\" y=\"12\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"318\" y=\"31\">4. 승압/강심<\/text>\n<text fill=\"#991b1b\" font-size=\"8.5\" text-anchor=\"middle\" x=\"318\" y=\"45\">NE / Dopa / Dobu<\/text>\n<rect fill=\"#f1f5f9\" height=\"44\" rx=\"8\" stroke=\"#94a3b8\" width=\"348\" x=\"6\" y=\"70\"><\/rect>\n<text fill=\"#334155\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"88\">체액 소생 후 → 탈수 결핍량 보충 (체중 × % × 10 mL, 12–24h)<\/text>\n<text fill=\"#475569\" font-size=\"8.5\" text-anchor=\"middle\" x=\"180\" y=\"103\">+ 기저질환 동시 제어 (지혈 · 조기 항생제 · 전해질 교정 · 체액과부하 모니터링)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "120_-_Fluid_Therapy.pdf", "loc": "", "quote": ""}, {"src": "PART 06 Fluid Therapy.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "PART 06 Fluid Therapy.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "quote": ""}, {"src": "120_-_Fluid_Therapy.pdf", "loc": "", "quote": ""}, {"src": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "quote": ""}, {"src": "07 Metabolic and Electrolyte Disorders.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Fluid (2024).pdf", "loc": "", "quote": ""}, {"src": "07 Metabolic and Electrolyte Disorders.pdf", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Fluid Therapy & Shock", "subtitle": "카드를 눌러 정답과 임상 근거를 확인하세요. 저혈량·쇼크 소생부터 전해질 안전 한계까지 핵심만 정리했습니다.", "date": "2026-12-27 (오후)", "session": "오후", "system": "응급·중환자", "species": "", "rowNum": 34, "references": "07 Metabolic and Electrolyte Disorders.pdf (Nelson & Couto 6e, Part VII, 2.44 MB); 120_-_Fluid_Therapy.pdf (Ettinger 9e, Ch. 120, 1.07 MB); 121_-_Circulatory_Shock_Identification_and_Management.pdf (Ettinger 9e, Ch. 121, 1.00 MB); AAHA_Fluid (2024).pdf (2024 AAHA Fluid Therapy Guidelines, AAFP endorsed, 2.98 MB); PART 06 Fluid Therapy.pdf (SACCM 3e, Part VI, 3.39 MB) | [v14 보강 완료: _auto_split Advances in Fluid, Electrolyte, and Acid-base Disorders (VCNA 2017, 11파트 분할본 중 part01·part02·part09·part11)]", "cards": [{"tag": "개·고양이 공통", "q": "저혈량(Hypovolemia)과 탈수(Dehydration)가 동시에 있을 때 무엇을 먼저 교정하며, 신체검사로 감지 가능한 최소 탈수율은?", "qHtml": "저혈량(Hypovolemia)과 탈수(Dehydration)가 동시에 있을 때 무엇을 먼저 교정하며, 신체검사로 감지 가능한 최소 탈수율은?", "a": "혈관내 저혈량 소생을 항상 최우선 으로 시행합니다. 간질액(ISF) 결핍을 반영하는 탈수는 보통 5% 이상 부터 점막 건조·피부 탄력 저하로 감지됩니다. (Ettinger Ch.120, SACCM 3e)", "aHtml": "<strong>혈관내 저혈량 소생을 항상 최우선<\/strong>으로 시행합니다. 간질액(ISF) 결핍을 반영하는 탈수는 보통 <strong>5% 이상<\/strong>부터 점막 건조·피부 탄력 저하로 감지됩니다. (Ettinger Ch.120, SACCM 3e)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "AAHA 2024 기준 등장성 정질액의 초기 쇼크 볼루스 용량과 투여 시간은 개와 고양이에서 각각 얼마인가요?", "qHtml": "AAHA 2024 기준 등장성 정질액의 초기 쇼크 볼루스 용량과 투여 시간은 개와 고양이에서 각각 얼마인가요?", "a": "개: 15–20 mL/kg , 고양이: 5–10 mL/kg 을 15–30분에 걸쳐 IV 분할 투여하고 매 볼루스 후 혈역학 지표(HR, BP, CRT, 젖산)를 재평가합니다.", "aHtml": "<strong>개: 15–20 mL/kg<\/strong>, <strong>고양이: 5–10 mL/kg<\/strong>을 <strong>15–30분에 걸쳐 IV<\/strong> 분할 투여하고 매 볼루스 후 혈역학 지표(HR, BP, CRT, 젖산)를 재평가합니다.", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 패혈성/분포성 쇼크가 개와 임상적으로 가장 뚜렷하게 다른 점은?", "qHtml": "고양이 패혈성/분포성 쇼크가 개와 임상적으로 가장 뚜렷하게 다른 점은?", "a": "고양이는 개와 달리 붉은 점막·빈맥·고심박출량의 과역동(hyperdynamic) 단계를 거의 보이지 않고 저체온·서맥·저혈압 3징으로 진행하기 쉽습니다. (Ettinger Ch.121)", "aHtml": "고양이는 개와 달리 붉은 점막·빈맥·고심박출량의 <strong>과역동(hyperdynamic) 단계를 거의 보이지 않고<\/strong> 저체온·서맥·저혈압 3징으로 진행하기 쉽습니다. (Ettinger Ch.121)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "건강한 환자의 마취 중 수액 유지 속도(AAHA 2024)는 개와 고양이에서 각각 얼마인가요?", "qHtml": "건강한 환자의 마취 중 수액 유지 속도(AAHA 2024)는 개와 고양이에서 각각 얼마인가요?", "a": "개: 5 mL/kg/hr , 고양이: 3 mL/kg/hr 로 과거보다 감량된 속도가 권장됩니다.", "aHtml": "<strong>개: 5 mL/kg/hr<\/strong>, <strong>고양이: 3 mL/kg/hr<\/strong>로 과거보다 감량된 속도가 권장됩니다.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "정맥 KCl 보충의 절대 최대 속도(Kmax)와 난치성 저칼륨혈증 시 반드시 확인할 전해질은?", "qHtml": "정맥 KCl 보충의 절대 최대 속도(Kmax)와 난치성 저칼륨혈증 시 반드시 확인할 전해질은?", "a": "0.5 mEq/kg/hr 초과 금지 (KCl 첨가 수액 볼루스 절대 금지, 펌프 투여·혼합 필수). 반응 없는 저칼륨혈증 시 마그네슘(Mg²⁺) 을 확인합니다.", "aHtml": "<strong>0.5 mEq/kg/hr 초과 금지<\/strong>(KCl 첨가 수액 볼루스 절대 금지, 펌프 투여·혼합 필수). 반응 없는 저칼륨혈증 시 <strong>마그네슘(Mg²⁺)<\/strong>을 확인합니다.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "만성(24–48시간 초과) 나트륨 이상을 교정할 때 삼투성 탈수초화 증후군(ODS)을 예방하기 위한 안전 속도는?", "qHtml": "만성(24–48시간 초과) 나트륨 이상을 교정할 때 삼투성 탈수초화 증후군(ODS)을 예방하기 위한 안전 속도는?", "a": "시간당 0.5 mEq/L/hr 이하 , 24시간 기준 최대 10–12 mEq/L 이하 로 제한합니다. (AAHA 2024, Nelson Ch.53)", "aHtml": "시간당 <strong>0.5 mEq/L/hr 이하<\/strong>, 24시간 기준 <strong>최대 10–12 mEq/L 이하<\/strong>로 제한합니다. (AAHA 2024, Nelson Ch.53)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "고칼륨혈증에서 10% Calcium gluconate의 용량과 핵심 주의점은?", "qHtml": "고칼륨혈증에서 10% Calcium gluconate의 용량과 핵심 주의점은?", "a": "0.5–1.5 mL/kg IV (5–10분, ECG 감시) . 심근 세포막을 안정화하지만 혈중 K⁺ 농도는 낮추지 않으므로 Regular insulin + dextrose 등으로 세포내 이동을 유도해야 합니다. (Nelson Ch.53)", "aHtml": "<strong>0.5–1.5 mL/kg IV (5–10분, ECG 감시)<\/strong>. 심근 세포막을 안정화하지만 <strong>혈중 K⁺ 농도는 낮추지 않으므로<\/strong> Regular insulin + dextrose 등으로 세포내 이동을 유도해야 합니다. (Nelson Ch.53)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "수액에 불응하는 패혈성/혈관확장성 쇼크에서 1차 선택 승압제와 난치성 보조 약물은?", "qHtml": "수액에 불응하는 패혈성/혈관확장성 쇼크에서 1차 선택 승압제와 난치성 보조 약물은?", "a": "Norepinephrine 0.05–2 mcg/kg/min (1차 선택)이며, 불응 시 Vasopressin 0.5–5 mU/kg/min 또는 Hydrocortisone (0.25–1 mg/kg q6h 또는 0.1–0.16 mg/kg/h)을 병용합니다. (Ettinger Ch.121)", "aHtml": "<strong>Norepinephrine 0.05–2 mcg/kg/min<\/strong> (1차 선택)이며, 불응 시 <strong>Vasopressin 0.5–5 mU/kg/min<\/strong> 또는 <strong>Hydrocortisone<\/strong>(0.25–1 mg/kg q6h 또는 0.1–0.16 mg/kg/h)을 병용합니다. (Ettinger Ch.121)", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 체액 구획 및 쇼크 분류", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span><strong>저혈량(Hypovolemia) vs 탈수(Dehydration)<\/strong>는 반드시 구분해야 합니다.\n          \n<\/p>\n<ul>\n<li><strong>저혈량<\/strong>: 혈관내 구획(IV) 용적 감소로 조직 관류 저하 및 쇼크를 유발하며, <strong>탈수 교정보다 항상 우선<\/strong> 소생해야 합니다.<\/li>\n<li><strong>탈수<\/strong>: 간질액(ISF) 중심의 총체수분(TBW) 감소이며, 신체검사로 감지 가능한 최소 탈수율은 <strong>5%<\/strong> 이상입니다.<\/li>\n<li><strong>Modified Starling 법칙<\/strong>: 모세혈관벽 수분 이동은 정수압과 교질삼투압 차(당질피질 글리코칼릭스 포함)가 결정하며, 혈장 삼투질농도(주 결정인자 Na⁺)는 세포내·외(ICF↔ECF) 수분 이동을 좌우합니다.<\/li>\n<\/ul>\n<h4>순환 쇼크의 단계와 종차<\/h4>\n<ul>\n<li><strong>보상성 쇼크<\/strong>: 교감신경·RAAS·바소프레신 활성화로 심박출량과 혈압을 유지(빈맥, 창백/붉은 점막, 정상~단축 CRT).<\/li>\n<li><strong>비보상성(진행성) 쇼크<\/strong>: 보상 기전 실패, 심근 억제·혈관 확장(vasoplegia), 저혈압, 창백 점막, 맥박 미약/소실, CRT 연장, 의식 저하.<\/li>\n<li><span>고양이 전용<\/span><strong>분포성/패혈성 쇼크<\/strong>에서 고양이는 개와 달리 <strong>과역동(hyperdynamic) 단계를 거의 보이지 않고<\/strong> 저체온·서맥·저혈압 3징(feline triad)으로 내원하기 쉽습니다.\n            \n<\/li>\n<\/ul>\n<p><strong>체액 구획 기준 (VCNA 2017, part11):<\/strong> 정상 체수분 내 ICF는 <strong>66%<\/strong>, ECF는 <strong>33%<\/strong>(간질 ISF 75%, 혈관 내 IV 25%; 개 혈액량은 체중 약 <strong>8%<\/strong>, 고양이 약 <strong>6.5%<\/strong>)입니다.<\/p>\n<\/div>", "sources": [{"source": "120_-_Fluid_Therapy.pdf", "loc": "", "excerpt": ""}, {"source": "PART 06 Fluid Therapy.pdf", "loc": "", "excerpt": ""}, {"source": "AAHA_Fluid (2024).pdf", "loc": "", "excerpt": ""}, {"source": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "excerpt": ""}]}, {"title": "② 진단 · 관류 지표 및 탈수 평가", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>탈수율(%)<\/th><th>주요 신체검사 소견 (간질액 결핍 추정)<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>&lt;5%<\/strong><\/td><td>병력상 체액 손실 있으나 신체검사로 감지 불가<\/td><\/tr>\n<tr><td><strong>5–6%<\/strong><\/td><td>점막 건조, 미세한 피부 탄력(skin turgor) 저하<\/td><\/tr>\n<tr><td><strong>6–8%<\/strong><\/td><td>명확한 피부 탄력 저하, 건조한 점막, 가벼운 안구 함몰<\/td><\/tr>\n<tr><td><strong>10–12%<\/strong><\/td><td>심한 피부 텐팅, 각막 건조, 안구 함몰, 저혈량 쇼크 동반 위험<\/td><\/tr>\n<tr><td><strong>&gt;12%<\/strong><\/td><td>극심한 쇼크, 허탈, 사망 임박<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p>※ AKI·CKD 환자는 탈수가 없어도 구강 건조(xerostomia)가 나타날 수 있어 종합 해석해야 합니다. <\/p>\n<h4>핵심 모니터링 지표<\/h4>\n<ul>\n<li><strong>혈압<\/strong>: 패혈성/순환 쇼크에서 수축기 혈압(SAP) &lt;90 mmHg는 즉시 적극적 평가·소생 기준입니다.<\/li>\n<li><strong>혈중 젖산(Lactate)<\/strong>: 조직 저관류 및 혐기성 대사 지표. 단회 수치보다 <strong>연속 측정(clearance)<\/strong>이 위확장염전(GDV) 등 폐쇄성·순환 쇼크 예후 예측에 유용합니다.<\/li>\n<li><strong>전해질·산염기<\/strong>: Na⁺, K⁺, Cl⁻, HCO₃⁻, 혈당, Ca²⁺ 및 요비중(USG)·소변 삼투질농도 동시 확인.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "AAHA_Fluid (2024).pdf", "loc": "", "excerpt": ""}, {"source": "PART 06 Fluid Therapy.pdf", "loc": "", "excerpt": ""}]}, {"title": "③ 치료 · 소생 수액, 재수화, 마취 수액", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>구분<\/th><th><span>개 전용<\/span><\/th><th><span>고양이 전용<\/span><\/th><\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>총 쇼크 용량 (참고)<\/strong><\/td>\n<td>~90 mL/kg<\/td>\n<td>~50–60 mL/kg<\/td>\n<\/tr>\n<tr>\n<td><strong>등장성 정질액 볼루스<\/strong><br/>(15–30분 분할 투여)<\/td>\n<td><strong>15–20 mL/kg<\/strong> IV<br/>(혈역학 목표 미달 시 재평가 후 반복)<\/td>\n<td><strong>5–10 mL/kg<\/strong> IV<br/>(체액과부하 민감, 10–20분 간격 소량 반복)<\/td>\n<\/tr>\n<tr>\n<td><strong>마취 중 수액 속도<\/strong><br/>(정상 혈량·건강 환자)<\/td>\n<td><strong>5 mL/kg/hr<\/strong> IV<\/td>\n<td><strong>3 mL/kg/hr<\/strong> IV<\/td>\n<\/tr>\n<tr>\n<td><strong>7% 고장성 식염수(HTS)<\/strong><\/td>\n<td colspan=\"2\"><span>공통<\/span> <strong>3–4 mL/kg<\/strong> IV over 10–15 min (뇌부종·저혈량 급성 소생)<\/td>\n<\/tr>\n<tr>\n<td><strong>6% HES (tetrastarch)<\/strong><\/td>\n<td colspan=\"2\"><span>공통<\/span> 5–10 mL/kg 신속 IV (최대 40–50 mL/kg; AKI·응고장애 주의)<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<h4>탈수 보충 및 KCl 안전 한계<\/h4>\n<ul>\n<li><strong>탈수 결핍량(mL)<\/strong> = 체중(kg) × 탈수율(%) × 10 (대부분 12–24시간에 걸쳐 유지량·지속 손실량과 합산 투여).<\/li>\n<li><strong>KCl 절대 상한(Kmax)<\/strong>: <strong>0.5 mEq/kg/hr 초과 금지<\/strong>. KCl이 첨가된 수액은 <strong>절대 볼루스 투여 금지<\/strong>, 백을 충분히 뒤집어 혼합 후 펌프/주사기 펌프로 투여합니다.<\/li>\n<li>난치성 저칼륨혈증 시 <strong>저마그네슘혈증(Mg²⁺)<\/strong>을 반드시 확인합니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "AAHA_Fluid (2024).pdf", "loc": "", "excerpt": ""}, {"source": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "excerpt": ""}, {"source": "120_-_Fluid_Therapy.pdf", "loc": "", "excerpt": ""}]}, {"title": "④ 응급 약물 · 승압제·강심제·전해질 응급 교정", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>약물<\/th><th>작용 / 적응증<\/th><th>IV CRI 용량<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Norepinephrine<\/strong><\/td><td>α₁ 우세 (+약한 β₁) / 패혈성 쇼크 1차 선택<\/td><td><strong>0.05–2 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Vasopressin<\/strong><\/td><td>V₁ 작용 / 패혈성 쇼크 2차 병용<\/td><td><strong>0.5–5 mU/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Dopamine<\/strong><\/td><td>저용량 β₁, 고용량 α₁ / 패혈성·고양이 심인성<\/td><td><strong>5–20 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Epinephrine<\/strong><\/td><td>α+β / 아나필락시스·2차 승압제<\/td><td><strong>0.05–1 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Dobutamine<\/strong><\/td><td>β₁ 강심 / 수축력 저하 심인성 쇼크<\/td><td><strong>5–20 mcg/kg/min<\/strong><\/td><\/tr>\n<tr><td><strong>Pimobendan<\/strong><\/td><td>Ca²⁺ 감작+PDE-III 억제 (경구)<\/td><td>0.25 mg/kg PO q8–12h<\/td><\/tr>\n<tr><td><strong>Hydrocortisone<\/strong><\/td><td>난치성 패혈성 쇼크 (카테콜아민 반응 증가)<\/td><td>0.25–1 mg/kg q6h 또는 0.1–0.16 mg/kg/h<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<div>\n<strong>고칼륨혈증 심근 보호 응급 처치<\/strong> (Nelson Ch.53): <strong>10% Calcium gluconate 0.5–1.5 mL/kg IV<\/strong> over 5–10분 (ECG 모니터링 필수, 혈중 K⁺는 낮추지 않으나 세포막 안정화). 혈관 외 누출 시 괴사가 적어 calcium chloride보다 선호됩니다. K⁺ 세포내 이동은 Regular insulin (0.5–1 U/kg + dextrose) 병용으로 유도합니다.\n          \n<\/div>\n<\/div>", "sources": [{"source": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "excerpt": ""}, {"source": "07 Metabolic and Electrolyte Disorders.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑤ 합병증 · 체액과부하·삼투성 탈수초화·뇌손상", "bodyHtml": "<div>\n<ul>\n<li><strong>만성 나트륨 이상(24–48시간 초과) 교정 한계<\/strong>: 교정 속도가 <strong>0.5 mEq/L/hr<\/strong> 또는 하루 <strong>10–12 mEq/L<\/strong>를 초과하면 <strong>삼투성 탈수초화 증후군(ODS)<\/strong> 또는 뇌부종 위험이 급증합니다. <\/li>\n<li><strong>고나트륨혈증(&gt;160 mEq/L, 신경증상은 주로 &gt;170 mEq/L / &gt;350 mOsm/kg)<\/strong>: 세포내 탈수로 뇌 수축 및 CNS 증상(기력 저하, 근섬유속수축, 경련) 유발.<\/li>\n<li><strong>체액과부하(Fluid Overload)<\/strong>: 폐부종, 흉수/복수, 결막부종(chemosis), 장기 기능 저하를 유발하며, 특히 <span>고양이 전용<\/span> 및 심부전·저알부민혈증 환자에서 취약합니다.<\/li>\n<li><strong>이뇨제 사용 전제<\/strong>: 부종이 있어도 <strong>정상 혈압·정상 혈량<\/strong> 환자에서만 저용량 이뇨제를 고려합니다.<\/li>\n<li><strong>외상성 뇌손상(TBI)<\/strong>: 뇌관류압(CPP) 유지가 핵심이며 인의 가이드라인 기준 수축기 혈압(SAP) <strong>100–110 mmHg<\/strong> 유지 권장.<\/li>\n<\/ul>\n<ul>\n<li><strong>산-염기 보상 공식 (VCNA 2017, part01):<\/strong> 급성 호흡성 알칼리증 PaCO₂ 1 mmHg↓당 HCO₃⁻ <strong>0.25<\/strong> mEq/L↓(만성 <strong>0.55<\/strong>), 급성 호흡성 산증 PaCO₂ 1 mmHg↑당 HCO₃⁻ <strong>0.15<\/strong> mEq/L↑(만성 <strong>0.35<\/strong>), 대사성 알칼리증 HCO₃⁻ 1 mEq/L↑당 PCO₂ <strong>0.7<\/strong> mmHg↑.<\/li>\n<li><strong>Anion Gap (AG) &amp; SIG:<\/strong> 정상 AG는 <strong>12–24 mEq/L(개)<\/strong> / <strong>13–27 mEq/L(고양이)<\/strong>이며, High AG 대사성 산증(&gt;24 개 / &gt;27 고양이)은 요독·고인산·케톤·젖산·독성(EG, 살리실산)을 우선 감별합니다. 저알부민혈증·고인산혈증 시 반드시 AG/SIG를 보정해야 합니다.<\/li>\n<li><strong>저알부민혈증·부종 접근 (part09):<\/strong> 부종·삼출이 동반되지 않거나 원인 질환이 미치료 상태라면 알부민 단독 보충의 이점은 제한적입니다. 원인 교정과 영양 공급(장관/비경구)을 선행한 뒤 필요 시 CSA·HSA·FFP·합성 교질을 검토합니다.<\/li>\n<li><strong>전해질 감별 함정 (part02):<\/strong> 총 칼슘(tCa) 상승 시 보정 공식을 사용하지 말고 <strong>이온화 칼슘(iCa)<\/strong>으로 확진합니다(참고 4.7–5.4 mg/dL). 고칼륨혈증은 가성고칼륨혈증(혈소판 &gt;1,000,000/μL, Akita/Shiba HK RBC 용혈)을 배제한 뒤 약물·요로폐색·부신피질기능저하를 평가합니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "AAHA_Fluid (2024).pdf", "loc": "", "excerpt": ""}, {"source": "07 Metabolic and Electrolyte Disorders.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑥ 예후 및 참고 출처 목록", "bodyHtml": "<div>\n<p>순환 쇼크의 예후는 쇼크 유형과 기저질환에 좌우되며, <strong>조기 인지 및 목표 지향적 소생술<\/strong>과 기저질환(감염원 제거·조기 항생제·지혈·전해질 교정)의 신속한 치료가 생존율을 결정합니다.<\/p>\n<h4>인용 원문 파일 (참고 문헌)<\/h4>\n<ul>\n<li><code>07 Metabolic and Electrolyte Disorders.pdf<\/code> (Nelson &amp; Couto 6e, Part VII, 2.44 MB — <code>분할/Nelson<\/code>)<\/li>\n<li><code>120_-_Fluid_Therapy.pdf<\/code> (Ettinger 9e Ch. 120, 1.07 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>121_-_Circulatory_Shock_Identification_and_Management.pdf<\/code> (Ettinger 9e Ch. 121, 1.00 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>AAHA_Fluid (2024).pdf<\/code> (2024 AAHA Fluid Therapy Guidelines, AAFP endorsed, 2.98 MB — <code>교과서/Consensus<\/code>)<\/li>\n<li><code>PART 06 Fluid Therapy.pdf<\/code> (SACCM 3e, Part VI, 3.39 MB — <code>분할/Critical Care<\/code>)<\/li>\n<\/ul>\n<p>Advances in Fluid, Electrolyte, and Acid-base Disorders (VCNA 2017, part01·part02·part09·part11) 교차 검증 완료.<\/p>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "1. Fluid Therapy & Shock 개요", "bodyHtml": "<ul><li>응급·중환자 3대 핵심: <strong>혈관내 소생 → 탈수 보충 → 유지·지속 손실<\/strong><\/li><li>필수 교차 출처: Nelson &amp; Couto 6e, Ettinger 9e Ch.120·121, AAHA 2024, SACCM 3e<\/li><li>핵심 원칙: 개와 고양이의 혈액량·체액과부하 민감도 차이를 엄격히 구분<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "2. 체액 구획과 Modified Starling", "bodyHtml": "<ul><li><strong>IV(혈관내) ↔ ISF(간질액)<\/strong>: 모세혈관벽 정수압·교질삼투압 차(글리코칼릭스 포함)<\/li><li><strong>ECF ↔ ICF<\/strong>: 유효 삼투질농도(주 결정인자 Na⁺)<\/li><li>저혈량 = IV 결핍 / 탈수 = ISF·TBW 결핍 (감지 한계 ≥5%)<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "3. 순환 쇼크 단계와 종차", "bodyHtml": "<ul><li>보상성: 교감신경·RAAS·ADH 활성화<\/li><li>비보상성: 심근 억제·혈관 마비(vasoplegia)·저혈압·의식 저하<\/li><li><span>고양이 전용<\/span> 과역동 단계 거의 없음 → 저체온·서맥·저혈압 주의<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "4. 관류 및 탈수 평가 지표", "bodyHtml": "<ul><li>SAP &lt;90 mmHg: 즉시 저혈량·쇼크 재평가<\/li><li><strong>혈중 젖산<\/strong>: 단회보다 연속 측정(clearance)이 GDV 등 예후 예측에 우수<\/li><li>탈수 5–6%(건조 점막), 6–8%(탄력 저하), 10–12%(안구 함몰·쇼크 위험)<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "5. 쇼크 소생 볼루스 (종별 비교)", "bodyHtml": "<ul><li><span>개 전용<\/span> 총 쇼크 용량 ~90 mL/kg → <strong>15–20 mL/kg<\/strong> (15–30분 IV 분할)<\/li><li><span>고양이 전용<\/span> 총 쇼크 용량 ~50–60 mL/kg → <strong>5–10 mL/kg<\/strong> (15–30분 IV 분할)<\/li><li>매 볼루스 후 청진·호흡·혈압·젖산 재평가 필수<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "6. 고장성 식염수·콜로이드·마취 수액", "bodyHtml": "<ul><li><strong>7% HTS<\/strong>: 3–4 mL/kg IV over 10–15분 (뇌부종·급성 저혈량)<\/li><li><strong>6% HES<\/strong>: 5–10 mL/kg IV (최대 40–50 mL/kg; AKI·응고장애 주의)<\/li><li><strong>마취 유지 속도<\/strong>: 개 5 mL/kg/hr / 고양이 3 mL/kg/hr<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "7. 승압제·강심제 정리", "bodyHtml": "<ul><li><strong>Norepinephrine<\/strong>: 0.05–2 mcg/kg/min (1차)<\/li><li><strong>Vasopressin<\/strong>: 0.5–5 mU/kg/min (2차)<\/li><li><strong>Dopamine<\/strong>: 5–20 mcg/kg/min / <strong>Epinephrine<\/strong>: 0.05–1 mcg/kg/min<\/li><li><strong>Dobutamine<\/strong>: 5–20 mcg/kg/min (심인성)<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "8. 칼륨(K⁺) 응급 관리", "bodyHtml": "<ul><li><strong>Kmax 절대 상한<\/strong>: ≤0.5 mEq/kg/hr (볼루스 금지·펌프 필수)<\/li><li>불응성 저칼륨혈증 → Mg²⁺ 결핍 확인<\/li><li>고칼륨혈증: <strong>10% Ca gluconate 0.5–1.5 mL/kg IV<\/strong> (5–10분, ECG) + Insulin/Dextrose<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "9. 나트륨(Na⁺) 교정 안전 한계", "bodyHtml": "<ul><li>만성(&gt;24–48h) 이상 시 <strong>≤0.5 mEq/L/hr<\/strong> 또는 <strong>10–12 mEq/L/일<\/strong><\/li><li>과교정 시 삼투성 탈수초화 증후군(ODS) 위험<\/li><li>고나트륨혈증 &gt;170 mEq/L(&gt;350 mOsm/kg)에서 뇌 수축·CNS 증상 뚜렷<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "10. 합병증 및 예후 핵심", "bodyHtml": "<ul><li><strong>체액과부하<\/strong>: 폐부종·흉복수·결막부종 (고양이·심장병 취약)<\/li><li>이뇨제는 정상 혈압·정상 혈량일 때만 저용량 고려<\/li><li>TBI: CPP 유지 위해 SAP 100–110 mmHg 목표<\/li><li>예후는 <strong>조기 소생 + 기저질환 제어<\/strong>가 결정<\/li><\/ul>"}], "infographics": [{"title": "쇼크 소생 볼루스 및 마취 수액 (개 vs 고양이)", "html": "<svg aria-label=\"개와 고양이 수액 용량 비교\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"none\" height=\"190\" rx=\"12\" width=\"360\" x=\"0\" y=\"0\"><\/rect>\n<!-- Legend -->\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"3\" width=\"12\" x=\"14\" y=\"10\"><\/rect>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"32\" y=\"20\">개 (Dog)<\/text>\n<rect fill=\"#be185d\" height=\"12\" rx=\"3\" width=\"12\" x=\"98\" y=\"10\"><\/rect>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"116\" y=\"20\">고양이 (Cat)<\/text>\n<!-- Row 1: Total Shock Volume -->\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"14\" y=\"48\">총 쇼크 용량 (참고, mL/kg)<\/text>\n<rect fill=\"#1d4ed8\" height=\"14\" rx=\"4\" width=\"270\" x=\"14\" y=\"54\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"10.5\" font-weight=\"800\" x=\"290\" y=\"65\">90<\/text>\n<rect fill=\"#be185d\" height=\"14\" rx=\"4\" width=\"165\" x=\"14\" y=\"71\"><\/rect>\n<text fill=\"#be185d\" font-size=\"10.5\" font-weight=\"800\" x=\"185\" y=\"82\">50–60<\/text>\n<!-- Row 2: Shock Bolus -->\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"14\" y=\"106\">분할 볼루스 (15–30분 IV, mL/kg)<\/text>\n<rect fill=\"#1d4ed8\" height=\"14\" rx=\"4\" width=\"120\" x=\"14\" y=\"112\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"10.5\" font-weight=\"800\" x=\"140\" y=\"123\">15–20 mL/kg<\/text>\n<rect fill=\"#be185d\" height=\"14\" rx=\"4\" width=\"60\" x=\"14\" y=\"129\"><\/rect>\n<text fill=\"#be185d\" font-size=\"10.5\" font-weight=\"800\" x=\"80\" y=\"140\">5–10 mL/kg<\/text>\n<!-- Row 3: Anesthesia Rate -->\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"14\" y=\"164\">마취 유지 속도 (mL/kg/hr)<\/text>\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"4\" width=\"90\" x=\"14\" y=\"170\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"800\" x=\"110\" y=\"180\">5<\/text>\n<rect fill=\"#be185d\" height=\"12\" rx=\"4\" width=\"54\" x=\"150\" y=\"170\"><\/rect>\n<text fill=\"#be185d\" font-size=\"10\" font-weight=\"800\" x=\"210\" y=\"180\">3<\/text>\n<\/svg>", "caption": ""}, {"title": "전해질 절대 안전 한계 (Red Lines)", "html": "<svg aria-label=\"전해질 안전 한계\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 156\" xmlns=\"http://www.w3.org/2000/svg\">\n<!-- Box 1: Kmax -->\n<rect fill=\"#fee2e2\" height=\"64\" rx=\"10\" stroke=\"#dc2626\" stroke-width=\"1.2\" width=\"166\" x=\"8\" y=\"8\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"10.5\" font-weight=\"800\" x=\"18\" y=\"28\">KCl 최대 속도 (Kmax)<\/text>\n<text fill=\"#dc2626\" font-size=\"16\" font-weight=\"900\" x=\"18\" y=\"50\">≤ 0.5 mEq/kg/hr<\/text>\n<text fill=\"#7f1d1d\" font-size=\"9.2\" x=\"18\" y=\"64\">볼루스 투여 절대 금지<\/text>\n<!-- Box 2: Na+ limit -->\n<rect fill=\"#fef3c7\" height=\"64\" rx=\"10\" stroke=\"#d97706\" stroke-width=\"1.2\" width=\"166\" x=\"186\" y=\"8\"><\/rect>\n<text fill=\"#92400e\" font-size=\"10.5\" font-weight=\"800\" x=\"196\" y=\"28\">만성 Na⁺ 교정 한계<\/text>\n<text fill=\"#b45309\" font-size=\"14\" font-weight=\"900\" x=\"196\" y=\"50\">≤ 0.5 mEq/L/hr<\/text>\n<text fill=\"#78350f\" font-size=\"9.2\" x=\"196\" y=\"64\">1일 최대 10–12 mEq/L<\/text>\n<!-- Box 3: Hyperkalemia -->\n<rect fill=\"#e6f7f5\" height=\"64\" rx=\"10\" stroke=\"#0d9488\" stroke-width=\"1.2\" width=\"344\" x=\"8\" y=\"82\"><\/rect>\n<text fill=\"#115e59\" font-size=\"10.5\" font-weight=\"800\" x=\"18\" y=\"102\">고칼륨혈증 응급 심근 보호 (10% Calcium gluconate)<\/text>\n<text fill=\"#0f766e\" font-size=\"14\" font-weight=\"900\" x=\"18\" y=\"123\">0.5–1.5 mL/kg IV (5–10분, ECG 감시)<\/text>\n<text fill=\"#134e4a\" font-size=\"9.2\" x=\"18\" y=\"138\">※ 혈중 K⁺는 낮추지 않음 → Regular insulin + dextrose 병용 시 세포내 이동<\/text>\n<\/svg>", "caption": ""}, {"title": "쇼크 평가 및 처치 알고리즘 요약", "html": "<svg aria-label=\"쇼크 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 124\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#dbeafe\" height=\"44\" rx=\"8\" stroke=\"#1d4ed8\" width=\"76\" x=\"6\" y=\"12\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"44\" y=\"31\">1. 저혈량 확인<\/text>\n<text fill=\"#1e40af\" font-size=\"8.5\" text-anchor=\"middle\" x=\"44\" y=\"45\">SAP &lt;90 / 젖산<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"82\" x2=\"98\" y1=\"34\" y2=\"34\"><\/line>\n<rect fill=\"#d1fae5\" height=\"44\" rx=\"8\" stroke=\"#047857\" width=\"78\" x=\"98\" y=\"12\"><\/rect>\n<text fill=\"#065f46\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"137\" y=\"31\">2. 분할 볼루스<\/text>\n<text fill=\"#065f46\" font-size=\"8.5\" text-anchor=\"middle\" x=\"137\" y=\"45\">개15–20 / 묘5–10<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"176\" x2=\"192\" y1=\"34\" y2=\"34\"><\/line>\n<rect fill=\"#fef3c7\" height=\"44\" rx=\"8\" stroke=\"#d97706\" width=\"74\" x=\"192\" y=\"12\"><\/rect>\n<text fill=\"#92400e\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"229\" y=\"31\">3. 재평가<\/text>\n<text fill=\"#92400e\" font-size=\"8.5\" text-anchor=\"middle\" x=\"229\" y=\"45\">HR·BP·CRT·젖산<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"266\" x2=\"282\" y1=\"34\" y2=\"34\"><\/line>\n<rect fill=\"#fee2e2\" height=\"44\" rx=\"8\" stroke=\"#dc2626\" width=\"72\" x=\"282\" y=\"12\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"318\" y=\"31\">4. 승압/강심<\/text>\n<text fill=\"#991b1b\" font-size=\"8.5\" text-anchor=\"middle\" x=\"318\" y=\"45\">NE / Dopa / Dobu<\/text>\n<rect fill=\"#f1f5f9\" height=\"44\" rx=\"8\" stroke=\"#94a3b8\" width=\"348\" x=\"6\" y=\"70\"><\/rect>\n<text fill=\"#334155\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"88\">체액 소생 후 → 탈수 결핍량 보충 (체중 × % × 10 mL, 12–24h)<\/text>\n<text fill=\"#475569\" font-size=\"8.5\" text-anchor=\"middle\" x=\"180\" y=\"103\">+ 기저질환 동시 제어 (지혈 · 조기 항생제 · 전해질 교정 · 체액과부하 모니터링)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "120_-_Fluid_Therapy.pdf", "loc": "", "excerpt": ""}, {"source": "PART 06 Fluid Therapy.pdf", "loc": "", "excerpt": ""}, {"source": "AAHA_Fluid (2024).pdf", "loc": "", "excerpt": ""}, {"source": "121_-_Circulatory_Shock_Identification_and_Management.pdf", "loc": "", "excerpt": ""}, {"source": "07 Metabolic and Electrolyte Disorders.pdf", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

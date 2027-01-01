@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Insulinoma", "subtitle": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e Ch. 289); Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e Ch. 9); 26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e Ch. 26); 61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e Ch. 61); PART 07 Endocrine Disorders.pdf (Critical Care 3e Ch. 75); Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022); Octreotide - VIN Veterinary Drug Handbook - VIN.pdf (2024); Section 2 Endocrine Disease .pdf (Bruyette) | [v14 보강 완료: _auto_split Nelson & Couto 6e Ch. 49 (pp. 848–851), BSAVA Endocrinology 5e (part29, pp. 205–220)]", "date": "2026-12-22", "session": "", "system": "내분비", "species": "", "rowNum": 23, "references": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e Ch. 289); Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e Ch. 9); 26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e Ch. 26); 61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e Ch. 61); PART 07 Endocrine Disorders.pdf (Critical Care 3e Ch. 75); Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022); Octreotide - VIN Veterinary Drug Handbook - VIN.pdf (2024); Section 2 Endocrine Disease .pdf (Bruyette) | [v14 보강 완료: _auto_split Nelson & Couto 6e Ch. 49 (pp. 848–851), BSAVA Endocrinology 5e (part29, pp. 205–220)]", "cards": [{"tag": "개·고양이 공통", "q": "사람 vs 개 인슐린종의 악성도와 진단 시 전이율의 차이는?", "qHtml": "사람 vs 개 인슐린종의 악성도와 진단 시 전이율의 차이는?", "a": "사람은 90% 양성 이나, 개는 대부분 악성 이며 진단 시 45–64% 에서 전이가 확인됩니다 (주 전이: 국소 림프절·간·장간막; 폐 전이 드묾).", "aHtml": "사람은 <strong>90% 양성<\/strong>이나, <strong>개는 대부분 악성<\/strong>이며 진단 시 <strong>45–64%<\/strong>에서 전이가 확인됩니다 (주 전이: 국소 림프절·간·장간막; 폐 전이 드묾).", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "휴대용 혈당계(PBGM) 저혈당과 지연 혈청 분리가 왜 위험한가요?", "qHtml": "휴대용 혈당계(PBGM) 저혈당과 지연 혈청 분리가 왜 위험한가요?", "a": "PBGM 오차 및 30분 이상 분리 지연 에 따른 혈구 당 소비로 위저혈당 발생 가능. 반드시 기준 검사실/분석기 재확인 및 즉시 분리 또는 불화나트륨(NaF) 튜브 사용.", "aHtml": "PBGM 오차 및 <strong>30분 이상 분리 지연<\/strong>에 따른 혈구 당 소비로 <strong>위저혈당<\/strong> 발생 가능. 반드시 기준 검사실/분석기 재확인 및 즉시 분리 또는 <strong>불화나트륨(NaF) 튜브<\/strong> 사용.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "Whipple 삼징후와 인슐린/혈당 비율(I:G, Amended I:G)의 진단 한계는?", "qHtml": "Whipple 삼징후와 인슐린/혈당 비율(I:G, Amended I:G)의 진단 한계는?", "a": "Whipple 삼징후는 모든 저혈당 원인 에서 나타나 비특이적. I:G 비율 은 민감도가 낮아 미권장, 포도당/글루카곤 자극검사 는 치명적 저혈당 위험으로 금기.", "aHtml": "Whipple 삼징후는 <strong>모든 저혈당 원인<\/strong>에서 나타나 비특이적. <strong>I:G 비율<\/strong>은 민감도가 낮아 미권장, 포도당/글루카곤 <strong>자극검사<\/strong>는 치명적 저혈당 위험으로 금기.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "인슐린종 생화학적 확진을 위한 동시 인슐린 측정 해석 원칙은?", "qHtml": "인슐린종 생화학적 확진을 위한 동시 인슐린 측정 해석 원칙은?", "a": "혈당 <60 mg/dL (이상적 <50) 시점 동일 혈청 측정. 정상은 억제되어야 하므로 참고치 초과/상단 = 가능성 높음(1회 76%, 2회 91%), 참고치 미만 = 배제 쪽.", "aHtml": "혈당 <strong>&lt;60 mg/dL<\/strong>(이상적 &lt;50) 시점 동일 혈청 측정. 정상은 억제되어야 하므로 <strong>참고치 초과/상단<\/strong> = 가능성 높음(1회 76%, 2회 91%), <strong>참고치 미만<\/strong> = 배제 쪽.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "복부 초음파 대비 이중 시기 CT 혈관조영술(Dual-phase CTA)의 장점은?", "qHtml": "복부 초음파 대비 이중 시기 CT 혈관조영술(Dual-phase CTA)의 장점은?", "a": "복부 초음파는 원발 종괴 검출률이 약 56% 에 그침. 인슐린종은 혈관이 풍부해 동맥기 에 강하게 조영 증강되므로 Dual-phase CTA가 작은 종괴 검출에 훨씬 유리.", "aHtml": "복부 초음파는 원발 종괴 검출률이 <strong>약 56%<\/strong>에 그침. 인슐린종은 혈관이 풍부해 <strong>동맥기<\/strong>에 강하게 조영 증강되므로 Dual-phase CTA가 작은 종괴 검출에 훨씬 유리.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "급성 저혈당 위기에서 과도한 포도당(Dextrose) 투여를 피해야 하는 이유는?", "qHtml": "급성 저혈당 위기에서 과도한 포도당(Dextrose) 투여를 피해야 하는 이유는?", "a": "종양이 포도당 자극에 반응해 인슐린을 과잉 분비 → 반동성 저혈당 악순환 유발. 증상 해소 최소량의 2.5–5% CRI만 유지, 회복 후 소량 식사 필수. 불응 시 Glucagon CRI 고려.", "aHtml": "종양이 포도당 자극에 반응해 <strong>인슐린을 과잉 분비 → 반동성 저혈당 악순환<\/strong> 유발. 증상 해소 최소량의 2.5–5% CRI만 유지, 회복 후 소량 식사 필수. 불응 시 <strong>Glucagon CRI<\/strong> 고려.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "부분 췌장절제술 후 반드시 감시해야 할 2대 합병증은?", "qHtml": "부분 췌장절제술 후 반드시 감시해야 할 2대 합병증은?", "a": "① 급성 췌장염 (가장 흔함, 드물게 치명적), ② 일과성 고혈당/당뇨병 (억제된 정상 베타세포 회복 지연; 개 약 10% 일시 인슐린 필요, 고양이도 필수 감시).", "aHtml": "① <strong>급성 췌장염<\/strong>(가장 흔함, 드물게 치명적), ② <strong>일과성 고혈당/당뇨병<\/strong>(억제된 정상 베타세포 회복 지연; 개 약 <strong>10%<\/strong> 일시 인슐린 필요, 고양이도 필수 감시).", "sub": "", "sources": []}, {"tag": "개 전용", "q": "Diazoxide와 Streptozocin의 기전 및 핵심 주의사항은?", "qHtml": "Diazoxide와 Streptozocin의 기전 및 핵심 주의사항은?", "a": "Diazoxide: K+ 채널 개방 유지로 인슐린 분비 억제(약 70% 반응). Streptozocin: 베타세포 선택 파괴 항암제, 신독성 방지 대량 식염수 이뇨 필수 (당뇨 유발 빈번).", "aHtml": "<strong>Diazoxide:<\/strong> K+ 채널 개방 유지로 인슐린 분비 억제(약 70% 반응).<br/><strong>Streptozocin:<\/strong> 베타세포 선택 파괴 항암제, <strong>신독성 방지 대량 식염수 이뇨 필수<\/strong>(당뇨 유발 빈번).", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 인슐린종의 역학과 수술 불가 시 내과 치료 선택은?", "qHtml": "고양이 인슐린종의 역학과 수술 불가 시 내과 치료 선택은?", "a": "영문 문헌 상세 보고 약 10건의 희귀 종양 (9–17세). 수술이 1차 선택(일부 32개월 생존 보고)이며, 불가 시 소량 빈번 급여 + Prednisolone (0.5 mg/kg q12h) 권장.", "aHtml": "영문 문헌 상세 보고 약 10건의 <strong>희귀 종양<\/strong>(9–17세). 수술이 1차 선택(일부 32개월 생존 보고)이며, 불가 시 소량 빈번 급여 + <strong>Prednisolone<\/strong>(0.5 mg/kg q12h) 권장.", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 악성도 · 개 vs 고양이 소인", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 췌장 랑게르한스섬 베타세포의 기능성 종양으로, 저혈당 시에도(정상: 혈당 &lt;80 mg/dL 시 억제) 인슐린을 자율적·과도하게 분비합니다. 단, 포도당/식이 자극에 예측 불가능한 과잉 분비(반동성 저혈당)를 보일 수 있습니다. <\/p>\n<ul>\n<li><strong>악성도(사람 vs 개):<\/strong> 사람은 90%가 양성이나, <strong>개는 대부분 악성<\/strong>이며 진단 시 <strong>45–64%<\/strong>에서 전이 발견(주 전이 부위: 국소 림프절, 간, 장간막; 폐 전이 드묾).<\/li>\n<li><strong>임상 병기:<\/strong> Stage I (췌장 국한 T1N0M0) · Stage II (국소 림프절 T1N1M0) · Stage III (원격 전이 T1N0/1M1).<\/li>\n<li><strong>임상 증상:<\/strong> 신경당결핍(쇠약·운동실조·방향감각 상실·시력장애·발작) + 교감신경 자극(떨림·불안·빈맥). 운동·흥분·공복뿐 아니라 <strong>식후<\/strong>에도 악화 가능.<\/li>\n<\/ul>\n<table>\n<thead><tr><th>구분<\/th><th>개 <span>[개 전용]<\/span><\/th><th>고양이 <span>[고양이 전용]<\/span><\/th><\/tr><\/thead>\n<tbody>\n<tr><td>발생 빈도<\/td><td>드물지 않은 편(중대형견 호발)<\/td><td>극히 희귀(영문 문헌 상세 보고 약 10건)<\/td><\/tr>\n<tr><td>연령 / 소인<\/td><td>평균 9세(3–15세)<\/td><td>9–17세 (DSH, DLH, 샴 등; MEN-1 증례 보고)<\/td><\/tr>\n<tr><td>스테로이드 선택<\/td><td>Prednisone / Prednisolone<\/td><td><strong>Prednisolone<\/strong> 우선 (0.5 mg/kg q12h)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p><\/p>\n<\/div>", "sources": [{"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1959)", "loc": "", "quote": "In healthy animals, insulin secretion is completely inhibited when blood glucose is <80 mg/dL (<4.4 mmol/L). In contrast, insulin secretion from neoplastic beta cells often persists despite low blood glucose concentrations."}, {"src": "26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e, Ch. 26)", "loc": "", "quote": "In humans 90% of insulinomas are solitary and benign... Insulinomas in dogs are much more likely to be malignant... Metastatic lesions are detected in approximately 50% of canine insulinomas, with the regional lymph nodes and liver most common."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1960 & 1964)", "loc": "", "quote": "The mean age of dogs with insulinoma is 9 years (range 3–15)... Of the well-described 10 cats, 3 were Siamese, 4 DSH, 2 DLH, 1 Maine Coon; 9 to 17 years of age (8 males, 2 females)."}, {"src": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, p. 348–349)", "loc": "", "quote": "Insulin-secreting beta-cell neoplasia is an uncommon diagnosis in dogs and a rare entity in cats... 96% were highly cellular and exhibited nuclear atypia and 83% had an infiltrative growth pattern."}]}, {"title": "② 저혈당 감별 · 진단 기준 · I:G 비율 폐기", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> <strong>검체 전처리 주의:<\/strong> PBGM 저혈당은 반드시 <strong>기준 검사실/생화학 분석기<\/strong>로 재확인합니다. 혈청 분리 30분 이상 지연 시 시험관 내 당 소비(위저혈당)를 막기 위해 즉시 원심분리하거나 <strong>불화나트륨(NaF) 튜브<\/strong>를 사용하세요. <\/p>\n<ul>\n<li><strong>공복 저혈당 감별:<\/strong> 패혈증, 간부전/PSS, 부신피질기능저하증(Addison), 비 베타세포 종양(간세포암·평활근육종 등), 약물/독소(인슐린 과다·자일리톨), 어린 개/소형견 저혈당.<\/li>\n<li><strong>Whipple's Triad:<\/strong> ① 공복/운동 후 증상, ② 증상 시 혈당 &lt;50 mg/dL, ③ 당 투여 시 호전 → <em>모든 저혈당 원인에서 나타날 수 있어 인슐린종 특이 기준 아님.<\/em><\/li>\n<li><strong>동시 혈당-인슐린 측정 (핵심):<\/strong> 혈당 <strong>&lt;60 mg/dL<\/strong>(이상적으로 &lt;50 mg/dL) 시점 동일 혈청에서 인슐린 측정. <strong>참고치 초과/상단<\/strong> = 가능성 높음(1회 76%, 2회 반복 91%); <strong>참고치 미만<\/strong> = 배제.<\/li>\n<li><strong>사용 금지 검사:<\/strong> 인슐린/혈당 비율(I:G, G:I, Amended I:G)은 민감도 낮아 <strong>미권장<\/strong>. 포도당/글루카곤 자극 검사는 치명적 저혈당 위험으로 <strong>금기<\/strong>. <\/li>\n<\/ul>\n<div>\n<strong>혈당·인슐린 동시 채혈 확진 원칙 (Nelson &amp; Couto 6e Ch. 49)<\/strong>\n<ul>\n<li><strong>벤치탑/실험실 저혈당 선(先) 확진:<\/strong> 휴대용 혈당계는 실제보다 낮게 측정될 수 있으므로, 반드시 검사기관/벤치탑으로 저혈당(바람직하게 <strong>&lt;50 mg/dL<\/strong>)을 확인한 뒤 개·고양이에 검증된 인슐린 분석법으로 동시 측정합니다.<\/li>\n<li><strong>부적절한 과인슐린혈증 해석:<\/strong> 혈당 &lt;50 mg/dL에서 인슐린이 참고범위 상반부 이상으로 측정되면 인슐린종 진단 확신도가 높아집니다.<\/li>\n<li><strong>말초신경병증(Peripheral Neuropathy):<\/strong> 급성(수일)~완만(수주~수개월)하게 사지부전마비·안면마비·반사저하·근위축(저작근/안면근 포함)이 동반될 수 있으며, 병리상 축삭 괴사 및 탈수초·재수초화를 보입니다.<\/li>\n<\/ul>\n<\/div>\n<\/div>", "sources": [{"src": "61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e, Ch. 61)", "loc": "", "quote": "Any dog or cat identified as hypoglycemic with a PBGM should have its blood retested with a reference analyzer... A common reason for an inaccurately low BG is prolonged sample storage in serum or lithium heparin tubes prior to centrifugation."}, {"src": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 445)", "loc": "", "quote": "If serum separation must be delayed longer than 30 minutes, collection in a sodium fluoride tube will arrest glycolysis."}, {"src": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, Box 9-6)", "loc": "", "quote": "Blood glucose <50 mg/dL (ideally) + serum insulin: Above reference range = High probability; Upper half = Possible; Lower half = Low; Below reference range = Ruled out."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "quote": "Insulin-to-glucose, glucose-to-insulin, and the 'amended' insulin-to-glucose ratios are not sensitive and not used. 'Tolerance' and 'stimulation' tests are not advocated... In one study, 76% had increased insulin once and 91% twice."}]}, {"title": "③ 영상 진단 (US vs Dual-Phase CTA)", "bodyHtml": "<div>\n<ul>\n<li><strong>방사선(X-ray):<\/strong> 흉부/복부 방사선은 대개 정상.<\/li>\n<li><strong>복부 초음파(US):<\/strong> 원발 종괴 검출률 약 <strong>56%<\/strong>(49/87), 복강 전이 <strong>19%<\/strong>(17/87) — 위음성·위양성 빈번. 조영초음파(CEUS)는 췌장암과 감별에 도움.<\/li>\n<li><strong>이중 시기 CT 혈관조영술(Dual-phase CTA):<\/strong> 인슐린종은 혈관이 풍부해 <strong>동맥기(arterial phase)<\/strong>에 강한 조영 증강을 보이므로 초음파로 놓친 미세 종괴 검출에 우수(CT 검출률 10/14, 71%). <\/li>\n<li>최종 확진은 수술적 조직검사/면역조직화학 염색으로 확인.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "quote": "Abdominal US: 49 of 87 (56%) dogs had a pancreatic mass identified and abdominal metastases in 17 (19%). CT scan: 10/14 identified (71%). Dual-phase CTA: strong enhancement during arterial phase only."}]}, {"title": "④ 급성 저혈당 위기 & 외과적 절제 · 합병증", "bodyHtml": "<div>\n<p><strong>급성 위기 (가정/병원):<\/strong> <\/p>\n<ul>\n<li><strong>가정:<\/strong> 섭취 가능 시 단순당 없는 소량 식사. 불가/경련 시 시럽을 잇몸/볼 안쪽에 도포(입 안 손 금지, <strong>목구멍 주입/오연 절대 금지<\/strong>). 회복 후 반드시 소량 식사 급여(반동 저혈당 방지).<\/li>\n<li><strong>병원:<\/strong> 50% dextrose 희석(1:3) 천천히 IV 볼러스(0.5 g/kg) 후 <strong>2.5–5% dextrose CRI 최소량<\/strong> 유지(증상 해소 시 즉시 감량/중단). 불응성 위기 시 <strong>Glucagon CRI<\/strong>(5–13 ng/kg/min), dexamethasone IV, octreotide 고려.<\/li>\n<\/ul>\n<p><strong>장기 1차 치료 = 외과적 절제 (부분 췌장절제술 + 전이 감량 절제):<\/strong> <\/p>\n<ul>\n<li><strong>수술 후 합병증:<\/strong> ① <strong>급성 췌장염<\/strong>(가장 흔함, 드물게 치명적), ② <strong>일과성 고혈당/당뇨병<\/strong>(억제된 정상 베타세포 회복 지연; 개 약 <strong>10%<\/strong>에서 일시 인슐린 필요), ③ DKA, 창상 지연, 부정맥.<\/li>\n<\/ul>\n<div>\n<strong>수술 금기 및 술후 일시적 당뇨 해석 (Nelson &amp; Couto 6e Ch. 49)<\/strong>\n<ul>\n<li><strong>췌장 체부(Body) 종양:<\/strong> 혈관·췌관이 밀집된 체부 종양은 수술 후 치명적 췌장염 위험이 매우 높아 일반적으로 <strong>수술 불가(inoperable)<\/strong>로 간주합니다.<\/li>\n<li><strong>술후 일시적 당뇨병:<\/strong> 종양 절제 후 나타나는 일시적 당뇨는 기존에 억제·위축되었던 정상 β세포에 의한 현상으로 <strong>완치(cure)의 지표가 아닙니다.<\/strong> Dextrose IV 중단 후에도 <strong>1–2일 이상 고혈당과 요당이 지속될 때만<\/strong> 외인성 인슐린을 개시합니다.<\/li>\n<\/ul>\n<\/div>\n<\/div>", "sources": [{"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962–1963)", "loc": "", "quote": "50% dextrose slow IV bolus (0.5 g/kg IV, diluted 1:3 in 0.9% NaCl), followed by 2.5–5% dextrose CRI using lowest amount needed... Glucagon CRI (5–13 ng/kg/min)... NEVER pour sugar down throat (aspiration)."}, {"src": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 444)", "loc": "", "quote": "In hypoglycemic crises, parenteral dextrose administration is the most effective therapy. Food should be offered as soon as possible. Glucagon infusion may be used for intractable hypoglycemia secondary to insulinoma."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "quote": "About 10% of dogs with insulinoma develop diabetes mellitus after tumor removal and require exogenous insulin (1 to 37 months). Other complications include pancreatitis, DKA... MST 12–14 months (n=142); Stage I ~50% normoglycemic at 14 mo vs 20% Stage II/III."}]}, {"title": "⑤ 내과 관리 · 항암/표적치료 · 예후", "bodyHtml": "<div>\n<ul>\n<li><strong>식이(기초):<\/strong> 단백질·지방·복합 탄수화물 위주 <strong>4–6시간 간격 소량 빈번 급여<\/strong>(반건조 사료 등 단순당 피함). 과격한 운동 제한.<\/li>\n<li><strong>Prednisolone/Prednisone:<\/strong> 초기 ~0.5 mg/kg/일(증량 시 의인성 쿠싱 PU/PD 주의). <span>[고양이 전용]<\/span> <strong>Prednisolone<\/strong>(0.5 mg/kg q12h).<\/li>\n<li><strong>Diazoxide:<\/strong> K+ 채널 개방 유지 → 인슐린 외포작용 억제. 10–40 mg/kg/일 PO q8–12h 분복(개 약 <strong>70%<\/strong> 반응; 대형견 비용 높음).<\/li>\n<li><strong>Octreotide (Somatostatin 유사체):<\/strong> 인슐린 분비 억제(개 2–4 또는 10–40 mcg/kg SC q8–12h). <em>글루카곤/GH 동시 억제로 오히려 저혈당 악화 가능성 유의.<\/em> <\/li>\n<li><strong>세포독성/표적치료:<\/strong> <strong>Streptozocin<\/strong>(500 mg/m² IV q2–3wk)은 신독성 방지를 위해 <strong>대량 생리식염수 이뇨<\/strong>(투여 전 3h·중 2h·후 2h) 필수; 당뇨병 유발 빈번(q2wk 연구 8/19). <strong>Toceranib<\/strong>(2.5–2.75 mg/kg PO q48h 또는 MWF)은 일부 증례 옵션이나 생존 연장 근거 제한적. <\/li>\n<\/ul>\n<table>\n<thead><tr><th>치료 / 병기<\/th><th>중앙 생존 기간 (MST)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>개 수술 (부분 췌장절제술, n=142)<\/td><td><strong>12–14개월<\/strong> (최근 조기·병합 연구 최대 785–1,316일 보고)<\/td><\/tr>\n<tr><td>개 내과 단독 치료<\/td><td><strong>2–6.5개월<\/strong><\/td><\/tr>\n<tr><td>개 Stage I vs Stage II/III<\/td><td>14개월 정상혈당 유지율 <strong>~50% vs 20%<\/strong> (Stage III MST &lt;6개월)<\/td><\/tr>\n<tr><td>고양이 (문헌 증례)<\/td><td>1일–18개월 (최근 2마리 술후 <strong>32개월<\/strong> 생존 보고) <\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>", "sources": [{"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "quote": "Small frequent meals q4–6h (high protein/fat/complex carbs; avoid simple sugars). Prednisone initial ~0.5 mg/kg/day. Diazoxide 10–40 mg/kg/day PO divided q8–12h (~70% dogs respond)."}, {"src": "Octreotide - VIN Veterinary Drug Handbook - VIN.pdf", "loc": "", "quote": "Octreotide 2–4 mcg/kg (chronic) or 10–40 mcg/kg SC q8–12h (acute/chronic); variable suppression of glucagon/GH may occasionally worsen hypoglycemia."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963)", "loc": "", "quote": "Streptozocin 500 mg/m2 IV q3wk with 0.9% NaCl diuresis (18 mL/kg/h IV 3h prior, 2h during, 2h after) to reduce nephrotoxicity. Median normoglycemia 163 days (q3wk) and 196 days (q2wk; 8/19 DM, 2/19 nephrotoxicosis)."}, {"src": "Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022)", "loc": "", "quote": "Toceranib phosphate 2.5–2.75 mg/kg PO q48h or MWF. Possible myelosuppression, GI upset, proteinuria."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1964)", "loc": "", "quote": "Feline insulinoma: Prompt surgical extirpation is the mainstay. Monitor for transient postoperative DM. If surgery declined: small frequent meals + prednisolone 0.5 mg/kg q12h. Survival 1 day to 18 months (2 later cats alive at 32 months)."}]}, {"title": "⑥ 참고 문헌 (교차 검증 문헌)", "bodyHtml": "<div>\n<ol>\n<li><code>289_-Insulin-Secreting_Tumors.pdf<\/code> — Ettinger's Textbook of Veterinary Internal Medicine, 9th ed., Ch. 289<\/li>\n<li><code>Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf<\/code> — Feldman &amp; Nelson, Canine and Feline Endocrinology, 4th ed., Ch. 9<\/li>\n<li><code>26 - Tumors of the Endocrine System.pdf<\/code> — Withrow &amp; MacEwen's Small Animal Clinical Oncology, 6th ed., Ch. 26<\/li>\n<li><code>61_-_Hypoglycemia_and_Hyperglycemia.pdf<\/code> — Ettinger 9th ed., Ch. 61<\/li>\n<li><code>PART 07 Endocrine Disorders.pdf<\/code> — Small Animal Critical Care Medicine, 3rd ed., Ch. 75 (Hypoglycemia)<\/li>\n<li><code>Insulinoma - VINcyclopedia of Diseases - VIN.pdf<\/code> (Revised 2022)<\/li>\n<li><code>Octreotide - VIN Veterinary Drug Handbook - VIN.pdf<\/code> (Revised 2024)<\/li>\n<li><code>Section 2 Endocrine Disease .pdf<\/code> — Bruyette, Clinical Small Animal Internal Medicine<\/li>\n<\/ol>\n<p>※ <strong>10 MB 초과 대용량 미직접 열람 고지:<\/strong> <code>06 Endocrine Disorders.pdf<\/code>(Nelson &amp; Couto 6e, 12.46 MB), <code>27 Endocrinology.pdf<\/code>(The Cat, 12.50 MB), <code>BSAVA Manual of Canine and Feline Endocrinology 5e<\/code>(18.90 MB), <code>Insulinoma.pdf<\/code>(67.4 MB)는 파일 용량 제한으로 직접 열람하지 못했습니다.<\/p>\n<ul>\n<li><strong>Nelson &amp; Couto 6e Ch. 49 (pp. 848–851):<\/strong> Disorders of the Endocrine Pancreas — β세포 종양 진단·췌장 체부 수술 금기·술후 당뇨 관리·말초신경병증.<\/li>\n<li><strong>BSAVA Manual of Canine and Feline Endocrinology 5e (Part 29, pp. 193–220):<\/strong> 내분비 질환 전반 교차 검증.<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 12", "title": "1. 인슐린종 개요 & 병태생리", "bodyHtml": "<ul><li>췌장 베타세포의 기능성 종양 (정상: 혈당 &lt;80 mg/dL 시 인슐린 억제)<\/li><li>저혈당에도 자율적·과잉 분비 + <strong>포도당/식이 자극 시 반동성 저혈당<\/strong><\/li><li>GH/IGF-1 등 다호르몬 발현 가능<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 12", "title": "2. 악성도 · 전이 · 병기 분류", "bodyHtml": "<ul><li>사람 90% 양성 vs <strong>개 대부분 악성<\/strong> (진단 시 <strong>45–64%<\/strong> 전이)<\/li><li>주 전이 부위: 국소 림프절 · 간 · 장간막 (폐 전이 드묾)<\/li><li>Stage I(췌장 국한) / II(림프절) / III(원격 전이)<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 12", "title": "3. 임상 증상 (신경당결핍 + 교감신경)", "bodyHtml": "<ul><li><strong>신경당결핍:<\/strong> 쇠약·운동실조·방향감각 상실·시력장애·발작<\/li><li><strong>교감신경 자극:<\/strong> 떨림·불안·빈맥<\/li><li>운동·흥분·공복뿐 아니라 <strong>식사 직후<\/strong>에도 유발 가능<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 12", "title": "4. 가짜 저혈당 배제 & 검체 주의", "bodyHtml": "<ul><li>PBGM 오차 주의 → <strong>기준 검사실/생화학 분석기<\/strong> 재확인 필수<\/li><li>혈청 분리 &gt;30분 지연 시 혈구 당 소비(위저혈당)<\/li><li>즉시 원심분리 또는 <strong>불화나트륨(NaF) 튜브<\/strong> 사용<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 12", "title": "5. 공복 저혈당 감별 & Whipple 삼징후", "bodyHtml": "<ul><li>감별: 패혈증 · 간부전/PSS · Addison · 비 베타세포 종양 · 자일리톨/인슐린 과다<\/li><li>Whipple 삼징후(증상 + 혈당 &lt;50 + 당 투여 호전): <strong>비특이적<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 6 / 12", "title": "6. 동시 혈당-인슐린 측정 & 금지 검사", "bodyHtml": "<ul><li>혈당 <strong>&lt;60 mg/dL<\/strong>(이상적 &lt;50) 시점 동일 혈청 인슐린 측정<\/li><li>참고치 초과/상단 = 가능성 높음 (1회 76%, 2회 91%) / 미만 = 배제<\/li><li><strong>I:G 비율 미권장 · 자극검사 금기<\/strong> (치명적 저혈당 위험)<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 12", "title": "7. 영상 진단 (US vs Dual-Phase CTA)", "bodyHtml": "<ul><li>복부 US: 원발 <strong>56%<\/strong>, 전이 <strong>19%<\/strong> (위음성 주의)<\/li><li><strong>Dual-phase CTA:<\/strong> 동맥기 강한 조영 증강 → 미세 종괴 검출 우수<\/li><li>최종 확진은 조직검사 및 면역조직화학 염색<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 12", "title": "8. 급성 저혈당 위기 대응", "bodyHtml": "<ul><li>가정: 섭취 가능 시 소량 식사 / 불가 시 시럽 잇몸 도포(<strong>오연 주의<\/strong>)<\/li><li>병원: 50% dextrose 희석 볼러스 후 <strong>2.5–5% 최소 CRI<\/strong><\/li><li>불응 시 <strong>Glucagon CRI<\/strong>(5–13 ng/kg/min), Dexa, Octreotide<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 12", "title": "9. 외과 절제 & 술후 합병증", "bodyHtml": "<ul><li>1차 치료: 부분 췌장절제술 + 육안 전이 병소 감량 절제<\/li><li>합병증: <strong>급성 췌장염<\/strong>(최다), <strong>일과성 고혈당/당뇨병<\/strong>(개 약 10%)<\/li><li>고양이도 수술 후 일과성 당뇨 모니터링 필수<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 12", "title": "10. 장기 내과 관리 (식이 · 스테로이드 · Diazoxide)", "bodyHtml": "<ul><li>식이: 단백질·지방·복합탄수화물 <strong>q4–6h<\/strong> (단순당 금지)<\/li><li>Prednisolone/Prednisone: 초기 ~0.5 mg/kg/일 (고양이 Prednisolone)<\/li><li><strong>Diazoxide:<\/strong> K+ 채널 개방 유지 → 개 약 <strong>70%<\/strong> 반응<\/li><\/ul>"}, {"kicker": "SLIDE 11 / 12", "title": "11. Octreotide · Streptozocin · Toceranib", "bodyHtml": "<ul><li><strong>Octreotide:<\/strong> 인슐린 억제 (단, 글루카곤/GH 억제로 저혈당 악화 주의)<\/li><li><strong>Streptozocin:<\/strong> 500 mg/m² IV, <strong>대량 식염수 이뇨 필수<\/strong>(당뇨 유발 빈번)<\/li><li><strong>Toceranib:<\/strong> 표적치료 옵션(2.5–2.75 mg/kg q48h/MWF, 근거 제한적)<\/li><\/ul>"}, {"kicker": "SLIDE 12 / 12", "title": "12. 예후 요약 (수술 vs 내과)", "bodyHtml": "<ul><li>개 수술 MST: <strong>12–14개월<\/strong> (최근 조기·병합 785–1,316일 보고)<\/li><li>개 내과 단독 MST: <strong>2–6.5개월<\/strong><\/li><li>Stage I 14개월 정상혈당 <strong>~50% vs Stage II/III 20%<\/strong><\/li><li>고양이: 1일–18개월 (최근 2례 술후 <strong>32개월<\/strong> 생존)<\/li><\/ul>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"인슐린종 진단 및 치료 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 640 365\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#f8fafc\" height=\"365\" rx=\"12\" width=\"640\" x=\"0\" y=\"0\"><\/rect>\n<!-- Header -->\n<rect fill=\"#3730a3\" height=\"34\" rx=\"8\" width=\"604\" x=\"18\" y=\"14\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"36\">Step 1. 진짜 저혈당 확인 (PBGM 단독 금지 → 기준 검사실/NaF 튜브 · 지연 분리 위저혈당 배제)<\/text>\n<!-- Step 2 -->\n<rect fill=\"#eef2ff\" height=\"114\" rx=\"10\" stroke=\"#818cf8\" stroke-width=\"1.5\" width=\"292\" x=\"18\" y=\"62\"><\/rect>\n<text fill=\"#312e81\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"164\" y=\"82\">생화학적 확진 (동시 측정 핵심)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"103\">• 혈당 &lt;60 mg/dL (&lt;50 이상적) 시점<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"122\">• 인슐린 참고치 초과/상단 → 높음/의심<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"141\">• 인슐린 참고치 미만 → 배제 쪽<\/text>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"700\" x=\"32\" y=\"162\">✗ I:G 비율 · 자극검사 미권장/금기<\/text>\n<rect fill=\"#f0fdfa\" height=\"114\" rx=\"10\" stroke=\"#2dd4bf\" stroke-width=\"1.5\" width=\"292\" x=\"330\" y=\"62\"><\/rect>\n<text fill=\"#0f766e\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"476\" y=\"82\">영상 병기 평가 (전이율 45–64%)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"344\" y=\"103\">• 복부 US: 원발 56%, 전이 19%<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"344\" y=\"122\">• Dual-phase CTA: 동맥기 강한 증강<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"344\" y=\"141\">• Stage I(국한) · II(림프절) · III(원격)<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"10\" x=\"344\" y=\"162\">※ 주 전이: 간 · 국소 림프절 · 장간막<\/text>\n<!-- Step 3: Treatment & Prognosis -->\n<rect fill=\"#ffffff\" height=\"150\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"18\" y=\"196\"><\/rect>\n<rect fill=\"#b91c1c\" height=\"28\" rx=\"10\" width=\"192\" x=\"18\" y=\"196\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" x=\"114\" y=\"215\">급성 저혈당 위기<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"28\" y=\"242\">• 가정: 시럽 잇몸 도포<\/text>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"10\" x=\"28\" y=\"260\">  (목구멍 주입/오연 금지!)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"28\" y=\"280\">• 병원: 2.5–5% 포도당 최소 CRI<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"28\" y=\"299\">• 난치성: Glucagon CRI / Dexa<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"28\" y=\"320\">• 회복 후 소량 식사 필수<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"28\" y=\"335\">  (반동성 저혈당 차단)<\/text>\n<rect fill=\"#ffffff\" height=\"150\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"224\" y=\"196\"><\/rect>\n<rect fill=\"#0f766e\" height=\"28\" rx=\"10\" width=\"192\" x=\"224\" y=\"196\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"215\">외과 절제 (1차 선택)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"234\" y=\"242\">• 부분 췌장절제 + 전이 감량<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"234\" y=\"261\">• 개 MST: 12–14개월<\/text>\n<text fill=\"#0f766e\" font-family=\"sans-serif\" font-size=\"10.2\" font-weight=\"700\" x=\"234\" y=\"280\">• Stage I: 14개월 정상혈당 ~50%<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"234\" y=\"299\">• 합병증: 췌장염 / 일과성 당뇨<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"234\" y=\"318\">  (개 약 10% 일시 인슐린 필요)<\/text>\n<text fill=\"#7e22ce\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"234\" y=\"335\">• 고양이: 술후 32개월 생존 보고<\/text>\n<rect fill=\"#ffffff\" height=\"150\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"430\" y=\"196\"><\/rect>\n<rect fill=\"#1d4ed8\" height=\"28\" rx=\"10\" width=\"192\" x=\"430\" y=\"196\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" x=\"526\" y=\"215\">내과 · 보조 치료<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"242\">• 식이: q4–6h 복합탄수화물<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"261\">• 1차 약물: Prednisolone<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"280\">• 2차: Diazoxide (~70% 반응)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"299\">• 대안: Octreotide (저혈당 주의)<\/text>\n<text fill=\"#b45309\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"440\" y=\"318\">• Streptozocin: 식염수 이뇨 필수<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"440\" y=\"335\">• 내과 단독 MST: 2–6.5개월<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1959)", "loc": "", "quote": "In healthy animals, insulin secretion is completely inhibited when blood glucose is <80 mg/dL (<4.4 mmol/L). In contrast, insulin secretion from neoplastic beta cells often persists despite low blood glucose concentrations."}, {"src": "26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e, Ch. 26)", "loc": "", "quote": "In humans 90% of insulinomas are solitary and benign... Insulinomas in dogs are much more likely to be malignant... Metastatic lesions are detected in approximately 50% of canine insulinomas, with the regional lymph nodes and liver most common."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1960 & 1964)", "loc": "", "quote": "The mean age of dogs with insulinoma is 9 years (range 3–15)... Of the well-described 10 cats, 3 were Siamese, 4 DSH, 2 DLH, 1 Maine Coon; 9 to 17 years of age (8 males, 2 females)."}, {"src": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, p. 348–349)", "loc": "", "quote": "Insulin-secreting beta-cell neoplasia is an uncommon diagnosis in dogs and a rare entity in cats... 96% were highly cellular and exhibited nuclear atypia and 83% had an infiltrative growth pattern."}, {"src": "61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e, Ch. 61)", "loc": "", "quote": "Any dog or cat identified as hypoglycemic with a PBGM should have its blood retested with a reference analyzer... A common reason for an inaccurately low BG is prolonged sample storage in serum or lithium heparin tubes prior to centrifugation."}, {"src": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 445)", "loc": "", "quote": "If serum separation must be delayed longer than 30 minutes, collection in a sodium fluoride tube will arrest glycolysis."}, {"src": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, Box 9-6)", "loc": "", "quote": "Blood glucose <50 mg/dL (ideally) + serum insulin: Above reference range = High probability; Upper half = Possible; Lower half = Low; Below reference range = Ruled out."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "quote": "Insulin-to-glucose, glucose-to-insulin, and the 'amended' insulin-to-glucose ratios are not sensitive and not used. 'Tolerance' and 'stimulation' tests are not advocated... In one study, 76% had increased insulin once and 91% twice."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "quote": "Abdominal US: 49 of 87 (56%) dogs had a pancreatic mass identified and abdominal metastases in 17 (19%). CT scan: 10/14 identified (71%). Dual-phase CTA: strong enhancement during arterial phase only."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962–1963)", "loc": "", "quote": "50% dextrose slow IV bolus (0.5 g/kg IV, diluted 1:3 in 0.9% NaCl), followed by 2.5–5% dextrose CRI using lowest amount needed... Glucagon CRI (5–13 ng/kg/min)... NEVER pour sugar down throat (aspiration)."}, {"src": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 444)", "loc": "", "quote": "In hypoglycemic crises, parenteral dextrose administration is the most effective therapy. Food should be offered as soon as possible. Glucagon infusion may be used for intractable hypoglycemia secondary to insulinoma."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "quote": "About 10% of dogs with insulinoma develop diabetes mellitus after tumor removal and require exogenous insulin (1 to 37 months). Other complications include pancreatitis, DKA... MST 12–14 months (n=142); Stage I ~50% normoglycemic at 14 mo vs 20% Stage II/III."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "quote": "Small frequent meals q4–6h (high protein/fat/complex carbs; avoid simple sugars). Prednisone initial ~0.5 mg/kg/day. Diazoxide 10–40 mg/kg/day PO divided q8–12h (~70% dogs respond)."}, {"src": "Octreotide - VIN Veterinary Drug Handbook - VIN.pdf", "loc": "", "quote": "Octreotide 2–4 mcg/kg (chronic) or 10–40 mcg/kg SC q8–12h (acute/chronic); variable suppression of glucagon/GH may occasionally worsen hypoglycemia."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963)", "loc": "", "quote": "Streptozocin 500 mg/m2 IV q3wk with 0.9% NaCl diuresis (18 mL/kg/h IV 3h prior, 2h during, 2h after) to reduce nephrotoxicity. Median normoglycemia 163 days (q3wk) and 196 days (q2wk; 8/19 DM, 2/19 nephrotoxicosis)."}, {"src": "Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022)", "loc": "", "quote": "Toceranib phosphate 2.5–2.75 mg/kg PO q48h or MWF. Possible myelosuppression, GI upset, proteinuria."}, {"src": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1964)", "loc": "", "quote": "Feline insulinoma: Prompt surgical extirpation is the mainstay. Monitor for transient postoperative DM. If surgery declined: small frequent meals + prednisolone 0.5 mg/kg q12h. Survival 1 day to 18 months (2 later cats alive at 32 months)."}]};
+    const TOPIC_DATA = {"title": "Insulinoma", "subtitle": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e Ch. 289); Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e Ch. 9); 26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e Ch. 26); 61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e Ch. 61); PART 07 Endocrine Disorders.pdf (Critical Care 3e Ch. 75); Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022); Octreotide - VIN Veterinary Drug Handbook - VIN.pdf (2024); Section 2 Endocrine Disease .pdf (Bruyette) | [v14 보강 완료: _auto_split Nelson & Couto 6e Ch. 49 (pp. 848–851), BSAVA Endocrinology 5e (part29, pp. 205–220)]", "date": "2026-12-22", "session": "", "system": "내분비", "species": "", "rowNum": 23, "references": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e Ch. 289); Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e Ch. 9); 26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e Ch. 26); 61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e Ch. 61); PART 07 Endocrine Disorders.pdf (Critical Care 3e Ch. 75); Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022); Octreotide - VIN Veterinary Drug Handbook - VIN.pdf (2024); Section 2 Endocrine Disease .pdf (Bruyette) | [v14 보강 완료: _auto_split Nelson & Couto 6e Ch. 49 (pp. 848–851), BSAVA Endocrinology 5e (part29, pp. 205–220)]", "cards": [{"tag": "개·고양이 공통", "q": "사람 vs 개 인슐린종의 악성도와 진단 시 전이율의 차이는?", "qHtml": "사람 vs 개 인슐린종의 악성도와 진단 시 전이율의 차이는?", "a": "사람은 90% 양성 이나, 개는 대부분 악성 이며 진단 시 45–64% 에서 전이가 확인됩니다 (주 전이: 국소 림프절·간·장간막; 폐 전이 드묾).", "aHtml": "사람은 <strong>90% 양성<\/strong>이나, <strong>개는 대부분 악성<\/strong>이며 진단 시 <strong>45–64%<\/strong>에서 전이가 확인됩니다 (주 전이: 국소 림프절·간·장간막; 폐 전이 드묾).", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "휴대용 혈당계(PBGM) 저혈당과 지연 혈청 분리가 왜 위험한가요?", "qHtml": "휴대용 혈당계(PBGM) 저혈당과 지연 혈청 분리가 왜 위험한가요?", "a": "PBGM 오차 및 30분 이상 분리 지연 에 따른 혈구 당 소비로 위저혈당 발생 가능. 반드시 기준 검사실/분석기 재확인 및 즉시 분리 또는 불화나트륨(NaF) 튜브 사용.", "aHtml": "PBGM 오차 및 <strong>30분 이상 분리 지연<\/strong>에 따른 혈구 당 소비로 <strong>위저혈당<\/strong> 발생 가능. 반드시 기준 검사실/분석기 재확인 및 즉시 분리 또는 <strong>불화나트륨(NaF) 튜브<\/strong> 사용.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "Whipple 삼징후와 인슐린/혈당 비율(I:G, Amended I:G)의 진단 한계는?", "qHtml": "Whipple 삼징후와 인슐린/혈당 비율(I:G, Amended I:G)의 진단 한계는?", "a": "Whipple 삼징후는 모든 저혈당 원인 에서 나타나 비특이적. I:G 비율 은 민감도가 낮아 미권장, 포도당/글루카곤 자극검사 는 치명적 저혈당 위험으로 금기.", "aHtml": "Whipple 삼징후는 <strong>모든 저혈당 원인<\/strong>에서 나타나 비특이적. <strong>I:G 비율<\/strong>은 민감도가 낮아 미권장, 포도당/글루카곤 <strong>자극검사<\/strong>는 치명적 저혈당 위험으로 금기.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "인슐린종 생화학적 확진을 위한 동시 인슐린 측정 해석 원칙은?", "qHtml": "인슐린종 생화학적 확진을 위한 동시 인슐린 측정 해석 원칙은?", "a": "혈당 <60 mg/dL (이상적 <50) 시점 동일 혈청 측정. 정상은 억제되어야 하므로 참고치 초과/상단 = 가능성 높음(1회 76%, 2회 91%), 참고치 미만 = 배제 쪽.", "aHtml": "혈당 <strong>&lt;60 mg/dL<\/strong>(이상적 &lt;50) 시점 동일 혈청 측정. 정상은 억제되어야 하므로 <strong>참고치 초과/상단<\/strong> = 가능성 높음(1회 76%, 2회 91%), <strong>참고치 미만<\/strong> = 배제 쪽.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "복부 초음파 대비 이중 시기 CT 혈관조영술(Dual-phase CTA)의 장점은?", "qHtml": "복부 초음파 대비 이중 시기 CT 혈관조영술(Dual-phase CTA)의 장점은?", "a": "복부 초음파는 원발 종괴 검출률이 약 56% 에 그침. 인슐린종은 혈관이 풍부해 동맥기 에 강하게 조영 증강되므로 Dual-phase CTA가 작은 종괴 검출에 훨씬 유리.", "aHtml": "복부 초음파는 원발 종괴 검출률이 <strong>약 56%<\/strong>에 그침. 인슐린종은 혈관이 풍부해 <strong>동맥기<\/strong>에 강하게 조영 증강되므로 Dual-phase CTA가 작은 종괴 검출에 훨씬 유리.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "급성 저혈당 위기에서 과도한 포도당(Dextrose) 투여를 피해야 하는 이유는?", "qHtml": "급성 저혈당 위기에서 과도한 포도당(Dextrose) 투여를 피해야 하는 이유는?", "a": "종양이 포도당 자극에 반응해 인슐린을 과잉 분비 → 반동성 저혈당 악순환 유발. 증상 해소 최소량의 2.5–5% CRI만 유지, 회복 후 소량 식사 필수. 불응 시 Glucagon CRI 고려.", "aHtml": "종양이 포도당 자극에 반응해 <strong>인슐린을 과잉 분비 → 반동성 저혈당 악순환<\/strong> 유발. 증상 해소 최소량의 2.5–5% CRI만 유지, 회복 후 소량 식사 필수. 불응 시 <strong>Glucagon CRI<\/strong> 고려.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "부분 췌장절제술 후 반드시 감시해야 할 2대 합병증은?", "qHtml": "부분 췌장절제술 후 반드시 감시해야 할 2대 합병증은?", "a": "① 급성 췌장염 (가장 흔함, 드물게 치명적), ② 일과성 고혈당/당뇨병 (억제된 정상 베타세포 회복 지연; 개 약 10% 일시 인슐린 필요, 고양이도 필수 감시).", "aHtml": "① <strong>급성 췌장염<\/strong>(가장 흔함, 드물게 치명적), ② <strong>일과성 고혈당/당뇨병<\/strong>(억제된 정상 베타세포 회복 지연; 개 약 <strong>10%<\/strong> 일시 인슐린 필요, 고양이도 필수 감시).", "sub": "", "sources": []}, {"tag": "개 전용", "q": "Diazoxide와 Streptozocin의 기전 및 핵심 주의사항은?", "qHtml": "Diazoxide와 Streptozocin의 기전 및 핵심 주의사항은?", "a": "Diazoxide: K+ 채널 개방 유지로 인슐린 분비 억제(약 70% 반응). Streptozocin: 베타세포 선택 파괴 항암제, 신독성 방지 대량 식염수 이뇨 필수 (당뇨 유발 빈번).", "aHtml": "<strong>Diazoxide:<\/strong> K+ 채널 개방 유지로 인슐린 분비 억제(약 70% 반응).<br/><strong>Streptozocin:<\/strong> 베타세포 선택 파괴 항암제, <strong>신독성 방지 대량 식염수 이뇨 필수<\/strong>(당뇨 유발 빈번).", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 인슐린종의 역학과 수술 불가 시 내과 치료 선택은?", "qHtml": "고양이 인슐린종의 역학과 수술 불가 시 내과 치료 선택은?", "a": "영문 문헌 상세 보고 약 10건의 희귀 종양 (9–17세). 수술이 1차 선택(일부 32개월 생존 보고)이며, 불가 시 소량 빈번 급여 + Prednisolone (0.5 mg/kg q12h) 권장.", "aHtml": "영문 문헌 상세 보고 약 10건의 <strong>희귀 종양<\/strong>(9–17세). 수술이 1차 선택(일부 32개월 생존 보고)이며, 불가 시 소량 빈번 급여 + <strong>Prednisolone<\/strong>(0.5 mg/kg q12h) 권장.", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 악성도 · 개 vs 고양이 소인", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 췌장 랑게르한스섬 베타세포의 기능성 종양으로, 저혈당 시에도(정상: 혈당 &lt;80 mg/dL 시 억제) 인슐린을 자율적·과도하게 분비합니다. 단, 포도당/식이 자극에 예측 불가능한 과잉 분비(반동성 저혈당)를 보일 수 있습니다. <\/p>\n<ul>\n<li><strong>악성도(사람 vs 개):<\/strong> 사람은 90%가 양성이나, <strong>개는 대부분 악성<\/strong>이며 진단 시 <strong>45–64%<\/strong>에서 전이 발견(주 전이 부위: 국소 림프절, 간, 장간막; 폐 전이 드묾).<\/li>\n<li><strong>임상 병기:<\/strong> Stage I (췌장 국한 T1N0M0) · Stage II (국소 림프절 T1N1M0) · Stage III (원격 전이 T1N0/1M1).<\/li>\n<li><strong>임상 증상:<\/strong> 신경당결핍(쇠약·운동실조·방향감각 상실·시력장애·발작) + 교감신경 자극(떨림·불안·빈맥). 운동·흥분·공복뿐 아니라 <strong>식후<\/strong>에도 악화 가능.<\/li>\n<\/ul>\n<table>\n<thead><tr><th>구분<\/th><th>개 <span>[개 전용]<\/span><\/th><th>고양이 <span>[고양이 전용]<\/span><\/th><\/tr><\/thead>\n<tbody>\n<tr><td>발생 빈도<\/td><td>드물지 않은 편(중대형견 호발)<\/td><td>극히 희귀(영문 문헌 상세 보고 약 10건)<\/td><\/tr>\n<tr><td>연령 / 소인<\/td><td>평균 9세(3–15세)<\/td><td>9–17세 (DSH, DLH, 샴 등; MEN-1 증례 보고)<\/td><\/tr>\n<tr><td>스테로이드 선택<\/td><td>Prednisone / Prednisolone<\/td><td><strong>Prednisolone<\/strong> 우선 (0.5 mg/kg q12h)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p><\/p>\n<\/div>", "sources": [{"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1959)", "loc": "", "excerpt": "In healthy animals, insulin secretion is completely inhibited when blood glucose is <80 mg/dL (<4.4 mmol/L). In contrast, insulin secretion from neoplastic beta cells often persists despite low blood glucose concentrations."}, {"source": "26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e, Ch. 26)", "loc": "", "excerpt": "In humans 90% of insulinomas are solitary and benign... Insulinomas in dogs are much more likely to be malignant... Metastatic lesions are detected in approximately 50% of canine insulinomas, with the regional lymph nodes and liver most common."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1960 & 1964)", "loc": "", "excerpt": "The mean age of dogs with insulinoma is 9 years (range 3–15)... Of the well-described 10 cats, 3 were Siamese, 4 DSH, 2 DLH, 1 Maine Coon; 9 to 17 years of age (8 males, 2 females)."}, {"source": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, p. 348–349)", "loc": "", "excerpt": "Insulin-secreting beta-cell neoplasia is an uncommon diagnosis in dogs and a rare entity in cats... 96% were highly cellular and exhibited nuclear atypia and 83% had an infiltrative growth pattern."}]}, {"title": "② 저혈당 감별 · 진단 기준 · I:G 비율 폐기", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> <strong>검체 전처리 주의:<\/strong> PBGM 저혈당은 반드시 <strong>기준 검사실/생화학 분석기<\/strong>로 재확인합니다. 혈청 분리 30분 이상 지연 시 시험관 내 당 소비(위저혈당)를 막기 위해 즉시 원심분리하거나 <strong>불화나트륨(NaF) 튜브<\/strong>를 사용하세요. <\/p>\n<ul>\n<li><strong>공복 저혈당 감별:<\/strong> 패혈증, 간부전/PSS, 부신피질기능저하증(Addison), 비 베타세포 종양(간세포암·평활근육종 등), 약물/독소(인슐린 과다·자일리톨), 어린 개/소형견 저혈당.<\/li>\n<li><strong>Whipple's Triad:<\/strong> ① 공복/운동 후 증상, ② 증상 시 혈당 &lt;50 mg/dL, ③ 당 투여 시 호전 → <em>모든 저혈당 원인에서 나타날 수 있어 인슐린종 특이 기준 아님.<\/em><\/li>\n<li><strong>동시 혈당-인슐린 측정 (핵심):<\/strong> 혈당 <strong>&lt;60 mg/dL<\/strong>(이상적으로 &lt;50 mg/dL) 시점 동일 혈청에서 인슐린 측정. <strong>참고치 초과/상단<\/strong> = 가능성 높음(1회 76%, 2회 반복 91%); <strong>참고치 미만<\/strong> = 배제.<\/li>\n<li><strong>사용 금지 검사:<\/strong> 인슐린/혈당 비율(I:G, G:I, Amended I:G)은 민감도 낮아 <strong>미권장<\/strong>. 포도당/글루카곤 자극 검사는 치명적 저혈당 위험으로 <strong>금기<\/strong>. <\/li>\n<\/ul>\n<div>\n<strong>혈당·인슐린 동시 채혈 확진 원칙 (Nelson &amp; Couto 6e Ch. 49)<\/strong>\n<ul>\n<li><strong>벤치탑/실험실 저혈당 선(先) 확진:<\/strong> 휴대용 혈당계는 실제보다 낮게 측정될 수 있으므로, 반드시 검사기관/벤치탑으로 저혈당(바람직하게 <strong>&lt;50 mg/dL<\/strong>)을 확인한 뒤 개·고양이에 검증된 인슐린 분석법으로 동시 측정합니다.<\/li>\n<li><strong>부적절한 과인슐린혈증 해석:<\/strong> 혈당 &lt;50 mg/dL에서 인슐린이 참고범위 상반부 이상으로 측정되면 인슐린종 진단 확신도가 높아집니다.<\/li>\n<li><strong>말초신경병증(Peripheral Neuropathy):<\/strong> 급성(수일)~완만(수주~수개월)하게 사지부전마비·안면마비·반사저하·근위축(저작근/안면근 포함)이 동반될 수 있으며, 병리상 축삭 괴사 및 탈수초·재수초화를 보입니다.<\/li>\n<\/ul>\n<\/div>\n<\/div>", "sources": [{"source": "61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e, Ch. 61)", "loc": "", "excerpt": "Any dog or cat identified as hypoglycemic with a PBGM should have its blood retested with a reference analyzer... A common reason for an inaccurately low BG is prolonged sample storage in serum or lithium heparin tubes prior to centrifugation."}, {"source": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 445)", "loc": "", "excerpt": "If serum separation must be delayed longer than 30 minutes, collection in a sodium fluoride tube will arrest glycolysis."}, {"source": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, Box 9-6)", "loc": "", "excerpt": "Blood glucose <50 mg/dL (ideally) + serum insulin: Above reference range = High probability; Upper half = Possible; Lower half = Low; Below reference range = Ruled out."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "excerpt": "Insulin-to-glucose, glucose-to-insulin, and the 'amended' insulin-to-glucose ratios are not sensitive and not used. 'Tolerance' and 'stimulation' tests are not advocated... In one study, 76% had increased insulin once and 91% twice."}]}, {"title": "③ 영상 진단 (US vs Dual-Phase CTA)", "bodyHtml": "<div>\n<ul>\n<li><strong>방사선(X-ray):<\/strong> 흉부/복부 방사선은 대개 정상.<\/li>\n<li><strong>복부 초음파(US):<\/strong> 원발 종괴 검출률 약 <strong>56%<\/strong>(49/87), 복강 전이 <strong>19%<\/strong>(17/87) — 위음성·위양성 빈번. 조영초음파(CEUS)는 췌장암과 감별에 도움.<\/li>\n<li><strong>이중 시기 CT 혈관조영술(Dual-phase CTA):<\/strong> 인슐린종은 혈관이 풍부해 <strong>동맥기(arterial phase)<\/strong>에 강한 조영 증강을 보이므로 초음파로 놓친 미세 종괴 검출에 우수(CT 검출률 10/14, 71%). <\/li>\n<li>최종 확진은 수술적 조직검사/면역조직화학 염색으로 확인.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "excerpt": "Abdominal US: 49 of 87 (56%) dogs had a pancreatic mass identified and abdominal metastases in 17 (19%). CT scan: 10/14 identified (71%). Dual-phase CTA: strong enhancement during arterial phase only."}]}, {"title": "④ 급성 저혈당 위기 & 외과적 절제 · 합병증", "bodyHtml": "<div>\n<p><strong>급성 위기 (가정/병원):<\/strong> <\/p>\n<ul>\n<li><strong>가정:<\/strong> 섭취 가능 시 단순당 없는 소량 식사. 불가/경련 시 시럽을 잇몸/볼 안쪽에 도포(입 안 손 금지, <strong>목구멍 주입/오연 절대 금지<\/strong>). 회복 후 반드시 소량 식사 급여(반동 저혈당 방지).<\/li>\n<li><strong>병원:<\/strong> 50% dextrose 희석(1:3) 천천히 IV 볼러스(0.5 g/kg) 후 <strong>2.5–5% dextrose CRI 최소량<\/strong> 유지(증상 해소 시 즉시 감량/중단). 불응성 위기 시 <strong>Glucagon CRI<\/strong>(5–13 ng/kg/min), dexamethasone IV, octreotide 고려.<\/li>\n<\/ul>\n<p><strong>장기 1차 치료 = 외과적 절제 (부분 췌장절제술 + 전이 감량 절제):<\/strong> <\/p>\n<ul>\n<li><strong>수술 후 합병증:<\/strong> ① <strong>급성 췌장염<\/strong>(가장 흔함, 드물게 치명적), ② <strong>일과성 고혈당/당뇨병<\/strong>(억제된 정상 베타세포 회복 지연; 개 약 <strong>10%<\/strong>에서 일시 인슐린 필요), ③ DKA, 창상 지연, 부정맥.<\/li>\n<\/ul>\n<div>\n<strong>수술 금기 및 술후 일시적 당뇨 해석 (Nelson &amp; Couto 6e Ch. 49)<\/strong>\n<ul>\n<li><strong>췌장 체부(Body) 종양:<\/strong> 혈관·췌관이 밀집된 체부 종양은 수술 후 치명적 췌장염 위험이 매우 높아 일반적으로 <strong>수술 불가(inoperable)<\/strong>로 간주합니다.<\/li>\n<li><strong>술후 일시적 당뇨병:<\/strong> 종양 절제 후 나타나는 일시적 당뇨는 기존에 억제·위축되었던 정상 β세포에 의한 현상으로 <strong>완치(cure)의 지표가 아닙니다.<\/strong> Dextrose IV 중단 후에도 <strong>1–2일 이상 고혈당과 요당이 지속될 때만<\/strong> 외인성 인슐린을 개시합니다.<\/li>\n<\/ul>\n<\/div>\n<\/div>", "sources": [{"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962–1963)", "loc": "", "excerpt": "50% dextrose slow IV bolus (0.5 g/kg IV, diluted 1:3 in 0.9% NaCl), followed by 2.5–5% dextrose CRI using lowest amount needed... Glucagon CRI (5–13 ng/kg/min)... NEVER pour sugar down throat (aspiration)."}, {"source": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 444)", "loc": "", "excerpt": "In hypoglycemic crises, parenteral dextrose administration is the most effective therapy. Food should be offered as soon as possible. Glucagon infusion may be used for intractable hypoglycemia secondary to insulinoma."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "excerpt": "About 10% of dogs with insulinoma develop diabetes mellitus after tumor removal and require exogenous insulin (1 to 37 months). Other complications include pancreatitis, DKA... MST 12–14 months (n=142); Stage I ~50% normoglycemic at 14 mo vs 20% Stage II/III."}]}, {"title": "⑤ 내과 관리 · 항암/표적치료 · 예후", "bodyHtml": "<div>\n<ul>\n<li><strong>식이(기초):<\/strong> 단백질·지방·복합 탄수화물 위주 <strong>4–6시간 간격 소량 빈번 급여<\/strong>(반건조 사료 등 단순당 피함). 과격한 운동 제한.<\/li>\n<li><strong>Prednisolone/Prednisone:<\/strong> 초기 ~0.5 mg/kg/일(증량 시 의인성 쿠싱 PU/PD 주의). <span>[고양이 전용]<\/span> <strong>Prednisolone<\/strong>(0.5 mg/kg q12h).<\/li>\n<li><strong>Diazoxide:<\/strong> K+ 채널 개방 유지 → 인슐린 외포작용 억제. 10–40 mg/kg/일 PO q8–12h 분복(개 약 <strong>70%<\/strong> 반응; 대형견 비용 높음).<\/li>\n<li><strong>Octreotide (Somatostatin 유사체):<\/strong> 인슐린 분비 억제(개 2–4 또는 10–40 mcg/kg SC q8–12h). <em>글루카곤/GH 동시 억제로 오히려 저혈당 악화 가능성 유의.<\/em> <\/li>\n<li><strong>세포독성/표적치료:<\/strong> <strong>Streptozocin<\/strong>(500 mg/m² IV q2–3wk)은 신독성 방지를 위해 <strong>대량 생리식염수 이뇨<\/strong>(투여 전 3h·중 2h·후 2h) 필수; 당뇨병 유발 빈번(q2wk 연구 8/19). <strong>Toceranib<\/strong>(2.5–2.75 mg/kg PO q48h 또는 MWF)은 일부 증례 옵션이나 생존 연장 근거 제한적. <\/li>\n<\/ul>\n<table>\n<thead><tr><th>치료 / 병기<\/th><th>중앙 생존 기간 (MST)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>개 수술 (부분 췌장절제술, n=142)<\/td><td><strong>12–14개월<\/strong> (최근 조기·병합 연구 최대 785–1,316일 보고)<\/td><\/tr>\n<tr><td>개 내과 단독 치료<\/td><td><strong>2–6.5개월<\/strong><\/td><\/tr>\n<tr><td>개 Stage I vs Stage II/III<\/td><td>14개월 정상혈당 유지율 <strong>~50% vs 20%<\/strong> (Stage III MST &lt;6개월)<\/td><\/tr>\n<tr><td>고양이 (문헌 증례)<\/td><td>1일–18개월 (최근 2마리 술후 <strong>32개월<\/strong> 생존 보고) <\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>", "sources": [{"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "excerpt": "Small frequent meals q4–6h (high protein/fat/complex carbs; avoid simple sugars). Prednisone initial ~0.5 mg/kg/day. Diazoxide 10–40 mg/kg/day PO divided q8–12h (~70% dogs respond)."}, {"source": "Octreotide - VIN Veterinary Drug Handbook - VIN.pdf", "loc": "", "excerpt": "Octreotide 2–4 mcg/kg (chronic) or 10–40 mcg/kg SC q8–12h (acute/chronic); variable suppression of glucagon/GH may occasionally worsen hypoglycemia."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963)", "loc": "", "excerpt": "Streptozocin 500 mg/m2 IV q3wk with 0.9% NaCl diuresis (18 mL/kg/h IV 3h prior, 2h during, 2h after) to reduce nephrotoxicity. Median normoglycemia 163 days (q3wk) and 196 days (q2wk; 8/19 DM, 2/19 nephrotoxicosis)."}, {"source": "Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022)", "loc": "", "excerpt": "Toceranib phosphate 2.5–2.75 mg/kg PO q48h or MWF. Possible myelosuppression, GI upset, proteinuria."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1964)", "loc": "", "excerpt": "Feline insulinoma: Prompt surgical extirpation is the mainstay. Monitor for transient postoperative DM. If surgery declined: small frequent meals + prednisolone 0.5 mg/kg q12h. Survival 1 day to 18 months (2 later cats alive at 32 months)."}]}, {"title": "⑥ 참고 문헌 (교차 검증 문헌)", "bodyHtml": "<div>\n<ol>\n<li><code>289_-Insulin-Secreting_Tumors.pdf<\/code> — Ettinger's Textbook of Veterinary Internal Medicine, 9th ed., Ch. 289<\/li>\n<li><code>Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf<\/code> — Feldman &amp; Nelson, Canine and Feline Endocrinology, 4th ed., Ch. 9<\/li>\n<li><code>26 - Tumors of the Endocrine System.pdf<\/code> — Withrow &amp; MacEwen's Small Animal Clinical Oncology, 6th ed., Ch. 26<\/li>\n<li><code>61_-_Hypoglycemia_and_Hyperglycemia.pdf<\/code> — Ettinger 9th ed., Ch. 61<\/li>\n<li><code>PART 07 Endocrine Disorders.pdf<\/code> — Small Animal Critical Care Medicine, 3rd ed., Ch. 75 (Hypoglycemia)<\/li>\n<li><code>Insulinoma - VINcyclopedia of Diseases - VIN.pdf<\/code> (Revised 2022)<\/li>\n<li><code>Octreotide - VIN Veterinary Drug Handbook - VIN.pdf<\/code> (Revised 2024)<\/li>\n<li><code>Section 2 Endocrine Disease .pdf<\/code> — Bruyette, Clinical Small Animal Internal Medicine<\/li>\n<\/ol>\n<p>※ <strong>10 MB 초과 대용량 미직접 열람 고지:<\/strong> <code>06 Endocrine Disorders.pdf<\/code>(Nelson &amp; Couto 6e, 12.46 MB), <code>27 Endocrinology.pdf<\/code>(The Cat, 12.50 MB), <code>BSAVA Manual of Canine and Feline Endocrinology 5e<\/code>(18.90 MB), <code>Insulinoma.pdf<\/code>(67.4 MB)는 파일 용량 제한으로 직접 열람하지 못했습니다.<\/p>\n<ul>\n<li><strong>Nelson &amp; Couto 6e Ch. 49 (pp. 848–851):<\/strong> Disorders of the Endocrine Pancreas — β세포 종양 진단·췌장 체부 수술 금기·술후 당뇨 관리·말초신경병증.<\/li>\n<li><strong>BSAVA Manual of Canine and Feline Endocrinology 5e (Part 29, pp. 193–220):<\/strong> 내분비 질환 전반 교차 검증.<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 12", "title": "1. 인슐린종 개요 & 병태생리", "bodyHtml": "<ul><li>췌장 베타세포의 기능성 종양 (정상: 혈당 &lt;80 mg/dL 시 인슐린 억제)<\/li><li>저혈당에도 자율적·과잉 분비 + <strong>포도당/식이 자극 시 반동성 저혈당<\/strong><\/li><li>GH/IGF-1 등 다호르몬 발현 가능<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 12", "title": "2. 악성도 · 전이 · 병기 분류", "bodyHtml": "<ul><li>사람 90% 양성 vs <strong>개 대부분 악성<\/strong> (진단 시 <strong>45–64%<\/strong> 전이)<\/li><li>주 전이 부위: 국소 림프절 · 간 · 장간막 (폐 전이 드묾)<\/li><li>Stage I(췌장 국한) / II(림프절) / III(원격 전이)<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 12", "title": "3. 임상 증상 (신경당결핍 + 교감신경)", "bodyHtml": "<ul><li><strong>신경당결핍:<\/strong> 쇠약·운동실조·방향감각 상실·시력장애·발작<\/li><li><strong>교감신경 자극:<\/strong> 떨림·불안·빈맥<\/li><li>운동·흥분·공복뿐 아니라 <strong>식사 직후<\/strong>에도 유발 가능<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 12", "title": "4. 가짜 저혈당 배제 & 검체 주의", "bodyHtml": "<ul><li>PBGM 오차 주의 → <strong>기준 검사실/생화학 분석기<\/strong> 재확인 필수<\/li><li>혈청 분리 &gt;30분 지연 시 혈구 당 소비(위저혈당)<\/li><li>즉시 원심분리 또는 <strong>불화나트륨(NaF) 튜브<\/strong> 사용<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 12", "title": "5. 공복 저혈당 감별 & Whipple 삼징후", "bodyHtml": "<ul><li>감별: 패혈증 · 간부전/PSS · Addison · 비 베타세포 종양 · 자일리톨/인슐린 과다<\/li><li>Whipple 삼징후(증상 + 혈당 &lt;50 + 당 투여 호전): <strong>비특이적<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 6 / 12", "title": "6. 동시 혈당-인슐린 측정 & 금지 검사", "bodyHtml": "<ul><li>혈당 <strong>&lt;60 mg/dL<\/strong>(이상적 &lt;50) 시점 동일 혈청 인슐린 측정<\/li><li>참고치 초과/상단 = 가능성 높음 (1회 76%, 2회 91%) / 미만 = 배제<\/li><li><strong>I:G 비율 미권장 · 자극검사 금기<\/strong> (치명적 저혈당 위험)<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 12", "title": "7. 영상 진단 (US vs Dual-Phase CTA)", "bodyHtml": "<ul><li>복부 US: 원발 <strong>56%<\/strong>, 전이 <strong>19%<\/strong> (위음성 주의)<\/li><li><strong>Dual-phase CTA:<\/strong> 동맥기 강한 조영 증강 → 미세 종괴 검출 우수<\/li><li>최종 확진은 조직검사 및 면역조직화학 염색<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 12", "title": "8. 급성 저혈당 위기 대응", "bodyHtml": "<ul><li>가정: 섭취 가능 시 소량 식사 / 불가 시 시럽 잇몸 도포(<strong>오연 주의<\/strong>)<\/li><li>병원: 50% dextrose 희석 볼러스 후 <strong>2.5–5% 최소 CRI<\/strong><\/li><li>불응 시 <strong>Glucagon CRI<\/strong>(5–13 ng/kg/min), Dexa, Octreotide<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 12", "title": "9. 외과 절제 & 술후 합병증", "bodyHtml": "<ul><li>1차 치료: 부분 췌장절제술 + 육안 전이 병소 감량 절제<\/li><li>합병증: <strong>급성 췌장염<\/strong>(최다), <strong>일과성 고혈당/당뇨병<\/strong>(개 약 10%)<\/li><li>고양이도 수술 후 일과성 당뇨 모니터링 필수<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 12", "title": "10. 장기 내과 관리 (식이 · 스테로이드 · Diazoxide)", "bodyHtml": "<ul><li>식이: 단백질·지방·복합탄수화물 <strong>q4–6h<\/strong> (단순당 금지)<\/li><li>Prednisolone/Prednisone: 초기 ~0.5 mg/kg/일 (고양이 Prednisolone)<\/li><li><strong>Diazoxide:<\/strong> K+ 채널 개방 유지 → 개 약 <strong>70%<\/strong> 반응<\/li><\/ul>"}, {"kicker": "SLIDE 11 / 12", "title": "11. Octreotide · Streptozocin · Toceranib", "bodyHtml": "<ul><li><strong>Octreotide:<\/strong> 인슐린 억제 (단, 글루카곤/GH 억제로 저혈당 악화 주의)<\/li><li><strong>Streptozocin:<\/strong> 500 mg/m² IV, <strong>대량 식염수 이뇨 필수<\/strong>(당뇨 유발 빈번)<\/li><li><strong>Toceranib:<\/strong> 표적치료 옵션(2.5–2.75 mg/kg q48h/MWF, 근거 제한적)<\/li><\/ul>"}, {"kicker": "SLIDE 12 / 12", "title": "12. 예후 요약 (수술 vs 내과)", "bodyHtml": "<ul><li>개 수술 MST: <strong>12–14개월<\/strong> (최근 조기·병합 785–1,316일 보고)<\/li><li>개 내과 단독 MST: <strong>2–6.5개월<\/strong><\/li><li>Stage I 14개월 정상혈당 <strong>~50% vs Stage II/III 20%<\/strong><\/li><li>고양이: 1일–18개월 (최근 2례 술후 <strong>32개월<\/strong> 생존)<\/li><\/ul>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"인슐린종 진단 및 치료 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 640 365\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#f8fafc\" height=\"365\" rx=\"12\" width=\"640\" x=\"0\" y=\"0\"><\/rect>\n<!-- Header -->\n<rect fill=\"#3730a3\" height=\"34\" rx=\"8\" width=\"604\" x=\"18\" y=\"14\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"12.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"36\">Step 1. 진짜 저혈당 확인 (PBGM 단독 금지 → 기준 검사실/NaF 튜브 · 지연 분리 위저혈당 배제)<\/text>\n<!-- Step 2 -->\n<rect fill=\"#eef2ff\" height=\"114\" rx=\"10\" stroke=\"#818cf8\" stroke-width=\"1.5\" width=\"292\" x=\"18\" y=\"62\"><\/rect>\n<text fill=\"#312e81\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"164\" y=\"82\">생화학적 확진 (동시 측정 핵심)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"103\">• 혈당 &lt;60 mg/dL (&lt;50 이상적) 시점<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"122\">• 인슐린 참고치 초과/상단 → 높음/의심<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"32\" y=\"141\">• 인슐린 참고치 미만 → 배제 쪽<\/text>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"700\" x=\"32\" y=\"162\">✗ I:G 비율 · 자극검사 미권장/금기<\/text>\n<rect fill=\"#f0fdfa\" height=\"114\" rx=\"10\" stroke=\"#2dd4bf\" stroke-width=\"1.5\" width=\"292\" x=\"330\" y=\"62\"><\/rect>\n<text fill=\"#0f766e\" font-family=\"sans-serif\" font-size=\"11.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"476\" y=\"82\">영상 병기 평가 (전이율 45–64%)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"344\" y=\"103\">• 복부 US: 원발 56%, 전이 19%<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"344\" y=\"122\">• Dual-phase CTA: 동맥기 강한 증강<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.5\" x=\"344\" y=\"141\">• Stage I(국한) · II(림프절) · III(원격)<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"10\" x=\"344\" y=\"162\">※ 주 전이: 간 · 국소 림프절 · 장간막<\/text>\n<!-- Step 3: Treatment & Prognosis -->\n<rect fill=\"#ffffff\" height=\"150\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"18\" y=\"196\"><\/rect>\n<rect fill=\"#b91c1c\" height=\"28\" rx=\"10\" width=\"192\" x=\"18\" y=\"196\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" x=\"114\" y=\"215\">급성 저혈당 위기<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"28\" y=\"242\">• 가정: 시럽 잇몸 도포<\/text>\n<text fill=\"#b91c1c\" font-family=\"sans-serif\" font-size=\"10\" x=\"28\" y=\"260\">  (목구멍 주입/오연 금지!)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"28\" y=\"280\">• 병원: 2.5–5% 포도당 최소 CRI<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"28\" y=\"299\">• 난치성: Glucagon CRI / Dexa<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"28\" y=\"320\">• 회복 후 소량 식사 필수<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"28\" y=\"335\">  (반동성 저혈당 차단)<\/text>\n<rect fill=\"#ffffff\" height=\"150\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"224\" y=\"196\"><\/rect>\n<rect fill=\"#0f766e\" height=\"28\" rx=\"10\" width=\"192\" x=\"224\" y=\"196\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" x=\"320\" y=\"215\">외과 절제 (1차 선택)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"234\" y=\"242\">• 부분 췌장절제 + 전이 감량<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"234\" y=\"261\">• 개 MST: 12–14개월<\/text>\n<text fill=\"#0f766e\" font-family=\"sans-serif\" font-size=\"10.2\" font-weight=\"700\" x=\"234\" y=\"280\">• Stage I: 14개월 정상혈당 ~50%<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"234\" y=\"299\">• 합병증: 췌장염 / 일과성 당뇨<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"234\" y=\"318\">  (개 약 10% 일시 인슐린 필요)<\/text>\n<text fill=\"#7e22ce\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"234\" y=\"335\">• 고양이: 술후 32개월 생존 보고<\/text>\n<rect fill=\"#ffffff\" height=\"150\" rx=\"10\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" width=\"192\" x=\"430\" y=\"196\"><\/rect>\n<rect fill=\"#1d4ed8\" height=\"28\" rx=\"10\" width=\"192\" x=\"430\" y=\"196\"><\/rect>\n<text fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\" x=\"526\" y=\"215\">내과 · 보조 치료<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"242\">• 식이: q4–6h 복합탄수화물<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"261\">• 1차 약물: Prednisolone<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"280\">• 2차: Diazoxide (~70% 반응)<\/text>\n<text fill=\"#1e293b\" font-family=\"sans-serif\" font-size=\"10.2\" x=\"440\" y=\"299\">• 대안: Octreotide (저혈당 주의)<\/text>\n<text fill=\"#b45309\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"440\" y=\"318\">• Streptozocin: 식염수 이뇨 필수<\/text>\n<text fill=\"#475569\" font-family=\"sans-serif\" font-size=\"9.8\" x=\"440\" y=\"335\">• 내과 단독 MST: 2–6.5개월<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1959)", "loc": "", "excerpt": "In healthy animals, insulin secretion is completely inhibited when blood glucose is <80 mg/dL (<4.4 mmol/L). In contrast, insulin secretion from neoplastic beta cells often persists despite low blood glucose concentrations."}, {"source": "26 - Tumors of the Endocrine System.pdf (Withrow & MacEwen 6e, Ch. 26)", "loc": "", "excerpt": "In humans 90% of insulinomas are solitary and benign... Insulinomas in dogs are much more likely to be malignant... Metastatic lesions are detected in approximately 50% of canine insulinomas, with the regional lymph nodes and liver most common."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1960 & 1964)", "loc": "", "excerpt": "The mean age of dogs with insulinoma is 9 years (range 3–15)... Of the well-described 10 cats, 3 were Siamese, 4 DSH, 2 DLH, 1 Maine Coon; 9 to 17 years of age (8 males, 2 females)."}, {"source": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, p. 348–349)", "loc": "", "excerpt": "Insulin-secreting beta-cell neoplasia is an uncommon diagnosis in dogs and a rare entity in cats... 96% were highly cellular and exhibited nuclear atypia and 83% had an infiltrative growth pattern."}, {"source": "61_-_Hypoglycemia_and_Hyperglycemia.pdf (Ettinger 9e, Ch. 61)", "loc": "", "excerpt": "Any dog or cat identified as hypoglycemic with a PBGM should have its blood retested with a reference analyzer... A common reason for an inaccurately low BG is prolonged sample storage in serum or lithium heparin tubes prior to centrifugation."}, {"source": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 445)", "loc": "", "excerpt": "If serum separation must be delayed longer than 30 minutes, collection in a sodium fluoride tube will arrest glycolysis."}, {"source": "Chapter_9_-_Beta-Cell_Neoplasia_Insulinoma.pdf (Feldman & Nelson 4e, Box 9-6)", "loc": "", "excerpt": "Blood glucose <50 mg/dL (ideally) + serum insulin: Above reference range = High probability; Upper half = Possible; Lower half = Low; Below reference range = Ruled out."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "excerpt": "Insulin-to-glucose, glucose-to-insulin, and the 'amended' insulin-to-glucose ratios are not sensitive and not used. 'Tolerance' and 'stimulation' tests are not advocated... In one study, 76% had increased insulin once and 91% twice."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962)", "loc": "", "excerpt": "Abdominal US: 49 of 87 (56%) dogs had a pancreatic mass identified and abdominal metastases in 17 (19%). CT scan: 10/14 identified (71%). Dual-phase CTA: strong enhancement during arterial phase only."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1962–1963)", "loc": "", "excerpt": "50% dextrose slow IV bolus (0.5 g/kg IV, diluted 1:3 in 0.9% NaCl), followed by 2.5–5% dextrose CRI using lowest amount needed... Glucagon CRI (5–13 ng/kg/min)... NEVER pour sugar down throat (aspiration)."}, {"source": "PART 07 Endocrine Disorders.pdf (Critical Care 3e, Ch. 75, p. 444)", "loc": "", "excerpt": "In hypoglycemic crises, parenteral dextrose administration is the most effective therapy. Food should be offered as soon as possible. Glucagon infusion may be used for intractable hypoglycemia secondary to insulinoma."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "excerpt": "About 10% of dogs with insulinoma develop diabetes mellitus after tumor removal and require exogenous insulin (1 to 37 months). Other complications include pancreatitis, DKA... MST 12–14 months (n=142); Stage I ~50% normoglycemic at 14 mo vs 20% Stage II/III."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963–1964)", "loc": "", "excerpt": "Small frequent meals q4–6h (high protein/fat/complex carbs; avoid simple sugars). Prednisone initial ~0.5 mg/kg/day. Diazoxide 10–40 mg/kg/day PO divided q8–12h (~70% dogs respond)."}, {"source": "Octreotide - VIN Veterinary Drug Handbook - VIN.pdf", "loc": "", "excerpt": "Octreotide 2–4 mcg/kg (chronic) or 10–40 mcg/kg SC q8–12h (acute/chronic); variable suppression of glucagon/GH may occasionally worsen hypoglycemia."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1963)", "loc": "", "excerpt": "Streptozocin 500 mg/m2 IV q3wk with 0.9% NaCl diuresis (18 mL/kg/h IV 3h prior, 2h during, 2h after) to reduce nephrotoxicity. Median normoglycemia 163 days (q3wk) and 196 days (q2wk; 8/19 DM, 2/19 nephrotoxicosis)."}, {"source": "Insulinoma - VINcyclopedia of Diseases - VIN.pdf (2022)", "loc": "", "excerpt": "Toceranib phosphate 2.5–2.75 mg/kg PO q48h or MWF. Possible myelosuppression, GI upset, proteinuria."}, {"source": "289_-Insulin-Secreting_Tumors.pdf (Ettinger 9e, Ch. 289, p. 1964)", "loc": "", "excerpt": "Feline insulinoma: Prompt surgical extirpation is the mainstay. Monitor for transient postoperative DM. If surgery declined: small frequent meals + prednisolone 0.5 mg/kg q12h. Survival 1 day to 18 months (2 later cats alive at 32 months)."}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

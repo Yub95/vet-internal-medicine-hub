@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Biliary Tract & Gallbladder Disease", "subtitle": "감염성 담관염·담낭염(NC/CC), 담낭점액종(GBM), 담석증, 담즙정체 간효소 해석 · 개·고양이 공통", "date": "2026-12-29 (오후)", "session": "오후", "system": "간담도·췌장", "species": "개·고양이 공통", "rowNum": 38, "references": "Ettinger 9e Ch.272-273, Ch.65; Nelson & Couto 6e Ch.35-36 (04 Hepatobiliary and Exocrine Pancreatic Disorders_part01_p1-94.pdf, part02_p95-131.pdf); The Cat 2e Ch.26 (26 Digestive System, Liver, and Abdominal Cavity_part04_p133-172.pdf); Bruyette Section 7 Diseases of the Liver, Gallbladder, and Bile Ducts (part01/02)", "cards": [{"tag": "[개·고양이 공통]", "q": "개·고양이 담도 질환에서 가장 흔히 분리되는 4대 장내 세균은?", "qHtml": "개·고양이 담도 질환에서 가장 흔히 분리되는 4대 장내 세균은?", "a": "Escherichia coli , Enterococcus spp., Bacteroides spp., Clostridium spp.", "aHtml": "<em>Escherichia coli<\/em>, <em>Enterococcus<\/em> spp., <em>Bacteroides<\/em> spp., <em>Clostridium<\/em> spp.", "sub": "", "sources": []}, {"tag": "[고양이 전용]", "q": "고양이 호중구성 담관염(NC)의 동반 질환(췌장염, IBD, Triaditis) 비율은?", "qHtml": "고양이 호중구성 담관염(NC)의 동반 질환(췌장염, IBD, Triaditis) 비율은?", "a": "췌장염 50–90% , IBD 40–90% , 두 질환 모두 동반(Triaditis) 30–50% .", "aHtml": "췌장염 <strong>50–90%<\/strong>, IBD <strong>40–90%<\/strong>, 두 질환 모두 동반(Triaditis) <strong>30–50%<\/strong>.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "담낭천자(Cholecystocentesis)의 합병증률과 사전 필수 검사는?", "qHtml": "담낭천자(Cholecystocentesis)의 합병증률과 사전 필수 검사는?", "a": "사전 응고검사 필수. 합병증률 2–7% (담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.", "aHtml": "사전 <strong>응고검사<\/strong> 필수. 합병증률 <strong>2–7%<\/strong> (담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.", "sub": "", "sources": []}, {"tag": "[개 전용]", "q": "개 담낭점액종(GBM)의 주요 호발 품종 6가지는?", "qHtml": "개 담낭점액종(GBM)의 주요 호발 품종 6가지는?", "a": "Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle. (중앙 10세)", "aHtml": "Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle. (중앙 10세)", "sub": "", "sources": []}, {"tag": "[개 전용]", "q": "임상 증상이 있는 GBM 개의 담낭 파열 비율과 유증상/무증상 수술 사망률은?", "qHtml": "임상 증상이 있는 GBM 개의 담낭 파열 비율과 유증상/무증상 수술 사망률은?", "a": "파열률 약 20% . 담낭절제술 병원 내 사망률은 유증상 ~20% vs 무증상 <5% .", "aHtml": "파열률 <strong>약 20%<\/strong>. 담낭절제술 병원 내 사망률은 유증상 <strong>~20%<\/strong> vs 무증상 <strong>&lt;5%<\/strong>.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "개·고양이 담석(cholelith)의 주성분과 단순 방사선 민감도는?", "qHtml": "개·고양이 담석(cholelith)의 주성분과 단순 방사선 민감도는?", "a": "사람(콜레스테롤석)과 달리 색소석(calcium bilirubinate) 이 주종. 단순 방사선 민감도는 50–59% 로 초음파가 1차 선택.", "aHtml": "사람(콜레스테롤석)과 달리 <strong>색소석(calcium bilirubinate)<\/strong>이 주종. 단순 방사선 민감도는 <strong>50–59%<\/strong>로 초음파가 1차 선택.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "NC/CC 초치료 항생제 조합과 현재 권장 투여 기간은?", "qHtml": "NC/CC 초치료 항생제 조합과 현재 권장 투여 기간은?", "a": "Amoxicillin-clavulanate ± metronidazole. 감수성 결과 기반 6–8주 권장 (초음파·간효소·빌리루빈 반응 모니터링).", "aHtml": "Amoxicillin-clavulanate ± metronidazole. 감수성 결과 기반 <strong>6–8주<\/strong> 권장 (초음파·간효소·빌리루빈 반응 모니터링).", "sub": "", "sources": []}, {"tag": "[고양이 전용]", "q": "고양이 간 ALP(L-ALP) 반감기와 스테로이드 유도 특성은?", "qHtml": "고양이 간 ALP(L-ALP) 반감기와 스테로이드 유도 특성은?", "a": "반감기 6시간 (장형 <2분)으로 매우 짧아 경미한 상승도 유의미하며, 스테로이드·항경련제에 의한 유도가 거의 없다.", "aHtml": "반감기 <strong>6시간<\/strong>(장형 &lt;2분)으로 매우 짧아 경미한 상승도 유의미하며, 스테로이드·항경련제에 의한 유도가 거의 없다.", "sub": "", "sources": []}], "summary": [{"title": "① 핵심 개요 & 개·고양이 해부·질환 차이", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 감염성 담관·담낭 질환의 양대 축은 <strong>호중구성 담관염(NC)<\/strong>과 <strong>담낭염(CC)<\/strong>이며, 가장 흔한 원인균은 장내 세균인 <em>Escherichia coli<\/em>, <em>Enterococcus<\/em> spp., <em>Bacteroides<\/em> spp., <em>Clostridium<\/em> spp.이다.<\/p>\n<ul>\n<li><span>[고양이 전용]<\/span> <strong>NC 호발 및 Triaditis:<\/strong> 고유한 해부학적 구조로 급성 NC가 흔하며, 췌장염 <strong>50–90%<\/strong>, 염증성 장질환(IBD) <strong>40–90%<\/strong>, 둘 다 동반(Triaditis) <strong>30–50%<\/strong>를 보인다.<\/li>\n<li><span>[개 전용]<\/span> <strong>CC 및 GBM 동반:<\/strong> NC는 고양이보다 드물지만 담낭염(CC), 담낭점액종(GBM), 담석증(CL)이 함께 발견되는 경우가 많다.<\/li>\n<li><span>[개·고양이 공통]<\/span> 임상 증상은 식욕부진·기력저하·구토가 흔하며, 체중감소는 고양이(<strong>50%<\/strong>)에서 더 뚜렷하다. 황달은 개 <strong>39%<\/strong>, 고양이 <strong>63%<\/strong>에서 관찰된다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "② 감염성 담관염·담낭염(NC/CC) 진단 & 초음파", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 담즙 배양 및 FISH로 세균이 확인되는 비율은 NC의 약 <strong>50%<\/strong>(최신 증례군 69%), 수술적 담낭염 증례군의 <strong>80%<\/strong>이다.<\/p>\n<table>\n<thead><tr><th>지표<\/th><th>고양이 (NC)<\/th><th>개 (NC)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>정상 담낭벽 두께<\/td><td>1 mm 이하<\/td><td>3 mm 이하 (최신 연구 1.3 mm 제안)<\/td><\/tr>\n<tr><td>총담관(CBD) 직경<\/td><td>4 mm<\/td><td>4 mm<\/td><\/tr>\n<tr><td>ALT / ALP 상승<\/td><td>83% / 58%<\/td><td>91% / 97%<\/td><\/tr>\n<tr><td>고빌리루빈혈증<\/td><td>77% (황달 63%)<\/td><td>81% (황달 39%)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<ul>\n<li><strong>담낭천자(Cholecystocentesis):<\/strong> 시행 전 응고검사 필수. 합병증률 <strong>2–7%<\/strong>(경미한 담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.<\/li>\n<li><strong>제출 검체:<\/strong> 담즙 <strong>세포검사 + 호기성·혐기성 배양 및 감수성<\/strong>을 동시에 의뢰해야 bactibilia 검출률이 올라간다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "③ 담낭점액종(GBM) — 병기, 품종 & 파열", "bodyHtml": "<div>\n<p><span>[개 전용]<\/span> 고령견(중앙값 <strong>10세<\/strong>, 범위 1.5–17세)에서 가장 흔한 간외담도 질환이다. 고양이에서는 담낭 점액선 수가 적어 극히 드물다.<\/p>\n<ul>\n<li><strong>호발 품종:<\/strong> Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle.<\/li>\n<li><strong>위험 인자:<\/strong> 부신피질기능항진증, 갑상선기능저하증, 고지혈증, 고렙틴혈증, 비타민 D 저하, Shetland Sheepdog에서의 imidacloprid 투여 연관성 제기.<\/li>\n<li><strong>초음파 6단계 분류:<\/strong> Type I(내강 &gt;30% 비유동성 에코 잔사) → Type II(잔사+부분 성상) → Type III(성상/Stellate) → Type IV(성상+키위 혼합) → Type V(키위+잔사) → Type VI(전형적 키위 패턴). <em>낮은 단계(I–III)도 임상적으로 중증일 수 있다.<\/em><\/li>\n<\/ul>\n<div>임상 증상이 있는 GBM 개의 약 <strong>20%<\/strong>에서 담낭 파열이 발생하며, 일반 초음파의 파열 민감도는 낮다. 의심 시 복수 세포검사 및 복수 빌리루빈·담즙산 측정을 병행한다.<\/div>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "④ 담석증(Cholelithiasis) & 간외담관폐색", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 개의 유병률은 <strong>0.97–13%<\/strong>이며 대개 9세 이상에서 무증상 우연 소견으로 발견된다. 사람과 달리 콜레스테롤석이 아닌 <strong>색소석(calcium bilirubinate)<\/strong>이 주종이다.<\/p>\n<ul>\n<li><span>[고양이 전용]<\/span> <strong>총췌담관 구조:<\/strong> 총담관 담석이 Oddi 괄약근에 걸리면 췌장염을 유발할 수 있다.<\/li>\n<li><strong>진단 민감도:<\/strong> 복부 초음파가 1차 선택(원위부 음향음영). 단순 방사선 검사는 민감도 <strong>50–59%<\/strong>로 1차 검사로 부적합하다.<\/li>\n<li><strong>수술 원칙:<\/strong> 유증상·폐색·파열·담낭염 동반 시 담낭절제술(cholecystectomy) 권장. 담낭절개술(cholecystotomy)은 재발과 합병증 위험으로 피한다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "⑤ 치료 전략, 약물 & 예후", "bodyHtml": "<div>\n<ul>\n<li><strong>NC/CC 항생제:<\/strong> 초치료로 amoxicillin-clavulanate ± metronidazole. 감수성 결과에 따라 조정하며 <strong>6–8주<\/strong> 투여가 현재 권장되나 초음파·간효소·빌리루빈 반응에 따라 조절한다. 호전이 없으면 내성 배제를 위해 재천자한다.<\/li>\n<li><strong>보조 약물:<\/strong> 수액·영양 공급, UDCA(담즙분비촉진·면역조절), 항산화제(vitamin E, SAMe, silybin). <span>[개 전용]<\/span> GBM 배양 양성률은 약 <strong>16%<\/strong>로 감염 의심 없이 일괄 항생제 투여는 권고되지 않는다.<\/li>\n<li><strong>GBM 수술 vs 내과:<\/strong> 유증상·중등도~중증 혈액검사 이상·EHBDO/괴사 의심 시 <strong>담낭절제술<\/strong>. 무증상 GBM은 저지방식·UDCA·SAMe 및 내분비 질환 교정 후 <strong>2–4개월<\/strong> 내 미호전 시 예방적 절제술 고려(비수술 시 3–6개월 간격 초음파 추적).<\/li>\n<li><strong>수술 병원 내 사망률:<\/strong> 유증상 GBM <strong>약 20%<\/strong> vs 무증상 GBM <strong>5% 미만<\/strong>. 불량 예후 인자: 높은 GBM 타입, ALP·빌리루빈 상승, 술후 저혈압, 술후 젖산 상승, 황달, 쿠싱 동반, Pomeranian, 고령, 담낭 파열.<\/li>\n<li><strong>NC/CC 예후:<\/strong> 퇴원 후에는 수년 단위 생존이 기대되며, 가장 나쁜 예후 인자는 담낭 파열 및 담즙성 복막염이다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}]}, {"title": "⑥ 간효소 해석(ALP/GGT) & 참고 자료", "bodyHtml": "<div>\n<ul>\n<li><strong>반감기 차이:<\/strong> <span>[고양이 전용]<\/span> 간 ALP(L-ALP) 반감기는 <strong>6시간<\/strong>(장형 &lt;2분)으로 매우 짧아 경미한 상승도 임상적으로 중요하며, 스테로이드·항경련제에 의한 유도가 거의 없다.<\/li>\n<li><strong>ALP + GGT 조합:<\/strong> <span>[개·고양이 공통]<\/span> ALP는 민감도가 높고 특이도가 낮아 GGT와 동반 상승 시 간담도 질환 가능성이 높아진다. <span>[개 전용]<\/span> GGT 민감도는 약 <strong>40%<\/strong>이나 특이도가 ALP보다 높다. <span>[고양이 전용]<\/span> GGT 민감도는 <strong>55%<\/strong>로 염증성 담도·췌장 질환에서 뚜렷하며 간지방증(lipidosis)에서는 ALP가 우세하게 상승한다.<\/li>\n<li><strong>응고와 비타민 K:<\/strong> 지용성 비타민 K 흡수는 담즙 생성에 의존하므로 담도 폐색 시 응고인자 II, VII, IX, X 결핍 위험이 커진다(생검·천자 전 응고평가 필수).<\/li>\n<\/ul>\n<div>참고 자료 목록 (허용 폴더 내 검증 파일):<br/>\n        • <code>272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>65_-_Liver_Enzymes.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>266_-Pathophysiology_of_Liver_Disease.pdf<\/code> (Ettinger 9e)<br/>\n<strong>추가 확인 교과서:<\/strong> Nelson &amp; Couto 6e <code>04 Hepatobiliary and Exocrine Pancreatic Disorders_part01_p1-94.pdf<\/code> / <code>part02_p95-131.pdf<\/code> (Ch. 35–36), The Cat 2e <code>26 Digestive System, Liver, and Abdominal Cavity_part04_p133-172.pdf<\/code> (pp. 704–709), Bruyette <code>Section 7 Diseases of the Liver, Gallbladder, and Bile Ducts<\/code> (pp. 721–726).<br/><strong>핵심 통합 포인트:<\/strong> (1) <strong>개 담낭점액종(GBM):<\/strong> 부신피질기능항진증(HAC)이 동반되면 발생 위험이 최대 <strong>29배<\/strong>까지 증가하며, 갑상선기능저하증·당뇨·이상지질혈증 평가가 필수입니다. 성공적인 담낭절제술 후 장기 예후는 우수하나, 주술기 담즙복막염 및 췌장염 유발 위험 관리가 중요합니다. (2) <strong>세균성 담낭염/담관염:<\/strong> 담즙 배양·감수성 검사가 최우선이며 내성균 출현이 흔합니다. 초기 경험적 항생제로 amoxicillin 15–20 mg/kg PO q8h와 이담제 UDCA 15 mg/kg PO q24h(또는 q12h 분할) 병용을 4–6주간 고려하며, 구조적 이상이 있으면 담낭절제술이 사망 위험을 낮춥니다. (3) <strong>췌장염 이차 간외담도폐쇄(EBDO):<\/strong> 과거에는 즉각 수술을 강조했으나, 임상적으로 안정된 개에서는 일시적 폐쇄가 자연 해소될 수 있어 수일~수주간 내과적 관리를 안전하게 시도할 수 있습니다(사람 만성췌장염 관련 EBDO에서 담즙성 간경변 진행은 약 7%). (4) <strong>고양이 담관염(WSAVA 분류):<\/strong> 급성/만성 호중구성 담관염(소장 상행성 세균감염, 담즙·간세포흡인/배양 필수)과 림프구성 담관염(장기간 경과, 소세포성 림프종과 감별 필수—담관 증식·문맥 지방육아종·담관 감소·담관 주위 섬유화는 림프구성 담관염 시사)으로 구분합니다. 방사선에서 드물게 보이는 <em>도자기 담낭(porcelain gallbladder)<\/em>은 종양 등에 의한 이영양성 석회화를 시사합니다.<\/div>\n\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.65 · 65_-_Liver_Enzymes.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.35–36 · 04 Hepatobiliary (part01/02) + The Cat 2e Ch.26 + Bruyette Section 7", "loc": "", "quote": ""}]}], "slides": [{"kicker": "SLIDE 1 · 개요", "title": "Biliary Tract & Gallbladder Disease", "bodyHtml": "호중구성 담관염(NC), 담낭염(CC), 담낭점액종(GBM), 담석증 및 담즙정체 간효소 해석을 개·고양이 비교 중심으로 정리합니다."}, {"kicker": "SLIDE 2 · 세균총", "title": "담도 감염 4대 장내 세균 [공통]", "bodyHtml": "• <em>E. coli<\/em><br/>• <em>Enterococcus<\/em> spp.<br/>• <em>Bacteroides<\/em> spp.<br/>• <em>Clostridium<\/em> spp.<br/><br/>문맥 순환 또는 장관 상행 감염 경로가 제시됩니다."}, {"kicker": "SLIDE 3 · 종별 차이", "title": "고양이 Triaditis vs 개 CC/GBM", "bodyHtml": "[고양이] 급성 NC 호발 · 췌장염 50–90% · IBD 40–90% · 둘 다 30–50%.<br/><br/>[개] NC는 상대적으로 드물고 CC, GBM, 담석증(CL) 동반이 흔함."}, {"kicker": "SLIDE 4 · 초음파 기준", "title": "정상 담낭벽 & 총담관 직경", "bodyHtml": "• 고양이 담낭벽: <strong>1 mm<\/strong><br/>• 개 담낭벽: <strong>3 mm<\/strong> (최신 연구 1.3 mm 제안)<br/>• 총담관(CBD): <strong>4 mm<\/strong> (개·고양이 공통)"}, {"kicker": "SLIDE 5 · 담낭천자", "title": "Cholecystocentesis 안전 수칙", "bodyHtml": "• 사전 응고검사 필수 (비타민 K 의존 인자 II, VII, IX, X)<br/>• 합병증률: <strong>2–7%<\/strong><br/>• 반드시 <strong>세포검사 + 호기성·혐기성 배양<\/strong> 동시 의뢰"}, {"kicker": "SLIDE 6 · GBM 역학", "title": "담낭점액종(GBM) [개 전용]", "bodyHtml": "중앙 10세(1.5–17세). 고양이는 극히 드묾.<br/>호발 품종: Sheltie, Cocker, Min Schnauzer, Border Terrier, Pomeranian, Beagle.<br/>쿠싱·갑상선기능저하증·고지혈증 동반 평가 필수."}, {"kicker": "SLIDE 7 · GBM 분류", "title": "초음파 6단계 패턴 (Type I–VI)", "bodyHtml": "I: 비유동 잔사 &gt;30%<br/>II: 잔사 + 부분 성상<br/>III: 성상(Stellate)<br/>IV: 성상 + 키위<br/>V: 키위 + 잔사<br/>VI: 전형적 키위 패턴<br/>※ 낮은 단계도 파열·응급 가능."}, {"kicker": "SLIDE 8 · 치료 전략", "title": "NC/CC 항생제 & 보조요법", "bodyHtml": "• Amoxicillin-clavulanate ± metronidazole (6–8주 권장)<br/>• 내성 의심 시 재천자<br/>• UDCA, SAMe, vitamin E, silybin 고려<br/>• GBM 배양 양성률 ~16% → 일괄 항생제 비권장"}, {"kicker": "SLIDE 9 · 수술 예후", "title": "GBM 파열 & 병원 내 사망률", "bodyHtml": "• 임상 증상 GBM 파열률: <strong>약 20%<\/strong><br/>• 유증상 담낭절제술 사망률: <strong>~20%<\/strong><br/>• 무증상 예방적 절제술 사망률: <strong>&lt;5%<\/strong><br/>• 무증상 내과관리 2–4개월 미호전 시 수술 고려"}, {"kicker": "SLIDE 10 · 간효소", "title": "ALP / GGT 종별 해석 포인트", "bodyHtml": "• 고양이 L-ALP 반감기 <strong>6시간<\/strong>, 스테로이드 유도 거의 없음<br/>• 개 GGT 민감도 40%(특이도↑), 고양이 GGT 민감도 55%<br/>• ALP 단독보다 <strong>ALP + GGT 동반 상승<\/strong>이 간담도 질환 특이적"}], "infographics": [{"title": "개 vs 고양이 담도·담낭 질환 핵심 비교", "html": "<svg aria-label=\"개와 고양이 담도 질환 비교 인포그래픽\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 340 210\" width=\"100%\">\n<rect fill=\"var(--dog-bg)\" height=\"202\" opacity=\"0.55\" rx=\"12\" width=\"160\" x=\"4\" y=\"4\"><\/rect>\n<rect fill=\"var(--cat-bg)\" height=\"202\" opacity=\"0.55\" rx=\"12\" width=\"160\" x=\"176\" y=\"4\"><\/rect>\n<text fill=\"var(--dog)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"84\" y=\"28\">개 (Canine)<\/text>\n<text fill=\"var(--cat)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"256\" y=\"28\">고양이 (Feline)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"54\">• 담낭점액종(GBM) 호발<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"70\">중앙 10세 · 파열 약 20%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"94\">• NC + CC 동반 흔함<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"110\">황달 39% · 담낭벽 ≤3 mm<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"134\">• GGT 민감도 40%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"150\">ALP 특이도 낮음(유도 흔함)<\/text>\n<text fill=\"var(--danger)\" font-size=\"10\" font-weight=\"700\" x=\"16\" y=\"176\">• 유증상 수술 사망 약 20%<\/text>\n<text fill=\"var(--both)\" font-size=\"9.5\" x=\"24\" y=\"191\">무증상 수술 사망 &lt;5%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"54\">• 급성 NC 호발<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"70\">체중감소 50% · 황달 63%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"94\">• Triaditis 동반 30–50%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"110\">췌장염 50–90% · IBD 40–90%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"134\">• L-ALP 반감기 6시간<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"150\">스테로이드 유도 거의 없음<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" font-weight=\"700\" x=\"188\" y=\"176\">• GGT 민감도 55%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"191\">담낭벽 ≤1 mm · CBD 4 mm<\/text>\n<\/svg>", "caption": ""}, {"title": "GBM 수술 시 병원 내 사망률 비교 [개 전용]", "html": "<svg aria-label=\"담낭점액종 수술 사망률 막대 그래프\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 340 120\" width=\"100%\">\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"12\" y=\"28\">유증상 GBM (담낭절제술)<\/text>\n<rect fill=\"var(--danger)\" height=\"20\" rx=\"6\" width=\"220\" x=\"12\" y=\"36\"><\/rect>\n<text fill=\"var(--danger)\" font-size=\"11\" font-weight=\"800\" x=\"240\" y=\"51\">~20%<\/text>\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"12\" y=\"78\">무증상 GBM (예방적 절제)<\/text>\n<rect fill=\"var(--both)\" height=\"20\" rx=\"6\" width=\"55\" x=\"12\" y=\"86\"><\/rect>\n<text fill=\"var(--both)\" font-size=\"11\" font-weight=\"800\" x=\"75\" y=\"101\">&lt;5%<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.65 · 65_-_Liver_Enzymes.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.35–36 · 04 Hepatobiliary (part01/02) + The Cat 2e Ch.26 + Bruyette Section 7", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Biliary Tract & Gallbladder Disease", "subtitle": "감염성 담관염·담낭염(NC/CC), 담낭점액종(GBM), 담석증, 담즙정체 간효소 해석 · 개·고양이 공통", "date": "2026-12-29 (오후)", "session": "오후", "system": "간담도·췌장", "species": "개·고양이 공통", "rowNum": 38, "references": "Ettinger 9e Ch.272-273, Ch.65; Nelson & Couto 6e Ch.35-36 (04 Hepatobiliary and Exocrine Pancreatic Disorders_part01_p1-94.pdf, part02_p95-131.pdf); The Cat 2e Ch.26 (26 Digestive System, Liver, and Abdominal Cavity_part04_p133-172.pdf); Bruyette Section 7 Diseases of the Liver, Gallbladder, and Bile Ducts (part01/02)", "cards": [{"tag": "[개·고양이 공통]", "q": "개·고양이 담도 질환에서 가장 흔히 분리되는 4대 장내 세균은?", "qHtml": "개·고양이 담도 질환에서 가장 흔히 분리되는 4대 장내 세균은?", "a": "Escherichia coli , Enterococcus spp., Bacteroides spp., Clostridium spp.", "aHtml": "<em>Escherichia coli<\/em>, <em>Enterococcus<\/em> spp., <em>Bacteroides<\/em> spp., <em>Clostridium<\/em> spp.", "sub": "", "sources": []}, {"tag": "[고양이 전용]", "q": "고양이 호중구성 담관염(NC)의 동반 질환(췌장염, IBD, Triaditis) 비율은?", "qHtml": "고양이 호중구성 담관염(NC)의 동반 질환(췌장염, IBD, Triaditis) 비율은?", "a": "췌장염 50–90% , IBD 40–90% , 두 질환 모두 동반(Triaditis) 30–50% .", "aHtml": "췌장염 <strong>50–90%<\/strong>, IBD <strong>40–90%<\/strong>, 두 질환 모두 동반(Triaditis) <strong>30–50%<\/strong>.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "담낭천자(Cholecystocentesis)의 합병증률과 사전 필수 검사는?", "qHtml": "담낭천자(Cholecystocentesis)의 합병증률과 사전 필수 검사는?", "a": "사전 응고검사 필수. 합병증률 2–7% (담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.", "aHtml": "사전 <strong>응고검사<\/strong> 필수. 합병증률 <strong>2–7%<\/strong> (담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.", "sub": "", "sources": []}, {"tag": "[개 전용]", "q": "개 담낭점액종(GBM)의 주요 호발 품종 6가지는?", "qHtml": "개 담낭점액종(GBM)의 주요 호발 품종 6가지는?", "a": "Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle. (중앙 10세)", "aHtml": "Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle. (중앙 10세)", "sub": "", "sources": []}, {"tag": "[개 전용]", "q": "임상 증상이 있는 GBM 개의 담낭 파열 비율과 유증상/무증상 수술 사망률은?", "qHtml": "임상 증상이 있는 GBM 개의 담낭 파열 비율과 유증상/무증상 수술 사망률은?", "a": "파열률 약 20% . 담낭절제술 병원 내 사망률은 유증상 ~20% vs 무증상 <5% .", "aHtml": "파열률 <strong>약 20%<\/strong>. 담낭절제술 병원 내 사망률은 유증상 <strong>~20%<\/strong> vs 무증상 <strong>&lt;5%<\/strong>.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "개·고양이 담석(cholelith)의 주성분과 단순 방사선 민감도는?", "qHtml": "개·고양이 담석(cholelith)의 주성분과 단순 방사선 민감도는?", "a": "사람(콜레스테롤석)과 달리 색소석(calcium bilirubinate) 이 주종. 단순 방사선 민감도는 50–59% 로 초음파가 1차 선택.", "aHtml": "사람(콜레스테롤석)과 달리 <strong>색소석(calcium bilirubinate)<\/strong>이 주종. 단순 방사선 민감도는 <strong>50–59%<\/strong>로 초음파가 1차 선택.", "sub": "", "sources": []}, {"tag": "[개·고양이 공통]", "q": "NC/CC 초치료 항생제 조합과 현재 권장 투여 기간은?", "qHtml": "NC/CC 초치료 항생제 조합과 현재 권장 투여 기간은?", "a": "Amoxicillin-clavulanate ± metronidazole. 감수성 결과 기반 6–8주 권장 (초음파·간효소·빌리루빈 반응 모니터링).", "aHtml": "Amoxicillin-clavulanate ± metronidazole. 감수성 결과 기반 <strong>6–8주<\/strong> 권장 (초음파·간효소·빌리루빈 반응 모니터링).", "sub": "", "sources": []}, {"tag": "[고양이 전용]", "q": "고양이 간 ALP(L-ALP) 반감기와 스테로이드 유도 특성은?", "qHtml": "고양이 간 ALP(L-ALP) 반감기와 스테로이드 유도 특성은?", "a": "반감기 6시간 (장형 <2분)으로 매우 짧아 경미한 상승도 유의미하며, 스테로이드·항경련제에 의한 유도가 거의 없다.", "aHtml": "반감기 <strong>6시간<\/strong>(장형 &lt;2분)으로 매우 짧아 경미한 상승도 유의미하며, 스테로이드·항경련제에 의한 유도가 거의 없다.", "sub": "", "sources": []}], "summary": [{"title": "① 핵심 개요 & 개·고양이 해부·질환 차이", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 감염성 담관·담낭 질환의 양대 축은 <strong>호중구성 담관염(NC)<\/strong>과 <strong>담낭염(CC)<\/strong>이며, 가장 흔한 원인균은 장내 세균인 <em>Escherichia coli<\/em>, <em>Enterococcus<\/em> spp., <em>Bacteroides<\/em> spp., <em>Clostridium<\/em> spp.이다.<\/p>\n<ul>\n<li><span>[고양이 전용]<\/span> <strong>NC 호발 및 Triaditis:<\/strong> 고유한 해부학적 구조로 급성 NC가 흔하며, 췌장염 <strong>50–90%<\/strong>, 염증성 장질환(IBD) <strong>40–90%<\/strong>, 둘 다 동반(Triaditis) <strong>30–50%<\/strong>를 보인다.<\/li>\n<li><span>[개 전용]<\/span> <strong>CC 및 GBM 동반:<\/strong> NC는 고양이보다 드물지만 담낭염(CC), 담낭점액종(GBM), 담석증(CL)이 함께 발견되는 경우가 많다.<\/li>\n<li><span>[개·고양이 공통]<\/span> 임상 증상은 식욕부진·기력저하·구토가 흔하며, 체중감소는 고양이(<strong>50%<\/strong>)에서 더 뚜렷하다. 황달은 개 <strong>39%<\/strong>, 고양이 <strong>63%<\/strong>에서 관찰된다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}]}, {"title": "② 감염성 담관염·담낭염(NC/CC) 진단 & 초음파", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 담즙 배양 및 FISH로 세균이 확인되는 비율은 NC의 약 <strong>50%<\/strong>(최신 증례군 69%), 수술적 담낭염 증례군의 <strong>80%<\/strong>이다.<\/p>\n<table>\n<thead><tr><th>지표<\/th><th>고양이 (NC)<\/th><th>개 (NC)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>정상 담낭벽 두께<\/td><td>1 mm 이하<\/td><td>3 mm 이하 (최신 연구 1.3 mm 제안)<\/td><\/tr>\n<tr><td>총담관(CBD) 직경<\/td><td>4 mm<\/td><td>4 mm<\/td><\/tr>\n<tr><td>ALT / ALP 상승<\/td><td>83% / 58%<\/td><td>91% / 97%<\/td><\/tr>\n<tr><td>고빌리루빈혈증<\/td><td>77% (황달 63%)<\/td><td>81% (황달 39%)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<ul>\n<li><strong>담낭천자(Cholecystocentesis):<\/strong> 시행 전 응고검사 필수. 합병증률 <strong>2–7%<\/strong>(경미한 담즙누출·출혈, 드물게 담즙성 복막염·파열·심정지). GBM 또는 반복 천자 시 위험 증가.<\/li>\n<li><strong>제출 검체:<\/strong> 담즙 <strong>세포검사 + 호기성·혐기성 배양 및 감수성<\/strong>을 동시에 의뢰해야 bactibilia 검출률이 올라간다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "excerpt": ""}]}, {"title": "③ 담낭점액종(GBM) — 병기, 품종 & 파열", "bodyHtml": "<div>\n<p><span>[개 전용]<\/span> 고령견(중앙값 <strong>10세<\/strong>, 범위 1.5–17세)에서 가장 흔한 간외담도 질환이다. 고양이에서는 담낭 점액선 수가 적어 극히 드물다.<\/p>\n<ul>\n<li><strong>호발 품종:<\/strong> Shetland Sheepdog, Cocker Spaniel, Miniature Schnauzer, Border Terrier, Pomeranian, Beagle.<\/li>\n<li><strong>위험 인자:<\/strong> 부신피질기능항진증, 갑상선기능저하증, 고지혈증, 고렙틴혈증, 비타민 D 저하, Shetland Sheepdog에서의 imidacloprid 투여 연관성 제기.<\/li>\n<li><strong>초음파 6단계 분류:<\/strong> Type I(내강 &gt;30% 비유동성 에코 잔사) → Type II(잔사+부분 성상) → Type III(성상/Stellate) → Type IV(성상+키위 혼합) → Type V(키위+잔사) → Type VI(전형적 키위 패턴). <em>낮은 단계(I–III)도 임상적으로 중증일 수 있다.<\/em><\/li>\n<\/ul>\n<div>임상 증상이 있는 GBM 개의 약 <strong>20%<\/strong>에서 담낭 파열이 발생하며, 일반 초음파의 파열 민감도는 낮다. 의심 시 복수 세포검사 및 복수 빌리루빈·담즙산 측정을 병행한다.<\/div>\n\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}]}, {"title": "④ 담석증(Cholelithiasis) & 간외담관폐색", "bodyHtml": "<div>\n<p><span>[개·고양이 공통]<\/span> 개의 유병률은 <strong>0.97–13%<\/strong>이며 대개 9세 이상에서 무증상 우연 소견으로 발견된다. 사람과 달리 콜레스테롤석이 아닌 <strong>색소석(calcium bilirubinate)<\/strong>이 주종이다.<\/p>\n<ul>\n<li><span>[고양이 전용]<\/span> <strong>총췌담관 구조:<\/strong> 총담관 담석이 Oddi 괄약근에 걸리면 췌장염을 유발할 수 있다.<\/li>\n<li><strong>진단 민감도:<\/strong> 복부 초음파가 1차 선택(원위부 음향음영). 단순 방사선 검사는 민감도 <strong>50–59%<\/strong>로 1차 검사로 부적합하다.<\/li>\n<li><strong>수술 원칙:<\/strong> 유증상·폐색·파열·담낭염 동반 시 담낭절제술(cholecystectomy) 권장. 담낭절개술(cholecystotomy)은 재발과 합병증 위험으로 피한다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑤ 치료 전략, 약물 & 예후", "bodyHtml": "<div>\n<ul>\n<li><strong>NC/CC 항생제:<\/strong> 초치료로 amoxicillin-clavulanate ± metronidazole. 감수성 결과에 따라 조정하며 <strong>6–8주<\/strong> 투여가 현재 권장되나 초음파·간효소·빌리루빈 반응에 따라 조절한다. 호전이 없으면 내성 배제를 위해 재천자한다.<\/li>\n<li><strong>보조 약물:<\/strong> 수액·영양 공급, UDCA(담즙분비촉진·면역조절), 항산화제(vitamin E, SAMe, silybin). <span>[개 전용]<\/span> GBM 배양 양성률은 약 <strong>16%<\/strong>로 감염 의심 없이 일괄 항생제 투여는 권고되지 않는다.<\/li>\n<li><strong>GBM 수술 vs 내과:<\/strong> 유증상·중등도~중증 혈액검사 이상·EHBDO/괴사 의심 시 <strong>담낭절제술<\/strong>. 무증상 GBM은 저지방식·UDCA·SAMe 및 내분비 질환 교정 후 <strong>2–4개월<\/strong> 내 미호전 시 예방적 절제술 고려(비수술 시 3–6개월 간격 초음파 추적).<\/li>\n<li><strong>수술 병원 내 사망률:<\/strong> 유증상 GBM <strong>약 20%<\/strong> vs 무증상 GBM <strong>5% 미만<\/strong>. 불량 예후 인자: 높은 GBM 타입, ALP·빌리루빈 상승, 술후 저혈압, 술후 젖산 상승, 황달, 쿠싱 동반, Pomeranian, 고령, 담낭 파열.<\/li>\n<li><strong>NC/CC 예후:<\/strong> 퇴원 후에는 수년 단위 생존이 기대되며, 가장 나쁜 예후 인자는 담낭 파열 및 담즙성 복막염이다.<\/li>\n<\/ul>\n\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑥ 간효소 해석(ALP/GGT) & 참고 자료", "bodyHtml": "<div>\n<ul>\n<li><strong>반감기 차이:<\/strong> <span>[고양이 전용]<\/span> 간 ALP(L-ALP) 반감기는 <strong>6시간<\/strong>(장형 &lt;2분)으로 매우 짧아 경미한 상승도 임상적으로 중요하며, 스테로이드·항경련제에 의한 유도가 거의 없다.<\/li>\n<li><strong>ALP + GGT 조합:<\/strong> <span>[개·고양이 공통]<\/span> ALP는 민감도가 높고 특이도가 낮아 GGT와 동반 상승 시 간담도 질환 가능성이 높아진다. <span>[개 전용]<\/span> GGT 민감도는 약 <strong>40%<\/strong>이나 특이도가 ALP보다 높다. <span>[고양이 전용]<\/span> GGT 민감도는 <strong>55%<\/strong>로 염증성 담도·췌장 질환에서 뚜렷하며 간지방증(lipidosis)에서는 ALP가 우세하게 상승한다.<\/li>\n<li><strong>응고와 비타민 K:<\/strong> 지용성 비타민 K 흡수는 담즙 생성에 의존하므로 담도 폐색 시 응고인자 II, VII, IX, X 결핍 위험이 커진다(생검·천자 전 응고평가 필수).<\/li>\n<\/ul>\n<div>참고 자료 목록 (허용 폴더 내 검증 파일):<br/>\n        • <code>272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>65_-_Liver_Enzymes.pdf<\/code> (Ettinger 9e)<br/>\n        • <code>266_-Pathophysiology_of_Liver_Disease.pdf<\/code> (Ettinger 9e)<br/>\n<strong>추가 확인 교과서:<\/strong> Nelson &amp; Couto 6e <code>04 Hepatobiliary and Exocrine Pancreatic Disorders_part01_p1-94.pdf<\/code> / <code>part02_p95-131.pdf<\/code> (Ch. 35–36), The Cat 2e <code>26 Digestive System, Liver, and Abdominal Cavity_part04_p133-172.pdf<\/code> (pp. 704–709), Bruyette <code>Section 7 Diseases of the Liver, Gallbladder, and Bile Ducts<\/code> (pp. 721–726).<br/><strong>핵심 통합 포인트:<\/strong> (1) <strong>개 담낭점액종(GBM):<\/strong> 부신피질기능항진증(HAC)이 동반되면 발생 위험이 최대 <strong>29배<\/strong>까지 증가하며, 갑상선기능저하증·당뇨·이상지질혈증 평가가 필수입니다. 성공적인 담낭절제술 후 장기 예후는 우수하나, 주술기 담즙복막염 및 췌장염 유발 위험 관리가 중요합니다. (2) <strong>세균성 담낭염/담관염:<\/strong> 담즙 배양·감수성 검사가 최우선이며 내성균 출현이 흔합니다. 초기 경험적 항생제로 amoxicillin 15–20 mg/kg PO q8h와 이담제 UDCA 15 mg/kg PO q24h(또는 q12h 분할) 병용을 4–6주간 고려하며, 구조적 이상이 있으면 담낭절제술이 사망 위험을 낮춥니다. (3) <strong>췌장염 이차 간외담도폐쇄(EBDO):<\/strong> 과거에는 즉각 수술을 강조했으나, 임상적으로 안정된 개에서는 일시적 폐쇄가 자연 해소될 수 있어 수일~수주간 내과적 관리를 안전하게 시도할 수 있습니다(사람 만성췌장염 관련 EBDO에서 담즙성 간경변 진행은 약 7%). (4) <strong>고양이 담관염(WSAVA 분류):<\/strong> 급성/만성 호중구성 담관염(소장 상행성 세균감염, 담즙·간세포흡인/배양 필수)과 림프구성 담관염(장기간 경과, 소세포성 림프종과 감별 필수—담관 증식·문맥 지방육아종·담관 감소·담관 주위 섬유화는 림프구성 담관염 시사)으로 구분합니다. 방사선에서 드물게 보이는 <em>도자기 담낭(porcelain gallbladder)<\/em>은 종양 등에 의한 이영양성 석회화를 시사합니다.<\/div>\n\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.65 · 65_-_Liver_Enzymes.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.35–36 · 04 Hepatobiliary (part01/02) + The Cat 2e Ch.26 + Bruyette Section 7", "loc": "", "excerpt": ""}]}], "slides": [{"kicker": "SLIDE 1 · 개요", "title": "Biliary Tract & Gallbladder Disease", "bodyHtml": "호중구성 담관염(NC), 담낭염(CC), 담낭점액종(GBM), 담석증 및 담즙정체 간효소 해석을 개·고양이 비교 중심으로 정리합니다."}, {"kicker": "SLIDE 2 · 세균총", "title": "담도 감염 4대 장내 세균 [공통]", "bodyHtml": "• <em>E. coli<\/em><br/>• <em>Enterococcus<\/em> spp.<br/>• <em>Bacteroides<\/em> spp.<br/>• <em>Clostridium<\/em> spp.<br/><br/>문맥 순환 또는 장관 상행 감염 경로가 제시됩니다."}, {"kicker": "SLIDE 3 · 종별 차이", "title": "고양이 Triaditis vs 개 CC/GBM", "bodyHtml": "[고양이] 급성 NC 호발 · 췌장염 50–90% · IBD 40–90% · 둘 다 30–50%.<br/><br/>[개] NC는 상대적으로 드물고 CC, GBM, 담석증(CL) 동반이 흔함."}, {"kicker": "SLIDE 4 · 초음파 기준", "title": "정상 담낭벽 & 총담관 직경", "bodyHtml": "• 고양이 담낭벽: <strong>1 mm<\/strong><br/>• 개 담낭벽: <strong>3 mm<\/strong> (최신 연구 1.3 mm 제안)<br/>• 총담관(CBD): <strong>4 mm<\/strong> (개·고양이 공통)"}, {"kicker": "SLIDE 5 · 담낭천자", "title": "Cholecystocentesis 안전 수칙", "bodyHtml": "• 사전 응고검사 필수 (비타민 K 의존 인자 II, VII, IX, X)<br/>• 합병증률: <strong>2–7%<\/strong><br/>• 반드시 <strong>세포검사 + 호기성·혐기성 배양<\/strong> 동시 의뢰"}, {"kicker": "SLIDE 6 · GBM 역학", "title": "담낭점액종(GBM) [개 전용]", "bodyHtml": "중앙 10세(1.5–17세). 고양이는 극히 드묾.<br/>호발 품종: Sheltie, Cocker, Min Schnauzer, Border Terrier, Pomeranian, Beagle.<br/>쿠싱·갑상선기능저하증·고지혈증 동반 평가 필수."}, {"kicker": "SLIDE 7 · GBM 분류", "title": "초음파 6단계 패턴 (Type I–VI)", "bodyHtml": "I: 비유동 잔사 &gt;30%<br/>II: 잔사 + 부분 성상<br/>III: 성상(Stellate)<br/>IV: 성상 + 키위<br/>V: 키위 + 잔사<br/>VI: 전형적 키위 패턴<br/>※ 낮은 단계도 파열·응급 가능."}, {"kicker": "SLIDE 8 · 치료 전략", "title": "NC/CC 항생제 & 보조요법", "bodyHtml": "• Amoxicillin-clavulanate ± metronidazole (6–8주 권장)<br/>• 내성 의심 시 재천자<br/>• UDCA, SAMe, vitamin E, silybin 고려<br/>• GBM 배양 양성률 ~16% → 일괄 항생제 비권장"}, {"kicker": "SLIDE 9 · 수술 예후", "title": "GBM 파열 & 병원 내 사망률", "bodyHtml": "• 임상 증상 GBM 파열률: <strong>약 20%<\/strong><br/>• 유증상 담낭절제술 사망률: <strong>~20%<\/strong><br/>• 무증상 예방적 절제술 사망률: <strong>&lt;5%<\/strong><br/>• 무증상 내과관리 2–4개월 미호전 시 수술 고려"}, {"kicker": "SLIDE 10 · 간효소", "title": "ALP / GGT 종별 해석 포인트", "bodyHtml": "• 고양이 L-ALP 반감기 <strong>6시간<\/strong>, 스테로이드 유도 거의 없음<br/>• 개 GGT 민감도 40%(특이도↑), 고양이 GGT 민감도 55%<br/>• ALP 단독보다 <strong>ALP + GGT 동반 상승<\/strong>이 간담도 질환 특이적"}], "infographics": [{"title": "개 vs 고양이 담도·담낭 질환 핵심 비교", "html": "<svg aria-label=\"개와 고양이 담도 질환 비교 인포그래픽\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 340 210\" width=\"100%\">\n<rect fill=\"var(--dog-bg)\" height=\"202\" opacity=\"0.55\" rx=\"12\" width=\"160\" x=\"4\" y=\"4\"><\/rect>\n<rect fill=\"var(--cat-bg)\" height=\"202\" opacity=\"0.55\" rx=\"12\" width=\"160\" x=\"176\" y=\"4\"><\/rect>\n<text fill=\"var(--dog)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"84\" y=\"28\">개 (Canine)<\/text>\n<text fill=\"var(--cat)\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"256\" y=\"28\">고양이 (Feline)<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"54\">• 담낭점액종(GBM) 호발<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"70\">중앙 10세 · 파열 약 20%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"94\">• NC + CC 동반 흔함<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"110\">황달 39% · 담낭벽 ≤3 mm<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"16\" y=\"134\">• GGT 민감도 40%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"24\" y=\"150\">ALP 특이도 낮음(유도 흔함)<\/text>\n<text fill=\"var(--danger)\" font-size=\"10\" font-weight=\"700\" x=\"16\" y=\"176\">• 유증상 수술 사망 약 20%<\/text>\n<text fill=\"var(--both)\" font-size=\"9.5\" x=\"24\" y=\"191\">무증상 수술 사망 &lt;5%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"54\">• 급성 NC 호발<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"70\">체중감소 50% · 황달 63%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"94\">• Triaditis 동반 30–50%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"110\">췌장염 50–90% · IBD 40–90%<\/text>\n<text fill=\"var(--text)\" font-size=\"10.5\" font-weight=\"700\" x=\"188\" y=\"134\">• L-ALP 반감기 6시간<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"150\">스테로이드 유도 거의 없음<\/text>\n<text fill=\"var(--text)\" font-size=\"10\" font-weight=\"700\" x=\"188\" y=\"176\">• GGT 민감도 55%<\/text>\n<text fill=\"var(--muted)\" font-size=\"9.5\" x=\"196\" y=\"191\">담낭벽 ≤1 mm · CBD 4 mm<\/text>\n<\/svg>", "caption": ""}, {"title": "GBM 수술 시 병원 내 사망률 비교 [개 전용]", "html": "<svg aria-label=\"담낭점액종 수술 사망률 막대 그래프\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 340 120\" width=\"100%\">\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"12\" y=\"28\">유증상 GBM (담낭절제술)<\/text>\n<rect fill=\"var(--danger)\" height=\"20\" rx=\"6\" width=\"220\" x=\"12\" y=\"36\"><\/rect>\n<text fill=\"var(--danger)\" font-size=\"11\" font-weight=\"800\" x=\"240\" y=\"51\">~20%<\/text>\n<text fill=\"var(--text)\" font-size=\"11\" font-weight=\"700\" x=\"12\" y=\"78\">무증상 GBM (예방적 절제)<\/text>\n<rect fill=\"var(--both)\" height=\"20\" rx=\"6\" width=\"55\" x=\"12\" y=\"86\"><\/rect>\n<text fill=\"var(--both)\" font-size=\"11\" font-weight=\"800\" x=\"75\" y=\"101\">&lt;5%<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "Ettinger 9e Ch.272 · 272_-Infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.273 · 273_-Non-infectious_Biliary_Tract_and_Gallbladder_Disease.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.266 · 266_-Pathophysiology_of_Liver_Disease.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.65 · 65_-_Liver_Enzymes.pdf", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.35–36 · 04 Hepatobiliary (part01/02) + The Cat 2e Ch.26 + Bruyette Section 7", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

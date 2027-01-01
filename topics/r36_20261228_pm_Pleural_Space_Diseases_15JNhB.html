@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Pleural Space Diseases", "subtitle": "흉수 분류·농흉 항생제(ISCAID 2017)·유미흉·혈흉·기흉의 종별 차이와 응급 처치 핵심을 점검하세요.", "date": "2026-12-28 (오후)", "session": "오후", "system": "호흡기", "species": "", "rowNum": 36, "references": "Ettinger 9e Ch.220, Ch.71; ISCAID Respiratory (2017); 02 Respiratory System Disorders_part02_p71-149.pdf (Nelson & Couto 6e Ch.23-24); PART 02 Respiratory Disorders_part16_p92-98.pdf (Critical Care Ch.29); 33 Respiratory and Thoracic Medicine_part02_p55-72.pdf & part03_p73-77.pdf (The Cat 2e Ch.33)", "cards": [{"tag": "개·고양이 공통", "q": "흉수 천자(Thoracocentesis)의 표준 천자 부위와 환기 개선에 보통 필요한 배액량은?", "qHtml": "흉수 천자(Thoracocentesis)의 표준 천자 부위와 환기 개선에 보통 필요한 배액량은?", "a": "제 7–9 늑간 의 늑연골 결합부(costochondral junction) 부근에서 시행하며, 환기 역학 개선에는 보통 5–30 mL/kg 배액이 필요합니다. (Ettinger Ch.220)", "aHtml": "제 <strong>7–9 늑간<\/strong>의 늑연골 결합부(costochondral junction) 부근에서 시행하며, 환기 역학 개선에는 보통 <strong>5–30 mL/kg<\/strong> 배액이 필요합니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 흉수에서 가장 흔한 원인 3가지 비율은?", "qHtml": "고양이 흉수에서 가장 흔한 원인 3가지 비율은?", "a": "심장병 41% , 종양 26% , 농흉 15% 순이며, 그 외 특발성 유미흉 6%, 외상 4%, FIP 3%입니다. (Ettinger Ch.220)", "aHtml": "<strong>심장병 41%<\/strong>, <strong>종양 26%<\/strong>, <strong>농흉 15%<\/strong> 순이며, 그 외 특발성 유미흉 6%, 외상 4%, FIP 3%입니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "ISCAID 2017 기준 개·고양이 농흉(Pyothorax)의 초기 1차 비경구 항생제 조합과 흉강 내 주입 권고 여부는?", "qHtml": "ISCAID 2017 기준 개·고양이 농흉(Pyothorax)의 초기 1차 비경구 항생제 조합과 흉강 내 주입 권고 여부는?", "a": "플루오로퀴놀론(enrofloxacin/marbofloxacin) + 페니실린 또는 clindamycin 병용. 흉강 내 항생제 직접 주입은 근거 부족으로 권장하지 않습니다 .", "aHtml": "<strong>플루오로퀴놀론(enrofloxacin/marbofloxacin) + 페니실린 또는 clindamycin<\/strong> 병용. 흉강 내 항생제 직접 주입은 근거 부족으로 <strong>권장하지 않습니다<\/strong>.", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 농흉에서 최근 교상보다 더 흔한 감염 경로와 권장 항생제 투여 기간은?", "qHtml": "고양이 농흉에서 최근 교상보다 더 흔한 감염 경로와 권장 항생제 투여 기간은?", "a": "상부호흡기 감염으로부터의 폐렴 파급(흡인) 이 교상보다 흔하며, 항생제는 최소 3주, 이상적으로 4–6주 투여합니다. (Ettinger Ch.220, ISCAID 2017)", "aHtml": "상부호흡기 감염으로부터의 <strong>폐렴 파급(흡인)<\/strong>이 교상보다 흔하며, 항생제는 최소 3주, 이상적으로 <strong>4–6주<\/strong> 투여합니다. (Ettinger Ch.220, ISCAID 2017)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "혈흉(Hemothorax)의 진단 기준(PCV)과 빈혈 동반 개에서 천자 전 확인해야 할 것은?", "qHtml": "혈흉(Hemothorax)의 진단 기준(PCV)과 빈혈 동반 개에서 천자 전 확인해야 할 것은?", "a": "흉수 PCV >20% 또는 말초혈액 HCT의 50% 초과 . 빈혈 동반 개는 항응고 쥐약 등 감별을 위해 천자 전 응고 검사 확인이 권장됩니다.", "aHtml": "흉수 PCV <strong>&gt;20%<\/strong> 또는 말초혈액 HCT의 <strong>50% 초과<\/strong>. 빈혈 동반 개는 항응고 쥐약 등 감별을 위해 천자 전 <strong>응고 검사<\/strong> 확인이 권장됩니다.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "개·고양이에서 흉수 아밀라아제로 식도 파열을 진단할 수 없는 이유는?", "qHtml": "개·고양이에서 흉수 아밀라아제로 식도 파열을 진단할 수 없는 이유는?", "a": "개와 고양이는 사람과 달리 타액 아밀라아제(salivary amylase)를 생성하지 않기 때문 입니다. (Ettinger Ch.220)", "aHtml": "개와 고양이는 사람과 달리 <strong>타액 아밀라아제(salivary amylase)를 생성하지 않기 때문<\/strong>입니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "기흉 환자에서 산소 투여가 흉막강 내 공기 흡수를 돕는 기전은?", "qHtml": "기흉 환자에서 산소 투여가 흉막강 내 공기 흡수를 돕는 기전은?", "a": "공기의 78%는 질소입니다. 산소 투여 시 주변 조직의 질소 분압이 낮아져 흉막강 내 질소의 재흡수가 촉진 됩니다. (Ettinger Ch.220)", "aHtml": "공기의 78%는 질소입니다. 산소 투여 시 주변 조직의 질소 분압이 낮아져 <strong>흉막강 내 질소의 재흡수가 촉진<\/strong>됩니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "농흉 등에서 장착한 흉관(chest tube)을 제거할 수 있는 일반적인 배액량 기준은?", "qHtml": "농흉 등에서 장착한 흉관(chest tube)을 제거할 수 있는 일반적인 배액량 기준은?", "a": "관 자체 자극으로 생기는 소량인 <2 mL/kg/day 이하로 감소하고 더 이상 유의한 배액이 없을 때 제거합니다. (Ettinger Ch.220)", "aHtml": "관 자체 자극으로 생기는 소량인 <strong>&lt;2 mL/kg/day<\/strong> 이하로 감소하고 더 이상 유의한 배액이 없을 때 제거합니다. (Ettinger Ch.220)", "sub": "", "sources": []}], "summary": [{"title": "① 정의 및 병태생리", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span>흉막강(pleural space)은 벽측·장측 흉막 사이의 잠재 공간이며, 액체나 공기가 축적되면 폐 실질 허탈과 정맥환류 저하로 심박출량 감소 및 급성 호흡부전을 유발합니다.\n          \n<\/p>\n<ul>\n<li><strong>긴장성 기흉 vs 흉수<\/strong>: 긴장성 기흉은 흉막강 내 압력이 급상승해 빠르게 심박출량 감소·심정지로 진행하는 반면, 흉수는 비교적 서서히 축적됩니다.<\/li>\n<li><strong>만성 흉수<\/strong>: 섬유성 유착을 형성해 개·고양이의 정상적인 좌우 흉강 교통(communication)이 차단될 수 있습니다.<\/li>\n<li><strong>3대 흉수 병태 분류<\/strong>: 저단백 여출액(저알부민혈증·PLN·PLE), 고단백 여출액(개·고양이 최다 — CHF·심낭압전·폐엽염전·종양), 삼출액(농흉·FIP·식도파열·이물).<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf", "loc": "", "quote": ""}]}, {"title": "② 주요 임상증상 및 감별진단", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>질환<\/th><th><span>고양이 전용<\/span> 분포/특징<\/th><th><span>개 전용<\/span> 주요 원인/특징<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>전체 흉수 원인<\/strong><\/td><td>심장병 <strong>41%<\/strong>, 종양 <strong>26%<\/strong>, 농흉 <strong>15%<\/strong>, 특발성 유미흉 <strong>6%<\/strong>, 외상 4%, FIP 3%<\/td><td>고단백 여출액(CHF·종양·폐엽염전)이 흔하며, 농흉·혈흉·특발성 유미흉 감별 필수<\/td><\/tr>\n<tr><td><strong>농흉 (Pyothorax)<\/strong><\/td><td>상부호흡기 감염 후 <strong>폐렴 파급(흡인)<\/strong>이 교상보다 흔함. 구강 혐기성균 + <em>Pasteurella<\/em>·<em>Mycoplasma<\/em><\/td><td><strong>이물 이동(풀씨/나뭇가지)<\/strong>·외상·교상. 혼합 혐기성균 + 장내세균(<em>E. coli<\/em>, <em>Klebsiella<\/em>)<\/td><\/tr>\n<tr><td><strong>유미흉 (Chylothorax)<\/strong><\/td><td>호흡곤란 78%, 11%는 기침만 호소. <strong>심음 약화 41%<\/strong>. 평균 중성지방 1,464 mg/dL<\/td><td>호흡곤란 79%, <strong>심음 약화 62%<\/strong>. 약 50%는 특발성<\/td><\/tr>\n<tr><td><strong>자발성 기흉<\/strong><\/td><td>개보다 드물고 기저 병변(종양·천식 등)과 연관<\/td><td><strong>폐기포/기종(blebs/bullae) 파열<\/strong>이 주원인 (허스키·골든 리트리버 호발)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<p><strong>혈흉(Hemothorax)<\/strong>: 흉수 PCV <strong>&gt;20%<\/strong> 또는 말초혈액 HCT의 <strong>50% 초과<\/strong>로 정의하며, 호흡곤란보다 <strong>저혈량 징후<\/strong>가 더 두드러집니다. 빈혈 동반 개에서는 흉수 천자 전 응고 검사(항응고 쥐약 등) 확인이 권장됩니다.<\/p>\n<\/div>", "sources": [{"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "ISCAID_Respiratory (2017).pdf", "loc": "", "quote": ""}]}, {"title": "③ 진단 기준 및 알고리즘", "bodyHtml": "<div>\n<ul>\n<li><strong>흉수 천자(Thoracocentesis)<\/strong>: 제 <strong>7–9 늑간<\/strong>의 늑연골 결합부(costochondral junction) 부근에서 시행. 환기 역학 개선에 보통 <strong>5–30 mL/kg<\/strong> 배액이 필요하며, 진단적 목적으로는 소량으로도 충분합니다. <\/li>\n<li><strong>영상 평가<\/strong>: 심부전 원인 흉수 감별 초음파 소견은 민감도 86%, 특이도 87%. 방사선상 엽간열(interlobar fissure) 확장, 폐엽 가장자리 둥근/물결 모양(scalloping) 및 흉벽으로부터 후퇴가 특징입니다. <\/li>\n<li><strong>흉수 검체 처리 주의<\/strong>: 채취 후 30–120분 내 <em>in vitro<\/em> 식작용·세포 변성(호중구 팽창)·세균 증식이 일어날 수 있으므로 <strong>즉시 직접 도말 및 침사 도말<\/strong>(저세포성 의심 시)을 제작합니다. <\/li>\n<li><strong>특수 검사<\/strong>: FIP 의심 시 투명~약혼탁 황색 점성 흉수 및 <strong>굴절계 총단백 &gt;2.5 g/dL<\/strong> 확인. 유미흉은 원심 후 상층액 혼탁 + 중성지방 상승 확인. 개·고양이는 타액 아밀라아제가 없어 <strong>흉수 아밀라아제로 식도 파열을 진단할 수 없습니다<\/strong>.<\/li>\n<li><strong>농흉 배양<\/strong>: 세포검사 + 호기성/혐기성 배양(+고양이는 <em>Mycoplasma<\/em> 배양) 및 <em>Actinomyces<\/em>·<em>Nocardia<\/em> 의심 시 검사실에 사전 고지.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf", "loc": "", "quote": ""}, {"src": "71_-_Fluid_Analysis_Thoracic_Abdominal_Joint.pdf", "loc": "", "quote": ""}]}, {"title": "④ 치료 프로토콜 (항생제·배액·수술·산소)", "bodyHtml": "<div>\n<h4>1) 농흉(Pyothorax) — ISCAID 2017 권고<\/h4>\n<ul>\n<li><strong>초기 1차 정맥 항생제<\/strong>: 배양 결과 대기 중 <strong>비경구 플루오로퀴놀론(enrofloxacin 또는 marbofloxacin) + 페니실린 또는 clindamycin<\/strong> 병용. <\/li>\n<li><strong>혐기성균 커버 유지<\/strong>: 배양에서 음성이라도 까다로운(fastidious) 혐기성균 가능성 때문에 <strong>혐기성균 항균제는 지속<\/strong>합니다.<\/li>\n<li><strong>흉강 내 항생제 직접 주입<\/strong>: 근거 부족으로 <strong>권장하지 않습니다<\/strong>.<\/li>\n<li><strong>배액 및 치료 기간<\/strong>: IV 수액 + <strong>흉관(chest tube) 장착 및 간헐적/지속적 흡인<\/strong>(세척 병행 가능). 흉관 배액량이 <strong>&lt;2 mL/kg/day<\/strong>(관 자극 수준의 소량) 이하로 감소하면 제거 검토. 고양이는 최소 3주, 이상적으로 <strong>4–6주<\/strong> 항생제 투여 및 치료 <strong>10–14일차·종료 시<\/strong> 추적 방사선 촬영 권장.<\/li>\n<\/ul>\n<h4>2) 유미흉 · 혈흉 · 기흉 치료<\/h4>\n<ul>\n<li><strong>유미흉<\/strong>: 내과 관리(저지방식·rutin·octreotide)만으로는 효과가 드물며, <strong>흉관 결찰(thoracic duct ligation) + 횡격막하 심낭절제술<\/strong> 등 수술적 접근을 선호합니다(완치율 <strong>50–70%<\/strong>, 개 중앙생존 774일).<\/li>\n<li><strong>혈흉<\/strong>: 원인 교정(비타민 K, 응고인자 혈장/적혈구 수혈). 종양이 아닌 경우 자가수혈 고려 가능하며, 환기에 지장 없는 소량 출혈은 자연 흡수 대기.<\/li>\n<li><strong>기흉<\/strong>: <strong>산소 투여<\/strong> 시 주변 조직의 질소 분압이 낮아져 흉막강 내 질소(공기의 78%) 재흡수가 촉진됩니다. 종괴/기포 파열 자발성 기흉은 수술(폐엽절제술) 권장. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ISCAID_Respiratory (2017).pdf", "loc": "", "quote": ""}, {"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "PART 03 Advanced Respiratory Support.pdf", "loc": "", "quote": ""}]}, {"title": "⑤ 합병증 · 예후 및 임상 포인트", "bodyHtml": "<div>\n<ul>\n<li><strong>농흉 예후<\/strong>: 빈사 상태로 내원하지 않고 적극적 흉관 배액·항생제 치료가 가능하면 <strong>완치 가능한 소수의 흉수 질환 중 하나로 예후 양호<\/strong>.<\/li>\n<li><strong>중피종(Mesothelioma)<\/strong>: 개에서 흉막 79%·심낭 64%·복막 7% 침범(고양이는 드묾). 단기 경계·장기 불량(중앙생존 195일, 1년 생존율 22%).<\/li>\n<li><strong>둔상 기흉<\/strong>: 대부분 짧은 입원으로 예후 양호. 자발성 기흉은 종양이 동반되지 않으면 개에서 양호.<\/li>\n<li><strong>유미흉<\/strong>: 흉관 결찰 시 누락된 분지·측부순환 때문에 재발 가능(흉강경 단독 결찰 시 약 50%).<\/li>\n<\/ul>\n<div>\n<strong>인수공통 및 검사 함정<\/strong>: 악취가 심한 농흉(혐기성균)은 <strong>인수공통감염 위험 때문에 냄새를 직접 맡아 확인하지 마세요<\/strong>. 또한 <strong>흉수 아밀라아제는 개·고양이에서 식도 파열 지표가 아닙니다<\/strong>.\n        <\/div>\n<\/div>", "sources": []}, {"title": "⑥ 참고 교과서 · 가이드라인 출처", "bodyHtml": "<div>\n<h4>실제 인용 원문 파일 (허용 3폴더 내 ≤10 MB)<\/h4>\n<ul>\n<li><code>220_-Pleural_Space_Diseases.pdf<\/code> (Ettinger 9e, Ch. 220, 1.96 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>71_-_Fluid_Analysis_Thoracic_Abdominal_Joint.pdf<\/code> (Ettinger 9e, Ch. 71, 1.48 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>ISCAID_Respiratory (2017).pdf<\/code> (Lappin et al., JVIM 2017, 0.99 MB — <code>교과서/Consensus<\/code>)<\/li>\n<li><code>BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf<\/code> (2.81 MB — <code>교과서 분할/_auto_split<\/code>)<\/li>\n<li><code>PART 03 Advanced Respiratory Support.pdf<\/code> (SACCM 3e, Part III, 4.26 MB — <code>분할/Critical Care<\/code>)<\/li>\n<\/ul>\n<ul><li><code>02 Respiratory System Disorders_part02_p71-149.pdf<\/code> (Nelson &amp; Couto 6e Ch. 23–24, 흉막강·종격동 질환, 흉관·세척·Rutin·자혈패치)<\/li><li><code>PART 02 Respiratory Disorders_part16_p92-98.pdf<\/code> (Small Animal Critical Care Medicine Ch. 29, 흉막강 질환, 긴장성 기흉·재팽창 폐부종·유미흉 기준)<\/li><li><code>33 Respiratory and Thoracic Medicine_part02_p55-72.pdf<\/code> &amp; <code>part03_p73-77.pdf<\/code> (The Cat 2e Ch. 33, 고양이 흉수·농흉·기흉·횡격막탈장)<\/li><\/ul><div><strong>임상 통합 핵심:<\/strong> 흉막강은 내장흉막과 벽측흉막 사이의 잠재 공간으로, 정상 음압(평균 약 -5 cm H₂O) 유지에는 림프관 펌핑이 핵심입니다. <strong>농흉(Pyothorax)<\/strong>은 고양이 내원 시 최대 50%가 정상체온 또는 저체온을 보이므로 발열 부재로 감염을 배제해서는 안 되며, 호기성·혐기성 배양과 감수성 검사가 필수입니다. 단순 흉수천자 단독보다 흉관 장착 후 간헐적 흡인(초기 2시간마다, 흡인압 10–15 cm H₂O) 및 1일 2회 가온 멸균생리식염수 세척이 예후를 개선하며, 문헌상 생존율은 개 평균 83%(29–100%), 고양이 63%(8–100%), 재발률 0–14%로 보고됩니다. <strong>유미흉(Chylothorax)<\/strong>은 흉수 중성지방(TG) ≥ 100 mg/dL 또는 흉수:혈청 TG 비 &gt; 3:1(콜레스테롤은 혈청보다 낮음)로 진단하며, 고양이에서 섬유화 흉막염·심막염이 동반되면 배액 후에도 폐엽이 둥글게 위축되어 재팽창하지 않을 수 있습니다. 내과적 보조제로 Rutin 50–100 mg/kg PO q8h를 시도하며 1–3개월 내 호전이 없으면 수술을 고려합니다. <strong>기흉·횡격막탈장:<\/strong> 긴장성 기흉은 정맥환류 차단으로 급사할 수 있어 방사선 전 즉시 감압이 우선이며, 비수술적 지속 기흉에서는 자혈패치(autologous blood-patch)를 고려합니다. 고양이 횡격막탈장은 초음파 민감도 95%(20/21건), 수술 생존율 82%(28/34건)이며 만성 탈장(&gt;2주)도 쇼크 안정화 후 교정 시 예후가 양호합니다.<\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "1. Pleural Space Diseases 개요", "bodyHtml": "<ul><li>벽측·장측 흉막 사이 액체/공기 축적 → 폐 허탈·정맥환류 감소<\/li><li>긴장성 기흉은 급격히 심정지 진행 / 흉수는 비교적 서서히 진행<\/li><li>만성 흉수는 섬유성 유착으로 좌우 흉강 교통 차단 가능<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "2. 흉수 3대 병태 분류", "bodyHtml": "<ul><li><strong>저단백 여출액<\/strong>: 저알부민혈증(PLN·PLE)·과수액 (무색 투명)<\/li><li><strong>고단백 여출액<\/strong>: 최다 빈도 (CHF·심낭압전·폐엽염전·종양)<\/li><li><strong>삼출액<\/strong>: 농흉·FIP·식도파열·이물<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "3. 고양이 흉수 원인 분포", "bodyHtml": "<ul><li><span>고양이 전용<\/span> 심장병 <strong>41%<\/strong> · 종양 <strong>26%<\/strong> · 농흉 <strong>15%<\/strong><\/li><li>특발성 유미흉 6% · 외상 4% · FIP 3%<\/li><li>FIP 의심: 황색 점성 흉수 + 굴절계 총단백 &gt;2.5 g/dL<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "4. 흉수 천자 및 영상 평가", "bodyHtml": "<ul><li><strong>7–9 늑간<\/strong> 늑연골 결합부 / 환기 개선 <strong>5–30 mL/kg<\/strong> 배액<\/li><li>초음파(CHF 원인 감별): 민감도 86%, 특이도 87%<\/li><li>방사선: 엽간열 확장, 폐엽 가장자리 물결 모양/후퇴<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "5. 검체 처리 및 검사 함정", "bodyHtml": "<ul><li>채취 30–120분 내 <em>in vitro<\/em> 식작용·세포 변성·세균 증식<\/li><li><strong>즉시 직접·침사 도말<\/strong> 제작 필수<\/li><li>타액 아밀라아제 없음 → 식도파열 진단 불가<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "6. 농흉 (Pyothorax) 병태·종차", "bodyHtml": "<ul><li><span>고양이 전용<\/span> URI 폐렴 파급(흡인) &gt; 교상<\/li><li><span>개 전용<\/span> 풀씨/나뭇가지 이물·외상·교상<\/li><li>악취 직접 흡입 금지(인수공통감염 위험)<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "7. 농흉 치료 (ISCAID 2017)", "bodyHtml": "<ul><li>초기 1차: <strong>Enrofloxacin/Marbofloxacin + Penicillin 또는 Clindamycin<\/strong><\/li><li>배양 음성이라도 혐기성균 커버 지속<\/li><li>흉강 내 항생제 직접 주입 <strong>비권장<\/strong><\/li><li>기간: 최소 3주, 이상적 <strong>4–6주<\/strong> (10–14일차 방사선 추적)<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "8. 유미흉 (Chylothorax)", "bodyHtml": "<ul><li>호흡곤란: 고양이 78%, 개 79% / 심음 약화: 고양이 41%, 개 62%<\/li><li>내과(저지방식·rutin·octreotide) 단독 효과 낮음<\/li><li>수술(흉관 결찰 + 심낭절제): 완치율 <strong>50–70%<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "9. 혈흉 (Hemothorax)", "bodyHtml": "<ul><li>정의: 흉수 PCV <strong>&gt;20%<\/strong> 또는 말초 HCT의 <strong>50% 초과<\/strong><\/li><li>호흡곤란보다 <strong>저혈량 징후<\/strong>가 두드러짐<\/li><li>천자 전 응고검사 확인(항응고 쥐약 등), 종양 외 자가수혈 고려<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "10. 기흉 · 중피종 · 예후", "bodyHtml": "<ul><li>기흉 산소 투여 → 질소(78%) 재흡수 촉진<\/li><li>자발성 기흉: 개에서 폐기포/기종 파열 호발(종양 없으면 양호)<\/li><li>중피종: 개 중앙생존 195일, 1년 생존율 22%<\/li><li>농흉: 적극 치료 시 <strong>완치 가능한 양호한 예후<\/strong><\/li><\/ul>"}], "infographics": [{"title": "고양이 전용 흉수 주요 원인 분포 (%)", "html": "<svg aria-label=\"고양이 흉수 원인 분포\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 170\" xmlns=\"http://www.w3.org/2000/svg\">\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"24\">심장병<\/text>\n<rect fill=\"#be185d\" height=\"16\" rx=\"4\" width=\"205\" x=\"86\" y=\"12\"><\/rect>\n<text fill=\"#be185d\" font-size=\"11\" font-weight=\"800\" x=\"298\" y=\"24\">41%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"54\">종양<\/text>\n<rect fill=\"#0f62fe\" height=\"16\" rx=\"4\" width=\"130\" x=\"86\" y=\"42\"><\/rect>\n<text fill=\"#0f62fe\" font-size=\"11\" font-weight=\"800\" x=\"223\" y=\"54\">26%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"84\">농흉<\/text>\n<rect fill=\"#d97706\" height=\"16\" rx=\"4\" width=\"75\" x=\"86\" y=\"72\"><\/rect>\n<text fill=\"#d97706\" font-size=\"11\" font-weight=\"800\" x=\"168\" y=\"84\">15%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"114\">특발 유미흉<\/text>\n<rect fill=\"#0d9488\" height=\"16\" rx=\"4\" width=\"30\" x=\"86\" y=\"102\"><\/rect>\n<text fill=\"#0d9488\" font-size=\"11\" font-weight=\"800\" x=\"123\" y=\"114\">6%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"144\">외상 / FIP<\/text>\n<rect fill=\"#64748b\" height=\"16\" rx=\"4\" width=\"20\" x=\"86\" y=\"132\"><\/rect>\n<rect fill=\"#94a3b8\" height=\"16\" rx=\"4\" width=\"15\" x=\"110\" y=\"132\"><\/rect>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"800\" x=\"132\" y=\"144\">4% / 3%<\/text>\n<\/svg>", "caption": ""}, {"title": "흉막강 질환 핵심 진단·처치 알고리즘", "html": "<svg aria-label=\"흉막강 진단 및 처치 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 156\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#dbeafe\" height=\"44\" rx=\"8\" stroke=\"#1d4ed8\" width=\"106\" x=\"8\" y=\"8\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"61\" y=\"27\">1. 흉수천자<\/text>\n<text fill=\"#1e40af\" font-size=\"8.4\" text-anchor=\"middle\" x=\"61\" y=\"41\">7–9 늑간 · 5–30 mL/kg<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"114\" x2=\"127\" y1=\"30\" y2=\"30\"><\/line>\n<rect fill=\"#d1fae5\" height=\"44\" rx=\"8\" stroke=\"#047857\" width=\"106\" x=\"127\" y=\"8\"><\/rect>\n<text fill=\"#065f46\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"27\">2. 즉시 도말·분석<\/text>\n<text fill=\"#065f46\" font-size=\"8.4\" text-anchor=\"middle\" x=\"180\" y=\"41\">30–120분 내 변성 주의<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"233\" x2=\"246\" y1=\"30\" y2=\"30\"><\/line>\n<rect fill=\"#fef3c7\" height=\"44\" rx=\"8\" stroke=\"#d97706\" width=\"106\" x=\"246\" y=\"8\"><\/rect>\n<text fill=\"#92400e\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"299\" y=\"27\">3. 원인별 치료<\/text>\n<text fill=\"#78350f\" font-size=\"8.4\" text-anchor=\"middle\" x=\"299\" y=\"41\">배액·항생제·수술·산소<\/text>\n<rect fill=\"#fee2e2\" height=\"40\" rx=\"8\" stroke=\"#dc2626\" width=\"166\" x=\"8\" y=\"64\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"91\" y=\"81\">농흉 (ISCAID 2017)<\/text>\n<text fill=\"#7f1d1d\" font-size=\"8.2\" text-anchor=\"middle\" x=\"91\" y=\"95\">FQ + Penicillin/Clinda · 4–6주<\/text>\n<rect fill=\"#e6f7f5\" height=\"40\" rx=\"8\" stroke=\"#0d9488\" width=\"166\" x=\"186\" y=\"64\"><\/rect>\n<text fill=\"#115e59\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"269\" y=\"81\">유미흉 (Chylothorax)<\/text>\n<text fill=\"#134e4a\" font-size=\"8.2\" text-anchor=\"middle\" x=\"269\" y=\"95\">흉관 결찰+심낭절제 (완치 50–70%)<\/text>\n<rect fill=\"#fce7f3\" height=\"36\" rx=\"8\" stroke=\"#be185d\" width=\"166\" x=\"8\" y=\"112\"><\/rect>\n<text fill=\"#9d174d\" font-size=\"8.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"91\" y=\"134\">혈흉: PCV &gt;20% (말초 &gt;50%)<\/text>\n<rect fill=\"#f1f5f9\" height=\"36\" rx=\"8\" stroke=\"#64748b\" width=\"166\" x=\"186\" y=\"112\"><\/rect>\n<text fill=\"#334155\" font-size=\"8.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"269\" y=\"134\">흉관 제거: &lt;2 mL/kg/day<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf", "loc": "", "quote": ""}, {"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "ISCAID_Respiratory (2017).pdf", "loc": "", "quote": ""}, {"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf", "loc": "", "quote": ""}, {"src": "71_-_Fluid_Analysis_Thoracic_Abdominal_Joint.pdf", "loc": "", "quote": ""}, {"src": "ISCAID_Respiratory (2017).pdf", "loc": "", "quote": ""}, {"src": "220_-Pleural_Space_Diseases.pdf", "loc": "", "quote": ""}, {"src": "PART 03 Advanced Respiratory Support.pdf", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Pleural Space Diseases", "subtitle": "흉수 분류·농흉 항생제(ISCAID 2017)·유미흉·혈흉·기흉의 종별 차이와 응급 처치 핵심을 점검하세요.", "date": "2026-12-28 (오후)", "session": "오후", "system": "호흡기", "species": "", "rowNum": 36, "references": "Ettinger 9e Ch.220, Ch.71; ISCAID Respiratory (2017); 02 Respiratory System Disorders_part02_p71-149.pdf (Nelson & Couto 6e Ch.23-24); PART 02 Respiratory Disorders_part16_p92-98.pdf (Critical Care Ch.29); 33 Respiratory and Thoracic Medicine_part02_p55-72.pdf & part03_p73-77.pdf (The Cat 2e Ch.33)", "cards": [{"tag": "개·고양이 공통", "q": "흉수 천자(Thoracocentesis)의 표준 천자 부위와 환기 개선에 보통 필요한 배액량은?", "qHtml": "흉수 천자(Thoracocentesis)의 표준 천자 부위와 환기 개선에 보통 필요한 배액량은?", "a": "제 7–9 늑간 의 늑연골 결합부(costochondral junction) 부근에서 시행하며, 환기 역학 개선에는 보통 5–30 mL/kg 배액이 필요합니다. (Ettinger Ch.220)", "aHtml": "제 <strong>7–9 늑간<\/strong>의 늑연골 결합부(costochondral junction) 부근에서 시행하며, 환기 역학 개선에는 보통 <strong>5–30 mL/kg<\/strong> 배액이 필요합니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 흉수에서 가장 흔한 원인 3가지 비율은?", "qHtml": "고양이 흉수에서 가장 흔한 원인 3가지 비율은?", "a": "심장병 41% , 종양 26% , 농흉 15% 순이며, 그 외 특발성 유미흉 6%, 외상 4%, FIP 3%입니다. (Ettinger Ch.220)", "aHtml": "<strong>심장병 41%<\/strong>, <strong>종양 26%<\/strong>, <strong>농흉 15%<\/strong> 순이며, 그 외 특발성 유미흉 6%, 외상 4%, FIP 3%입니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "ISCAID 2017 기준 개·고양이 농흉(Pyothorax)의 초기 1차 비경구 항생제 조합과 흉강 내 주입 권고 여부는?", "qHtml": "ISCAID 2017 기준 개·고양이 농흉(Pyothorax)의 초기 1차 비경구 항생제 조합과 흉강 내 주입 권고 여부는?", "a": "플루오로퀴놀론(enrofloxacin/marbofloxacin) + 페니실린 또는 clindamycin 병용. 흉강 내 항생제 직접 주입은 근거 부족으로 권장하지 않습니다 .", "aHtml": "<strong>플루오로퀴놀론(enrofloxacin/marbofloxacin) + 페니실린 또는 clindamycin<\/strong> 병용. 흉강 내 항생제 직접 주입은 근거 부족으로 <strong>권장하지 않습니다<\/strong>.", "sub": "", "sources": []}, {"tag": "고양이 전용", "q": "고양이 농흉에서 최근 교상보다 더 흔한 감염 경로와 권장 항생제 투여 기간은?", "qHtml": "고양이 농흉에서 최근 교상보다 더 흔한 감염 경로와 권장 항생제 투여 기간은?", "a": "상부호흡기 감염으로부터의 폐렴 파급(흡인) 이 교상보다 흔하며, 항생제는 최소 3주, 이상적으로 4–6주 투여합니다. (Ettinger Ch.220, ISCAID 2017)", "aHtml": "상부호흡기 감염으로부터의 <strong>폐렴 파급(흡인)<\/strong>이 교상보다 흔하며, 항생제는 최소 3주, 이상적으로 <strong>4–6주<\/strong> 투여합니다. (Ettinger Ch.220, ISCAID 2017)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "혈흉(Hemothorax)의 진단 기준(PCV)과 빈혈 동반 개에서 천자 전 확인해야 할 것은?", "qHtml": "혈흉(Hemothorax)의 진단 기준(PCV)과 빈혈 동반 개에서 천자 전 확인해야 할 것은?", "a": "흉수 PCV >20% 또는 말초혈액 HCT의 50% 초과 . 빈혈 동반 개는 항응고 쥐약 등 감별을 위해 천자 전 응고 검사 확인이 권장됩니다.", "aHtml": "흉수 PCV <strong>&gt;20%<\/strong> 또는 말초혈액 HCT의 <strong>50% 초과<\/strong>. 빈혈 동반 개는 항응고 쥐약 등 감별을 위해 천자 전 <strong>응고 검사<\/strong> 확인이 권장됩니다.", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "개·고양이에서 흉수 아밀라아제로 식도 파열을 진단할 수 없는 이유는?", "qHtml": "개·고양이에서 흉수 아밀라아제로 식도 파열을 진단할 수 없는 이유는?", "a": "개와 고양이는 사람과 달리 타액 아밀라아제(salivary amylase)를 생성하지 않기 때문 입니다. (Ettinger Ch.220)", "aHtml": "개와 고양이는 사람과 달리 <strong>타액 아밀라아제(salivary amylase)를 생성하지 않기 때문<\/strong>입니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "기흉 환자에서 산소 투여가 흉막강 내 공기 흡수를 돕는 기전은?", "qHtml": "기흉 환자에서 산소 투여가 흉막강 내 공기 흡수를 돕는 기전은?", "a": "공기의 78%는 질소입니다. 산소 투여 시 주변 조직의 질소 분압이 낮아져 흉막강 내 질소의 재흡수가 촉진 됩니다. (Ettinger Ch.220)", "aHtml": "공기의 78%는 질소입니다. 산소 투여 시 주변 조직의 질소 분압이 낮아져 <strong>흉막강 내 질소의 재흡수가 촉진<\/strong>됩니다. (Ettinger Ch.220)", "sub": "", "sources": []}, {"tag": "개·고양이 공통", "q": "농흉 등에서 장착한 흉관(chest tube)을 제거할 수 있는 일반적인 배액량 기준은?", "qHtml": "농흉 등에서 장착한 흉관(chest tube)을 제거할 수 있는 일반적인 배액량 기준은?", "a": "관 자체 자극으로 생기는 소량인 <2 mL/kg/day 이하로 감소하고 더 이상 유의한 배액이 없을 때 제거합니다. (Ettinger Ch.220)", "aHtml": "관 자체 자극으로 생기는 소량인 <strong>&lt;2 mL/kg/day<\/strong> 이하로 감소하고 더 이상 유의한 배액이 없을 때 제거합니다. (Ettinger Ch.220)", "sub": "", "sources": []}], "summary": [{"title": "① 정의 및 병태생리", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span>흉막강(pleural space)은 벽측·장측 흉막 사이의 잠재 공간이며, 액체나 공기가 축적되면 폐 실질 허탈과 정맥환류 저하로 심박출량 감소 및 급성 호흡부전을 유발합니다.\n          \n<\/p>\n<ul>\n<li><strong>긴장성 기흉 vs 흉수<\/strong>: 긴장성 기흉은 흉막강 내 압력이 급상승해 빠르게 심박출량 감소·심정지로 진행하는 반면, 흉수는 비교적 서서히 축적됩니다.<\/li>\n<li><strong>만성 흉수<\/strong>: 섬유성 유착을 형성해 개·고양이의 정상적인 좌우 흉강 교통(communication)이 차단될 수 있습니다.<\/li>\n<li><strong>3대 흉수 병태 분류<\/strong>: 저단백 여출액(저알부민혈증·PLN·PLE), 고단백 여출액(개·고양이 최다 — CHF·심낭압전·폐엽염전·종양), 삼출액(농흉·FIP·식도파열·이물).<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "220_-Pleural_Space_Diseases.pdf", "loc": "", "excerpt": ""}, {"source": "BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf", "loc": "", "excerpt": ""}]}, {"title": "② 주요 임상증상 및 감별진단", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>질환<\/th><th><span>고양이 전용<\/span> 분포/특징<\/th><th><span>개 전용<\/span> 주요 원인/특징<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>전체 흉수 원인<\/strong><\/td><td>심장병 <strong>41%<\/strong>, 종양 <strong>26%<\/strong>, 농흉 <strong>15%<\/strong>, 특발성 유미흉 <strong>6%<\/strong>, 외상 4%, FIP 3%<\/td><td>고단백 여출액(CHF·종양·폐엽염전)이 흔하며, 농흉·혈흉·특발성 유미흉 감별 필수<\/td><\/tr>\n<tr><td><strong>농흉 (Pyothorax)<\/strong><\/td><td>상부호흡기 감염 후 <strong>폐렴 파급(흡인)<\/strong>이 교상보다 흔함. 구강 혐기성균 + <em>Pasteurella<\/em>·<em>Mycoplasma<\/em><\/td><td><strong>이물 이동(풀씨/나뭇가지)<\/strong>·외상·교상. 혼합 혐기성균 + 장내세균(<em>E. coli<\/em>, <em>Klebsiella<\/em>)<\/td><\/tr>\n<tr><td><strong>유미흉 (Chylothorax)<\/strong><\/td><td>호흡곤란 78%, 11%는 기침만 호소. <strong>심음 약화 41%<\/strong>. 평균 중성지방 1,464 mg/dL<\/td><td>호흡곤란 79%, <strong>심음 약화 62%<\/strong>. 약 50%는 특발성<\/td><\/tr>\n<tr><td><strong>자발성 기흉<\/strong><\/td><td>개보다 드물고 기저 병변(종양·천식 등)과 연관<\/td><td><strong>폐기포/기종(blebs/bullae) 파열<\/strong>이 주원인 (허스키·골든 리트리버 호발)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n\n<p><strong>혈흉(Hemothorax)<\/strong>: 흉수 PCV <strong>&gt;20%<\/strong> 또는 말초혈액 HCT의 <strong>50% 초과<\/strong>로 정의하며, 호흡곤란보다 <strong>저혈량 징후<\/strong>가 더 두드러집니다. 빈혈 동반 개에서는 흉수 천자 전 응고 검사(항응고 쥐약 등) 확인이 권장됩니다.<\/p>\n<\/div>", "sources": [{"source": "220_-Pleural_Space_Diseases.pdf", "loc": "", "excerpt": ""}, {"source": "ISCAID_Respiratory (2017).pdf", "loc": "", "excerpt": ""}]}, {"title": "③ 진단 기준 및 알고리즘", "bodyHtml": "<div>\n<ul>\n<li><strong>흉수 천자(Thoracocentesis)<\/strong>: 제 <strong>7–9 늑간<\/strong>의 늑연골 결합부(costochondral junction) 부근에서 시행. 환기 역학 개선에 보통 <strong>5–30 mL/kg<\/strong> 배액이 필요하며, 진단적 목적으로는 소량으로도 충분합니다. <\/li>\n<li><strong>영상 평가<\/strong>: 심부전 원인 흉수 감별 초음파 소견은 민감도 86%, 특이도 87%. 방사선상 엽간열(interlobar fissure) 확장, 폐엽 가장자리 둥근/물결 모양(scalloping) 및 흉벽으로부터 후퇴가 특징입니다. <\/li>\n<li><strong>흉수 검체 처리 주의<\/strong>: 채취 후 30–120분 내 <em>in vitro<\/em> 식작용·세포 변성(호중구 팽창)·세균 증식이 일어날 수 있으므로 <strong>즉시 직접 도말 및 침사 도말<\/strong>(저세포성 의심 시)을 제작합니다. <\/li>\n<li><strong>특수 검사<\/strong>: FIP 의심 시 투명~약혼탁 황색 점성 흉수 및 <strong>굴절계 총단백 &gt;2.5 g/dL<\/strong> 확인. 유미흉은 원심 후 상층액 혼탁 + 중성지방 상승 확인. 개·고양이는 타액 아밀라아제가 없어 <strong>흉수 아밀라아제로 식도 파열을 진단할 수 없습니다<\/strong>.<\/li>\n<li><strong>농흉 배양<\/strong>: 세포검사 + 호기성/혐기성 배양(+고양이는 <em>Mycoplasma<\/em> 배양) 및 <em>Actinomyces<\/em>·<em>Nocardia<\/em> 의심 시 검사실에 사전 고지.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "220_-Pleural_Space_Diseases.pdf", "loc": "", "excerpt": ""}, {"source": "BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf", "loc": "", "excerpt": ""}, {"source": "71_-_Fluid_Analysis_Thoracic_Abdominal_Joint.pdf", "loc": "", "excerpt": ""}]}, {"title": "④ 치료 프로토콜 (항생제·배액·수술·산소)", "bodyHtml": "<div>\n<h4>1) 농흉(Pyothorax) — ISCAID 2017 권고<\/h4>\n<ul>\n<li><strong>초기 1차 정맥 항생제<\/strong>: 배양 결과 대기 중 <strong>비경구 플루오로퀴놀론(enrofloxacin 또는 marbofloxacin) + 페니실린 또는 clindamycin<\/strong> 병용. <\/li>\n<li><strong>혐기성균 커버 유지<\/strong>: 배양에서 음성이라도 까다로운(fastidious) 혐기성균 가능성 때문에 <strong>혐기성균 항균제는 지속<\/strong>합니다.<\/li>\n<li><strong>흉강 내 항생제 직접 주입<\/strong>: 근거 부족으로 <strong>권장하지 않습니다<\/strong>.<\/li>\n<li><strong>배액 및 치료 기간<\/strong>: IV 수액 + <strong>흉관(chest tube) 장착 및 간헐적/지속적 흡인<\/strong>(세척 병행 가능). 흉관 배액량이 <strong>&lt;2 mL/kg/day<\/strong>(관 자극 수준의 소량) 이하로 감소하면 제거 검토. 고양이는 최소 3주, 이상적으로 <strong>4–6주<\/strong> 항생제 투여 및 치료 <strong>10–14일차·종료 시<\/strong> 추적 방사선 촬영 권장.<\/li>\n<\/ul>\n<h4>2) 유미흉 · 혈흉 · 기흉 치료<\/h4>\n<ul>\n<li><strong>유미흉<\/strong>: 내과 관리(저지방식·rutin·octreotide)만으로는 효과가 드물며, <strong>흉관 결찰(thoracic duct ligation) + 횡격막하 심낭절제술<\/strong> 등 수술적 접근을 선호합니다(완치율 <strong>50–70%<\/strong>, 개 중앙생존 774일).<\/li>\n<li><strong>혈흉<\/strong>: 원인 교정(비타민 K, 응고인자 혈장/적혈구 수혈). 종양이 아닌 경우 자가수혈 고려 가능하며, 환기에 지장 없는 소량 출혈은 자연 흡수 대기.<\/li>\n<li><strong>기흉<\/strong>: <strong>산소 투여<\/strong> 시 주변 조직의 질소 분압이 낮아져 흉막강 내 질소(공기의 78%) 재흡수가 촉진됩니다. 종괴/기포 파열 자발성 기흉은 수술(폐엽절제술) 권장. <\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ISCAID_Respiratory (2017).pdf", "loc": "", "excerpt": ""}, {"source": "220_-Pleural_Space_Diseases.pdf", "loc": "", "excerpt": ""}, {"source": "PART 03 Advanced Respiratory Support.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑤ 합병증 · 예후 및 임상 포인트", "bodyHtml": "<div>\n<ul>\n<li><strong>농흉 예후<\/strong>: 빈사 상태로 내원하지 않고 적극적 흉관 배액·항생제 치료가 가능하면 <strong>완치 가능한 소수의 흉수 질환 중 하나로 예후 양호<\/strong>.<\/li>\n<li><strong>중피종(Mesothelioma)<\/strong>: 개에서 흉막 79%·심낭 64%·복막 7% 침범(고양이는 드묾). 단기 경계·장기 불량(중앙생존 195일, 1년 생존율 22%).<\/li>\n<li><strong>둔상 기흉<\/strong>: 대부분 짧은 입원으로 예후 양호. 자발성 기흉은 종양이 동반되지 않으면 개에서 양호.<\/li>\n<li><strong>유미흉<\/strong>: 흉관 결찰 시 누락된 분지·측부순환 때문에 재발 가능(흉강경 단독 결찰 시 약 50%).<\/li>\n<\/ul>\n<div>\n<strong>인수공통 및 검사 함정<\/strong>: 악취가 심한 농흉(혐기성균)은 <strong>인수공통감염 위험 때문에 냄새를 직접 맡아 확인하지 마세요<\/strong>. 또한 <strong>흉수 아밀라아제는 개·고양이에서 식도 파열 지표가 아닙니다<\/strong>.\n        <\/div>\n<\/div>", "sources": []}, {"title": "⑥ 참고 교과서 · 가이드라인 출처", "bodyHtml": "<div>\n<h4>실제 인용 원문 파일 (허용 3폴더 내 ≤10 MB)<\/h4>\n<ul>\n<li><code>220_-Pleural_Space_Diseases.pdf<\/code> (Ettinger 9e, Ch. 220, 1.96 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>71_-_Fluid_Analysis_Thoracic_Abdominal_Joint.pdf<\/code> (Ettinger 9e, Ch. 71, 1.48 MB — <code>분할/Ettinger<\/code>)<\/li>\n<li><code>ISCAID_Respiratory (2017).pdf<\/code> (Lappin et al., JVIM 2017, 0.99 MB — <code>교과서/Consensus<\/code>)<\/li>\n<li><code>BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf<\/code> (2.81 MB — <code>교과서 분할/_auto_split<\/code>)<\/li>\n<li><code>PART 03 Advanced Respiratory Support.pdf<\/code> (SACCM 3e, Part III, 4.26 MB — <code>분할/Critical Care<\/code>)<\/li>\n<\/ul>\n<ul><li><code>02 Respiratory System Disorders_part02_p71-149.pdf<\/code> (Nelson &amp; Couto 6e Ch. 23–24, 흉막강·종격동 질환, 흉관·세척·Rutin·자혈패치)<\/li><li><code>PART 02 Respiratory Disorders_part16_p92-98.pdf<\/code> (Small Animal Critical Care Medicine Ch. 29, 흉막강 질환, 긴장성 기흉·재팽창 폐부종·유미흉 기준)<\/li><li><code>33 Respiratory and Thoracic Medicine_part02_p55-72.pdf<\/code> &amp; <code>part03_p73-77.pdf<\/code> (The Cat 2e Ch. 33, 고양이 흉수·농흉·기흉·횡격막탈장)<\/li><\/ul><div><strong>임상 통합 핵심:<\/strong> 흉막강은 내장흉막과 벽측흉막 사이의 잠재 공간으로, 정상 음압(평균 약 -5 cm H₂O) 유지에는 림프관 펌핑이 핵심입니다. <strong>농흉(Pyothorax)<\/strong>은 고양이 내원 시 최대 50%가 정상체온 또는 저체온을 보이므로 발열 부재로 감염을 배제해서는 안 되며, 호기성·혐기성 배양과 감수성 검사가 필수입니다. 단순 흉수천자 단독보다 흉관 장착 후 간헐적 흡인(초기 2시간마다, 흡인압 10–15 cm H₂O) 및 1일 2회 가온 멸균생리식염수 세척이 예후를 개선하며, 문헌상 생존율은 개 평균 83%(29–100%), 고양이 63%(8–100%), 재발률 0–14%로 보고됩니다. <strong>유미흉(Chylothorax)<\/strong>은 흉수 중성지방(TG) ≥ 100 mg/dL 또는 흉수:혈청 TG 비 &gt; 3:1(콜레스테롤은 혈청보다 낮음)로 진단하며, 고양이에서 섬유화 흉막염·심막염이 동반되면 배액 후에도 폐엽이 둥글게 위축되어 재팽창하지 않을 수 있습니다. 내과적 보조제로 Rutin 50–100 mg/kg PO q8h를 시도하며 1–3개월 내 호전이 없으면 수술을 고려합니다. <strong>기흉·횡격막탈장:<\/strong> 긴장성 기흉은 정맥환류 차단으로 급사할 수 있어 방사선 전 즉시 감압이 우선이며, 비수술적 지속 기흉에서는 자혈패치(autologous blood-patch)를 고려합니다. 고양이 횡격막탈장은 초음파 민감도 95%(20/21건), 수술 생존율 82%(28/34건)이며 만성 탈장(&gt;2주)도 쇼크 안정화 후 교정 시 예후가 양호합니다.<\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "1. Pleural Space Diseases 개요", "bodyHtml": "<ul><li>벽측·장측 흉막 사이 액체/공기 축적 → 폐 허탈·정맥환류 감소<\/li><li>긴장성 기흉은 급격히 심정지 진행 / 흉수는 비교적 서서히 진행<\/li><li>만성 흉수는 섬유성 유착으로 좌우 흉강 교통 차단 가능<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "2. 흉수 3대 병태 분류", "bodyHtml": "<ul><li><strong>저단백 여출액<\/strong>: 저알부민혈증(PLN·PLE)·과수액 (무색 투명)<\/li><li><strong>고단백 여출액<\/strong>: 최다 빈도 (CHF·심낭압전·폐엽염전·종양)<\/li><li><strong>삼출액<\/strong>: 농흉·FIP·식도파열·이물<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "3. 고양이 흉수 원인 분포", "bodyHtml": "<ul><li><span>고양이 전용<\/span> 심장병 <strong>41%<\/strong> · 종양 <strong>26%<\/strong> · 농흉 <strong>15%<\/strong><\/li><li>특발성 유미흉 6% · 외상 4% · FIP 3%<\/li><li>FIP 의심: 황색 점성 흉수 + 굴절계 총단백 &gt;2.5 g/dL<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "4. 흉수 천자 및 영상 평가", "bodyHtml": "<ul><li><strong>7–9 늑간<\/strong> 늑연골 결합부 / 환기 개선 <strong>5–30 mL/kg<\/strong> 배액<\/li><li>초음파(CHF 원인 감별): 민감도 86%, 특이도 87%<\/li><li>방사선: 엽간열 확장, 폐엽 가장자리 물결 모양/후퇴<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "5. 검체 처리 및 검사 함정", "bodyHtml": "<ul><li>채취 30–120분 내 <em>in vitro<\/em> 식작용·세포 변성·세균 증식<\/li><li><strong>즉시 직접·침사 도말<\/strong> 제작 필수<\/li><li>타액 아밀라아제 없음 → 식도파열 진단 불가<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "6. 농흉 (Pyothorax) 병태·종차", "bodyHtml": "<ul><li><span>고양이 전용<\/span> URI 폐렴 파급(흡인) &gt; 교상<\/li><li><span>개 전용<\/span> 풀씨/나뭇가지 이물·외상·교상<\/li><li>악취 직접 흡입 금지(인수공통감염 위험)<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "7. 농흉 치료 (ISCAID 2017)", "bodyHtml": "<ul><li>초기 1차: <strong>Enrofloxacin/Marbofloxacin + Penicillin 또는 Clindamycin<\/strong><\/li><li>배양 음성이라도 혐기성균 커버 지속<\/li><li>흉강 내 항생제 직접 주입 <strong>비권장<\/strong><\/li><li>기간: 최소 3주, 이상적 <strong>4–6주<\/strong> (10–14일차 방사선 추적)<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "8. 유미흉 (Chylothorax)", "bodyHtml": "<ul><li>호흡곤란: 고양이 78%, 개 79% / 심음 약화: 고양이 41%, 개 62%<\/li><li>내과(저지방식·rutin·octreotide) 단독 효과 낮음<\/li><li>수술(흉관 결찰 + 심낭절제): 완치율 <strong>50–70%<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "9. 혈흉 (Hemothorax)", "bodyHtml": "<ul><li>정의: 흉수 PCV <strong>&gt;20%<\/strong> 또는 말초 HCT의 <strong>50% 초과<\/strong><\/li><li>호흡곤란보다 <strong>저혈량 징후<\/strong>가 두드러짐<\/li><li>천자 전 응고검사 확인(항응고 쥐약 등), 종양 외 자가수혈 고려<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "10. 기흉 · 중피종 · 예후", "bodyHtml": "<ul><li>기흉 산소 투여 → 질소(78%) 재흡수 촉진<\/li><li>자발성 기흉: 개에서 폐기포/기종 파열 호발(종양 없으면 양호)<\/li><li>중피종: 개 중앙생존 195일, 1년 생존율 22%<\/li><li>농흉: 적극 치료 시 <strong>완치 가능한 양호한 예후<\/strong><\/li><\/ul>"}], "infographics": [{"title": "고양이 전용 흉수 주요 원인 분포 (%)", "html": "<svg aria-label=\"고양이 흉수 원인 분포\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 170\" xmlns=\"http://www.w3.org/2000/svg\">\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"24\">심장병<\/text>\n<rect fill=\"#be185d\" height=\"16\" rx=\"4\" width=\"205\" x=\"86\" y=\"12\"><\/rect>\n<text fill=\"#be185d\" font-size=\"11\" font-weight=\"800\" x=\"298\" y=\"24\">41%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"54\">종양<\/text>\n<rect fill=\"#0f62fe\" height=\"16\" rx=\"4\" width=\"130\" x=\"86\" y=\"42\"><\/rect>\n<text fill=\"#0f62fe\" font-size=\"11\" font-weight=\"800\" x=\"223\" y=\"54\">26%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"84\">농흉<\/text>\n<rect fill=\"#d97706\" height=\"16\" rx=\"4\" width=\"75\" x=\"86\" y=\"72\"><\/rect>\n<text fill=\"#d97706\" font-size=\"11\" font-weight=\"800\" x=\"168\" y=\"84\">15%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"114\">특발 유미흉<\/text>\n<rect fill=\"#0d9488\" height=\"16\" rx=\"4\" width=\"30\" x=\"86\" y=\"102\"><\/rect>\n<text fill=\"#0d9488\" font-size=\"11\" font-weight=\"800\" x=\"123\" y=\"114\">6%<\/text>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"700\" x=\"10\" y=\"144\">외상 / FIP<\/text>\n<rect fill=\"#64748b\" height=\"16\" rx=\"4\" width=\"20\" x=\"86\" y=\"132\"><\/rect>\n<rect fill=\"#94a3b8\" height=\"16\" rx=\"4\" width=\"15\" x=\"110\" y=\"132\"><\/rect>\n<text fill=\"currentColor\" font-size=\"11\" font-weight=\"800\" x=\"132\" y=\"144\">4% / 3%<\/text>\n<\/svg>", "caption": ""}, {"title": "흉막강 질환 핵심 진단·처치 알고리즘", "html": "<svg aria-label=\"흉막강 진단 및 처치 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 156\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#dbeafe\" height=\"44\" rx=\"8\" stroke=\"#1d4ed8\" width=\"106\" x=\"8\" y=\"8\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"61\" y=\"27\">1. 흉수천자<\/text>\n<text fill=\"#1e40af\" font-size=\"8.4\" text-anchor=\"middle\" x=\"61\" y=\"41\">7–9 늑간 · 5–30 mL/kg<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"114\" x2=\"127\" y1=\"30\" y2=\"30\"><\/line>\n<rect fill=\"#d1fae5\" height=\"44\" rx=\"8\" stroke=\"#047857\" width=\"106\" x=\"127\" y=\"8\"><\/rect>\n<text fill=\"#065f46\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"27\">2. 즉시 도말·분석<\/text>\n<text fill=\"#065f46\" font-size=\"8.4\" text-anchor=\"middle\" x=\"180\" y=\"41\">30–120분 내 변성 주의<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"233\" x2=\"246\" y1=\"30\" y2=\"30\"><\/line>\n<rect fill=\"#fef3c7\" height=\"44\" rx=\"8\" stroke=\"#d97706\" width=\"106\" x=\"246\" y=\"8\"><\/rect>\n<text fill=\"#92400e\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"299\" y=\"27\">3. 원인별 치료<\/text>\n<text fill=\"#78350f\" font-size=\"8.4\" text-anchor=\"middle\" x=\"299\" y=\"41\">배액·항생제·수술·산소<\/text>\n<rect fill=\"#fee2e2\" height=\"40\" rx=\"8\" stroke=\"#dc2626\" width=\"166\" x=\"8\" y=\"64\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"91\" y=\"81\">농흉 (ISCAID 2017)<\/text>\n<text fill=\"#7f1d1d\" font-size=\"8.2\" text-anchor=\"middle\" x=\"91\" y=\"95\">FQ + Penicillin/Clinda · 4–6주<\/text>\n<rect fill=\"#e6f7f5\" height=\"40\" rx=\"8\" stroke=\"#0d9488\" width=\"166\" x=\"186\" y=\"64\"><\/rect>\n<text fill=\"#115e59\" font-size=\"9.5\" font-weight=\"800\" text-anchor=\"middle\" x=\"269\" y=\"81\">유미흉 (Chylothorax)<\/text>\n<text fill=\"#134e4a\" font-size=\"8.2\" text-anchor=\"middle\" x=\"269\" y=\"95\">흉관 결찰+심낭절제 (완치 50–70%)<\/text>\n<rect fill=\"#fce7f3\" height=\"36\" rx=\"8\" stroke=\"#be185d\" width=\"166\" x=\"8\" y=\"112\"><\/rect>\n<text fill=\"#9d174d\" font-size=\"8.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"91\" y=\"134\">혈흉: PCV &gt;20% (말초 &gt;50%)<\/text>\n<rect fill=\"#f1f5f9\" height=\"36\" rx=\"8\" stroke=\"#64748b\" width=\"166\" x=\"186\" y=\"112\"><\/rect>\n<text fill=\"#334155\" font-size=\"8.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"269\" y=\"134\">흉관 제거: &lt;2 mL/kg/day<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "220_-Pleural_Space_Diseases.pdf", "loc": "", "excerpt": ""}, {"source": "BSAVA Manual of Canine and Feline Thoracic Imaging, 2nd Edition (VetBooks.ir)_part14_p334-363.pdf", "loc": "", "excerpt": ""}, {"source": "ISCAID_Respiratory (2017).pdf", "loc": "", "excerpt": ""}, {"source": "71_-_Fluid_Analysis_Thoracic_Abdominal_Joint.pdf", "loc": "", "excerpt": ""}, {"source": "PART 03 Advanced Respiratory Support.pdf", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

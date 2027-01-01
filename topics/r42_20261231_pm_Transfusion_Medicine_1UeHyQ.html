@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Transfusion Medicine", "subtitle": "내과 데일리 스터디 · 혈액·면역 · 2026-12-31 (오후) · 개·고양이 공통", "date": "2026-12-31 (오후)", "session": "오후", "system": "혈액·면역", "species": "개·고양이 공통", "rowNum": 42, "references": "13 Hematology.pdf (Nelson & Couto 6e Ch.82); 124_-_Bleeding_Crisis.pdf (Ettinger 9e Ch.124); AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf; AVHTM_Transfusion 2. Prevention and monitoring.pdf; AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf; Transfusion_Reactions.pdf [전원 10 MB 이하 직접 열람]", "cards": [{"tag": "혈액형 · 개 vs 고양이", "q": "개와 고양이에서 자연 발생 동종항체(naturally occurring alloantibodies)의 핵심 차이는?", "qHtml": "개와 고양이에서 자연 발생 동종항체(naturally occurring alloantibodies)의 핵심 차이는?", "a": "개는 대부분 DEA 항원에 자연항체가 없어 첫 비적합 수혈 시 급성 용혈이 극히 드물다. 반면 고양이는 B형이 강한 anti-A 항체를 보유해 A형 혈액 수혈 시 치명적 급성 용혈 반응을 일으킨다.", "aHtml": "개는 대부분 DEA 항원에 자연항체가 없어 첫 비적합 수혈 시 급성 용혈이 극히 드물다. 반면 고양이는 B형이 강한 anti-A 항체를 보유해 A형 혈액 수혈 시 치명적 급성 용혈 반응을 일으킨다.", "sub": "Nelson 6e · Ettinger 9e", "sources": []}, {"tag": "고양이 전용 · 품종 소인", "q": "고양이에서 B형 혈액형 비율이 30% 이상인 대표 품종과 혈액형 검사 필수 이유는?", "qHtml": "고양이에서 B형 혈액형 비율이 30% 이상인 대표 품종과 혈액형 검사 필수 이유는?", "a": "British Shorthair와 Devon Rex는 B형 비율이 30%를 넘는다(15–30%: Abyssinian, Birman, Himalayan, Persian, Scottish Fold, Somali). 치명적 수혈 반응뿐 아니라 신생아 용혈증 예방을 위해서도 혈액형 확인이 필수다.", "aHtml": "British Shorthair와 Devon Rex는 B형 비율이 30%를 넘는다(15–30%: Abyssinian, Birman, Himalayan, Persian, Scottish Fold, Somali). 치명적 수혈 반응뿐 아니라 신생아 용혈증 예방을 위해서도 혈액형 확인이 필수다.", "sub": "Nelson 6e", "sources": []}, {"tag": "교차시험 · 개·고양이 공통", "q": "교차적합시험(Crossmatch)에서 Major와 Minor의 차이와 시행 적응증은?", "qHtml": "교차적합시험(Crossmatch)에서 Major와 Minor의 차이와 시행 적응증은?", "a": "Major는 수혈자 혈장 + 공혈자 적혈구, Minor는 공혈자 혈장 + 수혈자 적혈구 반응을 확인한다. 이전 수혈 후 3일 초과, 반응 병력, 이력 불명 환축 및 모든 고양이 수혈 전에 시행을 고려한다.", "aHtml": "Major는 수혈자 혈장 + 공혈자 적혈구, Minor는 공혈자 혈장 + 수혈자 적혈구 반응을 확인한다. 이전 수혈 후 3일 초과, 반응 병력, 이력 불명 환축 및 모든 고양이 수혈 전에 시행을 고려한다.", "sub": "Ettinger 9e · AVHTM 2020 Part 2", "sources": []}, {"tag": "용량 계산 · 개·고양이 공통", "q": "전혈 수혈 시 예상 HCT 상승 공식(개)과 고양이 1유닛 경험칙은?", "qHtml": "전혈 수혈 시 예상 HCT 상승 공식(개)과 고양이 1유닛 경험칙은?", "a": "개에서 공혈자 HCT가 약 40%일 때 전혈 2.2 mL/kg(1 mL/lb) 수혈 시 수혈자 HCT가 약 1% 상승한다. 고양이에서는 전혈/PRBC 1유닛이 보통 HCT를 약 5% 상승시킨다.", "aHtml": "개에서 공혈자 HCT가 약 40%일 때 전혈 2.2 mL/kg(1 mL/lb) 수혈 시 수혈자 HCT가 약 1% 상승한다. 고양이에서는 전혈/PRBC 1유닛이 보통 HCT를 약 5% 상승시킨다.", "sub": "Nelson 6e", "sources": []}, {"tag": "투여 안전 · 개·고양이 공통", "q": "수혈 시 절대 병용하면 안 되는 수액과 실온 노출 허용 시간은?", "qHtml": "수혈 시 절대 병용하면 안 되는 수액과 실온 노출 허용 시간은?", "a": "LRS(락테이트 링거액)는 칼슘이 시트르산과 결합해 응고를 유발하므로 금지하며 0.9% NaCl만 사용한다. 세균 오염 방지를 위해 실온 노출 4–6시간 이내에 완료해야 한다.", "aHtml": "LRS(락테이트 링거액)는 칼슘이 시트르산과 결합해 응고를 유발하므로 금지하며 0.9% NaCl만 사용한다. 세균 오염 방지를 위해 실온 노출 4–6시간 이내에 완료해야 한다.", "sub": "Nelson 6e", "sources": []}, {"tag": "호흡기 수혈 반응 · AVHTM", "q": "TACO와 TRALI의 차이와 이뇨제(furosemide) 사용 원칙은?", "qHtml": "TACO와 TRALI의 차이와 이뇨제(furosemide) 사용 원칙은?", "a": "TACO는 순환 과부하로 인한 심인성 폐부종이고, TRALI는 비심인성 급성 폐손상이다. 감별 전에는 furosemide 단회 투여를 고려할 수 있으나, TRALI로 확진된 뒤에는 이뇨제의 일상적 사용을 권고하지 않는다.", "aHtml": "TACO는 순환 과부하로 인한 심인성 폐부종이고, TRALI는 비심인성 급성 폐손상이다. 감별 전에는 furosemide 단회 투여를 고려할 수 있으나, TRALI로 확진된 뒤에는 이뇨제의 일상적 사용을 권고하지 않는다.", "sub": "AVHTM 2020 Part 3 · Nelson 6e", "sources": []}, {"tag": "응급 대응 · AVHTM", "q": "아나필락시스 수혈 반응과 FNHTR(발열성 비용혈)의 재시작 원칙 차이는?", "qHtml": "아나필락시스 수혈 반응과 FNHTR(발열성 비용혈)의 재시작 원칙 차이는?", "a": "아나필락시스 발생 시 즉시 영구 중단(재시작 절대 금지)하고 epinephrine을 즉시 투여한다. 반면 FNHTR 등 경증 반응은 용혈·오염·TRALI 배제 후 더 느린 속도로 재시작을 고려할 수 있다.", "aHtml": "아나필락시스 발생 시 즉시 영구 중단(재시작 절대 금지)하고 epinephrine을 즉시 투여한다. 반면 FNHTR 등 경증 반응은 용혈·오염·TRALI 배제 후 더 느린 속도로 재시작을 고려할 수 있다.", "sub": "AVHTM 2020 Part 3", "sources": []}, {"tag": "예방 지침 · AVHTM", "q": "AVHTM 2020의 수혈 전 항히스타민제/해열제 일상적 사전 투약에 대한 입장은?", "qHtml": "AVHTM 2020의 수혈 전 항히스타민제/해열제 일상적 사전 투약에 대한 입장은?", "a": "명확한 예방 근거가 부족하므로 모든 환축에 대한 항히스타민제(diphenhydramine) 및 해열제의 일상적 사전 투약을 권고하지 않는다.", "aHtml": "명확한 예방 근거가 부족하므로 모든 환축에 대한 항히스타민제(diphenhydramine) 및 해열제의 일상적 사전 투약을 권고하지 않는다.", "sub": "AVHTM 2020 Part 2", "sources": []}], "summary": [{"title": "① 혈액형 체계 · 자연항체 · 종간 차이", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 안전한 수혈의 출발점은 <strong>혈액형 검사(blood typing)<\/strong>와 <strong>교차적합시험(crossmatching)<\/strong>이다. 개와 고양이는 적혈구 표면 항원뿐 아니라 <strong>자연 발생 동종항체(naturally occurring alloantibodies)<\/strong> 유무에서 결정적인 차이를 보인다. <\/p>\n<div>\n<table>\n<thead>\n<tr><th>구분<\/th><th><span>개 전용<\/span> Canine<\/th><th><span>고양이 전용<\/span> Feline<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>주요 혈액형<\/strong><\/td><td><strong>DEA 1<\/strong> (구 1.1/1.2), 3, 4, 5, 6, 7, 8, <strong>Dal<\/strong>, Kai1/Kai2. 임상 루틴은 <strong>DEA 1<\/strong> 선별.<\/td><td><strong>A, B, AB<\/strong> 체계 및 <strong>Mik<\/strong> / 기타 FEA. 미국 등 대부분 A형(70–100%).<\/td><\/tr>\n<tr><td><strong>자연항체<\/strong><\/td><td>대부분의 DEA 항원에 자연항체 없음(예외: 3, 5, 7 일부 보고). 감작 후 항체 형성 → 첫 비적합 수혈 시 급성 용혈 드묾.<\/td><td><strong>강력한 자연항체 보유!<\/strong> <strong>B형 고양이는 강한 anti-A 항체<\/strong> → A형 혈액 수혈 시 <strong>치명적 급성 용혈 반응<\/strong>. A형은 약한 anti-B.<\/td><\/tr>\n<tr><td><strong>이상적 공혈자<\/strong><\/td><td>DEA 1, 3, 5, 7 음성 &amp; <strong>DEA 4 양성<\/strong> (Greyhound 다수). DEA 1 양성률 약 40–70%(품종·지역차).<\/td><td>반드시 혈액형 일치 공혈자(B형은 <strong>B형만<\/strong>). AB형은 첫 수혈 시 이론상 전형 가능하나 A형 권장.<\/td><\/tr>\n<tr><td><strong>고빈도 품종<\/strong><\/td><td>RRG(Greyhound)는 DEA 1.1 양성률 13.3%로 낮아 공혈견으로 적합.<\/td><td>B형 15–30%: Abyssinian, Birman, Himalayan, Persian, Scottish Fold, Somali. <strong>&gt;30%: British Shorthair, Devon Rex<\/strong>.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div>\n<strong>이종 수혈(개→고양이) 금지 권고:<\/strong> 일부 응급 상황에서 개 혈액을 고양이에 수혈하기도 하지만, 개에는 고양이 적혈구에 대한 강력한 자연항체가 존재함이 입증되어 <strong>강하게 권장되지 않는다<\/strong>(Nelson 6e). \n<\/div>\n<\/div>", "sources": [{"src": "13 Hematology.pdf", "loc": "", "quote": ""}, {"src": "124_-_Bleeding_Crisis.pdf", "loc": "", "quote": ""}]}, {"title": "② 교차적합시험(Crossmatch) · 수혈 전 확인", "bodyHtml": "<div>\n<ul>\n<li><strong>적응증:<\/strong> <span>개·고양이 공통<\/span> 이전 수혈 후 <strong>3일 초과 경과<\/strong>한 환축, 과거 수혈 반응 병력이 있거나 수혈 이력을 모르는 환축, 그리고 <span>고양이 전용<\/span> <strong>모든 고양이 수혈 전<\/strong>에는 혈액형 검사와 함께 교차적합시험(특히 Major)을 고려한다. <\/li>\n<li><strong>Major vs Minor Crossmatch:<\/strong> <strong>Major<\/strong>는 수혈자 혈장(항체) + 공혈자 적혈구(항원)를 확인해 치명적 용혈을 예방하며, <strong>Minor<\/strong>는 공혈자 혈장 + 수혈자 적혈구 반응을 확인한다. AVHTM 2020은 혈장 제제 수혈 전 Minor crossmatch의 일상적 시행 여부에 대해서는 뚜렷한 권고를 보류하고, <strong>적혈구 수혈 시 혈액형 일치 + Major crossmatch<\/strong>를 제안한다(초회 개 수혈 중 감작 위험이 없는 경우 예외 가능).<\/li>\n<li><strong>현장 키트:<\/strong> 개 DEA 1.1 및 고양이 A/B용 카드(RapidVet-H)와 겔/면역크로마토그래피(Alvedia Quick-Test)가 검증되어 있다. 단, 자가응집이 심한 IMHA 환축은 세척 적혈구로 확인해야 하며 교차적합시험이 모든 부작용을 100% 배제하진 못한다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "124_-_Bleeding_Crisis.pdf", "loc": "", "quote": ""}, {"src": "AVHTM_Transfusion 2. Prevention and monitoring.pdf", "loc": "", "quote": ""}, {"src": "13 Hematology.pdf", "loc": "", "quote": ""}]}, {"title": "③ 혈액 제제 선택 · 수혈량 공식 · 투여 원칙", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>제제<\/th><th>핵심 성분<\/th><th>주요 적응증<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Fresh Whole Blood (FWB)<\/strong><\/td><td>적혈구 + 혈장단백 + 일부 혈소판<\/td><td>급성 대량 출혈(저혈량성 빈혈), 복합 지혈장애<\/td><\/tr>\n<tr><td><strong>Packed RBCs (PRBCs)<\/strong><\/td><td>농축 적혈구 (± 백혈구)<\/td><td><strong>정상혈량성 빈혈<\/strong>, 심부전·과부하 위험 환축<\/td><\/tr>\n<tr><td><strong>Fresh Frozen Plasma (FFP)<\/strong><\/td><td>모든 응고인자, AT, 알부민<\/td><td>활동성 출혈 동반 응고장애(비타민 K 길항제 등). −20°C에서 1년 초과 시 FP로 재분류<\/td><\/tr>\n<tr><td><strong>Frozen Plasma (FP)<\/strong><\/td><td>V·VIII 제외 응고인자, 알부민<\/td><td>워파린 중독(II, VII, IX, X 보충), 안정 응고인자 결핍<\/td><\/tr>\n<tr><td><strong>Cryoprecipitate / Cryopoor<\/strong><\/td><td>vWF, VIII, XIII, 섬유소원 / II, VII, IX, X<\/td><td>vWD·혈우병 A·저섬유소원혈증 / 비타민 K 의존성 응고장애<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h3>수혈량 계산 및 투여 속도<\/h3>\n<ul>\n<li><strong>간편 경험 공식 (Nelson 6e):<\/strong> 공혈자 HCT가 약 40%일 때 <strong>전혈 2.2 mL/kg (1 mL/lb)<\/strong> 수혈 시 수혈자 HCT가 <strong>약 1% 상승<\/strong>한다. <span>고양이 전용<\/span> 고양이에서 전혈 또는 PRBC 1유닛(표준 소량 백)은 보통 HCT를 약 5%(예: 10%→15%) 높인다. <\/li>\n<li><strong>투여 속도:<\/strong> 일반 최대 속도는 <strong>22 mL/kg/day<\/strong>(저혈량 쇼크 시 일시적으로 최대 20 mL/kg/h 가능). <strong>심부전 환축은 5 mL/kg/day 초과 금지<\/strong>(Nelson 6e).<\/li>\n<li><strong>필터 · 병용 수액 · 시간 제한:<\/strong> 반드시 <strong>수혈용 필터 세트<\/strong>를 사용한다. <strong>LRS(락테이트 링거액)는 시트르산-칼슘 결합으로 응고를 유발하므로 병용 금지<\/strong>하며, 반드시 <strong>0.9% NaCl<\/strong>만 사용한다. 세균 증식 방지를 위해 실온 노출 <strong>4–6시간 이내<\/strong>에 완료한다(6시간 초과 시 오염 간주).<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "13 Hematology.pdf", "loc": "", "quote": ""}, {"src": "124_-_Bleeding_Crisis.pdf", "loc": "", "quote": ""}]}, {"title": "④ 수혈 반응 분류 · 진단 기준 (AVHTM 2020)", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> AVHTM 2020 합의문은 수혈 부작용 <strong>14종<\/strong>의 정의와 인과성(imputability) 기준을 제시하며, 대부분 수혈 중~종료 후 <strong>24시간 이내<\/strong>(급성)에 나타난다. <\/p>\n<div>\n<table>\n<thead>\n<tr><th>반응 유형<\/th><th>발현 시기 / 기전<\/th><th>핵심 임상·검사 소견<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>FNHTR<\/strong> (발열성 비용혈)<\/td><td>수혈 중~24h (면역매개, 백혈구/혈소판 항체·사이토카인)<\/td><td>체온 <strong>≥ 38°C 이상 상승<\/strong> + 기저 대비 상승(용혈·오염·TRALI 배제 후 진단)<\/td><\/tr>\n<tr><td><strong>AHTR<\/strong> (급성 용혈성)<\/td><td>수혈 시작 수 분~24h (기존 항체)<\/td><td>발열, 구토, 떨림, 저혈압/쇼크, <strong>혈색소혈증·혈색소뇨·적혈구 용혈<\/strong><\/td><\/tr>\n<tr><td><strong>DHTR<\/strong> (지연성 용혈성)<\/td><td>수일 후 (2차 면역 반응)<\/td><td>예상치 못한 HCT 하락, 고빌리루빈혈증, 혈색소뇨<\/td><\/tr>\n<tr><td><strong>TACO<\/strong> (순환 과부하)<\/td><td>수혈 중~6h (심인성/용적 과부하)<\/td><td>호흡곤란, 기침, 빈호흡, 구토, 폐부종(심부전·신부전·고양이 위험↑)<\/td><\/tr>\n<tr><td><strong>TRALI<\/strong> (수혈관련 급성폐손상)<\/td><td>수혈 중~6h (비심인성 폐부종)<\/td><td>급성 저산소혈증, 호흡곤란, 저혈압(개 유병률 약 3.7% 보고, TACO와 감별 필요)<\/td><\/tr>\n<tr><td><strong>Citrate toxicity<\/strong><\/td><td>대량/급속 수혈 또는 간부전<\/td><td><strong>저칼슘혈증<\/strong> → 근전율, 떨림, 부정맥<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<\/div>", "sources": [{"src": "AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf", "loc": "", "quote": ""}, {"src": "Transfusion_Reactions.pdf", "loc": "", "quote": ""}, {"src": "13 Hematology.pdf", "loc": "", "quote": ""}]}, {"title": "⑤ 예방 · 모니터링 · 응급 처치 (AVHTM 2020)", "bodyHtml": "<div>\n<h3>사전 투약 및 예방 원칙<\/h3>\n<ul>\n<li><strong>일상적 사전 투약 비권고:<\/strong> AVHTM 2020은 FNHTR이나 알레르기 반응 예방을 위해 모든 환축에게 <strong>항히스타민제(diphenhydramine)나 해열제를 일상적으로 사전 투여하는 것을 권고하지 않는다<\/strong>(명확한 예방 근거 부족). <\/li>\n<li><strong>백혈구 제거(Leukoreduction):<\/strong> 저장 전(pre-storage) 백혈구 제거는 사이토카인 축적을 줄이나, 모든 반응 예방을 위한 보편적 적용에는 근거가 제한적이다.<\/li>\n<\/ul>\n<h3>반응 발생 시 즉각 대응 (AVHTM 2020 알고리즘)<\/h3>\n<ul>\n<li><strong>1단계 (공통):<\/strong> 수혈 중 이상 징후(호흡곤란, <strong>4시간 이내 발열/구토<\/strong>, 1시간 이내 빈맥/저혈압) 발생 시 <strong>즉시 수혈 중단<\/strong> 후 활력징후(체온·맥박·호흡·혈압)·혈액백 변색/응괴 여부·용혈 여부를 평가한다. <\/li>\n<li><strong>아나필락시스(Anaphylaxis):<\/strong> 수혈을 <strong>영구 중단(재시작 절대 금지)<\/strong>하고 <strong>epinephrine을 즉시 투여<\/strong>한다(AVHTM 2020: IM 볼루스 0.1–0.2 mg/kg 등 증례에 따른 즉각 투여 권고 언급; 실제 응급 프로토콜 농도/용량 확인 필수).<\/li>\n<li><strong>TACO vs TRALI:<\/strong> 산소 공급이 필수다. TACO와 TRALI가 아직 명확히 감별되지 않았을 때 <strong>단회 furosemide 투여를 고려<\/strong>할 수 있으나, <strong>TRALI로 확진된 뒤에는 이뇨제의 일상적 사용을 권고하지 않는다<\/strong>.<\/li>\n<li><strong>FNHTR / 경증 반응:<\/strong> 용혈·세균 오염·중증 반응이 배제되면 더 느린 속도로 재시작을 고려한다.<\/li>\n<li><strong>AHTR / Citrate toxicity:<\/strong> AHTR은 저혈압 쇼크 수액 처치·신장 보호, 시트르산 독성은 수혈 속도 감속/중단 및 이온화 칼슘(iCa) 확인 후 칼슘 보충.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "AVHTM_Transfusion 2. Prevention and monitoring.pdf", "loc": "", "quote": ""}, {"src": "AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf", "loc": "", "quote": ""}, {"src": "Transfusion_Reactions.pdf", "loc": "", "quote": ""}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 및 점검", "bodyHtml": "<div>\n<h3>인용 출처 파일 목록 (총 6종)<\/h3>\n<ul>\n<li><code>13 Hematology.pdf<\/code> — Small Animal Internal Medicine (Nelson &amp; Couto), 6th ed., Ch. 82<\/li>\n<li><code>124_-_Bleeding_Crisis.pdf<\/code> — Ettinger’s Textbook of Veterinary Internal Medicine, 9th ed., Ch. 124<\/li>\n<li><code>AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf<\/code> — AVHTM Consensus Part 1 (2020)<\/li>\n<li><code>AVHTM_Transfusion 2. Prevention and monitoring.pdf<\/code> — AVHTM Consensus Part 2 (2020)<\/li>\n<li><code>AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf<\/code> — AVHTM Consensus Part 3 (2020)<\/li>\n<li><code>Transfusion_Reactions.pdf<\/code> — Clinical Veterinary Reference (Transfusion Reactions)<\/li>\n<\/ul>\n<div>\n<strong>핵심 안전 체크리스트:<\/strong> (1) 고양이 수혈 전 혈액형 + 교차적합시험 필수, (2) LRS 병용 금지(0.9% NaCl 전용), (3) 실온 노출 4–6시간 이내 완료, (4) 수혈 반응 시 즉시 중단 후 아나필락시스는 재시작 금지.\n        <\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "Transfusion Medicine (수혈 의학)", "bodyHtml": "<ul><li>혈액형·교차적합시험부터 제제 선택, 투여 안전, 수혈 반응 대응까지 통합<\/li><li>개와 고양이의 <strong>자연항체 차이<\/strong>가 임상 위험도를 좌우<\/li><li>AVHTM 2020 합의문 기반 최신 예방·진단·치료 기준 반영<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "혈액형 비교: 개 vs 고양이", "bodyHtml": "<ul><li><strong>개:<\/strong> DEA 1(루틴), 3, 4, 5, 7, Dal, Kai1/2. 이상적 공혈견은 DEA 1,3,5,7(−) &amp; DEA 4(+)<\/li><li><strong>고양이:<\/strong> A, B, AB, Mik. B형은 강한 anti-A 항체로 치명적 급성 용혈<\/li><li><strong>B형 &gt;30%:<\/strong> British Shorthair, Devon Rex<\/li><li>개→고양이 이종 수혈은 강력히 비권고<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "교차적합시험 (Crossmatch)", "bodyHtml": "<ul><li><strong>Major:<\/strong> 수혈자 혈장 + 공혈자 적혈구 (핵심 안전 검사)<\/li><li><strong>Minor:<\/strong> 공혈자 혈장 + 수혈자 적혈구<\/li><li>적응증: 이전 수혈 <strong>&gt;3일 경과<\/strong>, 반응 병력, 이력 불명, <strong>모든 고양이<\/strong><\/li><li>교차시험이 모든 부작용을 100% 배제하진 못함<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "혈액 제제 선택 가이드", "bodyHtml": "<ul><li><strong>FWB:<\/strong> 급성 대량 출혈(저혈량성 빈혈), 복합 지혈장애<\/li><li><strong>PRBCs:<\/strong> 정상혈량성 빈혈, 심부전·과부하 위험 환축<\/li><li><strong>FFP:<\/strong> 모든 응고인자(−20°C 1년 초과 시 FP 재분류)<\/li><li><strong>Cryo:<\/strong> vWD, 혈우병 A, 저섬유소원혈증<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "수혈량 계산 & 투여 속도", "bodyHtml": "<ul><li>개: 전혈 <strong>2.2 mL/kg (1 mL/lb)<\/strong> → HCT 약 +1% (공혈자 HCT 40%)<\/li><li>고양이: 전혈/PRBC 1유닛 → HCT 약 +5%<\/li><li>속도: 일반 최대 <strong>22 mL/kg/day<\/strong>, 심부전 <strong>≤ 5 mL/kg/day<\/strong><\/li><li>저혈량 쇼크 시 일시적 20 mL/kg/h 가능<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "투여 시 절대 안전 수칙", "bodyHtml": "<ul><li>수혈용 <strong>필터 세트<\/strong> 필수 사용<\/li><li><strong>LRS 병용 금지<\/strong>(시트르산-칼슘 결합 응고) → <strong>0.9% NaCl<\/strong> 전용<\/li><li>세균 오염 방지: 실온 노출 <strong>4–6시간 이내<\/strong> 완료<\/li><li>과도한 가온은 섬유소원 침전·자가응집 유발 가능<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "주요 급성 수혈 반응 (AVHTM 2020)", "bodyHtml": "<ul><li><strong>FNHTR:<\/strong> 발열 ≥38°C 및 상승(용혈·오염·TRALI 배제)<\/li><li><strong>AHTR:<\/strong> 수 분 내 쇼크, 혈색소혈증/혈색소뇨<\/li><li><strong>TACO:<\/strong> 순환 과부하 폐부종 (고양이·심부전 위험)<\/li><li><strong>TRALI:<\/strong> 비심인성 급성 폐손상 (개 유병률 약 3.7%)<\/li><li><strong>Citrate toxicity:<\/strong> 저칼슘혈증, 떨림, 부정맥<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "예방: 일상적 사전 투약 비권고", "bodyHtml": "<ul><li>AVHTM 2020: 항히스타민제(diphenhydramine)·해열제의 <strong>일상적 사전 투약 비권고<\/strong><\/li><li>명확한 예방 이득 근거가 부족<\/li><li>저장 전 백혈구 제거(LR)는 사이토카인 축적 감소에 도움되나 보편 적용 근거는 제한적<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "반응 발생 시 즉각 대응", "bodyHtml": "<ul><li><strong>1차:<\/strong> 즉시 수혈 중단 + 활력징후/혈액백 변색/용혈 확인<\/li><li><strong>아나필락시스:<\/strong> 재시작 절대 금지 + <strong>epinephrine<\/strong> 즉시 투여<\/li><li><strong>TACO vs TRALI:<\/strong> 산소 공급, 감별 전 furosemide 단회 고려 (TRALI 확진 후 일상 사용 비권고)<\/li><li><strong>FNHTR:<\/strong> 중증 원인 배제 후 느린 속도 재시작 고려<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "지연성 반응 & 핵심 요약", "bodyHtml": "<ul><li><strong>DHTR:<\/strong> 수일 후 예상치 못한 HCT 하락, 고빌리루빈혈증<\/li><li>고양이 수혈 전 혈액형 + 교차시험 습관화<\/li><li>개→고양이 이종 수혈 지양<\/li><li>수혈 반응 의심 시 '일단 중단 → 평가 → 원인별 처치' 원칙 준수<\/li><\/ul>"}], "infographics": [{"title": "개 vs 고양이 혈액형 · 수혈 전 확인 매트릭스", "html": "<svg aria-label=\"개와 고양이 혈액형 및 수혈 전 확인 매트릭스\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 235\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#eff6ff\" height=\"202\" rx=\"12\" stroke=\"#1e40af\" stroke-width=\"2\" width=\"305\" x=\"20\" y=\"16\"><\/rect>\n<rect fill=\"#1e40af\" height=\"36\" rx=\"12\" width=\"305\" x=\"20\" y=\"16\"><\/rect>\n<text fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"172\" y=\"39\">개 (Canine) — DEA / Dal<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11.5\" font-weight=\"700\" x=\"36\" y=\"76\">• 루틴 선별: DEA 1 (양성률 40–70%)<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"99\">• 이상적 공혈견: DEA 1,3,5,7(-) &amp; DEA 4(+)<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"122\">• 자연항체: 대부분 없음 (첫 수혈 급성 용혈 드묾)<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"145\">• 교차시험: 수혈 후 &gt;3일, 이력 불명, 반응 병력<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"168\">• HCT 공식: 전혈 2.2 mL/kg → HCT +1%<\/text>\n<text fill=\"#1e40af\" font-size=\"10.5\" font-weight=\"700\" x=\"36\" y=\"191\">• 최대 속도 22 mL/kg/day (심부전 ≤ 5)<\/text>\n<rect fill=\"#fdf2f8\" height=\"202\" rx=\"12\" stroke=\"#9d174d\" stroke-width=\"2\" width=\"305\" x=\"355\" y=\"16\"><\/rect>\n<rect fill=\"#9d174d\" height=\"36\" rx=\"12\" width=\"305\" x=\"355\" y=\"16\"><\/rect>\n<text fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"507\" y=\"39\">고양이 (Feline) — A / B / AB / Mik<\/text>\n<text fill=\"#831843\" font-size=\"11.5\" font-weight=\"700\" x=\"371\" y=\"76\">• 자연항체: B형에 강한 anti-A 항체 존재!<\/text>\n<text fill=\"#9d174d\" font-size=\"11\" font-weight=\"700\" x=\"371\" y=\"99\">• B형에 A형 수혈 → 치명적 급성 용혈<\/text>\n<text fill=\"#831843\" font-size=\"11\" x=\"371\" y=\"122\">• B형 &gt;30%: British Shorthair, Devon Rex<\/text>\n<text fill=\"#831843\" font-size=\"11\" x=\"371\" y=\"145\">• 모든 수혈 전 혈액형 + 교차적합시험 고려<\/text>\n<text fill=\"#831843\" font-size=\"11\" x=\"371\" y=\"168\">• 경험적: 1유닛(WB/PRBC) → HCT +5%<\/text>\n<text fill=\"#b91c1c\" font-size=\"10.5\" font-weight=\"700\" x=\"371\" y=\"191\">• 개→고양이 이종 수혈 강력히 비권고<\/text>\n<\/svg>", "caption": ""}, {"title": "급성 수혈 반응 즉각 대응 알고리즘 (AVHTM 2020)", "html": "<svg aria-label=\"AVHTM 2020 급성 수혈 반응 대응 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 265\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#991b1b\" height=\"46\" rx=\"10\" width=\"300\" x=\"190\" y=\"12\"><\/rect>\n<text fill=\"#fff\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"32\">이상 징후 감지 → 즉시 수혈 중단<\/text>\n<text fill=\"#fee2e2\" font-size=\"10\" text-anchor=\"middle\" x=\"340\" y=\"48\">호흡곤란 · 발열(4h) · 구토(4h) · 빈맥/저혈압(1h)<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"340\" x2=\"340\" y1=\"58\" y2=\"82\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"115\" x2=\"565\" y1=\"82\" y2=\"82\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"115\" x2=\"115\" y1=\"82\" y2=\"104\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"340\" x2=\"340\" y1=\"82\" y2=\"104\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"565\" x2=\"565\" y1=\"82\" y2=\"104\"><\/line>\n<rect fill=\"#fee2e2\" height=\"72\" rx=\"10\" stroke=\"#991b1b\" stroke-width=\"1.5\" width=\"190\" x=\"20\" y=\"104\"><\/rect>\n<text fill=\"#7f1d1d\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"115\" y=\"126\">아나필락시스 / AHTR<\/text>\n<text fill=\"#991b1b\" font-size=\"10\" text-anchor=\"middle\" x=\"115\" y=\"144\">재시작 절대 금지<\/text>\n<text fill=\"#991b1b\" font-size=\"10\" text-anchor=\"middle\" x=\"115\" y=\"161\">에피네프린 / 쇼크 수액<\/text>\n<rect fill=\"#fef3c7\" height=\"72\" rx=\"10\" stroke=\"#b45309\" stroke-width=\"1.5\" width=\"190\" x=\"245\" y=\"104\"><\/rect>\n<text fill=\"#92400e\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"126\">호흡곤란: TACO vs TRALI<\/text>\n<text fill=\"#b45309\" font-size=\"10\" text-anchor=\"middle\" x=\"340\" y=\"144\">산소 공급 필수<\/text>\n<text fill=\"#b45309\" font-size=\"9.5\" text-anchor=\"middle\" x=\"340\" y=\"161\">감별 전 furosemide 단회 고려<\/text>\n<rect fill=\"#ccfbf1\" height=\"72\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"1.5\" width=\"190\" x=\"470\" y=\"104\"><\/rect>\n<text fill=\"#115e59\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"565\" y=\"126\">FNHTR / 경증 반응<\/text>\n<text fill=\"#0f766e\" font-size=\"10\" text-anchor=\"middle\" x=\"565\" y=\"144\">용혈·오염·TRALI 배제 후<\/text>\n<text fill=\"#0f766e\" font-size=\"10\" text-anchor=\"middle\" x=\"565\" y=\"161\">느린 속도로 재시작 고려<\/text>\n<rect fill=\"#f1f5f9\" height=\"50\" rx=\"10\" stroke=\"#64748b\" stroke-width=\"1.5\" width=\"640\" x=\"20\" y=\"198\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"218\">수혈 공통 안전 수칙<\/text>\n<text fill=\"#334155\" font-size=\"10.5\" text-anchor=\"middle\" x=\"340\" y=\"236\">필터 세트 필수 · LRS 병용 금지(0.9% NaCl 전용) · 실온 4–6시간 이내 완료 · 일상적 사전 항히스타민 비권고<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "13 Hematology.pdf", "loc": "", "quote": ""}, {"src": "124_-_Bleeding_Crisis.pdf", "loc": "", "quote": ""}, {"src": "124_-_Bleeding_Crisis.pdf", "loc": "", "quote": ""}, {"src": "AVHTM_Transfusion 2. Prevention and monitoring.pdf", "loc": "", "quote": ""}, {"src": "13 Hematology.pdf", "loc": "", "quote": ""}, {"src": "13 Hematology.pdf", "loc": "", "quote": ""}, {"src": "124_-_Bleeding_Crisis.pdf", "loc": "", "quote": ""}, {"src": "AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf", "loc": "", "quote": ""}, {"src": "Transfusion_Reactions.pdf", "loc": "", "quote": ""}, {"src": "13 Hematology.pdf", "loc": "", "quote": ""}, {"src": "AVHTM_Transfusion 2. Prevention and monitoring.pdf", "loc": "", "quote": ""}, {"src": "AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf", "loc": "", "quote": ""}, {"src": "Transfusion_Reactions.pdf", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Transfusion Medicine", "subtitle": "내과 데일리 스터디 · 혈액·면역 · 2026-12-31 (오후) · 개·고양이 공통", "date": "2026-12-31 (오후)", "session": "오후", "system": "혈액·면역", "species": "개·고양이 공통", "rowNum": 42, "references": "13 Hematology.pdf (Nelson & Couto 6e Ch.82); 124_-_Bleeding_Crisis.pdf (Ettinger 9e Ch.124); AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf; AVHTM_Transfusion 2. Prevention and monitoring.pdf; AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf; Transfusion_Reactions.pdf [전원 10 MB 이하 직접 열람]", "cards": [{"tag": "혈액형 · 개 vs 고양이", "q": "개와 고양이에서 자연 발생 동종항체(naturally occurring alloantibodies)의 핵심 차이는?", "qHtml": "개와 고양이에서 자연 발생 동종항체(naturally occurring alloantibodies)의 핵심 차이는?", "a": "개는 대부분 DEA 항원에 자연항체가 없어 첫 비적합 수혈 시 급성 용혈이 극히 드물다. 반면 고양이는 B형이 강한 anti-A 항체를 보유해 A형 혈액 수혈 시 치명적 급성 용혈 반응을 일으킨다.", "aHtml": "개는 대부분 DEA 항원에 자연항체가 없어 첫 비적합 수혈 시 급성 용혈이 극히 드물다. 반면 고양이는 B형이 강한 anti-A 항체를 보유해 A형 혈액 수혈 시 치명적 급성 용혈 반응을 일으킨다.", "sub": "Nelson 6e · Ettinger 9e", "sources": []}, {"tag": "고양이 전용 · 품종 소인", "q": "고양이에서 B형 혈액형 비율이 30% 이상인 대표 품종과 혈액형 검사 필수 이유는?", "qHtml": "고양이에서 B형 혈액형 비율이 30% 이상인 대표 품종과 혈액형 검사 필수 이유는?", "a": "British Shorthair와 Devon Rex는 B형 비율이 30%를 넘는다(15–30%: Abyssinian, Birman, Himalayan, Persian, Scottish Fold, Somali). 치명적 수혈 반응뿐 아니라 신생아 용혈증 예방을 위해서도 혈액형 확인이 필수다.", "aHtml": "British Shorthair와 Devon Rex는 B형 비율이 30%를 넘는다(15–30%: Abyssinian, Birman, Himalayan, Persian, Scottish Fold, Somali). 치명적 수혈 반응뿐 아니라 신생아 용혈증 예방을 위해서도 혈액형 확인이 필수다.", "sub": "Nelson 6e", "sources": []}, {"tag": "교차시험 · 개·고양이 공통", "q": "교차적합시험(Crossmatch)에서 Major와 Minor의 차이와 시행 적응증은?", "qHtml": "교차적합시험(Crossmatch)에서 Major와 Minor의 차이와 시행 적응증은?", "a": "Major는 수혈자 혈장 + 공혈자 적혈구, Minor는 공혈자 혈장 + 수혈자 적혈구 반응을 확인한다. 이전 수혈 후 3일 초과, 반응 병력, 이력 불명 환축 및 모든 고양이 수혈 전에 시행을 고려한다.", "aHtml": "Major는 수혈자 혈장 + 공혈자 적혈구, Minor는 공혈자 혈장 + 수혈자 적혈구 반응을 확인한다. 이전 수혈 후 3일 초과, 반응 병력, 이력 불명 환축 및 모든 고양이 수혈 전에 시행을 고려한다.", "sub": "Ettinger 9e · AVHTM 2020 Part 2", "sources": []}, {"tag": "용량 계산 · 개·고양이 공통", "q": "전혈 수혈 시 예상 HCT 상승 공식(개)과 고양이 1유닛 경험칙은?", "qHtml": "전혈 수혈 시 예상 HCT 상승 공식(개)과 고양이 1유닛 경험칙은?", "a": "개에서 공혈자 HCT가 약 40%일 때 전혈 2.2 mL/kg(1 mL/lb) 수혈 시 수혈자 HCT가 약 1% 상승한다. 고양이에서는 전혈/PRBC 1유닛이 보통 HCT를 약 5% 상승시킨다.", "aHtml": "개에서 공혈자 HCT가 약 40%일 때 전혈 2.2 mL/kg(1 mL/lb) 수혈 시 수혈자 HCT가 약 1% 상승한다. 고양이에서는 전혈/PRBC 1유닛이 보통 HCT를 약 5% 상승시킨다.", "sub": "Nelson 6e", "sources": []}, {"tag": "투여 안전 · 개·고양이 공통", "q": "수혈 시 절대 병용하면 안 되는 수액과 실온 노출 허용 시간은?", "qHtml": "수혈 시 절대 병용하면 안 되는 수액과 실온 노출 허용 시간은?", "a": "LRS(락테이트 링거액)는 칼슘이 시트르산과 결합해 응고를 유발하므로 금지하며 0.9% NaCl만 사용한다. 세균 오염 방지를 위해 실온 노출 4–6시간 이내에 완료해야 한다.", "aHtml": "LRS(락테이트 링거액)는 칼슘이 시트르산과 결합해 응고를 유발하므로 금지하며 0.9% NaCl만 사용한다. 세균 오염 방지를 위해 실온 노출 4–6시간 이내에 완료해야 한다.", "sub": "Nelson 6e", "sources": []}, {"tag": "호흡기 수혈 반응 · AVHTM", "q": "TACO와 TRALI의 차이와 이뇨제(furosemide) 사용 원칙은?", "qHtml": "TACO와 TRALI의 차이와 이뇨제(furosemide) 사용 원칙은?", "a": "TACO는 순환 과부하로 인한 심인성 폐부종이고, TRALI는 비심인성 급성 폐손상이다. 감별 전에는 furosemide 단회 투여를 고려할 수 있으나, TRALI로 확진된 뒤에는 이뇨제의 일상적 사용을 권고하지 않는다.", "aHtml": "TACO는 순환 과부하로 인한 심인성 폐부종이고, TRALI는 비심인성 급성 폐손상이다. 감별 전에는 furosemide 단회 투여를 고려할 수 있으나, TRALI로 확진된 뒤에는 이뇨제의 일상적 사용을 권고하지 않는다.", "sub": "AVHTM 2020 Part 3 · Nelson 6e", "sources": []}, {"tag": "응급 대응 · AVHTM", "q": "아나필락시스 수혈 반응과 FNHTR(발열성 비용혈)의 재시작 원칙 차이는?", "qHtml": "아나필락시스 수혈 반응과 FNHTR(발열성 비용혈)의 재시작 원칙 차이는?", "a": "아나필락시스 발생 시 즉시 영구 중단(재시작 절대 금지)하고 epinephrine을 즉시 투여한다. 반면 FNHTR 등 경증 반응은 용혈·오염·TRALI 배제 후 더 느린 속도로 재시작을 고려할 수 있다.", "aHtml": "아나필락시스 발생 시 즉시 영구 중단(재시작 절대 금지)하고 epinephrine을 즉시 투여한다. 반면 FNHTR 등 경증 반응은 용혈·오염·TRALI 배제 후 더 느린 속도로 재시작을 고려할 수 있다.", "sub": "AVHTM 2020 Part 3", "sources": []}, {"tag": "예방 지침 · AVHTM", "q": "AVHTM 2020의 수혈 전 항히스타민제/해열제 일상적 사전 투약에 대한 입장은?", "qHtml": "AVHTM 2020의 수혈 전 항히스타민제/해열제 일상적 사전 투약에 대한 입장은?", "a": "명확한 예방 근거가 부족하므로 모든 환축에 대한 항히스타민제(diphenhydramine) 및 해열제의 일상적 사전 투약을 권고하지 않는다.", "aHtml": "명확한 예방 근거가 부족하므로 모든 환축에 대한 항히스타민제(diphenhydramine) 및 해열제의 일상적 사전 투약을 권고하지 않는다.", "sub": "AVHTM 2020 Part 2", "sources": []}], "summary": [{"title": "① 혈액형 체계 · 자연항체 · 종간 차이", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 안전한 수혈의 출발점은 <strong>혈액형 검사(blood typing)<\/strong>와 <strong>교차적합시험(crossmatching)<\/strong>이다. 개와 고양이는 적혈구 표면 항원뿐 아니라 <strong>자연 발생 동종항체(naturally occurring alloantibodies)<\/strong> 유무에서 결정적인 차이를 보인다. <\/p>\n<div>\n<table>\n<thead>\n<tr><th>구분<\/th><th><span>개 전용<\/span> Canine<\/th><th><span>고양이 전용<\/span> Feline<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>주요 혈액형<\/strong><\/td><td><strong>DEA 1<\/strong> (구 1.1/1.2), 3, 4, 5, 6, 7, 8, <strong>Dal<\/strong>, Kai1/Kai2. 임상 루틴은 <strong>DEA 1<\/strong> 선별.<\/td><td><strong>A, B, AB<\/strong> 체계 및 <strong>Mik<\/strong> / 기타 FEA. 미국 등 대부분 A형(70–100%).<\/td><\/tr>\n<tr><td><strong>자연항체<\/strong><\/td><td>대부분의 DEA 항원에 자연항체 없음(예외: 3, 5, 7 일부 보고). 감작 후 항체 형성 → 첫 비적합 수혈 시 급성 용혈 드묾.<\/td><td><strong>강력한 자연항체 보유!<\/strong> <strong>B형 고양이는 강한 anti-A 항체<\/strong> → A형 혈액 수혈 시 <strong>치명적 급성 용혈 반응<\/strong>. A형은 약한 anti-B.<\/td><\/tr>\n<tr><td><strong>이상적 공혈자<\/strong><\/td><td>DEA 1, 3, 5, 7 음성 &amp; <strong>DEA 4 양성<\/strong> (Greyhound 다수). DEA 1 양성률 약 40–70%(품종·지역차).<\/td><td>반드시 혈액형 일치 공혈자(B형은 <strong>B형만<\/strong>). AB형은 첫 수혈 시 이론상 전형 가능하나 A형 권장.<\/td><\/tr>\n<tr><td><strong>고빈도 품종<\/strong><\/td><td>RRG(Greyhound)는 DEA 1.1 양성률 13.3%로 낮아 공혈견으로 적합.<\/td><td>B형 15–30%: Abyssinian, Birman, Himalayan, Persian, Scottish Fold, Somali. <strong>&gt;30%: British Shorthair, Devon Rex<\/strong>.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div>\n<strong>이종 수혈(개→고양이) 금지 권고:<\/strong> 일부 응급 상황에서 개 혈액을 고양이에 수혈하기도 하지만, 개에는 고양이 적혈구에 대한 강력한 자연항체가 존재함이 입증되어 <strong>강하게 권장되지 않는다<\/strong>(Nelson 6e). \n<\/div>\n<\/div>", "sources": [{"source": "13 Hematology.pdf", "loc": "", "excerpt": ""}, {"source": "124_-_Bleeding_Crisis.pdf", "loc": "", "excerpt": ""}]}, {"title": "② 교차적합시험(Crossmatch) · 수혈 전 확인", "bodyHtml": "<div>\n<ul>\n<li><strong>적응증:<\/strong> <span>개·고양이 공통<\/span> 이전 수혈 후 <strong>3일 초과 경과<\/strong>한 환축, 과거 수혈 반응 병력이 있거나 수혈 이력을 모르는 환축, 그리고 <span>고양이 전용<\/span> <strong>모든 고양이 수혈 전<\/strong>에는 혈액형 검사와 함께 교차적합시험(특히 Major)을 고려한다. <\/li>\n<li><strong>Major vs Minor Crossmatch:<\/strong> <strong>Major<\/strong>는 수혈자 혈장(항체) + 공혈자 적혈구(항원)를 확인해 치명적 용혈을 예방하며, <strong>Minor<\/strong>는 공혈자 혈장 + 수혈자 적혈구 반응을 확인한다. AVHTM 2020은 혈장 제제 수혈 전 Minor crossmatch의 일상적 시행 여부에 대해서는 뚜렷한 권고를 보류하고, <strong>적혈구 수혈 시 혈액형 일치 + Major crossmatch<\/strong>를 제안한다(초회 개 수혈 중 감작 위험이 없는 경우 예외 가능).<\/li>\n<li><strong>현장 키트:<\/strong> 개 DEA 1.1 및 고양이 A/B용 카드(RapidVet-H)와 겔/면역크로마토그래피(Alvedia Quick-Test)가 검증되어 있다. 단, 자가응집이 심한 IMHA 환축은 세척 적혈구로 확인해야 하며 교차적합시험이 모든 부작용을 100% 배제하진 못한다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "124_-_Bleeding_Crisis.pdf", "loc": "", "excerpt": ""}, {"source": "AVHTM_Transfusion 2. Prevention and monitoring.pdf", "loc": "", "excerpt": ""}, {"source": "13 Hematology.pdf", "loc": "", "excerpt": ""}]}, {"title": "③ 혈액 제제 선택 · 수혈량 공식 · 투여 원칙", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>제제<\/th><th>핵심 성분<\/th><th>주요 적응증<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Fresh Whole Blood (FWB)<\/strong><\/td><td>적혈구 + 혈장단백 + 일부 혈소판<\/td><td>급성 대량 출혈(저혈량성 빈혈), 복합 지혈장애<\/td><\/tr>\n<tr><td><strong>Packed RBCs (PRBCs)<\/strong><\/td><td>농축 적혈구 (± 백혈구)<\/td><td><strong>정상혈량성 빈혈<\/strong>, 심부전·과부하 위험 환축<\/td><\/tr>\n<tr><td><strong>Fresh Frozen Plasma (FFP)<\/strong><\/td><td>모든 응고인자, AT, 알부민<\/td><td>활동성 출혈 동반 응고장애(비타민 K 길항제 등). −20°C에서 1년 초과 시 FP로 재분류<\/td><\/tr>\n<tr><td><strong>Frozen Plasma (FP)<\/strong><\/td><td>V·VIII 제외 응고인자, 알부민<\/td><td>워파린 중독(II, VII, IX, X 보충), 안정 응고인자 결핍<\/td><\/tr>\n<tr><td><strong>Cryoprecipitate / Cryopoor<\/strong><\/td><td>vWF, VIII, XIII, 섬유소원 / II, VII, IX, X<\/td><td>vWD·혈우병 A·저섬유소원혈증 / 비타민 K 의존성 응고장애<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h3>수혈량 계산 및 투여 속도<\/h3>\n<ul>\n<li><strong>간편 경험 공식 (Nelson 6e):<\/strong> 공혈자 HCT가 약 40%일 때 <strong>전혈 2.2 mL/kg (1 mL/lb)<\/strong> 수혈 시 수혈자 HCT가 <strong>약 1% 상승<\/strong>한다. <span>고양이 전용<\/span> 고양이에서 전혈 또는 PRBC 1유닛(표준 소량 백)은 보통 HCT를 약 5%(예: 10%→15%) 높인다. <\/li>\n<li><strong>투여 속도:<\/strong> 일반 최대 속도는 <strong>22 mL/kg/day<\/strong>(저혈량 쇼크 시 일시적으로 최대 20 mL/kg/h 가능). <strong>심부전 환축은 5 mL/kg/day 초과 금지<\/strong>(Nelson 6e).<\/li>\n<li><strong>필터 · 병용 수액 · 시간 제한:<\/strong> 반드시 <strong>수혈용 필터 세트<\/strong>를 사용한다. <strong>LRS(락테이트 링거액)는 시트르산-칼슘 결합으로 응고를 유발하므로 병용 금지<\/strong>하며, 반드시 <strong>0.9% NaCl<\/strong>만 사용한다. 세균 증식 방지를 위해 실온 노출 <strong>4–6시간 이내<\/strong>에 완료한다(6시간 초과 시 오염 간주).<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "13 Hematology.pdf", "loc": "", "excerpt": ""}, {"source": "124_-_Bleeding_Crisis.pdf", "loc": "", "excerpt": ""}]}, {"title": "④ 수혈 반응 분류 · 진단 기준 (AVHTM 2020)", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> AVHTM 2020 합의문은 수혈 부작용 <strong>14종<\/strong>의 정의와 인과성(imputability) 기준을 제시하며, 대부분 수혈 중~종료 후 <strong>24시간 이내<\/strong>(급성)에 나타난다. <\/p>\n<div>\n<table>\n<thead>\n<tr><th>반응 유형<\/th><th>발현 시기 / 기전<\/th><th>핵심 임상·검사 소견<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>FNHTR<\/strong> (발열성 비용혈)<\/td><td>수혈 중~24h (면역매개, 백혈구/혈소판 항체·사이토카인)<\/td><td>체온 <strong>≥ 38°C 이상 상승<\/strong> + 기저 대비 상승(용혈·오염·TRALI 배제 후 진단)<\/td><\/tr>\n<tr><td><strong>AHTR<\/strong> (급성 용혈성)<\/td><td>수혈 시작 수 분~24h (기존 항체)<\/td><td>발열, 구토, 떨림, 저혈압/쇼크, <strong>혈색소혈증·혈색소뇨·적혈구 용혈<\/strong><\/td><\/tr>\n<tr><td><strong>DHTR<\/strong> (지연성 용혈성)<\/td><td>수일 후 (2차 면역 반응)<\/td><td>예상치 못한 HCT 하락, 고빌리루빈혈증, 혈색소뇨<\/td><\/tr>\n<tr><td><strong>TACO<\/strong> (순환 과부하)<\/td><td>수혈 중~6h (심인성/용적 과부하)<\/td><td>호흡곤란, 기침, 빈호흡, 구토, 폐부종(심부전·신부전·고양이 위험↑)<\/td><\/tr>\n<tr><td><strong>TRALI<\/strong> (수혈관련 급성폐손상)<\/td><td>수혈 중~6h (비심인성 폐부종)<\/td><td>급성 저산소혈증, 호흡곤란, 저혈압(개 유병률 약 3.7% 보고, TACO와 감별 필요)<\/td><\/tr>\n<tr><td><strong>Citrate toxicity<\/strong><\/td><td>대량/급속 수혈 또는 간부전<\/td><td><strong>저칼슘혈증<\/strong> → 근전율, 떨림, 부정맥<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<\/div>", "sources": [{"source": "AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf", "loc": "", "excerpt": ""}, {"source": "Transfusion_Reactions.pdf", "loc": "", "excerpt": ""}, {"source": "13 Hematology.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑤ 예방 · 모니터링 · 응급 처치 (AVHTM 2020)", "bodyHtml": "<div>\n<h3>사전 투약 및 예방 원칙<\/h3>\n<ul>\n<li><strong>일상적 사전 투약 비권고:<\/strong> AVHTM 2020은 FNHTR이나 알레르기 반응 예방을 위해 모든 환축에게 <strong>항히스타민제(diphenhydramine)나 해열제를 일상적으로 사전 투여하는 것을 권고하지 않는다<\/strong>(명확한 예방 근거 부족). <\/li>\n<li><strong>백혈구 제거(Leukoreduction):<\/strong> 저장 전(pre-storage) 백혈구 제거는 사이토카인 축적을 줄이나, 모든 반응 예방을 위한 보편적 적용에는 근거가 제한적이다.<\/li>\n<\/ul>\n<h3>반응 발생 시 즉각 대응 (AVHTM 2020 알고리즘)<\/h3>\n<ul>\n<li><strong>1단계 (공통):<\/strong> 수혈 중 이상 징후(호흡곤란, <strong>4시간 이내 발열/구토<\/strong>, 1시간 이내 빈맥/저혈압) 발생 시 <strong>즉시 수혈 중단<\/strong> 후 활력징후(체온·맥박·호흡·혈압)·혈액백 변색/응괴 여부·용혈 여부를 평가한다. <\/li>\n<li><strong>아나필락시스(Anaphylaxis):<\/strong> 수혈을 <strong>영구 중단(재시작 절대 금지)<\/strong>하고 <strong>epinephrine을 즉시 투여<\/strong>한다(AVHTM 2020: IM 볼루스 0.1–0.2 mg/kg 등 증례에 따른 즉각 투여 권고 언급; 실제 응급 프로토콜 농도/용량 확인 필수).<\/li>\n<li><strong>TACO vs TRALI:<\/strong> 산소 공급이 필수다. TACO와 TRALI가 아직 명확히 감별되지 않았을 때 <strong>단회 furosemide 투여를 고려<\/strong>할 수 있으나, <strong>TRALI로 확진된 뒤에는 이뇨제의 일상적 사용을 권고하지 않는다<\/strong>.<\/li>\n<li><strong>FNHTR / 경증 반응:<\/strong> 용혈·세균 오염·중증 반응이 배제되면 더 느린 속도로 재시작을 고려한다.<\/li>\n<li><strong>AHTR / Citrate toxicity:<\/strong> AHTR은 저혈압 쇼크 수액 처치·신장 보호, 시트르산 독성은 수혈 속도 감속/중단 및 이온화 칼슘(iCa) 확인 후 칼슘 보충.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "AVHTM_Transfusion 2. Prevention and monitoring.pdf", "loc": "", "excerpt": ""}, {"source": "AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf", "loc": "", "excerpt": ""}, {"source": "Transfusion_Reactions.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 및 점검", "bodyHtml": "<div>\n<h3>인용 출처 파일 목록 (총 6종)<\/h3>\n<ul>\n<li><code>13 Hematology.pdf<\/code> — Small Animal Internal Medicine (Nelson &amp; Couto), 6th ed., Ch. 82<\/li>\n<li><code>124_-_Bleeding_Crisis.pdf<\/code> — Ettinger’s Textbook of Veterinary Internal Medicine, 9th ed., Ch. 124<\/li>\n<li><code>AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf<\/code> — AVHTM Consensus Part 1 (2020)<\/li>\n<li><code>AVHTM_Transfusion 2. Prevention and monitoring.pdf<\/code> — AVHTM Consensus Part 2 (2020)<\/li>\n<li><code>AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf<\/code> — AVHTM Consensus Part 3 (2020)<\/li>\n<li><code>Transfusion_Reactions.pdf<\/code> — Clinical Veterinary Reference (Transfusion Reactions)<\/li>\n<\/ul>\n<div>\n<strong>핵심 안전 체크리스트:<\/strong> (1) 고양이 수혈 전 혈액형 + 교차적합시험 필수, (2) LRS 병용 금지(0.9% NaCl 전용), (3) 실온 노출 4–6시간 이내 완료, (4) 수혈 반응 시 즉시 중단 후 아나필락시스는 재시작 금지.\n        <\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "Transfusion Medicine (수혈 의학)", "bodyHtml": "<ul><li>혈액형·교차적합시험부터 제제 선택, 투여 안전, 수혈 반응 대응까지 통합<\/li><li>개와 고양이의 <strong>자연항체 차이<\/strong>가 임상 위험도를 좌우<\/li><li>AVHTM 2020 합의문 기반 최신 예방·진단·치료 기준 반영<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "혈액형 비교: 개 vs 고양이", "bodyHtml": "<ul><li><strong>개:<\/strong> DEA 1(루틴), 3, 4, 5, 7, Dal, Kai1/2. 이상적 공혈견은 DEA 1,3,5,7(−) &amp; DEA 4(+)<\/li><li><strong>고양이:<\/strong> A, B, AB, Mik. B형은 강한 anti-A 항체로 치명적 급성 용혈<\/li><li><strong>B형 &gt;30%:<\/strong> British Shorthair, Devon Rex<\/li><li>개→고양이 이종 수혈은 강력히 비권고<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "교차적합시험 (Crossmatch)", "bodyHtml": "<ul><li><strong>Major:<\/strong> 수혈자 혈장 + 공혈자 적혈구 (핵심 안전 검사)<\/li><li><strong>Minor:<\/strong> 공혈자 혈장 + 수혈자 적혈구<\/li><li>적응증: 이전 수혈 <strong>&gt;3일 경과<\/strong>, 반응 병력, 이력 불명, <strong>모든 고양이<\/strong><\/li><li>교차시험이 모든 부작용을 100% 배제하진 못함<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "혈액 제제 선택 가이드", "bodyHtml": "<ul><li><strong>FWB:<\/strong> 급성 대량 출혈(저혈량성 빈혈), 복합 지혈장애<\/li><li><strong>PRBCs:<\/strong> 정상혈량성 빈혈, 심부전·과부하 위험 환축<\/li><li><strong>FFP:<\/strong> 모든 응고인자(−20°C 1년 초과 시 FP 재분류)<\/li><li><strong>Cryo:<\/strong> vWD, 혈우병 A, 저섬유소원혈증<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "수혈량 계산 & 투여 속도", "bodyHtml": "<ul><li>개: 전혈 <strong>2.2 mL/kg (1 mL/lb)<\/strong> → HCT 약 +1% (공혈자 HCT 40%)<\/li><li>고양이: 전혈/PRBC 1유닛 → HCT 약 +5%<\/li><li>속도: 일반 최대 <strong>22 mL/kg/day<\/strong>, 심부전 <strong>≤ 5 mL/kg/day<\/strong><\/li><li>저혈량 쇼크 시 일시적 20 mL/kg/h 가능<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "투여 시 절대 안전 수칙", "bodyHtml": "<ul><li>수혈용 <strong>필터 세트<\/strong> 필수 사용<\/li><li><strong>LRS 병용 금지<\/strong>(시트르산-칼슘 결합 응고) → <strong>0.9% NaCl<\/strong> 전용<\/li><li>세균 오염 방지: 실온 노출 <strong>4–6시간 이내<\/strong> 완료<\/li><li>과도한 가온은 섬유소원 침전·자가응집 유발 가능<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "주요 급성 수혈 반응 (AVHTM 2020)", "bodyHtml": "<ul><li><strong>FNHTR:<\/strong> 발열 ≥38°C 및 상승(용혈·오염·TRALI 배제)<\/li><li><strong>AHTR:<\/strong> 수 분 내 쇼크, 혈색소혈증/혈색소뇨<\/li><li><strong>TACO:<\/strong> 순환 과부하 폐부종 (고양이·심부전 위험)<\/li><li><strong>TRALI:<\/strong> 비심인성 급성 폐손상 (개 유병률 약 3.7%)<\/li><li><strong>Citrate toxicity:<\/strong> 저칼슘혈증, 떨림, 부정맥<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "예방: 일상적 사전 투약 비권고", "bodyHtml": "<ul><li>AVHTM 2020: 항히스타민제(diphenhydramine)·해열제의 <strong>일상적 사전 투약 비권고<\/strong><\/li><li>명확한 예방 이득 근거가 부족<\/li><li>저장 전 백혈구 제거(LR)는 사이토카인 축적 감소에 도움되나 보편 적용 근거는 제한적<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "반응 발생 시 즉각 대응", "bodyHtml": "<ul><li><strong>1차:<\/strong> 즉시 수혈 중단 + 활력징후/혈액백 변색/용혈 확인<\/li><li><strong>아나필락시스:<\/strong> 재시작 절대 금지 + <strong>epinephrine<\/strong> 즉시 투여<\/li><li><strong>TACO vs TRALI:<\/strong> 산소 공급, 감별 전 furosemide 단회 고려 (TRALI 확진 후 일상 사용 비권고)<\/li><li><strong>FNHTR:<\/strong> 중증 원인 배제 후 느린 속도 재시작 고려<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "지연성 반응 & 핵심 요약", "bodyHtml": "<ul><li><strong>DHTR:<\/strong> 수일 후 예상치 못한 HCT 하락, 고빌리루빈혈증<\/li><li>고양이 수혈 전 혈액형 + 교차시험 습관화<\/li><li>개→고양이 이종 수혈 지양<\/li><li>수혈 반응 의심 시 '일단 중단 → 평가 → 원인별 처치' 원칙 준수<\/li><\/ul>"}], "infographics": [{"title": "개 vs 고양이 혈액형 · 수혈 전 확인 매트릭스", "html": "<svg aria-label=\"개와 고양이 혈액형 및 수혈 전 확인 매트릭스\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 235\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#eff6ff\" height=\"202\" rx=\"12\" stroke=\"#1e40af\" stroke-width=\"2\" width=\"305\" x=\"20\" y=\"16\"><\/rect>\n<rect fill=\"#1e40af\" height=\"36\" rx=\"12\" width=\"305\" x=\"20\" y=\"16\"><\/rect>\n<text fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"172\" y=\"39\">개 (Canine) — DEA / Dal<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11.5\" font-weight=\"700\" x=\"36\" y=\"76\">• 루틴 선별: DEA 1 (양성률 40–70%)<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"99\">• 이상적 공혈견: DEA 1,3,5,7(-) &amp; DEA 4(+)<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"122\">• 자연항체: 대부분 없음 (첫 수혈 급성 용혈 드묾)<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"145\">• 교차시험: 수혈 후 &gt;3일, 이력 불명, 반응 병력<\/text>\n<text fill=\"#1e3a8a\" font-size=\"11\" x=\"36\" y=\"168\">• HCT 공식: 전혈 2.2 mL/kg → HCT +1%<\/text>\n<text fill=\"#1e40af\" font-size=\"10.5\" font-weight=\"700\" x=\"36\" y=\"191\">• 최대 속도 22 mL/kg/day (심부전 ≤ 5)<\/text>\n<rect fill=\"#fdf2f8\" height=\"202\" rx=\"12\" stroke=\"#9d174d\" stroke-width=\"2\" width=\"305\" x=\"355\" y=\"16\"><\/rect>\n<rect fill=\"#9d174d\" height=\"36\" rx=\"12\" width=\"305\" x=\"355\" y=\"16\"><\/rect>\n<text fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"507\" y=\"39\">고양이 (Feline) — A / B / AB / Mik<\/text>\n<text fill=\"#831843\" font-size=\"11.5\" font-weight=\"700\" x=\"371\" y=\"76\">• 자연항체: B형에 강한 anti-A 항체 존재!<\/text>\n<text fill=\"#9d174d\" font-size=\"11\" font-weight=\"700\" x=\"371\" y=\"99\">• B형에 A형 수혈 → 치명적 급성 용혈<\/text>\n<text fill=\"#831843\" font-size=\"11\" x=\"371\" y=\"122\">• B형 &gt;30%: British Shorthair, Devon Rex<\/text>\n<text fill=\"#831843\" font-size=\"11\" x=\"371\" y=\"145\">• 모든 수혈 전 혈액형 + 교차적합시험 고려<\/text>\n<text fill=\"#831843\" font-size=\"11\" x=\"371\" y=\"168\">• 경험적: 1유닛(WB/PRBC) → HCT +5%<\/text>\n<text fill=\"#b91c1c\" font-size=\"10.5\" font-weight=\"700\" x=\"371\" y=\"191\">• 개→고양이 이종 수혈 강력히 비권고<\/text>\n<\/svg>", "caption": ""}, {"title": "급성 수혈 반응 즉각 대응 알고리즘 (AVHTM 2020)", "html": "<svg aria-label=\"AVHTM 2020 급성 수혈 반응 대응 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 265\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#991b1b\" height=\"46\" rx=\"10\" width=\"300\" x=\"190\" y=\"12\"><\/rect>\n<text fill=\"#fff\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"32\">이상 징후 감지 → 즉시 수혈 중단<\/text>\n<text fill=\"#fee2e2\" font-size=\"10\" text-anchor=\"middle\" x=\"340\" y=\"48\">호흡곤란 · 발열(4h) · 구토(4h) · 빈맥/저혈압(1h)<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"340\" x2=\"340\" y1=\"58\" y2=\"82\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"115\" x2=\"565\" y1=\"82\" y2=\"82\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"115\" x2=\"115\" y1=\"82\" y2=\"104\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"340\" x2=\"340\" y1=\"82\" y2=\"104\"><\/line>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"565\" x2=\"565\" y1=\"82\" y2=\"104\"><\/line>\n<rect fill=\"#fee2e2\" height=\"72\" rx=\"10\" stroke=\"#991b1b\" stroke-width=\"1.5\" width=\"190\" x=\"20\" y=\"104\"><\/rect>\n<text fill=\"#7f1d1d\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"115\" y=\"126\">아나필락시스 / AHTR<\/text>\n<text fill=\"#991b1b\" font-size=\"10\" text-anchor=\"middle\" x=\"115\" y=\"144\">재시작 절대 금지<\/text>\n<text fill=\"#991b1b\" font-size=\"10\" text-anchor=\"middle\" x=\"115\" y=\"161\">에피네프린 / 쇼크 수액<\/text>\n<rect fill=\"#fef3c7\" height=\"72\" rx=\"10\" stroke=\"#b45309\" stroke-width=\"1.5\" width=\"190\" x=\"245\" y=\"104\"><\/rect>\n<text fill=\"#92400e\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"126\">호흡곤란: TACO vs TRALI<\/text>\n<text fill=\"#b45309\" font-size=\"10\" text-anchor=\"middle\" x=\"340\" y=\"144\">산소 공급 필수<\/text>\n<text fill=\"#b45309\" font-size=\"9.5\" text-anchor=\"middle\" x=\"340\" y=\"161\">감별 전 furosemide 단회 고려<\/text>\n<rect fill=\"#ccfbf1\" height=\"72\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"1.5\" width=\"190\" x=\"470\" y=\"104\"><\/rect>\n<text fill=\"#115e59\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"565\" y=\"126\">FNHTR / 경증 반응<\/text>\n<text fill=\"#0f766e\" font-size=\"10\" text-anchor=\"middle\" x=\"565\" y=\"144\">용혈·오염·TRALI 배제 후<\/text>\n<text fill=\"#0f766e\" font-size=\"10\" text-anchor=\"middle\" x=\"565\" y=\"161\">느린 속도로 재시작 고려<\/text>\n<rect fill=\"#f1f5f9\" height=\"50\" rx=\"10\" stroke=\"#64748b\" stroke-width=\"1.5\" width=\"640\" x=\"20\" y=\"198\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"218\">수혈 공통 안전 수칙<\/text>\n<text fill=\"#334155\" font-size=\"10.5\" text-anchor=\"middle\" x=\"340\" y=\"236\">필터 세트 필수 · LRS 병용 금지(0.9% NaCl 전용) · 실온 4–6시간 이내 완료 · 일상적 사전 항히스타민 비권고<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "13 Hematology.pdf", "loc": "", "excerpt": ""}, {"source": "124_-_Bleeding_Crisis.pdf", "loc": "", "excerpt": ""}, {"source": "AVHTM_Transfusion 2. Prevention and monitoring.pdf", "loc": "", "excerpt": ""}, {"source": "AVHTM_Transfusion 01. Definition and clinical signs (2020).pdf", "loc": "", "excerpt": ""}, {"source": "Transfusion_Reactions.pdf", "loc": "", "excerpt": ""}, {"source": "AVHTM_Transfusion 03. Diagnosis and Treatment (2020).pdf", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

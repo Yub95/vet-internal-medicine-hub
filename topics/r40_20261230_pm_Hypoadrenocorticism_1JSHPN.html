@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Hypoadrenocorticism", "subtitle": "내과 데일리 스터디 · 내분비 · 2026-12-30 (오후) · 개·고양이 공통", "date": "2026-12-30 (오후)", "session": "오후", "system": "내분비", "species": "개·고양이 공통", "rowNum": 40, "references": "296_-Hypoadrenocorticism.pdf (Ettinger 9e Ch.296); 06 Endocrine Disorders_part02_p126-158.pdf (Nelson & Couto 6e Ch.50); Chapter_12_-_Hypoadrenocorticism.pdf (Feldman & Nelson 4e Ch.12); AAHA_Endocrinopathy (2023).pdf (2023 AAHA Selected Endocrinopathies Guidelines) [전원 10 MB 이하 직접 열람]", "cards": [{"tag": "진단 기준 · 개·고양이 공통", "q": "기저 코르티솔(Basal cortisol)이 2 µg/dL 초과일 때와 이하일 때의 진단적 의미는?", "qHtml": "기저 코르티솔(Basal cortisol)이 2 µg/dL 초과일 때와 이하일 때의 진단적 의미는?", "a": "외인성 스테로이드 교차반응이 없다는 전제하에 > 2 µg/dL(> 55 nmol/L)이면 HA를 거의 100% 배제한다. 반면 ≤ 2 µg/dL는 정상 개에서도 흔히 나오므로 확진할 수 없고 반드시 ACTHST를 시행해야 한다.", "aHtml": "외인성 스테로이드 교차반응이 없다는 전제하에 &gt; 2 µg/dL(&gt; 55 nmol/L)이면 HA를 거의 100% 배제한다. 반면 ≤ 2 µg/dL는 정상 개에서도 흔히 나오므로 확진할 수 없고 반드시 ACTHST를 시행해야 한다.", "sub": "AAHA 2023 · Ettinger 9e · Nelson 6e", "sources": []}, {"tag": "종간 차이 · 개 vs 고양이", "q": "개와 고양이의 ACTH 자극검사(ACTHST) 프로토콜 차이는?", "qHtml": "개와 고양이의 ACTH 자극검사(ACTHST) 프로토콜 차이는?", "a": "[개] Cosyntropin 5 µg/kg IV/IM(최대 250 µg; HA 진단 시 1 µg/kg도 동등) 투여 전 및 1시간 후 채혈. [고양이] 125 µg(반 바이알) IM 투여 전, 30분 후, 60분 후 채혈한다. 양 종 모두 자극 후 코르티솔 < 2 µg/dL면 확진.", "aHtml": "[개] Cosyntropin 5 µg/kg IV/IM(최대 250 µg; HA 진단 시 1 µg/kg도 동등) 투여 전 및 1시간 후 채혈. [고양이] 125 µg(반 바이알) IM 투여 전, 30분 후, 60분 후 채혈한다. 양 종 모두 자극 후 코르티솔 &lt; 2 µg/dL면 확진.", "sub": "AAHA 2023 · Feldman & Nelson 4e", "sources": []}, {"tag": "혈액검사 함정 · 개·고양이 공통", "q": "백혈구 분획에서 HA 가능성을 극히 낮추는 소견은?", "qHtml": "백혈구 분획에서 HA 가능성을 극히 낮추는 소견은?", "a": "림프구감소증(lymphopenia)이다. 스트레스 코르티솔 반응이 보존되어 있음을 뜻하므로 코르티솔 결핍 가능성은 매우 낮다.", "aHtml": "림프구감소증(lymphopenia)이다. 스트레스 코르티솔 반응이 보존되어 있음을 뜻하므로 코르티솔 결핍 가능성은 매우 낮다.", "sub": "AAHA 2023", "sources": []}, {"tag": "급성 위기 · 약물 선택", "q": "급성 애디슨 위기에서 ACTHST 전 글루코코르티코이드가 반드시 필요할 때 선택하는 약물은?", "qHtml": "급성 애디슨 위기에서 ACTHST 전 글루코코르티코이드가 반드시 필요할 때 선택하는 약물은?", "a": "Dexamethasone sodium phosphate다. 코르티솔 분석법에 교차반응하지 않기 때문이다. Hydrocortisone이나 prednisolone 숙시네이트는 가성 상승을 유발하므로 검사 전 투여 금지.", "aHtml": "Dexamethasone sodium phosphate다. 코르티솔 분석법에 교차반응하지 않기 때문이다. Hydrocortisone이나 prednisolone 숙시네이트는 가성 상승을 유발하므로 검사 전 투여 금지.", "sub": "Nelson 6e · Ettinger 9e", "sources": []}, {"tag": "응급 수액 · 안전 한계", "q": "저나트륨혈증을 동반한 급성 위기 시 혈청 Na 교정 속도 상한선은?", "qHtml": "저나트륨혈증을 동반한 급성 위기 시 혈청 Na 교정 속도 상한선은?", "a": "첫 2–3시간 내 1–2 mEq/L 이하, 첫 24시간 내 8–12 mEq/L 이하(Nelson 6e: 10–12 mEq/L/day)로 천천히 올려 치명적인 뇌 삼투성 탈수초를 예방한다.", "aHtml": "첫 2–3시간 내 1–2 mEq/L 이하, 첫 24시간 내 8–12 mEq/L 이하(Nelson 6e: 10–12 mEq/L/day)로 천천히 올려 치명적인 뇌 삼투성 탈수초를 예방한다.", "sub": "Ettinger 9e · Nelson 6e", "sources": []}, {"tag": "만성 유지 · DOCP", "q": "DOCP 시작 용량(라벨 vs 최신 권고)과 Day 10–14 / Day 25–30 재검의 역할은?", "qHtml": "DOCP 시작 용량(라벨 vs 최신 권고)과 Day 10–14 / Day 25–30 재검의 역할은?", "a": "라벨 용량은 2.2 mg/kg IM/SC q25d이지만 최신 권고는 1.1–1.5 mg/kg SC/IM이다. Day 10–14 Na:K는 다음 용량(mg/kg)을 결정(> 32 시 10% 감량)하고, Day 25–30 Na:K는 투여 간격 연장을 결정한다. 목표 Na:K는 28–32(약 30).", "aHtml": "라벨 용량은 2.2 mg/kg IM/SC q25d이지만 최신 권고는 1.1–1.5 mg/kg SC/IM이다. Day 10–14 Na:K는 다음 용량(mg/kg)을 결정(&gt; 32 시 10% 감량)하고, Day 25–30 Na:K는 투여 간격 연장을 결정한다. 목표 Na:K는 28–32(약 30).", "sub": "AAHA 2023 · Ettinger 9e", "sources": []}, {"tag": "병태생리 · 감별", "q": "원발성 비정형(Atypical) HA와 이차성(Secondary) HA의 차이와 공통점은?", "qHtml": "원발성 비정형(Atypical) HA와 이차성(Secondary) HA의 차이와 공통점은?", "a": "공통점: 둘 다 전해질(Na/K)이 정상이며 코르티솔 결핍 증상만 보인다. 차이점: 원발성 비정형은 eACTH가 정상~상승하며 추후 정형(전해질 이상)으로 진행할 수 있으나, 이차성은 eACTH가 낮고 염류코르티코이드 결핍이 생기지 않는다.", "aHtml": "공통점: 둘 다 전해질(Na/K)이 정상이며 코르티솔 결핍 증상만 보인다. 차이점: 원발성 비정형은 eACTH가 정상~상승하며 추후 정형(전해질 이상)으로 진행할 수 있으나, 이차성은 eACTH가 낮고 염류코르티코이드 결핍이 생기지 않는다.", "sub": "Nelson 6e · Ettinger 9e", "sources": []}, {"tag": "고양이 전용 · 예후", "q": "고양이 HA 환축의 급성기 치료 반응과 예후 특징은?", "qHtml": "고양이 HA 환축의 급성기 치료 반응과 예후 특징은?", "a": "적절한 수액·호르몬 치료에도 초기 3–5일간 기력저하와 무기력이 지속되는 느린 회복을 보인다. 따라서 초기 반응 지연만으로 조기 안락사를 결정하지 말아야 하며, 위기를 넘긴 7마리 중 6마리가 평균 34개월 생존했다.", "aHtml": "적절한 수액·호르몬 치료에도 초기 3–5일간 기력저하와 무기력이 지속되는 느린 회복을 보인다. 따라서 초기 반응 지연만으로 조기 안락사를 결정하지 말아야 하며, 위기를 넘긴 7마리 중 6마리가 평균 34개월 생존했다.", "sub": "Feldman & Nelson 4e", "sources": []}], "summary": [{"title": "① 정의 · 병태생리 · 분류 · 종간 차이", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> <strong>Hypoadrenocorticism(HA, Addison’s disease)<\/strong>은 부신피질에서 생성되는 <strong>glucocorticoid(코르티솔)<\/strong>와 <strong>mineralocorticoid(알도스테론)<\/strong>의 단독 또는 복합 결핍으로 발생하는 내분비 질환이다. 가장 흔한 원인은 면역매개성 부신피질 파괴이며(특발성), 종양 침윤, 양측 부신절제, 미토탄·트릴로스탄·케토코나졸 등의 약물, 그리고 장기간 스테로이드 투여 후 급작스러운 중단에 의한 의인성 이차성 결핍이 포함된다. <\/p>\n<div>\n<table>\n<thead>\n<tr><th>분류<\/th><th>침범 호르몬<\/th><th>전해질(Na/K)<\/th><th>내인성 ACTH (eACTH)<\/th><th>임상 포인트<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>원발성 정형 (Typical Primary)<\/strong><\/td><td>코르티솔 + 알도스테론<\/td><td>저Na / 고K (Na:K &lt; 27 흔함)<\/td><td>현저히 상승<\/td><td>급성 쇼크·위기(Addisonian crisis) 위험 가장 높음<\/td><\/tr>\n<tr><td><strong>원발성 비정형 (Atypical Primary)<\/strong><\/td><td>코르티솔 단독(초기)<\/td><td>정상<\/td><td>정상 또는 상승<\/td><td>만성 GI 증상·저알부민/저콜레스테롤혈증. 수주~수개월 후 정형으로 진행 가능<\/td><\/tr>\n<tr><td><strong>이차성 (Secondary)<\/strong><\/td><td>코르티솔 단독 (ACTH 결핍)<\/td><td>정상 (RAAS 보존)<\/td><td>저하<\/td><td>뇌하수체/시상하부 병변, 장기간 스테로이드 중단. 염류코르티코이드 결핍 없음<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h3>종간 차이 및 역학<\/h3>\n<ul>\n<li><span>개 전용<\/span> 주로 젊거나 중년의 암컷에서 호발하며, Standard Poodle, Portuguese Water Dog, Great Dane, Bearded Collie 등에서 유전적 소인이 보고된다. 전체 HA의 최대 약 30%가 초기 비정형(정상 전해질) 형태로 내원하며, 비정형 환축은 정형보다 진단 연령이 다소 높은 경향이 있다. <\/li>\n<li><span>고양이 전용<\/span> 고양이에서 자연 발생 HA는 매우 드물며, 품종·성별 소인 없이 평균 약 6세 내외로 보고된다. 원발성 외에 양측 부신 림프종(lymphoma), 장기 스테로이드 또는 megestrol acetate 투여 후 중단이 주요 감별 원인이다. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}, {"src": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "quote": ""}]}, {"title": "② 임상 증상 · 신체검사 · 혈액검사 소견", "bodyHtml": "<div>\n<ul>\n<li><span>개·고양이 공통<\/span> 기력 저하, 식욕부진, 구토, 설사(혈변/흑변 가능), 체중 감소 등 비특이적 GI 증상이 만성 또는 간헐적으로 반복되며, 급성 위기에서는 탈수, 저혈량성 쇼크, 약한 대퇴맥박, 복통, 서맥(고K혈증성), 허탈로 내원한다. <\/li>\n<li><strong>CBC:<\/strong> 중증 질환임에도 <strong>스트레스 백혈구상 결여<\/strong>(정상~상승 림프구수 및 호산구수)가 특징이다. <strong>림프구감소증(lymphopenia)이 존재하면 코르티솔 결핍 가능성은 매우 낮다.<\/strong> 비재생성 정적혈구성 정색소성 빈혈(탈수로 마스크 가능)도 흔하다. <\/li>\n<li><strong>혈청화학·요검사:<\/strong> 저나트륨혈증, 고칼륨혈증(<strong>Na:K 비 &lt; 27<\/strong> 시 의심되나 약 4마리 중 1마리는 전해질 정상), 신전성 질소혈증(요비중 <strong>USG &lt; 1.030<\/strong> 동반 가능 → 신부전으로 오인 주의), 대사성 산증, 고칼슘혈증, 저혈당, 저알부민혈증, 저콜레스테롤혈증, 간효소 상승.<\/li>\n<li><strong>영상·심전도:<\/strong> 흉부 X-ray에서 소심증(microcardia)·후대정맥 협소(탈수·저혈량 반영). <span>개 전용<\/span> 고칼륨혈증 시 P파 소실, PR 간격 연장, QRS 넓어짐, 첨예 T파, 서맥/부정맥이 뚜렷하다. <span>고양이 전용<\/span> 보고된 증례 10마리 중 동서맥 2마리·심방조기수축 1마리만 관찰되었으며 개와 같은 전형적 고칼륨 심전도 변화는 경미하거나 없을 수 있다. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}, {"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "quote": ""}]}, {"title": "③ 진단 알고리즘 · 검사 수치 · 감별진단", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>검사<\/th><th>판독 기준 / 프로토콜<\/th><th>임상적 해석<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>기저 코르티솔 (Basal cortisol)<\/strong><\/td><td><strong>&gt; 2 µg/dL (&gt; 55 nmol/L)<\/strong><\/td><td>외인성 스테로이드 교차반응이 없다는 전제하에 <strong>HA를 거의 100% 배제<\/strong>. 단, ≤ 2 µg/dL는 확진이 아니므로 반드시 ACTHST 시행 필요.<\/td><\/tr>\n<tr><td><strong>ACTH 자극검사 (ACTHST) — 확진<\/strong><\/td><td><span>개 전용<\/span> Cosyntropin <strong>5 µg/kg IV/IM<\/strong> (최대 250 µg; 1 µg/kg도 HA 진단 시 동등) 투여 전·1시간 후<br/><span>고양이 전용<\/span> <strong>125 µg IM<\/strong> (반 바이알) 투여 전·30분·60분 후<\/td><td><strong>자극 후 코르티솔 &lt; 2 µg/dL<\/strong> (또는 검사실 특이 컷오프 미만)이면 HA 확진. 합성 ACTH-depot(gel) IM 사용 시 흡수 지연으로 1시간 및 2시간 채혈.<\/td><\/tr>\n<tr><td><strong>내인성 ACTH (eACTH) / 알도스테론<\/strong><\/td><td>ACTHST 확진 후 필요 시 시행<\/td><td>원발성(eACTH 현저히 상승; 고양이 증례 500–8,000 pg/mL) vs 이차성(eACTH 저하) 감별.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div>\n<strong>Pseudo-Addison’s disease 감별 필수:<\/strong> 편충증(whipworms) 등 중증 GI 질환, 복수·흉수 등 제3공간 저류(고양이 복수 증례 4마리 보고), 신부전, 간부전, 산증, 재관류 손상, 검체 아티팩트(혈소판증가증·용혈 시 혈청 K 가성 상승 → 혈장 재검), 살모넬라증·임신 등은 전해질 이상이 HA와 유사할 수 있으나 <strong>ACTHST만이 유일한 확진/감별 검사<\/strong>다. \n<\/div>\n<\/div>", "sources": [{"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}, {"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}]}, {"title": "④ 급성 애디슨 위기 (Acute Addisonian Crisis) 처치", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 급성 위기의 사망 주원인은 혈관 허탈·저혈량 쇼크이므로 <strong>정맥 수액요법이 가장 중요하고 생명을 구하는 1차 처치<\/strong>다. <\/p>\n<ul>\n<li><strong>수액 선택 및 속도:<\/strong> 혈청 Na <strong>&lt; 130 mEq/L<\/strong>이면 <strong>0.9% NaCl<\/strong>, ≥ 130 mEq/L이면 등장성 정질액(LRS 등)을 고려한다(Nelson 6e). Ettinger 9e는 전해질 교정 및 Na/Cl 보충을 위해 <strong>0.9% NaCl<\/strong>을 우선 권장하며, 초기 40–80 mL/kg/24h IV(쇼크 시 적극적 소생 후 유지)로 투여하고 칼륨 첨가는 금기다.<\/li>\n<li><strong>저나트륨혈증 교정 속도 제한 (치명적 삼투성 탈수초 방지):<\/strong> 첫 2–3시간 내 1–2 mEq/L 이하, <strong>첫 24시간 내 8–12 mEq/L 이하<\/strong>(Nelson 6e: 10–12 mEq/L/day)로 천천히 상승시키고 초기 2–6시간마다 Na·K를 재검한다.<\/li>\n<li><strong>고칼륨혈증 및 산증·저혈당:<\/strong> 대부분 0.9% NaCl 희석과 신관류 개선만으로 호전된다. 수액 6–8시간 후에도 심한 고K혈증·서맥 지속 시 IV 포도당(필요 시 혈당 &gt; 200 mg/dL 조건하에 단시간 작용 인슐린 병용 및 2시간마다 혈당 모니터링). 저혈당(&lt; 60 mg/dL) 시 5% dextrose(수액 1 L당 50% D/W 100 mL) 또는 볼루스(0.25–0.5 g/kg, 1:3 희석) 투여. 중증 대사성 산증(pH &lt; 7.1 또는 HCO₃⁻ &lt; 12 mEq/L) 지속 시에만 중탄산나트륨 보수적 투여(계산량의 1/4을 6–8시간에 걸쳐 또는 20분 간격 분할).<\/li>\n<li><strong>글루코코르티코이드:<\/strong> 가능하면 ACTHST 완료 후 투여하되, 지연 불가능하면 코르티솔 분석에 교차반응하지 않는 <strong>dexamethasone sodium phosphate<\/strong>를 선택한다. (Nelson 6e: 0.5–1 mg/kg IV 후 0.05–0.1 mg/kg q12h / Feldman 4e 고양이: 0.1–2 mg/kg IV·IM q12h). 하이드로코르티손·프레드니솔론 숙시네이트는 검사 간섭 때문에 ACTHST 전 투여 금지.<\/li>\n<li><strong>급성기 DOCP:<\/strong> 재수화 후에도 저Na·고K 지속 시 ACTHST 시행 후 DOCP 투여(Ettinger 9e 1.5 mg/kg SC; Nelson/Feldman 2.2 mg/kg IM/SC).<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "quote": ""}]}, {"title": "⑤ 만성 유지요법 · 모니터링 · 종간 예후", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>약물<\/th><th>초기 용량 / 경로<\/th><th>조절 및 주의사항<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>DOCP<\/strong> (Percorten-V 등)<\/td><td>라벨: <strong>2.2 mg/kg IM/SC q25d<\/strong><br/>최신 권고: <strong>1.1–1.5 mg/kg SC/IM<\/strong> (성장기 개 약 1.7 mg/kg)<\/td><td>플라즈마 레닌 억제 및 Na/K 조절에서 fludrocortisone보다 우월. 주사 후 <strong>10–14일(용량 결정)<\/strong> 및 <strong>25일(간격 결정)<\/strong> Na:K 비 확인. <strong>목표 Na:K 28–32 (약 30)<\/strong>. Day 14 Na:K &gt; 32 시 다음 용량 10% 감량, Day 30 &gt; 32 시 간격 5일씩 연장(28–30일 이상, 일부 2–3개월).<\/td><\/tr>\n<tr><td><strong>Fludrocortisone<\/strong> (Florinef)<\/td><td><span>개 전용<\/span> <strong>0.01 mg/kg PO q12h<\/strong><br/><span>고양이 전용<\/span> <strong>0.05–0.10 mg PO q12h<\/strong><\/td><td>글루코+염류코르티코이드 복합. DOCP 사용 불가 시 대안. Na/K 5·14·30일 추적. 약물 용량 상승으로 의인성 쿠싱 유발 가능.<\/td><\/tr>\n<tr><td><strong>Prednisone / Prednisolone<\/strong><\/td><td><span>개 전용<\/span> 급성기 직후 0.5 mg/kg q12h 2–3일 → 유지 <strong>&lt; 0.1–0.25 mg/kg/day<\/strong><br/><span>고양이 전용<\/span> 2.5–5 mg/day 시작 후 최저 유지량으로 감량<\/td><td>스트레스 상황(여행, 미용, 입원, 수술 등) 전 <strong>유지 용량의 2–3배<\/strong>로 증량(Ettinger: 최대 0.5 mg/kg). 구토·기력저하 재발 시 증량, 다음다뇨·다식·탈모 등 부작용 시 감량.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h3>장기 모니터링 및 예후<\/h3>\n<ul>\n<li>확진 후 유지요법 중에는 <strong>ACTHST 재검이 무의미<\/strong>하며, 글루코코르티코이드는 보호자 관찰(임상 증상)로, 염류코르티코이드는 <strong>Na:K 비<\/strong>로 객관적 조절한다.<\/li>\n<li>비정형 HA 환축은 추후 염류코르티코이드 결핍으로 진행할 수 있으므로 정기적 전해질 추적이 필수다.<\/li>\n<li><strong>예후:<\/strong> <span>개 전용<\/span> 급성 위기를 극복하고 정확히 진단·관리되면 <strong>매우 우수(excellent)<\/strong>하며, 입원 환축 대부분이 약 48시간 내 퇴원한다. <span>고양이 전용<\/span> 적절한 치료에도 초기 <strong>3–5일간 기력저하가 지속되는 느린 회복<\/strong>을 보이므로 조기 안락사를 피해야 한다. 급성 위기를 넘긴 7마리 중 6마리가 평균 34개월 생존했다(Feldman 4e). 기저 림프종 동반 시 예후 불량. <\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}]}, {"title": "⑥ 인용 출처 및 학습 점검", "bodyHtml": "<div>\n<h3>인용 출처 파일 목록 (총 4종)<\/h3>\n<ul>\n<li><code>296_-Hypoadrenocorticism.pdf<\/code> — Ettinger’s Textbook of Veterinary Internal Medicine, 9th ed., Ch. 296<\/li>\n<li><code>06 Endocrine Disorders_part02_p126-158.pdf<\/code> — Small Animal Internal Medicine (Nelson &amp; Couto), 6th ed., Ch. 50<\/li>\n<li><code>Chapter_12_-_Hypoadrenocorticism.pdf<\/code> — Canine and Feline Endocrinology (Feldman &amp; Nelson), 4th ed., Ch. 12<\/li>\n<li><code>AAHA_Endocrinopathy (2023).pdf<\/code> — 2023 AAHA Selected Endocrinopathies of Dogs and Cats Guidelines<\/li>\n<\/ul>\n<div>\n<strong>핵심 감별·함정 요약:<\/strong> (1) 림프구감소증 존재 시 HA 가능성 극히 낮음. (2) 기저 코르티솔 &gt; 2 µg/dL는 배제용, ≤ 2 µg/dL는 확진 불가. (3) 고양이 ACTHST는 125 µg IM·0/30/60분 채혈 및 초기 3–5일 지연 회복 인지.\n        <\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "Hypoadrenocorticism (Addison’s disease)", "bodyHtml": "<ul><li>부신피질 호르몬(코르티솔 ± 알도스테론) 결핍 질환<\/li><li>원발성 정형 / 원발성 비정형 / 이차성으로 분류<\/li><li>개에서 흔하고 고양이는 드물지만, 치명적 위기 예방을 위해 빠른 인지가 핵심<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "분류와 병태생리 핵심", "bodyHtml": "<ul><li><strong>원발성 정형:<\/strong> 코르티솔 + 알도스테론 결핍, 저Na/고K, eACTH 현저히 상승<\/li><li><strong>원발성 비정형:<\/strong> 코르티솔 단독 결핍(최대 약 30%), Na/K 정상, 추후 진행 가능<\/li><li><strong>이차성:<\/strong> 뇌하수체 ACTH 결핍/스테로이드 급중단, RAAS 보존으로 전해질 정상<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "임상 증상 & 신호", "bodyHtml": "<ul><li>기력저하, 식욕부진, 구토, 설사, 체중감소(만성·간헐적)<\/li><li>급성 위기: 저혈량성 쇼크, 약한 대퇴맥박, 복통, 서맥, 허탈<\/li><li><strong>개 호발 품종:<\/strong> Standard Poodle, Portuguese Water Dog, Great Dane, Bearded Collie<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "혈액검사 단서 & 함정", "bodyHtml": "<ul><li>스트레스 백혈구상 결여 (<strong>림프구감소증 있으면 HA 가능성 극히 낮음<\/strong>)<\/li><li><strong>Na:K &lt; 27<\/strong> 시 의심하나 약 25%는 전해질 정상<\/li><li>신전성 질소혈증 + USG &lt; 1.030 → 신부전과 혼동 주의<\/li><li>고양이 ECG는 개와 달리 전형적 고K 변화가 경미하거나 없을 수 있음<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "진단 알고리즘 (배제 → 확진)", "bodyHtml": "<ul><li><strong>기저 코르티솔 &gt; 2 µg/dL:<\/strong> HA 거의 100% 배제(교차반응 없을 때)<\/li><li><strong>기저 코르티솔 ≤ 2 µg/dL:<\/strong> 확진 불가 → 반드시 ACTHST<\/li><li><strong>개 ACTHST:<\/strong> 5 µg/kg(또는 1 µg/kg) IV/IM, 0분·60분 채혈<\/li><li><strong>고양이 ACTHST:<\/strong> 125 µg IM, 0분·30분·60분 채혈<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "Pseudo-Addison’s disease 감별", "bodyHtml": "<ul><li>편충증(whipworms) 등 중증 GI 질환, 살모넬라증<\/li><li>복수·흉수 등 제3공간 저류(고양이 복수 4증례 보고)<\/li><li>신부전, 간부전, 대사성 산증, 재관류 손상<\/li><li>혈소판증가증·용혈로 인한 혈청 K 가성 상승 → 혈장 재검<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "급성 위기 1차 처치: 수액 & 전해질", "bodyHtml": "<ul><li>가장 중요한 응급 처치는 <strong>IV 0.9% NaCl<\/strong>(Na &lt; 130 mEq/L 시 우선, K 첨가 금지)<\/li><li>Na 교정 속도: 첫 2–3시간 1–2 mEq/L 이하, <strong>24시간 내 8–12 mEq/L 이하<\/strong><\/li><li>고K혈증 지속(6–8시간 후): IV 포도당 ± 인슐린(BG &gt; 200 mg/dL, 2h 혈당 체크)<\/li><li>중증 산증(pH &lt; 7.1 또는 HCO₃⁻ &lt; 12) 시에만 보수적 중탄산나트륨<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "급성 위기: 스테로이드 & DOCP", "bodyHtml": "<ul><li>가능하면 ACTHST 완료 후 스테로이드 투여<\/li><li>지연 불가 시 <strong>Dexamethasone<\/strong> 선택 (코르티솔 분석 미간섭)<\/li><li>Hydrocortisone / prednisolone 숙시네이트는 ACTHST 전 투여 금지<\/li><li>재수화 후 전해질 이상 지속 시 DOCP 투여(1.5–2.2 mg/kg SC/IM)<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "만성 유지요법: DOCP vs Fludrocortisone", "bodyHtml": "<ul><li><strong>DOCP:<\/strong> 최신 시작 용량 <strong>1.1–1.5 mg/kg SC/IM<\/strong> (라벨 2.2 mg/kg). Day 10–14 용량 결정, Day 25–30 간격 결정, 목표 <strong>Na:K 28–32<\/strong><\/li><li><strong>Fludrocortisone:<\/strong> 개 0.01 mg/kg q12h / 고양이 0.05–0.10 mg q12h<\/li><li><strong>Prednisone/ol:<\/strong> 개 &lt; 0.1–0.25 mg/kg/day (스트레스 전 <strong>2–3배<\/strong> 증량)<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "모니터링 & 종간 예후", "bodyHtml": "<ul><li>유지요법 중 ACTHST 재검은 불필요(증상 + Na:K로 평가)<\/li><li>비정형 HA는 추후 정형 전환 가능성 때문에 전해질 정기 추적<\/li><li><strong>개 예후:<\/strong> 매우 우수(대부분 약 48시간 내 퇴원)<\/li><li><strong>고양이 예후:<\/strong> 초기 3–5일 지연 회복 주의, 생존례 평균 34개월<\/li><\/ul>"}], "infographics": [{"title": "진단 알고리즘 (기저 코르티솔 → ACTHST → 분류)", "html": "<svg aria-label=\"부신피질기능저하증 진단 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#0f766e\" height=\"48\" rx=\"10\" width=\"280\" x=\"200\" y=\"14\"><\/rect>\n<text fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"34\">HA 의심 환축 (개·고양이)<\/text>\n<text fill=\"#ccfbf1\" font-size=\"10.5\" text-anchor=\"middle\" x=\"340\" y=\"51\">만성 GI · 쇼크 · 스트레스 백혈구상 결여 · Na:K &lt; 27<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"340\" x2=\"340\" y1=\"62\" y2=\"86\"><\/line>\n<rect fill=\"#f1f5f9\" height=\"44\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"2\" width=\"300\" x=\"190\" y=\"86\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"106\">기저 코르티솔 (Basal Cortisol)<\/text>\n<text fill=\"#475569\" font-size=\"10\" text-anchor=\"middle\" x=\"340\" y=\"121\">외인성 스테로이드 교차반응 배제 필수<\/text>\n<line stroke=\"#0f766e\" stroke-width=\"2\" x1=\"250\" x2=\"140\" y1=\"130\" y2=\"162\"><\/line>\n<line stroke=\"#b45309\" stroke-width=\"2\" x1=\"430\" x2=\"540\" y1=\"130\" y2=\"162\"><\/line>\n<rect fill=\"#ccfbf1\" height=\"54\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"1.5\" width=\"220\" x=\"30\" y=\"162\"><\/rect>\n<text fill=\"#115e59\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"140\" y=\"184\">&gt; 2 µg/dL (&gt; 55 nmol/L)<\/text>\n<text fill=\"#0f766e\" font-size=\"11\" text-anchor=\"middle\" x=\"140\" y=\"202\">HA 거의 100% 배제 (다른 감별진단)<\/text>\n<rect fill=\"#fef3c7\" height=\"54\" rx=\"10\" stroke=\"#b45309\" stroke-width=\"1.5\" width=\"220\" x=\"430\" y=\"162\"><\/rect>\n<text fill=\"#92400e\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"540\" y=\"184\">≤ 2 µg/dL (≤ 55 nmol/L)<\/text>\n<text fill=\"#b45309\" font-size=\"11\" text-anchor=\"middle\" x=\"540\" y=\"202\">확진 불가 → ACTHST 필수 시행<\/text>\n<line stroke=\"#b91c1c\" stroke-width=\"2\" x1=\"540\" x2=\"540\" y1=\"216\" y2=\"236\"><\/line>\n<rect fill=\"#fee2e2\" height=\"50\" rx=\"10\" stroke=\"#b91c1c\" stroke-width=\"1.5\" width=\"320\" x=\"330\" y=\"236\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"490\" y=\"256\">자극 후 코르티솔 &lt; 2 µg/dL → HA 확진<\/text>\n<text fill=\"#b91c1c\" font-size=\"10\" text-anchor=\"middle\" x=\"490\" y=\"274\">개: 5 µg/kg(0·60분) | 고양이: 125 µg IM(0·30·60분)<\/text>\n<rect fill=\"#e0e7ff\" height=\"50\" rx=\"10\" stroke=\"#4338ca\" stroke-width=\"1.5\" width=\"265\" x=\"30\" y=\"236\"><\/rect>\n<text fill=\"#312e81\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"162\" y=\"256\">Pseudo-Addison’s 감별<\/text>\n<text fill=\"#4338ca\" font-size=\"10\" text-anchor=\"middle\" x=\"162\" y=\"274\">편충 · 복수/흉수 · 신/간부전 · 혈소판 K 상승<\/text>\n<\/svg>", "caption": ""}, {"title": "DOCP 용량 · 간격 조절 프로토콜 (목표 Na:K 28–32)", "html": "<svg aria-label=\"DOCP 용량 및 간격 조절 다이어그램\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 215\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#0f766e\" height=\"62\" rx=\"10\" width=\"145\" x=\"20\" y=\"20\"><\/rect>\n<text fill=\"#fff\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"92\" y=\"45\">Day 0 주사<\/text>\n<text fill=\"#ccfbf1\" font-size=\"10.5\" text-anchor=\"middle\" x=\"92\" y=\"63\">1.1–1.5 mg/kg SC/IM<\/text>\n<text fill=\"#ccfbf1\" font-size=\"9.5\" text-anchor=\"middle\" x=\"92\" y=\"76\">(라벨 2.2 mg/kg)<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"165\" x2=\"205\" y1=\"51\" y2=\"51\"><\/line>\n<rect fill=\"#f8fafc\" height=\"62\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"2\" width=\"180\" x=\"205\" y=\"20\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"295\" y=\"44\">Day 10–14 재검<\/text>\n<text fill=\"#0f766e\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"295\" y=\"62\">다음 용량(mg/kg) 결정<\/text>\n<text fill=\"#475569\" font-size=\"9.5\" text-anchor=\"middle\" x=\"295\" y=\"75\">Na:K &gt; 32 시 10% 감량<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"385\" x2=\"425\" y1=\"51\" y2=\"51\"><\/line>\n<rect fill=\"#f8fafc\" height=\"62\" rx=\"10\" stroke=\"#b45309\" stroke-width=\"2\" width=\"235\" x=\"425\" y=\"20\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"542\" y=\"44\">Day 25–30 재검<\/text>\n<text fill=\"#b45309\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"542\" y=\"62\">투여 간격(days) 결정<\/text>\n<text fill=\"#475569\" font-size=\"9.5\" text-anchor=\"middle\" x=\"542\" y=\"75\">Na:K &gt; 32 시 5일씩 연장<\/text>\n<rect fill=\"#ccfbf1\" height=\"80\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"1.5\" width=\"305\" x=\"20\" y=\"114\"><\/rect>\n<text fill=\"#115e59\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"172\" y=\"138\">목표 범위 유지 (Na:K 28–32, 약 30)<\/text>\n<text fill=\"#0f766e\" font-size=\"10.5\" text-anchor=\"middle\" x=\"172\" y=\"158\">전해질 정상·임상증상 소실 시 최저 유효용량 유지<\/text>\n<text fill=\"#0f766e\" font-size=\"10.5\" text-anchor=\"middle\" x=\"172\" y=\"176\">예정된 스트레스 전 prednisone 2–3배 증량<\/text>\n<rect fill=\"#fee2e2\" height=\"80\" rx=\"10\" stroke=\"#b91c1c\" stroke-width=\"1.5\" width=\"305\" x=\"355\" y=\"114\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"507\" y=\"138\">고양이·급성기 핵심 주의점<\/text>\n<text fill=\"#b91c1c\" font-size=\"10.5\" text-anchor=\"middle\" x=\"507\" y=\"158\">Na 상승 속도 ≤ 8–12 mEq/L / 24h<\/text>\n<text fill=\"#b91c1c\" font-size=\"10.5\" text-anchor=\"middle\" x=\"507\" y=\"176\">고양이: 초기 3–5일 기력저하 지속 (조기 안락사 금지)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}, {"src": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}, {"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}, {"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "quote": ""}, {"src": "296_-Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "quote": ""}, {"src": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Hypoadrenocorticism", "subtitle": "내과 데일리 스터디 · 내분비 · 2026-12-30 (오후) · 개·고양이 공통", "date": "2026-12-30 (오후)", "session": "오후", "system": "내분비", "species": "개·고양이 공통", "rowNum": 40, "references": "296_-Hypoadrenocorticism.pdf (Ettinger 9e Ch.296); 06 Endocrine Disorders_part02_p126-158.pdf (Nelson & Couto 6e Ch.50); Chapter_12_-_Hypoadrenocorticism.pdf (Feldman & Nelson 4e Ch.12); AAHA_Endocrinopathy (2023).pdf (2023 AAHA Selected Endocrinopathies Guidelines) [전원 10 MB 이하 직접 열람]", "cards": [{"tag": "진단 기준 · 개·고양이 공통", "q": "기저 코르티솔(Basal cortisol)이 2 µg/dL 초과일 때와 이하일 때의 진단적 의미는?", "qHtml": "기저 코르티솔(Basal cortisol)이 2 µg/dL 초과일 때와 이하일 때의 진단적 의미는?", "a": "외인성 스테로이드 교차반응이 없다는 전제하에 > 2 µg/dL(> 55 nmol/L)이면 HA를 거의 100% 배제한다. 반면 ≤ 2 µg/dL는 정상 개에서도 흔히 나오므로 확진할 수 없고 반드시 ACTHST를 시행해야 한다.", "aHtml": "외인성 스테로이드 교차반응이 없다는 전제하에 &gt; 2 µg/dL(&gt; 55 nmol/L)이면 HA를 거의 100% 배제한다. 반면 ≤ 2 µg/dL는 정상 개에서도 흔히 나오므로 확진할 수 없고 반드시 ACTHST를 시행해야 한다.", "sub": "AAHA 2023 · Ettinger 9e · Nelson 6e", "sources": []}, {"tag": "종간 차이 · 개 vs 고양이", "q": "개와 고양이의 ACTH 자극검사(ACTHST) 프로토콜 차이는?", "qHtml": "개와 고양이의 ACTH 자극검사(ACTHST) 프로토콜 차이는?", "a": "[개] Cosyntropin 5 µg/kg IV/IM(최대 250 µg; HA 진단 시 1 µg/kg도 동등) 투여 전 및 1시간 후 채혈. [고양이] 125 µg(반 바이알) IM 투여 전, 30분 후, 60분 후 채혈한다. 양 종 모두 자극 후 코르티솔 < 2 µg/dL면 확진.", "aHtml": "[개] Cosyntropin 5 µg/kg IV/IM(최대 250 µg; HA 진단 시 1 µg/kg도 동등) 투여 전 및 1시간 후 채혈. [고양이] 125 µg(반 바이알) IM 투여 전, 30분 후, 60분 후 채혈한다. 양 종 모두 자극 후 코르티솔 &lt; 2 µg/dL면 확진.", "sub": "AAHA 2023 · Feldman & Nelson 4e", "sources": []}, {"tag": "혈액검사 함정 · 개·고양이 공통", "q": "백혈구 분획에서 HA 가능성을 극히 낮추는 소견은?", "qHtml": "백혈구 분획에서 HA 가능성을 극히 낮추는 소견은?", "a": "림프구감소증(lymphopenia)이다. 스트레스 코르티솔 반응이 보존되어 있음을 뜻하므로 코르티솔 결핍 가능성은 매우 낮다.", "aHtml": "림프구감소증(lymphopenia)이다. 스트레스 코르티솔 반응이 보존되어 있음을 뜻하므로 코르티솔 결핍 가능성은 매우 낮다.", "sub": "AAHA 2023", "sources": []}, {"tag": "급성 위기 · 약물 선택", "q": "급성 애디슨 위기에서 ACTHST 전 글루코코르티코이드가 반드시 필요할 때 선택하는 약물은?", "qHtml": "급성 애디슨 위기에서 ACTHST 전 글루코코르티코이드가 반드시 필요할 때 선택하는 약물은?", "a": "Dexamethasone sodium phosphate다. 코르티솔 분석법에 교차반응하지 않기 때문이다. Hydrocortisone이나 prednisolone 숙시네이트는 가성 상승을 유발하므로 검사 전 투여 금지.", "aHtml": "Dexamethasone sodium phosphate다. 코르티솔 분석법에 교차반응하지 않기 때문이다. Hydrocortisone이나 prednisolone 숙시네이트는 가성 상승을 유발하므로 검사 전 투여 금지.", "sub": "Nelson 6e · Ettinger 9e", "sources": []}, {"tag": "응급 수액 · 안전 한계", "q": "저나트륨혈증을 동반한 급성 위기 시 혈청 Na 교정 속도 상한선은?", "qHtml": "저나트륨혈증을 동반한 급성 위기 시 혈청 Na 교정 속도 상한선은?", "a": "첫 2–3시간 내 1–2 mEq/L 이하, 첫 24시간 내 8–12 mEq/L 이하(Nelson 6e: 10–12 mEq/L/day)로 천천히 올려 치명적인 뇌 삼투성 탈수초를 예방한다.", "aHtml": "첫 2–3시간 내 1–2 mEq/L 이하, 첫 24시간 내 8–12 mEq/L 이하(Nelson 6e: 10–12 mEq/L/day)로 천천히 올려 치명적인 뇌 삼투성 탈수초를 예방한다.", "sub": "Ettinger 9e · Nelson 6e", "sources": []}, {"tag": "만성 유지 · DOCP", "q": "DOCP 시작 용량(라벨 vs 최신 권고)과 Day 10–14 / Day 25–30 재검의 역할은?", "qHtml": "DOCP 시작 용량(라벨 vs 최신 권고)과 Day 10–14 / Day 25–30 재검의 역할은?", "a": "라벨 용량은 2.2 mg/kg IM/SC q25d이지만 최신 권고는 1.1–1.5 mg/kg SC/IM이다. Day 10–14 Na:K는 다음 용량(mg/kg)을 결정(> 32 시 10% 감량)하고, Day 25–30 Na:K는 투여 간격 연장을 결정한다. 목표 Na:K는 28–32(약 30).", "aHtml": "라벨 용량은 2.2 mg/kg IM/SC q25d이지만 최신 권고는 1.1–1.5 mg/kg SC/IM이다. Day 10–14 Na:K는 다음 용량(mg/kg)을 결정(&gt; 32 시 10% 감량)하고, Day 25–30 Na:K는 투여 간격 연장을 결정한다. 목표 Na:K는 28–32(약 30).", "sub": "AAHA 2023 · Ettinger 9e", "sources": []}, {"tag": "병태생리 · 감별", "q": "원발성 비정형(Atypical) HA와 이차성(Secondary) HA의 차이와 공통점은?", "qHtml": "원발성 비정형(Atypical) HA와 이차성(Secondary) HA의 차이와 공통점은?", "a": "공통점: 둘 다 전해질(Na/K)이 정상이며 코르티솔 결핍 증상만 보인다. 차이점: 원발성 비정형은 eACTH가 정상~상승하며 추후 정형(전해질 이상)으로 진행할 수 있으나, 이차성은 eACTH가 낮고 염류코르티코이드 결핍이 생기지 않는다.", "aHtml": "공통점: 둘 다 전해질(Na/K)이 정상이며 코르티솔 결핍 증상만 보인다. 차이점: 원발성 비정형은 eACTH가 정상~상승하며 추후 정형(전해질 이상)으로 진행할 수 있으나, 이차성은 eACTH가 낮고 염류코르티코이드 결핍이 생기지 않는다.", "sub": "Nelson 6e · Ettinger 9e", "sources": []}, {"tag": "고양이 전용 · 예후", "q": "고양이 HA 환축의 급성기 치료 반응과 예후 특징은?", "qHtml": "고양이 HA 환축의 급성기 치료 반응과 예후 특징은?", "a": "적절한 수액·호르몬 치료에도 초기 3–5일간 기력저하와 무기력이 지속되는 느린 회복을 보인다. 따라서 초기 반응 지연만으로 조기 안락사를 결정하지 말아야 하며, 위기를 넘긴 7마리 중 6마리가 평균 34개월 생존했다.", "aHtml": "적절한 수액·호르몬 치료에도 초기 3–5일간 기력저하와 무기력이 지속되는 느린 회복을 보인다. 따라서 초기 반응 지연만으로 조기 안락사를 결정하지 말아야 하며, 위기를 넘긴 7마리 중 6마리가 평균 34개월 생존했다.", "sub": "Feldman & Nelson 4e", "sources": []}], "summary": [{"title": "① 정의 · 병태생리 · 분류 · 종간 차이", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> <strong>Hypoadrenocorticism(HA, Addison’s disease)<\/strong>은 부신피질에서 생성되는 <strong>glucocorticoid(코르티솔)<\/strong>와 <strong>mineralocorticoid(알도스테론)<\/strong>의 단독 또는 복합 결핍으로 발생하는 내분비 질환이다. 가장 흔한 원인은 면역매개성 부신피질 파괴이며(특발성), 종양 침윤, 양측 부신절제, 미토탄·트릴로스탄·케토코나졸 등의 약물, 그리고 장기간 스테로이드 투여 후 급작스러운 중단에 의한 의인성 이차성 결핍이 포함된다. <\/p>\n<div>\n<table>\n<thead>\n<tr><th>분류<\/th><th>침범 호르몬<\/th><th>전해질(Na/K)<\/th><th>내인성 ACTH (eACTH)<\/th><th>임상 포인트<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>원발성 정형 (Typical Primary)<\/strong><\/td><td>코르티솔 + 알도스테론<\/td><td>저Na / 고K (Na:K &lt; 27 흔함)<\/td><td>현저히 상승<\/td><td>급성 쇼크·위기(Addisonian crisis) 위험 가장 높음<\/td><\/tr>\n<tr><td><strong>원발성 비정형 (Atypical Primary)<\/strong><\/td><td>코르티솔 단독(초기)<\/td><td>정상<\/td><td>정상 또는 상승<\/td><td>만성 GI 증상·저알부민/저콜레스테롤혈증. 수주~수개월 후 정형으로 진행 가능<\/td><\/tr>\n<tr><td><strong>이차성 (Secondary)<\/strong><\/td><td>코르티솔 단독 (ACTH 결핍)<\/td><td>정상 (RAAS 보존)<\/td><td>저하<\/td><td>뇌하수체/시상하부 병변, 장기간 스테로이드 중단. 염류코르티코이드 결핍 없음<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h3>종간 차이 및 역학<\/h3>\n<ul>\n<li><span>개 전용<\/span> 주로 젊거나 중년의 암컷에서 호발하며, Standard Poodle, Portuguese Water Dog, Great Dane, Bearded Collie 등에서 유전적 소인이 보고된다. 전체 HA의 최대 약 30%가 초기 비정형(정상 전해질) 형태로 내원하며, 비정형 환축은 정형보다 진단 연령이 다소 높은 경향이 있다. <\/li>\n<li><span>고양이 전용<\/span> 고양이에서 자연 발생 HA는 매우 드물며, 품종·성별 소인 없이 평균 약 6세 내외로 보고된다. 원발성 외에 양측 부신 림프종(lymphoma), 장기 스테로이드 또는 megestrol acetate 투여 후 중단이 주요 감별 원인이다. <\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "296_-Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}, {"source": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "excerpt": ""}, {"source": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "excerpt": ""}, {"source": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}]}, {"title": "② 임상 증상 · 신체검사 · 혈액검사 소견", "bodyHtml": "<div>\n<ul>\n<li><span>개·고양이 공통<\/span> 기력 저하, 식욕부진, 구토, 설사(혈변/흑변 가능), 체중 감소 등 비특이적 GI 증상이 만성 또는 간헐적으로 반복되며, 급성 위기에서는 탈수, 저혈량성 쇼크, 약한 대퇴맥박, 복통, 서맥(고K혈증성), 허탈로 내원한다. <\/li>\n<li><strong>CBC:<\/strong> 중증 질환임에도 <strong>스트레스 백혈구상 결여<\/strong>(정상~상승 림프구수 및 호산구수)가 특징이다. <strong>림프구감소증(lymphopenia)이 존재하면 코르티솔 결핍 가능성은 매우 낮다.<\/strong> 비재생성 정적혈구성 정색소성 빈혈(탈수로 마스크 가능)도 흔하다. <\/li>\n<li><strong>혈청화학·요검사:<\/strong> 저나트륨혈증, 고칼륨혈증(<strong>Na:K 비 &lt; 27<\/strong> 시 의심되나 약 4마리 중 1마리는 전해질 정상), 신전성 질소혈증(요비중 <strong>USG &lt; 1.030<\/strong> 동반 가능 → 신부전으로 오인 주의), 대사성 산증, 고칼슘혈증, 저혈당, 저알부민혈증, 저콜레스테롤혈증, 간효소 상승.<\/li>\n<li><strong>영상·심전도:<\/strong> 흉부 X-ray에서 소심증(microcardia)·후대정맥 협소(탈수·저혈량 반영). <span>개 전용<\/span> 고칼륨혈증 시 P파 소실, PR 간격 연장, QRS 넓어짐, 첨예 T파, 서맥/부정맥이 뚜렷하다. <span>고양이 전용<\/span> 보고된 증례 10마리 중 동서맥 2마리·심방조기수축 1마리만 관찰되었으며 개와 같은 전형적 고칼륨 심전도 변화는 경미하거나 없을 수 있다. <\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "excerpt": ""}, {"source": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "excerpt": ""}, {"source": "296_-Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}, {"source": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}]}, {"title": "③ 진단 알고리즘 · 검사 수치 · 감별진단", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>검사<\/th><th>판독 기준 / 프로토콜<\/th><th>임상적 해석<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>기저 코르티솔 (Basal cortisol)<\/strong><\/td><td><strong>&gt; 2 µg/dL (&gt; 55 nmol/L)<\/strong><\/td><td>외인성 스테로이드 교차반응이 없다는 전제하에 <strong>HA를 거의 100% 배제<\/strong>. 단, ≤ 2 µg/dL는 확진이 아니므로 반드시 ACTHST 시행 필요.<\/td><\/tr>\n<tr><td><strong>ACTH 자극검사 (ACTHST) — 확진<\/strong><\/td><td><span>개 전용<\/span> Cosyntropin <strong>5 µg/kg IV/IM<\/strong> (최대 250 µg; 1 µg/kg도 HA 진단 시 동등) 투여 전·1시간 후<br/><span>고양이 전용<\/span> <strong>125 µg IM<\/strong> (반 바이알) 투여 전·30분·60분 후<\/td><td><strong>자극 후 코르티솔 &lt; 2 µg/dL<\/strong> (또는 검사실 특이 컷오프 미만)이면 HA 확진. 합성 ACTH-depot(gel) IM 사용 시 흡수 지연으로 1시간 및 2시간 채혈.<\/td><\/tr>\n<tr><td><strong>내인성 ACTH (eACTH) / 알도스테론<\/strong><\/td><td>ACTHST 확진 후 필요 시 시행<\/td><td>원발성(eACTH 현저히 상승; 고양이 증례 500–8,000 pg/mL) vs 이차성(eACTH 저하) 감별.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<div>\n<strong>Pseudo-Addison’s disease 감별 필수:<\/strong> 편충증(whipworms) 등 중증 GI 질환, 복수·흉수 등 제3공간 저류(고양이 복수 증례 4마리 보고), 신부전, 간부전, 산증, 재관류 손상, 검체 아티팩트(혈소판증가증·용혈 시 혈청 K 가성 상승 → 혈장 재검), 살모넬라증·임신 등은 전해질 이상이 HA와 유사할 수 있으나 <strong>ACTHST만이 유일한 확진/감별 검사<\/strong>다. \n<\/div>\n<\/div>", "sources": [{"source": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "excerpt": ""}, {"source": "296_-Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}]}, {"title": "④ 급성 애디슨 위기 (Acute Addisonian Crisis) 처치", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 급성 위기의 사망 주원인은 혈관 허탈·저혈량 쇼크이므로 <strong>정맥 수액요법이 가장 중요하고 생명을 구하는 1차 처치<\/strong>다. <\/p>\n<ul>\n<li><strong>수액 선택 및 속도:<\/strong> 혈청 Na <strong>&lt; 130 mEq/L<\/strong>이면 <strong>0.9% NaCl<\/strong>, ≥ 130 mEq/L이면 등장성 정질액(LRS 등)을 고려한다(Nelson 6e). Ettinger 9e는 전해질 교정 및 Na/Cl 보충을 위해 <strong>0.9% NaCl<\/strong>을 우선 권장하며, 초기 40–80 mL/kg/24h IV(쇼크 시 적극적 소생 후 유지)로 투여하고 칼륨 첨가는 금기다.<\/li>\n<li><strong>저나트륨혈증 교정 속도 제한 (치명적 삼투성 탈수초 방지):<\/strong> 첫 2–3시간 내 1–2 mEq/L 이하, <strong>첫 24시간 내 8–12 mEq/L 이하<\/strong>(Nelson 6e: 10–12 mEq/L/day)로 천천히 상승시키고 초기 2–6시간마다 Na·K를 재검한다.<\/li>\n<li><strong>고칼륨혈증 및 산증·저혈당:<\/strong> 대부분 0.9% NaCl 희석과 신관류 개선만으로 호전된다. 수액 6–8시간 후에도 심한 고K혈증·서맥 지속 시 IV 포도당(필요 시 혈당 &gt; 200 mg/dL 조건하에 단시간 작용 인슐린 병용 및 2시간마다 혈당 모니터링). 저혈당(&lt; 60 mg/dL) 시 5% dextrose(수액 1 L당 50% D/W 100 mL) 또는 볼루스(0.25–0.5 g/kg, 1:3 희석) 투여. 중증 대사성 산증(pH &lt; 7.1 또는 HCO₃⁻ &lt; 12 mEq/L) 지속 시에만 중탄산나트륨 보수적 투여(계산량의 1/4을 6–8시간에 걸쳐 또는 20분 간격 분할).<\/li>\n<li><strong>글루코코르티코이드:<\/strong> 가능하면 ACTHST 완료 후 투여하되, 지연 불가능하면 코르티솔 분석에 교차반응하지 않는 <strong>dexamethasone sodium phosphate<\/strong>를 선택한다. (Nelson 6e: 0.5–1 mg/kg IV 후 0.05–0.1 mg/kg q12h / Feldman 4e 고양이: 0.1–2 mg/kg IV·IM q12h). 하이드로코르티손·프레드니솔론 숙시네이트는 검사 간섭 때문에 ACTHST 전 투여 금지.<\/li>\n<li><strong>급성기 DOCP:<\/strong> 재수화 후에도 저Na·고K 지속 시 ACTHST 시행 후 DOCP 투여(Ettinger 9e 1.5 mg/kg SC; Nelson/Feldman 2.2 mg/kg IM/SC).<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "296_-Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}, {"source": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑤ 만성 유지요법 · 모니터링 · 종간 예후", "bodyHtml": "<div>\n<div>\n<table>\n<thead>\n<tr><th>약물<\/th><th>초기 용량 / 경로<\/th><th>조절 및 주의사항<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>DOCP<\/strong> (Percorten-V 등)<\/td><td>라벨: <strong>2.2 mg/kg IM/SC q25d<\/strong><br/>최신 권고: <strong>1.1–1.5 mg/kg SC/IM<\/strong> (성장기 개 약 1.7 mg/kg)<\/td><td>플라즈마 레닌 억제 및 Na/K 조절에서 fludrocortisone보다 우월. 주사 후 <strong>10–14일(용량 결정)<\/strong> 및 <strong>25일(간격 결정)<\/strong> Na:K 비 확인. <strong>목표 Na:K 28–32 (약 30)<\/strong>. Day 14 Na:K &gt; 32 시 다음 용량 10% 감량, Day 30 &gt; 32 시 간격 5일씩 연장(28–30일 이상, 일부 2–3개월).<\/td><\/tr>\n<tr><td><strong>Fludrocortisone<\/strong> (Florinef)<\/td><td><span>개 전용<\/span> <strong>0.01 mg/kg PO q12h<\/strong><br/><span>고양이 전용<\/span> <strong>0.05–0.10 mg PO q12h<\/strong><\/td><td>글루코+염류코르티코이드 복합. DOCP 사용 불가 시 대안. Na/K 5·14·30일 추적. 약물 용량 상승으로 의인성 쿠싱 유발 가능.<\/td><\/tr>\n<tr><td><strong>Prednisone / Prednisolone<\/strong><\/td><td><span>개 전용<\/span> 급성기 직후 0.5 mg/kg q12h 2–3일 → 유지 <strong>&lt; 0.1–0.25 mg/kg/day<\/strong><br/><span>고양이 전용<\/span> 2.5–5 mg/day 시작 후 최저 유지량으로 감량<\/td><td>스트레스 상황(여행, 미용, 입원, 수술 등) 전 <strong>유지 용량의 2–3배<\/strong>로 증량(Ettinger: 최대 0.5 mg/kg). 구토·기력저하 재발 시 증량, 다음다뇨·다식·탈모 등 부작용 시 감량.<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h3>장기 모니터링 및 예후<\/h3>\n<ul>\n<li>확진 후 유지요법 중에는 <strong>ACTHST 재검이 무의미<\/strong>하며, 글루코코르티코이드는 보호자 관찰(임상 증상)로, 염류코르티코이드는 <strong>Na:K 비<\/strong>로 객관적 조절한다.<\/li>\n<li>비정형 HA 환축은 추후 염류코르티코이드 결핍으로 진행할 수 있으므로 정기적 전해질 추적이 필수다.<\/li>\n<li><strong>예후:<\/strong> <span>개 전용<\/span> 급성 위기를 극복하고 정확히 진단·관리되면 <strong>매우 우수(excellent)<\/strong>하며, 입원 환축 대부분이 약 48시간 내 퇴원한다. <span>고양이 전용<\/span> 적절한 치료에도 초기 <strong>3–5일간 기력저하가 지속되는 느린 회복<\/strong>을 보이므로 조기 안락사를 피해야 한다. 급성 위기를 넘긴 7마리 중 6마리가 평균 34개월 생존했다(Feldman 4e). 기저 림프종 동반 시 예후 불량. <\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "296_-Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}, {"source": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}, {"source": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "excerpt": ""}]}, {"title": "⑥ 인용 출처 및 학습 점검", "bodyHtml": "<div>\n<h3>인용 출처 파일 목록 (총 4종)<\/h3>\n<ul>\n<li><code>296_-Hypoadrenocorticism.pdf<\/code> — Ettinger’s Textbook of Veterinary Internal Medicine, 9th ed., Ch. 296<\/li>\n<li><code>06 Endocrine Disorders_part02_p126-158.pdf<\/code> — Small Animal Internal Medicine (Nelson &amp; Couto), 6th ed., Ch. 50<\/li>\n<li><code>Chapter_12_-_Hypoadrenocorticism.pdf<\/code> — Canine and Feline Endocrinology (Feldman &amp; Nelson), 4th ed., Ch. 12<\/li>\n<li><code>AAHA_Endocrinopathy (2023).pdf<\/code> — 2023 AAHA Selected Endocrinopathies of Dogs and Cats Guidelines<\/li>\n<\/ul>\n<div>\n<strong>핵심 감별·함정 요약:<\/strong> (1) 림프구감소증 존재 시 HA 가능성 극히 낮음. (2) 기저 코르티솔 &gt; 2 µg/dL는 배제용, ≤ 2 µg/dL는 확진 불가. (3) 고양이 ACTHST는 125 µg IM·0/30/60분 채혈 및 초기 3–5일 지연 회복 인지.\n        <\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 1 / 10", "title": "Hypoadrenocorticism (Addison’s disease)", "bodyHtml": "<ul><li>부신피질 호르몬(코르티솔 ± 알도스테론) 결핍 질환<\/li><li>원발성 정형 / 원발성 비정형 / 이차성으로 분류<\/li><li>개에서 흔하고 고양이는 드물지만, 치명적 위기 예방을 위해 빠른 인지가 핵심<\/li><\/ul>"}, {"kicker": "SLIDE 2 / 10", "title": "분류와 병태생리 핵심", "bodyHtml": "<ul><li><strong>원발성 정형:<\/strong> 코르티솔 + 알도스테론 결핍, 저Na/고K, eACTH 현저히 상승<\/li><li><strong>원발성 비정형:<\/strong> 코르티솔 단독 결핍(최대 약 30%), Na/K 정상, 추후 진행 가능<\/li><li><strong>이차성:<\/strong> 뇌하수체 ACTH 결핍/스테로이드 급중단, RAAS 보존으로 전해질 정상<\/li><\/ul>"}, {"kicker": "SLIDE 3 / 10", "title": "임상 증상 & 신호", "bodyHtml": "<ul><li>기력저하, 식욕부진, 구토, 설사, 체중감소(만성·간헐적)<\/li><li>급성 위기: 저혈량성 쇼크, 약한 대퇴맥박, 복통, 서맥, 허탈<\/li><li><strong>개 호발 품종:<\/strong> Standard Poodle, Portuguese Water Dog, Great Dane, Bearded Collie<\/li><\/ul>"}, {"kicker": "SLIDE 4 / 10", "title": "혈액검사 단서 & 함정", "bodyHtml": "<ul><li>스트레스 백혈구상 결여 (<strong>림프구감소증 있으면 HA 가능성 극히 낮음<\/strong>)<\/li><li><strong>Na:K &lt; 27<\/strong> 시 의심하나 약 25%는 전해질 정상<\/li><li>신전성 질소혈증 + USG &lt; 1.030 → 신부전과 혼동 주의<\/li><li>고양이 ECG는 개와 달리 전형적 고K 변화가 경미하거나 없을 수 있음<\/li><\/ul>"}, {"kicker": "SLIDE 5 / 10", "title": "진단 알고리즘 (배제 → 확진)", "bodyHtml": "<ul><li><strong>기저 코르티솔 &gt; 2 µg/dL:<\/strong> HA 거의 100% 배제(교차반응 없을 때)<\/li><li><strong>기저 코르티솔 ≤ 2 µg/dL:<\/strong> 확진 불가 → 반드시 ACTHST<\/li><li><strong>개 ACTHST:<\/strong> 5 µg/kg(또는 1 µg/kg) IV/IM, 0분·60분 채혈<\/li><li><strong>고양이 ACTHST:<\/strong> 125 µg IM, 0분·30분·60분 채혈<\/li><\/ul>"}, {"kicker": "SLIDE 6 / 10", "title": "Pseudo-Addison’s disease 감별", "bodyHtml": "<ul><li>편충증(whipworms) 등 중증 GI 질환, 살모넬라증<\/li><li>복수·흉수 등 제3공간 저류(고양이 복수 4증례 보고)<\/li><li>신부전, 간부전, 대사성 산증, 재관류 손상<\/li><li>혈소판증가증·용혈로 인한 혈청 K 가성 상승 → 혈장 재검<\/li><\/ul>"}, {"kicker": "SLIDE 7 / 10", "title": "급성 위기 1차 처치: 수액 & 전해질", "bodyHtml": "<ul><li>가장 중요한 응급 처치는 <strong>IV 0.9% NaCl<\/strong>(Na &lt; 130 mEq/L 시 우선, K 첨가 금지)<\/li><li>Na 교정 속도: 첫 2–3시간 1–2 mEq/L 이하, <strong>24시간 내 8–12 mEq/L 이하<\/strong><\/li><li>고K혈증 지속(6–8시간 후): IV 포도당 ± 인슐린(BG &gt; 200 mg/dL, 2h 혈당 체크)<\/li><li>중증 산증(pH &lt; 7.1 또는 HCO₃⁻ &lt; 12) 시에만 보수적 중탄산나트륨<\/li><\/ul>"}, {"kicker": "SLIDE 8 / 10", "title": "급성 위기: 스테로이드 & DOCP", "bodyHtml": "<ul><li>가능하면 ACTHST 완료 후 스테로이드 투여<\/li><li>지연 불가 시 <strong>Dexamethasone<\/strong> 선택 (코르티솔 분석 미간섭)<\/li><li>Hydrocortisone / prednisolone 숙시네이트는 ACTHST 전 투여 금지<\/li><li>재수화 후 전해질 이상 지속 시 DOCP 투여(1.5–2.2 mg/kg SC/IM)<\/li><\/ul>"}, {"kicker": "SLIDE 9 / 10", "title": "만성 유지요법: DOCP vs Fludrocortisone", "bodyHtml": "<ul><li><strong>DOCP:<\/strong> 최신 시작 용량 <strong>1.1–1.5 mg/kg SC/IM<\/strong> (라벨 2.2 mg/kg). Day 10–14 용량 결정, Day 25–30 간격 결정, 목표 <strong>Na:K 28–32<\/strong><\/li><li><strong>Fludrocortisone:<\/strong> 개 0.01 mg/kg q12h / 고양이 0.05–0.10 mg q12h<\/li><li><strong>Prednisone/ol:<\/strong> 개 &lt; 0.1–0.25 mg/kg/day (스트레스 전 <strong>2–3배<\/strong> 증량)<\/li><\/ul>"}, {"kicker": "SLIDE 10 / 10", "title": "모니터링 & 종간 예후", "bodyHtml": "<ul><li>유지요법 중 ACTHST 재검은 불필요(증상 + Na:K로 평가)<\/li><li>비정형 HA는 추후 정형 전환 가능성 때문에 전해질 정기 추적<\/li><li><strong>개 예후:<\/strong> 매우 우수(대부분 약 48시간 내 퇴원)<\/li><li><strong>고양이 예후:<\/strong> 초기 3–5일 지연 회복 주의, 생존례 평균 34개월<\/li><\/ul>"}], "infographics": [{"title": "진단 알고리즘 (기저 코르티솔 → ACTHST → 분류)", "html": "<svg aria-label=\"부신피질기능저하증 진단 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#0f766e\" height=\"48\" rx=\"10\" width=\"280\" x=\"200\" y=\"14\"><\/rect>\n<text fill=\"#fff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"34\">HA 의심 환축 (개·고양이)<\/text>\n<text fill=\"#ccfbf1\" font-size=\"10.5\" text-anchor=\"middle\" x=\"340\" y=\"51\">만성 GI · 쇼크 · 스트레스 백혈구상 결여 · Na:K &lt; 27<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"340\" x2=\"340\" y1=\"62\" y2=\"86\"><\/line>\n<rect fill=\"#f1f5f9\" height=\"44\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"2\" width=\"300\" x=\"190\" y=\"86\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"12.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"340\" y=\"106\">기저 코르티솔 (Basal Cortisol)<\/text>\n<text fill=\"#475569\" font-size=\"10\" text-anchor=\"middle\" x=\"340\" y=\"121\">외인성 스테로이드 교차반응 배제 필수<\/text>\n<line stroke=\"#0f766e\" stroke-width=\"2\" x1=\"250\" x2=\"140\" y1=\"130\" y2=\"162\"><\/line>\n<line stroke=\"#b45309\" stroke-width=\"2\" x1=\"430\" x2=\"540\" y1=\"130\" y2=\"162\"><\/line>\n<rect fill=\"#ccfbf1\" height=\"54\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"1.5\" width=\"220\" x=\"30\" y=\"162\"><\/rect>\n<text fill=\"#115e59\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"140\" y=\"184\">&gt; 2 µg/dL (&gt; 55 nmol/L)<\/text>\n<text fill=\"#0f766e\" font-size=\"11\" text-anchor=\"middle\" x=\"140\" y=\"202\">HA 거의 100% 배제 (다른 감별진단)<\/text>\n<rect fill=\"#fef3c7\" height=\"54\" rx=\"10\" stroke=\"#b45309\" stroke-width=\"1.5\" width=\"220\" x=\"430\" y=\"162\"><\/rect>\n<text fill=\"#92400e\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"540\" y=\"184\">≤ 2 µg/dL (≤ 55 nmol/L)<\/text>\n<text fill=\"#b45309\" font-size=\"11\" text-anchor=\"middle\" x=\"540\" y=\"202\">확진 불가 → ACTHST 필수 시행<\/text>\n<line stroke=\"#b91c1c\" stroke-width=\"2\" x1=\"540\" x2=\"540\" y1=\"216\" y2=\"236\"><\/line>\n<rect fill=\"#fee2e2\" height=\"50\" rx=\"10\" stroke=\"#b91c1c\" stroke-width=\"1.5\" width=\"320\" x=\"330\" y=\"236\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"490\" y=\"256\">자극 후 코르티솔 &lt; 2 µg/dL → HA 확진<\/text>\n<text fill=\"#b91c1c\" font-size=\"10\" text-anchor=\"middle\" x=\"490\" y=\"274\">개: 5 µg/kg(0·60분) | 고양이: 125 µg IM(0·30·60분)<\/text>\n<rect fill=\"#e0e7ff\" height=\"50\" rx=\"10\" stroke=\"#4338ca\" stroke-width=\"1.5\" width=\"265\" x=\"30\" y=\"236\"><\/rect>\n<text fill=\"#312e81\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"162\" y=\"256\">Pseudo-Addison’s 감별<\/text>\n<text fill=\"#4338ca\" font-size=\"10\" text-anchor=\"middle\" x=\"162\" y=\"274\">편충 · 복수/흉수 · 신/간부전 · 혈소판 K 상승<\/text>\n<\/svg>", "caption": ""}, {"title": "DOCP 용량 · 간격 조절 프로토콜 (목표 Na:K 28–32)", "html": "<svg aria-label=\"DOCP 용량 및 간격 조절 다이어그램\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 215\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#0f766e\" height=\"62\" rx=\"10\" width=\"145\" x=\"20\" y=\"20\"><\/rect>\n<text fill=\"#fff\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"92\" y=\"45\">Day 0 주사<\/text>\n<text fill=\"#ccfbf1\" font-size=\"10.5\" text-anchor=\"middle\" x=\"92\" y=\"63\">1.1–1.5 mg/kg SC/IM<\/text>\n<text fill=\"#ccfbf1\" font-size=\"9.5\" text-anchor=\"middle\" x=\"92\" y=\"76\">(라벨 2.2 mg/kg)<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"165\" x2=\"205\" y1=\"51\" y2=\"51\"><\/line>\n<rect fill=\"#f8fafc\" height=\"62\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"2\" width=\"180\" x=\"205\" y=\"20\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"295\" y=\"44\">Day 10–14 재검<\/text>\n<text fill=\"#0f766e\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"295\" y=\"62\">다음 용량(mg/kg) 결정<\/text>\n<text fill=\"#475569\" font-size=\"9.5\" text-anchor=\"middle\" x=\"295\" y=\"75\">Na:K &gt; 32 시 10% 감량<\/text>\n<line stroke=\"#64748b\" stroke-width=\"2\" x1=\"385\" x2=\"425\" y1=\"51\" y2=\"51\"><\/line>\n<rect fill=\"#f8fafc\" height=\"62\" rx=\"10\" stroke=\"#b45309\" stroke-width=\"2\" width=\"235\" x=\"425\" y=\"20\"><\/rect>\n<text fill=\"#0f172a\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"542\" y=\"44\">Day 25–30 재검<\/text>\n<text fill=\"#b45309\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"542\" y=\"62\">투여 간격(days) 결정<\/text>\n<text fill=\"#475569\" font-size=\"9.5\" text-anchor=\"middle\" x=\"542\" y=\"75\">Na:K &gt; 32 시 5일씩 연장<\/text>\n<rect fill=\"#ccfbf1\" height=\"80\" rx=\"10\" stroke=\"#0f766e\" stroke-width=\"1.5\" width=\"305\" x=\"20\" y=\"114\"><\/rect>\n<text fill=\"#115e59\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"172\" y=\"138\">목표 범위 유지 (Na:K 28–32, 약 30)<\/text>\n<text fill=\"#0f766e\" font-size=\"10.5\" text-anchor=\"middle\" x=\"172\" y=\"158\">전해질 정상·임상증상 소실 시 최저 유효용량 유지<\/text>\n<text fill=\"#0f766e\" font-size=\"10.5\" text-anchor=\"middle\" x=\"172\" y=\"176\">예정된 스트레스 전 prednisone 2–3배 증량<\/text>\n<rect fill=\"#fee2e2\" height=\"80\" rx=\"10\" stroke=\"#b91c1c\" stroke-width=\"1.5\" width=\"305\" x=\"355\" y=\"114\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" x=\"507\" y=\"138\">고양이·급성기 핵심 주의점<\/text>\n<text fill=\"#b91c1c\" font-size=\"10.5\" text-anchor=\"middle\" x=\"507\" y=\"158\">Na 상승 속도 ≤ 8–12 mEq/L / 24h<\/text>\n<text fill=\"#b91c1c\" font-size=\"10.5\" text-anchor=\"middle\" x=\"507\" y=\"176\">고양이: 초기 3–5일 기력저하 지속 (조기 안락사 금지)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "296_-Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}, {"source": "06 Endocrine Disorders_part02_p126-158.pdf", "loc": "", "excerpt": ""}, {"source": "AAHA_Endocrinopathy (2023).pdf", "loc": "", "excerpt": ""}, {"source": "Chapter_12_-_Hypoadrenocorticism.pdf", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

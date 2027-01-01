@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Systemic Hypertension", "subtitle": "개·고양이 전신 고혈압 — ACVIM 2018 · ISFM 2017 · Nelson 6e Ch. 11 · Ettinger 9e Ch. 236 & Ch. 91 교차 검증판", "date": "2026-12-28 (오전)", "session": "오전", "system": "순환기", "species": "개·고양이 공통", "rowNum": 35, "references": "기존 출처 유지 (Nelson & Couto 6e Ch.11; Ettinger 9e Ch.236; ACVIM 2018) — HTML 이중 중괄호({{/}}) 버그 수정 및 text/html 정상 업로드, 9:29 강의형 오디오 재제작", "cards": [{"tag": "개·고양이 공통 · 분류 기준 비교", "q": "ACVIM 2018과 Nelson 6e(구 2007 기준)의 정상·고혈압 SBP 기준 차이는?", "qHtml": "<div>ACVIM 2018과 Nelson 6e(구 2007 기준)의 정상·고혈압 SBP 기준 차이는?<\/div>", "a": "ACVIM 2018 (현재 표준, SBP 단독): <140(정상) · 140–159(전고혈압) · 160–179(고혈압) · ≥180 mmHg(중증). Nelson 6e (구 2007 기준): <150/95(최소 위험) · 150–159/95–99(경증) · 160–179/100–119(중등도) · >180/120 mmHg(중증). 핵심: 2018 합의문에서 정상 상한이 150에서 140 mmHg로 하향되었습니다.", "aHtml": "<div><strong>ACVIM 2018 (현재 표준, SBP 단독):<\/strong> &lt;140(정상) · 140–159(전고혈압) · 160–179(고혈압) · ≥180 mmHg(중증).<br/><strong>Nelson 6e (구 2007 기준):<\/strong> &lt;150/95(최소 위험) · 150–159/95–99(경증) · 160–179/100–119(중등도) · &gt;180/120 mmHg(중증).<br/><em>핵심:<\/em> 2018 합의문에서 정상 상한이 150에서 140 mmHg로 하향되었습니다.<\/div>", "sub": "", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "quote": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}, {"src": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "quote": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}]}, {"tag": "개·고양이 공통 · 혈압 측정 프로토콜", "q": "ACVIM 2018이 권장하는 정확한 간접 혈압(NIBP) 측정 커프 비율과 횟수는?", "qHtml": "<div>ACVIM 2018이 권장하는 정확한 간접 혈압(NIBP) 측정 커프 비율과 횟수는?<\/div>", "a": "커프 너비는 측정 부위 사지(또는 꼬리) 둘레의 30–40% 여야 합니다. 조용한 환경에서 충분히 적응시킨 뒤, 첫 번째 측정값은 폐기 하고 일관된 연속 측정값 5–7회 평균 을 산출합니다.", "aHtml": "<div>커프 너비는 측정 부위 사지(또는 꼬리) 둘레의 <strong>30–40%<\/strong>여야 합니다. 조용한 환경에서 충분히 적응시킨 뒤, <strong>첫 번째 측정값은 폐기<\/strong>하고 일관된 연속 측정값 <strong>5–7회 평균<\/strong>을 산출합니다.<\/div>", "sub": "", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1803–1805", "quote": "When using Doppler and many oscillometric units, the width of the cuff should be 30%–40% of the circumference of the extremity at the site of cuff placement. The first measurement should be discarded and the average of 5–7 consecutive consistent values calculated."}, {"src": "Ettinger 9e Ch. 91 (Blood Pressure Measurement, Sparkes)", "loc": "Sec IV, p. 428", "quote": "Direct BP measurement through arterial catheterization is the gold standard. NIBP methods (oscillometric, HDO, Doppler) have inherent inaccuracies and validation in one species or anesthetic state cannot be extrapolated to another."}]}, {"tag": "개·고양이 공통 · 품종·상황성 편차", "q": "시각하운드(Greyhound 등)의 기준혈압과 상황성(백의) 고혈압 상승 폭은?", "qHtml": "<div>시각하운드(Greyhound 등)의 기준혈압과 상황성(백의) 고혈압 상승 폭은?<\/div>", "a": "시각하운드는 일반 잡종견보다 평균 10–20 mmHg 높게 측정됩니다(노랑 심장책 Ch. 38, Nelson Ch. 11). 스트레스성 상황성 고혈압은 정상 개체에서도 SBP가 180 mmHg 초과 (고양이 최대 80 mmHg 상승)할 수 있어, 표적장기손상(TOD)이 없다면 반복 측정으로 확진합니다.", "aHtml": "<div>시각하운드는 일반 잡종견보다 평균 <strong>10–20 mmHg 높게<\/strong> 측정됩니다(노랑 심장책 Ch. 38, Nelson Ch. 11). 스트레스성 상황성 고혈압은 정상 개체에서도 SBP가 <strong>180 mmHg 초과<\/strong>(고양이 최대 80 mmHg 상승)할 수 있어, 표적장기손상(TOD)이 없다면 반복 측정으로 확진합니다.<\/div>", "sub": "", "sources": [{"src": "Cardiovascular Disease in Companion Animals Ch. 38 (노랑 심장책)", "loc": "pp. 787–788", "quote": "Sight hounds (Greyhounds, Deerhounds) typically have BPs 10–20 mm Hg higher than mixed breed dogs. Systolic BP can exceed 180 mm Hg in stressed normal animals, with increases up to 80 mm Hg recorded during simulated clinic visits in cats."}, {"src": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "quote": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}]}, {"tag": "개·고양이 공통 · 원인 & 유병률", "q": "개와 고양이에서 전신 고혈압의 가장 흔한 2차성 원인과 고양이 유병률은?", "qHtml": "<div>개와 고양이에서 전신 고혈압의 가장 흔한 2차성 원인과 고양이 유병률은?<\/div>", "a": "두 종 모두 신장 질환(CKD/AKI) 이 최다 원인입니다. Ettinger Ch. 236 기준 전체 유병률은 고양이 19.5% , 개 0.5–13% 이며, TOD를 동반한 고혈압 고양이의 60–100% 에서 신기능 저하가 동반됩니다. 특발성(원발성)은 고양이 약 13–20%로 보고됩니다.", "aHtml": "<div>두 종 모두 <strong>신장 질환(CKD/AKI)<\/strong>이 최다 원인입니다. Ettinger Ch. 236 기준 전체 유병률은 고양이 <strong>19.5%<\/strong>, 개 <strong>0.5–13%<\/strong>이며, TOD를 동반한 고혈압 고양이의 <strong>60–100%<\/strong>에서 신기능 저하가 동반됩니다. 특발성(원발성)은 고양이 약 13–20%로 보고됩니다.<\/div>", "sub": "", "sources": [{"src": "Ettinger 9e Ch. 236 (Systemic Hypertension, Chalhoub & Palma)", "loc": "Sec XIV, p. 1422", "quote": "The prevalence of SH has been reported as 19.5% for cats, and in dogs 0.5–13%. The most common cause of SH in dogs and cats is renal disease. Impaired renal function is noted in 60–100% of cats presenting with SH and TOD."}, {"src": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "quote": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}]}, {"tag": "개 전용 · 1차 약물 선택 주의", "q": "개에서 Amlodipine(CCB) 단독 투여를 피하고 RAAS 억제제를 1차 선택하는 이유는?", "qHtml": "<div>개에서 Amlodipine(CCB) 단독 투여를 피하고 RAAS 억제제를 1차 선택하는 이유는?<\/div>", "a": "CCB는 신장 수입세동맥 을 우선 확장시켜 사구체 모세혈관압을 높이고, 개에서는 RAAS를 활성화 시킵니다. 따라서 개에서는 ACEi 또는 ARB(Telmisartan) 를 1차로 쓰며, SBP >200 mmHg 중증 일 때만 RAAS 억제제 + Amlodipine 초기 병용을 권장합니다.", "aHtml": "<div>CCB는 신장 <strong>수입세동맥<\/strong>을 우선 확장시켜 사구체 모세혈관압을 높이고, 개에서는 <strong>RAAS를 활성화<\/strong>시킵니다. 따라서 개에서는 <strong>ACEi 또는 ARB(Telmisartan)<\/strong>를 1차로 쓰며, <strong>SBP &gt;200 mmHg 중증<\/strong>일 때만 RAAS 억제제 + Amlodipine 초기 병용을 권장합니다.<\/div>", "sub": "", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1812–1814", "quote": "The exception to the use of a RAAS inhibitor as initial, sole agent, treatment is severely hypertensive dogs (SBP >200 mm Hg) for which the initial coadministration of a RAAS inhibitor and a CCB (0.1–0.5 mg/kg amlodipine PO q24h) is appropriate. CCB monotherapy in dogs should be avoided."}, {"src": "Nelson & Couto 6e Ch. 11 (Table 11.1)", "loc": "pp. 215–217", "quote": "Amlodipine is not recommended as the sole antihypertensive therapy in dogs, because amlodipine administration in dogs activates the RAAS (and thus requires concurrent ACEI). Telmisartan appears to be the most effective ARB in dogs and cats (1–3 mg/kg PO q24h)."}]}, {"tag": "고양이 전용 · 1차 약물 & 예외 용량", "q": "고양이 전신 고혈압의 1차 선택약과 SBP ≥200 mmHg 시 시작 용량 차이는?", "qHtml": "<div>고양이 전신 고혈압의 1차 선택약과 SBP ≥200 mmHg 시 시작 용량 차이는?<\/div>", "a": "Amlodipine besylate 가 1차 표준으로 단독 반응률 60–100% (SBP 30–70 mmHg 하강)입니다. 일반 시작 용량은 0.625 mg/cat PO q24h (0.125 mg/kg)이나, SBP ≥200 mmHg 에서는 1.25 mg/cat PO q24h (0.25 mg/kg) 시작을 권장합니다. 단백뇨 동반 시 Telmisartan(ARB)도 유효합니다.", "aHtml": "<div><strong>Amlodipine besylate<\/strong>가 1차 표준으로 단독 반응률 <strong>60–100%<\/strong>(SBP 30–70 mmHg 하강)입니다. 일반 시작 용량은 <strong>0.625 mg/cat PO q24h<\/strong>(0.125 mg/kg)이나, <strong>SBP ≥200 mmHg<\/strong>에서는 <strong>1.25 mg/cat PO q24h<\/strong>(0.25 mg/kg) 시작을 권장합니다. 단백뇨 동반 시 Telmisartan(ARB)도 유효합니다.<\/div>", "sub": "", "sources": [{"src": "Ettinger 9e Ch. 236 (Systemic Hypertension)", "loc": "Amlodipine & Telmisartan", "quote": "Amlodipine leads to a decrease of 30–70 mm Hg in cats with SH, with 60–100% responding as monotherapy. Typical starting oral dosage is 0.625 mg/cat q24h; cats with SBP >200 mm Hg likely require a starting dosage of 1.25 mg PO q24h."}, {"src": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "quote": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}]}, {"tag": "개·고양이 공통 · 표적장기손상(TOD)", "q": "전신 고혈압의 4대 표적장기와 고양이에서 가장 흔한 응급 증상은?", "qHtml": "<div>전신 고혈압의 4대 표적장기와 고양이에서 가장 흔한 응급 증상은?<\/div>", "a": "4대 표적장기는 눈 · 신장 · 뇌 · 심혈관계 입니다. 안구(급성 실명·망막박리·전방출혈)가 가장 흔하며, 고혈압성 뇌병증 (경련·운동실조·방향감각상실)은 고혈압 고양이의 15–46% 에서 보고됩니다(ISFM 2017). 심장에서는 고양이 LV 동심성 비대 및 갤럽음이 흔합니다.", "aHtml": "<div>4대 표적장기는 <strong>눈 · 신장 · 뇌 · 심혈관계<\/strong>입니다. 안구(급성 실명·망막박리·전방출혈)가 가장 흔하며, <strong>고혈압성 뇌병증<\/strong>(경련·운동실조·방향감각상실)은 고혈압 고양이의 <strong>15–46%<\/strong>에서 보고됩니다(ISFM 2017). 심장에서는 고양이 LV 동심성 비대 및 갤럽음이 흔합니다.<\/div>", "sub": "", "sources": [{"src": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "quote": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}, {"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "quote": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}]}, {"tag": "개·고양이 공통 · 고혈압 응급 목표", "q": "고혈압 응급(Hypertensive Emergency)에서 급격한 혈압 하강이 위험한 이유와 목표 속도는?", "qHtml": "<div>고혈압 응급(Hypertensive Emergency)에서 급격한 혈압 하강이 위험한 이유와 목표 속도는?<\/div>", "a": "뇌·신장 자가조절 혈관이 높은 관류압에 적응해 있어 급락 시 장기 저관류·허혈 이 발생합니다. ACVIM 2018 권고는 첫 1시간 내 약 10% 하강 , 이후 수 시간 내 추가 약 15% 하강 후 점진적 정상화입니다. 적정이 가능한 IV 지속투여(Sodium nitroprusside CRI 등)가 이상적입니다.", "aHtml": "<div>뇌·신장 자가조절 혈관이 높은 관류압에 적응해 있어 급락 시 <strong>장기 저관류·허혈<\/strong>이 발생합니다. ACVIM 2018 권고는 <strong>첫 1시간 내 약 10% 하강<\/strong>, <strong>이후 수 시간 내 추가 약 15% 하강<\/strong> 후 점진적 정상화입니다. 적정이 가능한 IV 지속투여(Sodium nitroprusside CRI 등)가 이상적입니다.<\/div>", "sub": "", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1815–1816", "quote": "Initial SBP should be decreased by approximately 10% over the first hour and another approximately 15% over the next few hours, followed by gradual return to normal BP. Acute marked BP reduction may result in hypoperfusion."}, {"src": "Ettinger 9e Ch. 236 (Hypertensive Emergency)", "loc": "Parenteral & Oral Crisis", "quote": "Sodium nitroprusside 1–2 mcg/kg/min IV CRI (max 10 mcg/kg/min dogs), titrated q5–15 min. Oral amlodipine crisis protocol in canine AKI: 0.25 mg/kg initial, repeat q1–3h until SBP 140–160 mm Hg or max 1 mg/kg/day."}]}], "summary": [{"title": "① 정의 · 분류 기준 비교 (ACVIM 2018 vs Nelson 6e)", "bodyHtml": "<div>\n<p>전신 고혈압(Systemic Hypertension, SH)은 전신 동맥혈압이 지속적으로 상승하여 <strong>표적장기손상(TOD)<\/strong> 위험을 높이는 상태입니다. <\/p>\n<div>\n<table>\n<thead><tr><th>분류 단계<\/th><th>ACVIM 2018 (SBP 단독)<\/th><th>Nelson 6e (구 2007 기준)<\/th><th>TOD 위험도<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>정상 (Normotensive)<\/td><td>&lt;140 mmHg<\/td><td>&lt;150 / 95 mmHg<\/td><td>최소 (Minimal)<\/td><\/tr>\n<tr><td>전고혈압 (Prehypertensive)<\/td><td>140–159 mmHg<\/td><td>150–159 / 95–99 mmHg<\/td><td>저위험 (Low)<\/td><\/tr>\n<tr><td>고혈압 (Hypertensive)<\/td><td>160–179 mmHg<\/td><td>160–179 / 100–119 mmHg<\/td><td>중등도 (Moderate)<\/td><\/tr>\n<tr><td>중증 고혈압 (Severely HT)<\/td><td>≥180 mmHg<\/td><td>&gt;180 / 120 mmHg<\/td><td>고위험 (High)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<ul>\n<li><strong>[개·고양이 공통] 유형 구분:<\/strong> 상황성(백의 효과, 고양이 최대 +80 mmHg 상승 가능) · 2차성(최다, 기저질환/약물) · 특발성(배제 진단, 고양이 13–20%).<\/li>\n<li><strong>[개 전용] 품종 편차:<\/strong> Greyhound 등 시각하운드는 일반 품종보다 10–20 mmHg 높게 측정됩니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "quote": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}, {"src": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "quote": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}, {"src": "Cardiovascular Disease in Companion Animals Ch. 38 (노랑 심장책)", "loc": "pp. 787–788", "quote": "Sight hounds (Greyhounds, Deerhounds) typically have BPs 10–20 mm Hg higher than mixed breed dogs. Systolic BP can exceed 180 mm Hg in stressed normal animals, with increases up to 80 mm Hg recorded during simulated clinic visits in cats."}]}, {"title": "② 병태생리 · 원인 질환 · 종별 유병률", "bodyHtml": "<div>\n<p><strong>Ettinger 9e Ch. 236<\/strong>에 따르면 전신 고혈압 유병률은 고양이 <strong>19.5%<\/strong>, 개 <strong>0.5–13%<\/strong>이며, 가장 흔한 2차 원인은 두 종 모두 <strong>신장 질환<\/strong>입니다. <\/p>\n<ul>\n<li><strong>[고양이 전용]<\/strong> TOD 동반 고혈압 고양이의 60–100%에서 신기능 저하 동반. 갑상선기능항진증, 원발성 알도스테론증, CKD가 핵심 선별 대상.<\/li>\n<li><strong>[개 전용]<\/strong> CKD/AKI, 부신피질기능항진증(HAC), 당뇨병, 갈색세포종(Pheochromocytoma)과 연관성이 높습니다.<\/li>\n<li><strong>약물 유발:<\/strong> Erythropoiesis-stimulating agents(ESA), Phenylpropanolamine(PPA), Toceranib, 미네랄코르티코이드/고용량 스테로이드.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch. 236 (Systemic Hypertension, Chalhoub & Palma)", "loc": "Sec XIV, p. 1422", "quote": "The prevalence of SH has been reported as 19.5% for cats, and in dogs 0.5–13%. The most common cause of SH in dogs and cats is renal disease. Impaired renal function is noted in 60–100% of cats presenting with SH and TOD."}, {"src": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "quote": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}]}, {"title": "③ 혈압 측정 프로토콜 · 진단 알고리즘", "bodyHtml": "<div>\n<p>직접 동맥 카테터 측정이 표준(gold standard)이나, 임상에서는 <strong>Doppler<\/strong> 또는 <strong>고해상도 오실로메트릭(HDO)<\/strong> 간접 측정(NIBP)을 일관된 프로토콜로 시행합니다. <\/p>\n<ul>\n<li><strong>커프 크기:<\/strong> 측정 부위 둘레의 <strong>30–40%<\/strong> 너비 선택.<\/li>\n<li><strong>측정 절차:<\/strong> 조용한 공간에서 적응 후 <strong>첫 값 폐기<\/strong>, 일관된 <strong>5–7회 평균값<\/strong> 산출.<\/li>\n<li><strong>재평가 간격 (TOD 없을 때):<\/strong> SBP 160–179 mmHg는 4주 내 재측정, SBP ≥180 mmHg는 1–2주 내 재측정. TOD가 있으면 1회 측정으로도 즉시 치료를 시작합니다.<\/li>\n<li><strong>기본 스크리닝:<\/strong> CBC, 혈청화학, 요검사(UPCR·USG), SDMA, 신장 초음파, 안저검사, 고양이 T4, 개 코티솔(의심 시).<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1803–1805", "quote": "When using Doppler and many oscillometric units, the width of the cuff should be 30%–40% of the circumference of the extremity at the site of cuff placement. The first measurement should be discarded and the average of 5–7 consecutive consistent values calculated."}, {"src": "Ettinger 9e Ch. 91 (Blood Pressure Measurement, Sparkes)", "loc": "Sec IV, p. 428", "quote": "Direct BP measurement through arterial catheterization is the gold standard. NIBP methods (oscillometric, HDO, Doppler) have inherent inaccuracies and validation in one species or anesthetic state cannot be extrapolated to another."}]}, {"title": "④ 표적장기손상(TOD) & 종별 약물 치료 프로토콜", "bodyHtml": "<div>\n<p>4대 표적장기는 <strong>눈(최다) · 신장 · 뇌 · 심혈관계<\/strong>입니다. 고양이 고혈압성 뇌병증은 15–46%에서 관찰됩니다. <\/p>\n<div>\n<table>\n<thead><tr><th>종<\/th><th>1차 선택약<\/th><th>시작 용량 · 주의사항<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>[개 전용]<\/strong><\/td><td>RAAS 억제제 (ACEi / ARB)<\/td><td>Benazepril·Enalapril 0.5 mg/kg PO q12–24h / Telmisartan 1 mg/kg PO q24h.<br/><strong>CCB 단독 회피<\/strong> (SBP &gt;200 mmHg만 RAASi+CCB 초기 병용)<\/td><\/tr>\n<tr><td><strong>[고양이 전용]<\/strong><\/td><td>Amlodipine besylate (CCB)<\/td><td>0.625 mg/cat PO q24h (<strong>SBP ≥200 mmHg 시 1.25 mg/cat q24h<\/strong>).<br/>단백뇨·경증 시 Telmisartan 1 mg/kg PO q24h 대안 가능<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<ul>\n<li><strong>수화 상태 우선:<\/strong> 탈수 환자는 고위험 TOD가 없는 한 수액 교정 후 항고혈압제를 개시합니다.<\/li>\n<li><strong>Losartan 주의 (Nelson Ch. 11):<\/strong> 개에서는 활성 대사체 전환이 미흡해 혈압 조절 효과가 떨어져 권장되지 않습니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1812–1814", "quote": "The exception to the use of a RAAS inhibitor as initial, sole agent, treatment is severely hypertensive dogs (SBP >200 mm Hg) for which the initial coadministration of a RAAS inhibitor and a CCB (0.1–0.5 mg/kg amlodipine PO q24h) is appropriate. CCB monotherapy in dogs should be avoided."}, {"src": "Ettinger 9e Ch. 236 (Systemic Hypertension)", "loc": "Amlodipine & Telmisartan", "quote": "Amlodipine leads to a decrease of 30–70 mm Hg in cats with SH, with 60–100% responding as monotherapy. Typical starting oral dosage is 0.625 mg/cat q24h; cats with SBP >200 mm Hg likely require a starting dosage of 1.25 mg PO q24h."}, {"src": "Nelson & Couto 6e Ch. 11 (Table 11.1)", "loc": "pp. 215–217", "quote": "Amlodipine is not recommended as the sole antihypertensive therapy in dogs, because amlodipine administration in dogs activates the RAAS (and thus requires concurrent ACEI). Telmisartan appears to be the most effective ARB in dogs and cats (1–3 mg/kg PO q24h)."}]}, {"title": "⑤ 고혈압 응급(Hypertensive Emergency) · 예후", "bodyHtml": "<div>\n<p>급성 실명·망막박리·고혈압성 뇌병증·급성 폐수종을 동반한 급성 중증 고혈압은 응급 처치가 필요하나, <strong>급격한 혈압 하강은 뇌·신장 허혈을 유발<\/strong>합니다. <\/p>\n<ul>\n<li><strong>단계적 감압 목표 (ACVIM 2018):<\/strong> 첫 1시간 내 <strong>약 10% 하강<\/strong> → 이후 수 시간 내 <strong>추가 약 15% 하강<\/strong> 후 점진적 정상화.<\/li>\n<li><strong>응급 약물 옵션:<\/strong> Sodium nitroprusside CRI(개 1–2 → 최대 10 mcg/kg/min, Nelson은 고양이 최대 5 mcg/kg/min 언급), Hydralazine IV/IM, Fenoldopam(선택적 D1 작용제, AKI 병발 시 고려). 개 AKI 경구 위기 프로토콜로 Amlodipine 0.25 mg/kg 반복(q1–3h, 최대 1 mg/kg/day) 보고(Ettinger Ch. 236).<\/li>\n<li><strong>목표 &amp; 추적:<\/strong> 이상적 목표 SBP <strong>&lt;140 mmHg<\/strong>, 최소 목표 <strong>&lt;160 mmHg<\/strong>. 투약 7–10일 후(TOD/응급은 1–3일 후) 재측정, 안정 후 4–6개월 주기 추적.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1815–1816", "quote": "Initial SBP should be decreased by approximately 10% over the first hour and another approximately 15% over the next few hours, followed by gradual return to normal BP. Acute marked BP reduction may result in hypoperfusion."}, {"src": "Ettinger 9e Ch. 236 (Hypertensive Emergency)", "loc": "Parenteral & Oral Crisis", "quote": "Sodium nitroprusside 1–2 mcg/kg/min IV CRI (max 10 mcg/kg/min dogs), titrated q5–15 min. Oral amlodipine crisis protocol in canine AKI: 0.25 mg/kg initial, repeat q1–3h until SBP 140–160 mm Hg or max 1 mg/kg/day."}, {"src": "Nelson & Couto 6e Ch. 11 (Hypertensive Drugs)", "loc": "Table 11.1", "quote": "Hydralazine 0.5–2 mg/kg PO q12h or 0.1–0.2 mg/kg IV/IM; Nitroprusside 0.5–1 mcg/kg/min CRI (initial) up to 5–15 mcg/kg/min (dogs) or 5 mcg/kg/min (cats); Esmolol 25–75 mcg/kg/min CRI."}]}, {"title": "⑥ 참고 출처 목록 & 대용량 미열람 고지", "bodyHtml": "<div>\n<ul>\n<li><strong>열람·교차 검증 완료 (6개 파일):<\/strong>\n<ul>\n<li><code>Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part11_p113-269.pdf<\/code> (Nelson &amp; Couto 6e Ch. 11, pp. 211–220, 8.03 MB)<\/li>\n<li><code>236_-Systemic_Hypertension.pdf<\/code> (Ettinger 9e Ch. 236, Chalhoub &amp; Palma, 1.56 MB)<\/li>\n<li><code>91_-_Blood_Pressure_Measurement.pdf<\/code> (Ettinger 9e Ch. 91, Sparkes, 1.16 MB)<\/li>\n<li><code>ACVIM_Systemic Hypertension (2018).pdf<\/code> (Acierno et al., JVIM 2018;32:1803–1822, 1.19 MB)<\/li>\n<li><code>ISFM_Hypertension in cats (2017).pdf<\/code> (Taylor et al., JFMS 2017;19:288–303, 7.35 MB)<\/li>\n<li><code>노랑 심장책-38. Systemic Hypertension.00055.pdf<\/code> (Cardiovascular Disease in Companion Animals Ch. 38, 2.83 MB)<\/li>\n<\/ul>\n<\/li>\n<li><strong>10 MB 초과 미열람 고지:<\/strong>\n<ul>\n<li><code>01 Cardiovascular System Disorders.pdf<\/code> (21.02 MB — Nelson Part I 통권 원본, 분할본 <code>part11<\/code>으로 대체 열람)<\/li>\n<li><code>Hypertension_Systemic.pdf<\/code> (67.53 MB — 파일 용량 초과로 미열람)<\/li>\n<\/ul>\n<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [{"kicker": "01 / 10 · 정의·분류", "title": "ACVIM 2018 vs Nelson 6e 기준 비교", "bodyHtml": "<div>\n<div>\n<ul><li>ACVIM 2018 (SBP 단독): 정상 &lt;140 · 전고혈압 140–159 · 고혈압 160–179 · 중증 ≥180 mmHg<\/li><li>Nelson 6e (구 2007 기준): 최소 &lt;150/95 · 경증 150–159/95–99 · 중등도 160–179/100–119 · 중증 &gt;180/120 mmHg<\/li><li>시각하운드(Greyhound 등)는 일반 품종 대비 +10~20 mmHg 생리적 편차 고려<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "02 / 10 · 역학·유형", "title": "3대 유형과 종별 유병률", "bodyHtml": "<div>\n<div>\n<ul><li>상황성(백의) 고혈압: 스트레스성 일시 상승(고양이 최대 +80 mmHg 가능)<\/li><li>2차성 고혈압(최다): 개·고양이 모두 신장질환(CKD/AKI)이 1순위 원인<\/li><li>특발성(원발성): 고양이 약 13–20% (잠복성 신질환 배제 후 진단)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "03 / 10 · 혈압 측정", "title": "표준 NIBP 측정 프로토콜", "bodyHtml": "<div>\n<div>\n<ul><li>커프 너비 = 측정 부위 둘레의 30–40% (너무 좁으면 가성 고혈압)<\/li><li>조용한 공간에서 5–10분 적응 후 보호자 동반 하에 측정<\/li><li>첫 번째 측정값 폐기 후 연속 5–7회 평균값으로 판정 (Ettinger Ch. 91)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "04 / 10 · 진단 전략", "title": "TOD 유무에 따른 확진 알고리즘", "bodyHtml": "<div>\n<div>\n<ul><li>표적장기손상(TOD) 동반 시: 1회 고혈압 측정으로도 즉시 치료 개시<\/li><li>TOD 없음 + 160–179 mmHg: 4주 이내 재측정으로 지속성 확인<\/li><li>TOD 없음 + ≥180 mmHg: 1–2주 이내 재측정으로 신속 확인<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "05 / 10 · 표적장기손상", "title": "4대 표적장기 (눈·신장·뇌·심장)", "bodyHtml": "<div>\n<div>\n<ul><li>눈(최다): 급성 실명, 삼출성 망막박리, 망막 출혈, 전방출혈, 2차 녹내장<\/li><li>뇌: 고혈압성 뇌병증(고양이 15–46%), 발작, 방향감각상실, 운동실조<\/li><li>신장·심장: 단백뇨/CKD 진행, LV 동심성 비대, 갤럽음, 드물게 L-CHF<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "06 / 10 · 개 약물치료", "title": "[개 전용] RAAS 억제제 1차 원칙", "bodyHtml": "<div>\n<div>\n<ul><li>1차 선택: ACEi(Benazepril/Enalapril) 또는 ARB(Telmisartan)<\/li><li>CCB(Amlodipine) 단독 회피: 수입세동맥 확장 + RAAS 활성화 우려<\/li><li>예외: SBP &gt;200 mmHg 중증 개에서는 초기부터 RAASi + CCB 병용<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "07 / 10 · 고양이 약물치료", "title": "[고양이 전용] Amlodipine 1차 원칙", "bodyHtml": "<div>\n<div>\n<ul><li>Amlodipine 단독 반응률 60–100% (SBP 30–70 mmHg 감소)<\/li><li>기본 시작 용량 0.625 mg/cat q24h vs SBP ≥200 mmHg는 1.25 mg/cat q24h<\/li><li>단백뇨 동반·경증 고혈압 시 Telmisartan(ARB)도 유효한 1차 대안<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "08 / 10 · 수화·식염", "title": "치료 시작 전 수화 확인과 식염 제한", "bodyHtml": "<div>\n<div>\n<ul><li>탈수 상태에서는 고위험 TOD가 없다면 수액 교정 후 항고혈압제 투여<\/li><li>개·고양이는 사람에 비해 염분 민감도가 낮음(ACVIM 2018)<\/li><li>식염 제한은 혈압 자체보다 CKD 등 기저질환 기준으로 적용<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "09 / 10 · 응급 처치", "title": "고혈압 응급(Crisis) 단계적 하강", "bodyHtml": "<div>\n<div>\n<ul><li>급격한 혈압 하강은 뇌·신장 허혈을 유발하므로 절대 금기<\/li><li>목표 속도: 첫 1시간 약 10% 하강 → 이후 수 시간 내 추가 약 15% 하강<\/li><li>선택 약제: Sodium nitroprusside CRI, Hydralazine IV/IM, Fenoldopam(AKI 고려)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "10 / 10 · 모니터링·예후", "title": "치료 목표치와 재평가 주기", "bodyHtml": "<div>\n<div>\n<ul><li>이상적 목표 SBP &lt;140 mmHg / 최소 목표 SBP &lt;160 mmHg<\/li><li>투약 시작·증량 후 7–10일 내 재측정(TOD/응급은 1–3일 내 재평가)<\/li><li>안정화 후 4–6개월 주기 BP·신장수치·UPC·안저검사 추적<\/li><\/ul>\n<\/div>\n<\/div>"}], "infographics": [{"title": "전신 고혈압 SBP 분류 & 단계적 관리 맵", "html": "<svg aria-label=\"전신 고혈압 SBP 분류 및 치료 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 420\" width=\"100%\">\n<rect fill=\"var(--surface-2)\" height=\"420\" rx=\"16\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<!-- SBP Risk Scale -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"34\">1. ACVIM 2018 SBP 분류 (TOD 위험도 기준)<\/text>\n<rect fill=\"#16a34a\" height=\"48\" rx=\"10\" width=\"150\" x=\"28\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"103\" y=\"69\">정상 &lt;140<\/text>\n<text fill=\"#dcfce7\" font-size=\"11\" text-anchor=\"middle\" x=\"103\" y=\"86\">최소 위험 (목표치)<\/text>\n<rect fill=\"#ca8a04\" height=\"48\" rx=\"10\" width=\"150\" x=\"186\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"261\" y=\"69\">전고혈압 140–159<\/text>\n<text fill=\"#fef9c3\" font-size=\"11\" text-anchor=\"middle\" x=\"261\" y=\"86\">저위험 · 모니터링<\/text>\n<rect fill=\"#ea580c\" height=\"48\" rx=\"10\" width=\"150\" x=\"344\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"419\" y=\"69\">고혈압 160–179<\/text>\n<text fill=\"#ffedd5\" font-size=\"11\" text-anchor=\"middle\" x=\"419\" y=\"86\">중등도 · 4주 내 재검<\/text>\n<rect fill=\"#dc2626\" height=\"48\" rx=\"10\" width=\"150\" x=\"502\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"577\" y=\"69\">중증 ≥180<\/text>\n<text fill=\"#fee2e2\" font-size=\"11\" text-anchor=\"middle\" x=\"577\" y=\"86\">고위험 · 1–2주 내 재검<\/text>\n<!-- Note -->\n<text fill=\"var(--muted)\" font-size=\"11\" x=\"28\" y=\"116\">※ Nelson 6e(구 2007 기준) 정상 상한은 &lt;150/95 mmHg · 시각하운드는 +10~20 mmHg 편차 고려<\/text>\n<!-- 4 Target Organs -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"150\">2. 4대 표적장기손상 (TOD) — 확인 시 1회 측정만으로 즉시 치료<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"28\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"103\" y=\"187\">눈 (최다)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"103\" y=\"205\">망막박리·출혈<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"103\" y=\"219\">급성 실명·전방출혈<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"186\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"261\" y=\"187\">신장<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"261\" y=\"205\">단백뇨·UPC 상승<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"261\" y=\"219\">CKD 진행 가속<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"344\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"419\" y=\"187\">뇌 (CNS)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"419\" y=\"205\">고혈압성 뇌병증<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"419\" y=\"219\">(고양이 15–46%)<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"502\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"577\" y=\"187\">심혈관계<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"577\" y=\"205\">LV 동심성 비대<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"577\" y=\"219\">갤럽음·드물게 L-CHF<\/text>\n<!-- Species First-line -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"258\">3. 종별 1차 약물 전략 &amp; 응급 감압 속도<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"12\" stroke=\"#2563eb\" stroke-width=\"1.5\" width=\"202\" x=\"28\" y=\"272\"><\/rect>\n<text fill=\"#2563eb\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"129\" y=\"294\">[개 전용] RAASi 1차<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"129\" y=\"316\">ACEi 또는 Telmisartan<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"129\" y=\"336\">CCB 단독 투여 회피<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"129\" y=\"354\">(RAAS 활성화·사구체압↑)<\/text>\n<text fill=\"var(--ink)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"129\" y=\"376\">SBP &gt;200: RAASi + CCB<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"12\" stroke=\"#0d9488\" stroke-width=\"1.5\" width=\"202\" x=\"240\" y=\"272\"><\/rect>\n<text fill=\"#0d9488\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"341\" y=\"294\">[고양이 전용] CCB 1차<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"341\" y=\"316\">Amlodipine (반응 60–100%)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"341\" y=\"336\">기본 0.625 mg/cat q24h<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"341\" y=\"354\">SBP ≥200: 1.25 mg/cat q24h<\/text>\n<text fill=\"var(--ink)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"341\" y=\"376\">단백뇨: Telmisartan 대안<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"12\" stroke=\"#dc2626\" stroke-width=\"1.5\" width=\"200\" x=\"452\" y=\"272\"><\/rect>\n<text fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"552\" y=\"294\">고혈압 응급 감압<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"552\" y=\"316\">첫 1시간: 약 10% 하강<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"552\" y=\"336\">이후 수 시간: 추가 15% 하강<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"552\" y=\"358\">Nitroprusside CRI 등 적정<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"552\" y=\"376\">급락 시 뇌·신장 허혈 위험<\/text>\n<\/svg>", "caption": "ACVIM 2018 · ISFM 2017 · Nelson 6e · Ettinger 9e 핵심 통합"}], "sources": [{"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "quote": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}, {"src": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "quote": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}, {"src": "Cardiovascular Disease in Companion Animals Ch. 38 (노랑 심장책)", "loc": "pp. 787–788", "quote": "Sight hounds (Greyhounds, Deerhounds) typically have BPs 10–20 mm Hg higher than mixed breed dogs. Systolic BP can exceed 180 mm Hg in stressed normal animals, with increases up to 80 mm Hg recorded during simulated clinic visits in cats."}, {"src": "Ettinger 9e Ch. 236 (Systemic Hypertension, Chalhoub & Palma)", "loc": "Sec XIV, p. 1422", "quote": "The prevalence of SH has been reported as 19.5% for cats, and in dogs 0.5–13%. The most common cause of SH in dogs and cats is renal disease. Impaired renal function is noted in 60–100% of cats presenting with SH and TOD."}, {"src": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "quote": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}, {"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1803–1805", "quote": "When using Doppler and many oscillometric units, the width of the cuff should be 30%–40% of the circumference of the extremity at the site of cuff placement. The first measurement should be discarded and the average of 5–7 consecutive consistent values calculated."}, {"src": "Ettinger 9e Ch. 91 (Blood Pressure Measurement, Sparkes)", "loc": "Sec IV, p. 428", "quote": "Direct BP measurement through arterial catheterization is the gold standard. NIBP methods (oscillometric, HDO, Doppler) have inherent inaccuracies and validation in one species or anesthetic state cannot be extrapolated to another."}, {"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1812–1814", "quote": "The exception to the use of a RAAS inhibitor as initial, sole agent, treatment is severely hypertensive dogs (SBP >200 mm Hg) for which the initial coadministration of a RAAS inhibitor and a CCB (0.1–0.5 mg/kg amlodipine PO q24h) is appropriate. CCB monotherapy in dogs should be avoided."}, {"src": "Ettinger 9e Ch. 236 (Systemic Hypertension)", "loc": "Amlodipine & Telmisartan", "quote": "Amlodipine leads to a decrease of 30–70 mm Hg in cats with SH, with 60–100% responding as monotherapy. Typical starting oral dosage is 0.625 mg/cat q24h; cats with SBP >200 mm Hg likely require a starting dosage of 1.25 mg PO q24h."}, {"src": "Nelson & Couto 6e Ch. 11 (Table 11.1)", "loc": "pp. 215–217", "quote": "Amlodipine is not recommended as the sole antihypertensive therapy in dogs, because amlodipine administration in dogs activates the RAAS (and thus requires concurrent ACEI). Telmisartan appears to be the most effective ARB in dogs and cats (1–3 mg/kg PO q24h)."}, {"src": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1815–1816", "quote": "Initial SBP should be decreased by approximately 10% over the first hour and another approximately 15% over the next few hours, followed by gradual return to normal BP. Acute marked BP reduction may result in hypoperfusion."}, {"src": "Ettinger 9e Ch. 236 (Hypertensive Emergency)", "loc": "Parenteral & Oral Crisis", "quote": "Sodium nitroprusside 1–2 mcg/kg/min IV CRI (max 10 mcg/kg/min dogs), titrated q5–15 min. Oral amlodipine crisis protocol in canine AKI: 0.25 mg/kg initial, repeat q1–3h until SBP 140–160 mm Hg or max 1 mg/kg/day."}, {"src": "Nelson & Couto 6e Ch. 11 (Hypertensive Drugs)", "loc": "Table 11.1", "quote": "Hydralazine 0.5–2 mg/kg PO q12h or 0.1–0.2 mg/kg IV/IM; Nitroprusside 0.5–1 mcg/kg/min CRI (initial) up to 5–15 mcg/kg/min (dogs) or 5 mcg/kg/min (cats); Esmolol 25–75 mcg/kg/min CRI."}]};
+    const TOPIC_DATA = {"title": "Systemic Hypertension", "subtitle": "개·고양이 전신 고혈압 — ACVIM 2018 · ISFM 2017 · Nelson 6e Ch. 11 · Ettinger 9e Ch. 236 & Ch. 91 교차 검증판", "date": "2026-12-28 (오전)", "session": "오전", "system": "순환기", "species": "개·고양이 공통", "rowNum": 35, "references": "기존 출처 유지 (Nelson & Couto 6e Ch.11; Ettinger 9e Ch.236; ACVIM 2018) — HTML 이중 중괄호({{/}}) 버그 수정 및 text/html 정상 업로드, 9:29 강의형 오디오 재제작", "cards": [{"tag": "개·고양이 공통 · 분류 기준 비교", "q": "ACVIM 2018과 Nelson 6e(구 2007 기준)의 정상·고혈압 SBP 기준 차이는?", "qHtml": "<div>ACVIM 2018과 Nelson 6e(구 2007 기준)의 정상·고혈압 SBP 기준 차이는?<\/div>", "a": "ACVIM 2018 (현재 표준, SBP 단독): <140(정상) · 140–159(전고혈압) · 160–179(고혈압) · ≥180 mmHg(중증). Nelson 6e (구 2007 기준): <150/95(최소 위험) · 150–159/95–99(경증) · 160–179/100–119(중등도) · >180/120 mmHg(중증). 핵심: 2018 합의문에서 정상 상한이 150에서 140 mmHg로 하향되었습니다.", "aHtml": "<div><strong>ACVIM 2018 (현재 표준, SBP 단독):<\/strong> &lt;140(정상) · 140–159(전고혈압) · 160–179(고혈압) · ≥180 mmHg(중증).<br/><strong>Nelson 6e (구 2007 기준):<\/strong> &lt;150/95(최소 위험) · 150–159/95–99(경증) · 160–179/100–119(중등도) · &gt;180/120 mmHg(중증).<br/><em>핵심:<\/em> 2018 합의문에서 정상 상한이 150에서 140 mmHg로 하향되었습니다.<\/div>", "sub": "", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "excerpt": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}, {"source": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "excerpt": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}]}, {"tag": "개·고양이 공통 · 혈압 측정 프로토콜", "q": "ACVIM 2018이 권장하는 정확한 간접 혈압(NIBP) 측정 커프 비율과 횟수는?", "qHtml": "<div>ACVIM 2018이 권장하는 정확한 간접 혈압(NIBP) 측정 커프 비율과 횟수는?<\/div>", "a": "커프 너비는 측정 부위 사지(또는 꼬리) 둘레의 30–40% 여야 합니다. 조용한 환경에서 충분히 적응시킨 뒤, 첫 번째 측정값은 폐기 하고 일관된 연속 측정값 5–7회 평균 을 산출합니다.", "aHtml": "<div>커프 너비는 측정 부위 사지(또는 꼬리) 둘레의 <strong>30–40%<\/strong>여야 합니다. 조용한 환경에서 충분히 적응시킨 뒤, <strong>첫 번째 측정값은 폐기<\/strong>하고 일관된 연속 측정값 <strong>5–7회 평균<\/strong>을 산출합니다.<\/div>", "sub": "", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1803–1805", "excerpt": "When using Doppler and many oscillometric units, the width of the cuff should be 30%–40% of the circumference of the extremity at the site of cuff placement. The first measurement should be discarded and the average of 5–7 consecutive consistent values calculated."}, {"source": "Ettinger 9e Ch. 91 (Blood Pressure Measurement, Sparkes)", "loc": "Sec IV, p. 428", "excerpt": "Direct BP measurement through arterial catheterization is the gold standard. NIBP methods (oscillometric, HDO, Doppler) have inherent inaccuracies and validation in one species or anesthetic state cannot be extrapolated to another."}]}, {"tag": "개·고양이 공통 · 품종·상황성 편차", "q": "시각하운드(Greyhound 등)의 기준혈압과 상황성(백의) 고혈압 상승 폭은?", "qHtml": "<div>시각하운드(Greyhound 등)의 기준혈압과 상황성(백의) 고혈압 상승 폭은?<\/div>", "a": "시각하운드는 일반 잡종견보다 평균 10–20 mmHg 높게 측정됩니다(노랑 심장책 Ch. 38, Nelson Ch. 11). 스트레스성 상황성 고혈압은 정상 개체에서도 SBP가 180 mmHg 초과 (고양이 최대 80 mmHg 상승)할 수 있어, 표적장기손상(TOD)이 없다면 반복 측정으로 확진합니다.", "aHtml": "<div>시각하운드는 일반 잡종견보다 평균 <strong>10–20 mmHg 높게<\/strong> 측정됩니다(노랑 심장책 Ch. 38, Nelson Ch. 11). 스트레스성 상황성 고혈압은 정상 개체에서도 SBP가 <strong>180 mmHg 초과<\/strong>(고양이 최대 80 mmHg 상승)할 수 있어, 표적장기손상(TOD)이 없다면 반복 측정으로 확진합니다.<\/div>", "sub": "", "sources": [{"source": "Cardiovascular Disease in Companion Animals Ch. 38 (노랑 심장책)", "loc": "pp. 787–788", "excerpt": "Sight hounds (Greyhounds, Deerhounds) typically have BPs 10–20 mm Hg higher than mixed breed dogs. Systolic BP can exceed 180 mm Hg in stressed normal animals, with increases up to 80 mm Hg recorded during simulated clinic visits in cats."}, {"source": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "excerpt": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}]}, {"tag": "개·고양이 공통 · 원인 & 유병률", "q": "개와 고양이에서 전신 고혈압의 가장 흔한 2차성 원인과 고양이 유병률은?", "qHtml": "<div>개와 고양이에서 전신 고혈압의 가장 흔한 2차성 원인과 고양이 유병률은?<\/div>", "a": "두 종 모두 신장 질환(CKD/AKI) 이 최다 원인입니다. Ettinger Ch. 236 기준 전체 유병률은 고양이 19.5% , 개 0.5–13% 이며, TOD를 동반한 고혈압 고양이의 60–100% 에서 신기능 저하가 동반됩니다. 특발성(원발성)은 고양이 약 13–20%로 보고됩니다.", "aHtml": "<div>두 종 모두 <strong>신장 질환(CKD/AKI)<\/strong>이 최다 원인입니다. Ettinger Ch. 236 기준 전체 유병률은 고양이 <strong>19.5%<\/strong>, 개 <strong>0.5–13%<\/strong>이며, TOD를 동반한 고혈압 고양이의 <strong>60–100%<\/strong>에서 신기능 저하가 동반됩니다. 특발성(원발성)은 고양이 약 13–20%로 보고됩니다.<\/div>", "sub": "", "sources": [{"source": "Ettinger 9e Ch. 236 (Systemic Hypertension, Chalhoub & Palma)", "loc": "Sec XIV, p. 1422", "excerpt": "The prevalence of SH has been reported as 19.5% for cats, and in dogs 0.5–13%. The most common cause of SH in dogs and cats is renal disease. Impaired renal function is noted in 60–100% of cats presenting with SH and TOD."}, {"source": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "excerpt": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}]}, {"tag": "개 전용 · 1차 약물 선택 주의", "q": "개에서 Amlodipine(CCB) 단독 투여를 피하고 RAAS 억제제를 1차 선택하는 이유는?", "qHtml": "<div>개에서 Amlodipine(CCB) 단독 투여를 피하고 RAAS 억제제를 1차 선택하는 이유는?<\/div>", "a": "CCB는 신장 수입세동맥 을 우선 확장시켜 사구체 모세혈관압을 높이고, 개에서는 RAAS를 활성화 시킵니다. 따라서 개에서는 ACEi 또는 ARB(Telmisartan) 를 1차로 쓰며, SBP >200 mmHg 중증 일 때만 RAAS 억제제 + Amlodipine 초기 병용을 권장합니다.", "aHtml": "<div>CCB는 신장 <strong>수입세동맥<\/strong>을 우선 확장시켜 사구체 모세혈관압을 높이고, 개에서는 <strong>RAAS를 활성화<\/strong>시킵니다. 따라서 개에서는 <strong>ACEi 또는 ARB(Telmisartan)<\/strong>를 1차로 쓰며, <strong>SBP &gt;200 mmHg 중증<\/strong>일 때만 RAAS 억제제 + Amlodipine 초기 병용을 권장합니다.<\/div>", "sub": "", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1812–1814", "excerpt": "The exception to the use of a RAAS inhibitor as initial, sole agent, treatment is severely hypertensive dogs (SBP >200 mm Hg) for which the initial coadministration of a RAAS inhibitor and a CCB (0.1–0.5 mg/kg amlodipine PO q24h) is appropriate. CCB monotherapy in dogs should be avoided."}, {"source": "Nelson & Couto 6e Ch. 11 (Table 11.1)", "loc": "pp. 215–217", "excerpt": "Amlodipine is not recommended as the sole antihypertensive therapy in dogs, because amlodipine administration in dogs activates the RAAS (and thus requires concurrent ACEI). Telmisartan appears to be the most effective ARB in dogs and cats (1–3 mg/kg PO q24h)."}]}, {"tag": "고양이 전용 · 1차 약물 & 예외 용량", "q": "고양이 전신 고혈압의 1차 선택약과 SBP ≥200 mmHg 시 시작 용량 차이는?", "qHtml": "<div>고양이 전신 고혈압의 1차 선택약과 SBP ≥200 mmHg 시 시작 용량 차이는?<\/div>", "a": "Amlodipine besylate 가 1차 표준으로 단독 반응률 60–100% (SBP 30–70 mmHg 하강)입니다. 일반 시작 용량은 0.625 mg/cat PO q24h (0.125 mg/kg)이나, SBP ≥200 mmHg 에서는 1.25 mg/cat PO q24h (0.25 mg/kg) 시작을 권장합니다. 단백뇨 동반 시 Telmisartan(ARB)도 유효합니다.", "aHtml": "<div><strong>Amlodipine besylate<\/strong>가 1차 표준으로 단독 반응률 <strong>60–100%<\/strong>(SBP 30–70 mmHg 하강)입니다. 일반 시작 용량은 <strong>0.625 mg/cat PO q24h<\/strong>(0.125 mg/kg)이나, <strong>SBP ≥200 mmHg<\/strong>에서는 <strong>1.25 mg/cat PO q24h<\/strong>(0.25 mg/kg) 시작을 권장합니다. 단백뇨 동반 시 Telmisartan(ARB)도 유효합니다.<\/div>", "sub": "", "sources": [{"source": "Ettinger 9e Ch. 236 (Systemic Hypertension)", "loc": "Amlodipine & Telmisartan", "excerpt": "Amlodipine leads to a decrease of 30–70 mm Hg in cats with SH, with 60–100% responding as monotherapy. Typical starting oral dosage is 0.625 mg/cat q24h; cats with SBP >200 mm Hg likely require a starting dosage of 1.25 mg PO q24h."}, {"source": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "excerpt": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}]}, {"tag": "개·고양이 공통 · 표적장기손상(TOD)", "q": "전신 고혈압의 4대 표적장기와 고양이에서 가장 흔한 응급 증상은?", "qHtml": "<div>전신 고혈압의 4대 표적장기와 고양이에서 가장 흔한 응급 증상은?<\/div>", "a": "4대 표적장기는 눈 · 신장 · 뇌 · 심혈관계 입니다. 안구(급성 실명·망막박리·전방출혈)가 가장 흔하며, 고혈압성 뇌병증 (경련·운동실조·방향감각상실)은 고혈압 고양이의 15–46% 에서 보고됩니다(ISFM 2017). 심장에서는 고양이 LV 동심성 비대 및 갤럽음이 흔합니다.", "aHtml": "<div>4대 표적장기는 <strong>눈 · 신장 · 뇌 · 심혈관계<\/strong>입니다. 안구(급성 실명·망막박리·전방출혈)가 가장 흔하며, <strong>고혈압성 뇌병증<\/strong>(경련·운동실조·방향감각상실)은 고혈압 고양이의 <strong>15–46%<\/strong>에서 보고됩니다(ISFM 2017). 심장에서는 고양이 LV 동심성 비대 및 갤럽음이 흔합니다.<\/div>", "sub": "", "sources": [{"source": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "excerpt": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}, {"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "excerpt": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}]}, {"tag": "개·고양이 공통 · 고혈압 응급 목표", "q": "고혈압 응급(Hypertensive Emergency)에서 급격한 혈압 하강이 위험한 이유와 목표 속도는?", "qHtml": "<div>고혈압 응급(Hypertensive Emergency)에서 급격한 혈압 하강이 위험한 이유와 목표 속도는?<\/div>", "a": "뇌·신장 자가조절 혈관이 높은 관류압에 적응해 있어 급락 시 장기 저관류·허혈 이 발생합니다. ACVIM 2018 권고는 첫 1시간 내 약 10% 하강 , 이후 수 시간 내 추가 약 15% 하강 후 점진적 정상화입니다. 적정이 가능한 IV 지속투여(Sodium nitroprusside CRI 등)가 이상적입니다.", "aHtml": "<div>뇌·신장 자가조절 혈관이 높은 관류압에 적응해 있어 급락 시 <strong>장기 저관류·허혈<\/strong>이 발생합니다. ACVIM 2018 권고는 <strong>첫 1시간 내 약 10% 하강<\/strong>, <strong>이후 수 시간 내 추가 약 15% 하강<\/strong> 후 점진적 정상화입니다. 적정이 가능한 IV 지속투여(Sodium nitroprusside CRI 등)가 이상적입니다.<\/div>", "sub": "", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1815–1816", "excerpt": "Initial SBP should be decreased by approximately 10% over the first hour and another approximately 15% over the next few hours, followed by gradual return to normal BP. Acute marked BP reduction may result in hypoperfusion."}, {"source": "Ettinger 9e Ch. 236 (Hypertensive Emergency)", "loc": "Parenteral & Oral Crisis", "excerpt": "Sodium nitroprusside 1–2 mcg/kg/min IV CRI (max 10 mcg/kg/min dogs), titrated q5–15 min. Oral amlodipine crisis protocol in canine AKI: 0.25 mg/kg initial, repeat q1–3h until SBP 140–160 mm Hg or max 1 mg/kg/day."}]}], "summary": [{"title": "① 정의 · 분류 기준 비교 (ACVIM 2018 vs Nelson 6e)", "bodyHtml": "<div>\n<p>전신 고혈압(Systemic Hypertension, SH)은 전신 동맥혈압이 지속적으로 상승하여 <strong>표적장기손상(TOD)<\/strong> 위험을 높이는 상태입니다. <\/p>\n<div>\n<table>\n<thead><tr><th>분류 단계<\/th><th>ACVIM 2018 (SBP 단독)<\/th><th>Nelson 6e (구 2007 기준)<\/th><th>TOD 위험도<\/th><\/tr><\/thead>\n<tbody>\n<tr><td>정상 (Normotensive)<\/td><td>&lt;140 mmHg<\/td><td>&lt;150 / 95 mmHg<\/td><td>최소 (Minimal)<\/td><\/tr>\n<tr><td>전고혈압 (Prehypertensive)<\/td><td>140–159 mmHg<\/td><td>150–159 / 95–99 mmHg<\/td><td>저위험 (Low)<\/td><\/tr>\n<tr><td>고혈압 (Hypertensive)<\/td><td>160–179 mmHg<\/td><td>160–179 / 100–119 mmHg<\/td><td>중등도 (Moderate)<\/td><\/tr>\n<tr><td>중증 고혈압 (Severely HT)<\/td><td>≥180 mmHg<\/td><td>&gt;180 / 120 mmHg<\/td><td>고위험 (High)<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<ul>\n<li><strong>[개·고양이 공통] 유형 구분:<\/strong> 상황성(백의 효과, 고양이 최대 +80 mmHg 상승 가능) · 2차성(최다, 기저질환/약물) · 특발성(배제 진단, 고양이 13–20%).<\/li>\n<li><strong>[개 전용] 품종 편차:<\/strong> Greyhound 등 시각하운드는 일반 품종보다 10–20 mmHg 높게 측정됩니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "excerpt": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}, {"source": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "excerpt": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}, {"source": "Cardiovascular Disease in Companion Animals Ch. 38 (노랑 심장책)", "loc": "pp. 787–788", "excerpt": "Sight hounds (Greyhounds, Deerhounds) typically have BPs 10–20 mm Hg higher than mixed breed dogs. Systolic BP can exceed 180 mm Hg in stressed normal animals, with increases up to 80 mm Hg recorded during simulated clinic visits in cats."}]}, {"title": "② 병태생리 · 원인 질환 · 종별 유병률", "bodyHtml": "<div>\n<p><strong>Ettinger 9e Ch. 236<\/strong>에 따르면 전신 고혈압 유병률은 고양이 <strong>19.5%<\/strong>, 개 <strong>0.5–13%<\/strong>이며, 가장 흔한 2차 원인은 두 종 모두 <strong>신장 질환<\/strong>입니다. <\/p>\n<ul>\n<li><strong>[고양이 전용]<\/strong> TOD 동반 고혈압 고양이의 60–100%에서 신기능 저하 동반. 갑상선기능항진증, 원발성 알도스테론증, CKD가 핵심 선별 대상.<\/li>\n<li><strong>[개 전용]<\/strong> CKD/AKI, 부신피질기능항진증(HAC), 당뇨병, 갈색세포종(Pheochromocytoma)과 연관성이 높습니다.<\/li>\n<li><strong>약물 유발:<\/strong> Erythropoiesis-stimulating agents(ESA), Phenylpropanolamine(PPA), Toceranib, 미네랄코르티코이드/고용량 스테로이드.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "Ettinger 9e Ch. 236 (Systemic Hypertension, Chalhoub & Palma)", "loc": "Sec XIV, p. 1422", "excerpt": "The prevalence of SH has been reported as 19.5% for cats, and in dogs 0.5–13%. The most common cause of SH in dogs and cats is renal disease. Impaired renal function is noted in 60–100% of cats presenting with SH and TOD."}, {"source": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "excerpt": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}]}, {"title": "③ 혈압 측정 프로토콜 · 진단 알고리즘", "bodyHtml": "<div>\n<p>직접 동맥 카테터 측정이 표준(gold standard)이나, 임상에서는 <strong>Doppler<\/strong> 또는 <strong>고해상도 오실로메트릭(HDO)<\/strong> 간접 측정(NIBP)을 일관된 프로토콜로 시행합니다. <\/p>\n<ul>\n<li><strong>커프 크기:<\/strong> 측정 부위 둘레의 <strong>30–40%<\/strong> 너비 선택.<\/li>\n<li><strong>측정 절차:<\/strong> 조용한 공간에서 적응 후 <strong>첫 값 폐기<\/strong>, 일관된 <strong>5–7회 평균값<\/strong> 산출.<\/li>\n<li><strong>재평가 간격 (TOD 없을 때):<\/strong> SBP 160–179 mmHg는 4주 내 재측정, SBP ≥180 mmHg는 1–2주 내 재측정. TOD가 있으면 1회 측정으로도 즉시 치료를 시작합니다.<\/li>\n<li><strong>기본 스크리닝:<\/strong> CBC, 혈청화학, 요검사(UPCR·USG), SDMA, 신장 초음파, 안저검사, 고양이 T4, 개 코티솔(의심 시).<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1803–1805", "excerpt": "When using Doppler and many oscillometric units, the width of the cuff should be 30%–40% of the circumference of the extremity at the site of cuff placement. The first measurement should be discarded and the average of 5–7 consecutive consistent values calculated."}, {"source": "Ettinger 9e Ch. 91 (Blood Pressure Measurement, Sparkes)", "loc": "Sec IV, p. 428", "excerpt": "Direct BP measurement through arterial catheterization is the gold standard. NIBP methods (oscillometric, HDO, Doppler) have inherent inaccuracies and validation in one species or anesthetic state cannot be extrapolated to another."}]}, {"title": "④ 표적장기손상(TOD) & 종별 약물 치료 프로토콜", "bodyHtml": "<div>\n<p>4대 표적장기는 <strong>눈(최다) · 신장 · 뇌 · 심혈관계<\/strong>입니다. 고양이 고혈압성 뇌병증은 15–46%에서 관찰됩니다. <\/p>\n<div>\n<table>\n<thead><tr><th>종<\/th><th>1차 선택약<\/th><th>시작 용량 · 주의사항<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>[개 전용]<\/strong><\/td><td>RAAS 억제제 (ACEi / ARB)<\/td><td>Benazepril·Enalapril 0.5 mg/kg PO q12–24h / Telmisartan 1 mg/kg PO q24h.<br/><strong>CCB 단독 회피<\/strong> (SBP &gt;200 mmHg만 RAASi+CCB 초기 병용)<\/td><\/tr>\n<tr><td><strong>[고양이 전용]<\/strong><\/td><td>Amlodipine besylate (CCB)<\/td><td>0.625 mg/cat PO q24h (<strong>SBP ≥200 mmHg 시 1.25 mg/cat q24h<\/strong>).<br/>단백뇨·경증 시 Telmisartan 1 mg/kg PO q24h 대안 가능<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<ul>\n<li><strong>수화 상태 우선:<\/strong> 탈수 환자는 고위험 TOD가 없는 한 수액 교정 후 항고혈압제를 개시합니다.<\/li>\n<li><strong>Losartan 주의 (Nelson Ch. 11):<\/strong> 개에서는 활성 대사체 전환이 미흡해 혈압 조절 효과가 떨어져 권장되지 않습니다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1812–1814", "excerpt": "The exception to the use of a RAAS inhibitor as initial, sole agent, treatment is severely hypertensive dogs (SBP >200 mm Hg) for which the initial coadministration of a RAAS inhibitor and a CCB (0.1–0.5 mg/kg amlodipine PO q24h) is appropriate. CCB monotherapy in dogs should be avoided."}, {"source": "Ettinger 9e Ch. 236 (Systemic Hypertension)", "loc": "Amlodipine & Telmisartan", "excerpt": "Amlodipine leads to a decrease of 30–70 mm Hg in cats with SH, with 60–100% responding as monotherapy. Typical starting oral dosage is 0.625 mg/cat q24h; cats with SBP >200 mm Hg likely require a starting dosage of 1.25 mg PO q24h."}, {"source": "Nelson & Couto 6e Ch. 11 (Table 11.1)", "loc": "pp. 215–217", "excerpt": "Amlodipine is not recommended as the sole antihypertensive therapy in dogs, because amlodipine administration in dogs activates the RAAS (and thus requires concurrent ACEI). Telmisartan appears to be the most effective ARB in dogs and cats (1–3 mg/kg PO q24h)."}]}, {"title": "⑤ 고혈압 응급(Hypertensive Emergency) · 예후", "bodyHtml": "<div>\n<p>급성 실명·망막박리·고혈압성 뇌병증·급성 폐수종을 동반한 급성 중증 고혈압은 응급 처치가 필요하나, <strong>급격한 혈압 하강은 뇌·신장 허혈을 유발<\/strong>합니다. <\/p>\n<ul>\n<li><strong>단계적 감압 목표 (ACVIM 2018):<\/strong> 첫 1시간 내 <strong>약 10% 하강<\/strong> → 이후 수 시간 내 <strong>추가 약 15% 하강<\/strong> 후 점진적 정상화.<\/li>\n<li><strong>응급 약물 옵션:<\/strong> Sodium nitroprusside CRI(개 1–2 → 최대 10 mcg/kg/min, Nelson은 고양이 최대 5 mcg/kg/min 언급), Hydralazine IV/IM, Fenoldopam(선택적 D1 작용제, AKI 병발 시 고려). 개 AKI 경구 위기 프로토콜로 Amlodipine 0.25 mg/kg 반복(q1–3h, 최대 1 mg/kg/day) 보고(Ettinger Ch. 236).<\/li>\n<li><strong>목표 &amp; 추적:<\/strong> 이상적 목표 SBP <strong>&lt;140 mmHg<\/strong>, 최소 목표 <strong>&lt;160 mmHg<\/strong>. 투약 7–10일 후(TOD/응급은 1–3일 후) 재측정, 안정 후 4–6개월 주기 추적.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1815–1816", "excerpt": "Initial SBP should be decreased by approximately 10% over the first hour and another approximately 15% over the next few hours, followed by gradual return to normal BP. Acute marked BP reduction may result in hypoperfusion."}, {"source": "Ettinger 9e Ch. 236 (Hypertensive Emergency)", "loc": "Parenteral & Oral Crisis", "excerpt": "Sodium nitroprusside 1–2 mcg/kg/min IV CRI (max 10 mcg/kg/min dogs), titrated q5–15 min. Oral amlodipine crisis protocol in canine AKI: 0.25 mg/kg initial, repeat q1–3h until SBP 140–160 mm Hg or max 1 mg/kg/day."}, {"source": "Nelson & Couto 6e Ch. 11 (Hypertensive Drugs)", "loc": "Table 11.1", "excerpt": "Hydralazine 0.5–2 mg/kg PO q12h or 0.1–0.2 mg/kg IV/IM; Nitroprusside 0.5–1 mcg/kg/min CRI (initial) up to 5–15 mcg/kg/min (dogs) or 5 mcg/kg/min (cats); Esmolol 25–75 mcg/kg/min CRI."}]}, {"title": "⑥ 참고 출처 목록 & 대용량 미열람 고지", "bodyHtml": "<div>\n<ul>\n<li><strong>열람·교차 검증 완료 (6개 파일):<\/strong>\n<ul>\n<li><code>Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part11_p113-269.pdf<\/code> (Nelson &amp; Couto 6e Ch. 11, pp. 211–220, 8.03 MB)<\/li>\n<li><code>236_-Systemic_Hypertension.pdf<\/code> (Ettinger 9e Ch. 236, Chalhoub &amp; Palma, 1.56 MB)<\/li>\n<li><code>91_-_Blood_Pressure_Measurement.pdf<\/code> (Ettinger 9e Ch. 91, Sparkes, 1.16 MB)<\/li>\n<li><code>ACVIM_Systemic Hypertension (2018).pdf<\/code> (Acierno et al., JVIM 2018;32:1803–1822, 1.19 MB)<\/li>\n<li><code>ISFM_Hypertension in cats (2017).pdf<\/code> (Taylor et al., JFMS 2017;19:288–303, 7.35 MB)<\/li>\n<li><code>노랑 심장책-38. Systemic Hypertension.00055.pdf<\/code> (Cardiovascular Disease in Companion Animals Ch. 38, 2.83 MB)<\/li>\n<\/ul>\n<\/li>\n<li><strong>10 MB 초과 미열람 고지:<\/strong>\n<ul>\n<li><code>01 Cardiovascular System Disorders.pdf<\/code> (21.02 MB — Nelson Part I 통권 원본, 분할본 <code>part11<\/code>으로 대체 열람)<\/li>\n<li><code>Hypertension_Systemic.pdf<\/code> (67.53 MB — 파일 용량 초과로 미열람)<\/li>\n<\/ul>\n<\/li>\n<\/ul>\n<\/div>", "sources": []}], "slides": [{"kicker": "01 / 10 · 정의·분류", "title": "ACVIM 2018 vs Nelson 6e 기준 비교", "bodyHtml": "<div>\n<div>\n<ul><li>ACVIM 2018 (SBP 단독): 정상 &lt;140 · 전고혈압 140–159 · 고혈압 160–179 · 중증 ≥180 mmHg<\/li><li>Nelson 6e (구 2007 기준): 최소 &lt;150/95 · 경증 150–159/95–99 · 중등도 160–179/100–119 · 중증 &gt;180/120 mmHg<\/li><li>시각하운드(Greyhound 등)는 일반 품종 대비 +10~20 mmHg 생리적 편차 고려<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "02 / 10 · 역학·유형", "title": "3대 유형과 종별 유병률", "bodyHtml": "<div>\n<div>\n<ul><li>상황성(백의) 고혈압: 스트레스성 일시 상승(고양이 최대 +80 mmHg 가능)<\/li><li>2차성 고혈압(최다): 개·고양이 모두 신장질환(CKD/AKI)이 1순위 원인<\/li><li>특발성(원발성): 고양이 약 13–20% (잠복성 신질환 배제 후 진단)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "03 / 10 · 혈압 측정", "title": "표준 NIBP 측정 프로토콜", "bodyHtml": "<div>\n<div>\n<ul><li>커프 너비 = 측정 부위 둘레의 30–40% (너무 좁으면 가성 고혈압)<\/li><li>조용한 공간에서 5–10분 적응 후 보호자 동반 하에 측정<\/li><li>첫 번째 측정값 폐기 후 연속 5–7회 평균값으로 판정 (Ettinger Ch. 91)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "04 / 10 · 진단 전략", "title": "TOD 유무에 따른 확진 알고리즘", "bodyHtml": "<div>\n<div>\n<ul><li>표적장기손상(TOD) 동반 시: 1회 고혈압 측정으로도 즉시 치료 개시<\/li><li>TOD 없음 + 160–179 mmHg: 4주 이내 재측정으로 지속성 확인<\/li><li>TOD 없음 + ≥180 mmHg: 1–2주 이내 재측정으로 신속 확인<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "05 / 10 · 표적장기손상", "title": "4대 표적장기 (눈·신장·뇌·심장)", "bodyHtml": "<div>\n<div>\n<ul><li>눈(최다): 급성 실명, 삼출성 망막박리, 망막 출혈, 전방출혈, 2차 녹내장<\/li><li>뇌: 고혈압성 뇌병증(고양이 15–46%), 발작, 방향감각상실, 운동실조<\/li><li>신장·심장: 단백뇨/CKD 진행, LV 동심성 비대, 갤럽음, 드물게 L-CHF<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "06 / 10 · 개 약물치료", "title": "[개 전용] RAAS 억제제 1차 원칙", "bodyHtml": "<div>\n<div>\n<ul><li>1차 선택: ACEi(Benazepril/Enalapril) 또는 ARB(Telmisartan)<\/li><li>CCB(Amlodipine) 단독 회피: 수입세동맥 확장 + RAAS 활성화 우려<\/li><li>예외: SBP &gt;200 mmHg 중증 개에서는 초기부터 RAASi + CCB 병용<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "07 / 10 · 고양이 약물치료", "title": "[고양이 전용] Amlodipine 1차 원칙", "bodyHtml": "<div>\n<div>\n<ul><li>Amlodipine 단독 반응률 60–100% (SBP 30–70 mmHg 감소)<\/li><li>기본 시작 용량 0.625 mg/cat q24h vs SBP ≥200 mmHg는 1.25 mg/cat q24h<\/li><li>단백뇨 동반·경증 고혈압 시 Telmisartan(ARB)도 유효한 1차 대안<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "08 / 10 · 수화·식염", "title": "치료 시작 전 수화 확인과 식염 제한", "bodyHtml": "<div>\n<div>\n<ul><li>탈수 상태에서는 고위험 TOD가 없다면 수액 교정 후 항고혈압제 투여<\/li><li>개·고양이는 사람에 비해 염분 민감도가 낮음(ACVIM 2018)<\/li><li>식염 제한은 혈압 자체보다 CKD 등 기저질환 기준으로 적용<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "09 / 10 · 응급 처치", "title": "고혈압 응급(Crisis) 단계적 하강", "bodyHtml": "<div>\n<div>\n<ul><li>급격한 혈압 하강은 뇌·신장 허혈을 유발하므로 절대 금기<\/li><li>목표 속도: 첫 1시간 약 10% 하강 → 이후 수 시간 내 추가 약 15% 하강<\/li><li>선택 약제: Sodium nitroprusside CRI, Hydralazine IV/IM, Fenoldopam(AKI 고려)<\/li><\/ul>\n<\/div>\n<\/div>"}, {"kicker": "10 / 10 · 모니터링·예후", "title": "치료 목표치와 재평가 주기", "bodyHtml": "<div>\n<div>\n<ul><li>이상적 목표 SBP &lt;140 mmHg / 최소 목표 SBP &lt;160 mmHg<\/li><li>투약 시작·증량 후 7–10일 내 재측정(TOD/응급은 1–3일 내 재평가)<\/li><li>안정화 후 4–6개월 주기 BP·신장수치·UPC·안저검사 추적<\/li><\/ul>\n<\/div>\n<\/div>"}], "infographics": [{"title": "전신 고혈압 SBP 분류 & 단계적 관리 맵", "html": "<svg aria-label=\"전신 고혈압 SBP 분류 및 치료 알고리즘\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 680 420\" width=\"100%\">\n<rect fill=\"var(--surface-2)\" height=\"420\" rx=\"16\" width=\"680\" x=\"0\" y=\"0\"><\/rect>\n<!-- SBP Risk Scale -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"34\">1. ACVIM 2018 SBP 분류 (TOD 위험도 기준)<\/text>\n<rect fill=\"#16a34a\" height=\"48\" rx=\"10\" width=\"150\" x=\"28\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"103\" y=\"69\">정상 &lt;140<\/text>\n<text fill=\"#dcfce7\" font-size=\"11\" text-anchor=\"middle\" x=\"103\" y=\"86\">최소 위험 (목표치)<\/text>\n<rect fill=\"#ca8a04\" height=\"48\" rx=\"10\" width=\"150\" x=\"186\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"261\" y=\"69\">전고혈압 140–159<\/text>\n<text fill=\"#fef9c3\" font-size=\"11\" text-anchor=\"middle\" x=\"261\" y=\"86\">저위험 · 모니터링<\/text>\n<rect fill=\"#ea580c\" height=\"48\" rx=\"10\" width=\"150\" x=\"344\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"419\" y=\"69\">고혈압 160–179<\/text>\n<text fill=\"#ffedd5\" font-size=\"11\" text-anchor=\"middle\" x=\"419\" y=\"86\">중등도 · 4주 내 재검<\/text>\n<rect fill=\"#dc2626\" height=\"48\" rx=\"10\" width=\"150\" x=\"502\" y=\"48\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"577\" y=\"69\">중증 ≥180<\/text>\n<text fill=\"#fee2e2\" font-size=\"11\" text-anchor=\"middle\" x=\"577\" y=\"86\">고위험 · 1–2주 내 재검<\/text>\n<!-- Note -->\n<text fill=\"var(--muted)\" font-size=\"11\" x=\"28\" y=\"116\">※ Nelson 6e(구 2007 기준) 정상 상한은 &lt;150/95 mmHg · 시각하운드는 +10~20 mmHg 편차 고려<\/text>\n<!-- 4 Target Organs -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"150\">2. 4대 표적장기손상 (TOD) — 확인 시 1회 측정만으로 즉시 치료<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"28\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"103\" y=\"187\">눈 (최다)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"103\" y=\"205\">망막박리·출혈<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"103\" y=\"219\">급성 실명·전방출혈<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"186\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"261\" y=\"187\">신장<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"261\" y=\"205\">단백뇨·UPC 상승<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"261\" y=\"219\">CKD 진행 가속<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"344\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"419\" y=\"187\">뇌 (CNS)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"419\" y=\"205\">고혈압성 뇌병증<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"419\" y=\"219\">(고양이 15–46%)<\/text>\n<rect fill=\"var(--surface)\" height=\"62\" rx=\"10\" stroke=\"var(--line)\" width=\"150\" x=\"502\" y=\"164\"><\/rect>\n<text fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"577\" y=\"187\">심혈관계<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"577\" y=\"205\">LV 동심성 비대<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"577\" y=\"219\">갤럽음·드물게 L-CHF<\/text>\n<!-- Species First-line -->\n<text fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\" x=\"28\" y=\"258\">3. 종별 1차 약물 전략 &amp; 응급 감압 속도<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"12\" stroke=\"#2563eb\" stroke-width=\"1.5\" width=\"202\" x=\"28\" y=\"272\"><\/rect>\n<text fill=\"#2563eb\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"129\" y=\"294\">[개 전용] RAASi 1차<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"129\" y=\"316\">ACEi 또는 Telmisartan<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"129\" y=\"336\">CCB 단독 투여 회피<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"129\" y=\"354\">(RAAS 활성화·사구체압↑)<\/text>\n<text fill=\"var(--ink)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"129\" y=\"376\">SBP &gt;200: RAASi + CCB<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"12\" stroke=\"#0d9488\" stroke-width=\"1.5\" width=\"202\" x=\"240\" y=\"272\"><\/rect>\n<text fill=\"#0d9488\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"341\" y=\"294\">[고양이 전용] CCB 1차<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"341\" y=\"316\">Amlodipine (반응 60–100%)<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"341\" y=\"336\">기본 0.625 mg/cat q24h<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"341\" y=\"354\">SBP ≥200: 1.25 mg/cat q24h<\/text>\n<text fill=\"var(--ink)\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" x=\"341\" y=\"376\">단백뇨: Telmisartan 대안<\/text>\n<rect fill=\"var(--surface)\" height=\"122\" rx=\"12\" stroke=\"#dc2626\" stroke-width=\"1.5\" width=\"200\" x=\"452\" y=\"272\"><\/rect>\n<text fill=\"#dc2626\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"552\" y=\"294\">고혈압 응급 감압<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"552\" y=\"316\">첫 1시간: 약 10% 하강<\/text>\n<text fill=\"var(--ink)\" font-size=\"11.5\" text-anchor=\"middle\" x=\"552\" y=\"336\">이후 수 시간: 추가 15% 하강<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"552\" y=\"358\">Nitroprusside CRI 등 적정<\/text>\n<text fill=\"var(--muted)\" font-size=\"11\" text-anchor=\"middle\" x=\"552\" y=\"376\">급락 시 뇌·신장 허혈 위험<\/text>\n<\/svg>", "caption": "ACVIM 2018 · ISFM 2017 · Nelson 6e · Ettinger 9e 핵심 통합"}], "sources": [{"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1810, Table 6", "excerpt": "Normotensive (minimal TOD risk) SBP <140 mm Hg; Prehypertensive (low TOD risk) SBP 140–159 mm Hg; Hypertensive (moderate TOD risk) SBP 160–179 mm Hg; Severely hypertensive (high TOD risk) SBP ≥180 mm Hg."}, {"source": "Nelson & Couto 6e Ch. 11 (Systemic Arterial Hypertension)", "loc": "p. 211", "excerpt": "Animals with BP less than 150/95 mm Hg (systolic/diastolic) have minimal risk (Risk Category I)... 150 to 159/95 to 99 mild (II)... 160 to 179/100 to 119 moderate (III)... greater than 180/120 mm Hg severe risk (Category IV). An additional 20 mm Hg is allowed for sighthounds."}, {"source": "Cardiovascular Disease in Companion Animals Ch. 38 (노랑 심장책)", "loc": "pp. 787–788", "excerpt": "Sight hounds (Greyhounds, Deerhounds) typically have BPs 10–20 mm Hg higher than mixed breed dogs. Systolic BP can exceed 180 mm Hg in stressed normal animals, with increases up to 80 mm Hg recorded during simulated clinic visits in cats."}, {"source": "Ettinger 9e Ch. 236 (Systemic Hypertension, Chalhoub & Palma)", "loc": "Sec XIV, p. 1422", "excerpt": "The prevalence of SH has been reported as 19.5% for cats, and in dogs 0.5–13%. The most common cause of SH in dogs and cats is renal disease. Impaired renal function is noted in 60–100% of cats presenting with SH and TOD."}, {"source": "ISFM Feline Hypertension Guidelines (Taylor et al., 2017)", "loc": "JFMS 2017;19:288–303", "excerpt": "Amlodipine starting dose 0.625 mg/cat (0.125 mg/kg) q24h; cats with SBP ≥200 mm Hg may benefit from 1.25 mg/cat (0.25 mg/kg) q24h. Neurological signs (hypertensive encephalopathy) occur in 15–46% of hypertensive cats."}, {"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1803–1805", "excerpt": "When using Doppler and many oscillometric units, the width of the cuff should be 30%–40% of the circumference of the extremity at the site of cuff placement. The first measurement should be discarded and the average of 5–7 consecutive consistent values calculated."}, {"source": "Ettinger 9e Ch. 91 (Blood Pressure Measurement, Sparkes)", "loc": "Sec IV, p. 428", "excerpt": "Direct BP measurement through arterial catheterization is the gold standard. NIBP methods (oscillometric, HDO, Doppler) have inherent inaccuracies and validation in one species or anesthetic state cannot be extrapolated to another."}, {"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1812–1814", "excerpt": "The exception to the use of a RAAS inhibitor as initial, sole agent, treatment is severely hypertensive dogs (SBP >200 mm Hg) for which the initial coadministration of a RAAS inhibitor and a CCB (0.1–0.5 mg/kg amlodipine PO q24h) is appropriate. CCB monotherapy in dogs should be avoided."}, {"source": "Ettinger 9e Ch. 236 (Systemic Hypertension)", "loc": "Amlodipine & Telmisartan", "excerpt": "Amlodipine leads to a decrease of 30–70 mm Hg in cats with SH, with 60–100% responding as monotherapy. Typical starting oral dosage is 0.625 mg/cat q24h; cats with SBP >200 mm Hg likely require a starting dosage of 1.25 mg PO q24h."}, {"source": "Nelson & Couto 6e Ch. 11 (Table 11.1)", "loc": "pp. 215–217", "excerpt": "Amlodipine is not recommended as the sole antihypertensive therapy in dogs, because amlodipine administration in dogs activates the RAAS (and thus requires concurrent ACEI). Telmisartan appears to be the most effective ARB in dogs and cats (1–3 mg/kg PO q24h)."}, {"source": "ACVIM Systemic Hypertension Consensus (Acierno et al., 2018)", "loc": "JVIM 2018;32:1815–1816", "excerpt": "Initial SBP should be decreased by approximately 10% over the first hour and another approximately 15% over the next few hours, followed by gradual return to normal BP. Acute marked BP reduction may result in hypoperfusion."}, {"source": "Ettinger 9e Ch. 236 (Hypertensive Emergency)", "loc": "Parenteral & Oral Crisis", "excerpt": "Sodium nitroprusside 1–2 mcg/kg/min IV CRI (max 10 mcg/kg/min dogs), titrated q5–15 min. Oral amlodipine crisis protocol in canine AKI: 0.25 mg/kg initial, repeat q1–3h until SBP 140–160 mm Hg or max 1 mg/kg/day."}, {"source": "Nelson & Couto 6e Ch. 11 (Hypertensive Drugs)", "loc": "Table 11.1", "excerpt": "Hydralazine 0.5–2 mg/kg PO q12h or 0.1–0.2 mg/kg IV/IM; Nitroprusside 0.5–1 mcg/kg/min CRI (initial) up to 5–15 mcg/kg/min (dogs) or 5 mcg/kg/min (cats); Esmolol 25–75 mcg/kg/min CRI."}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

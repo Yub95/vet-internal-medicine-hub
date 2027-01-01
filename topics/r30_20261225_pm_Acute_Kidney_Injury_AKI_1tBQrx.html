@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Acute Kidney Injury (AKI)", "subtitle": "Nelson 6e · Ettinger 9e · IRIS 2024 AKI/IHD · IRIS 2026 CRRT 종합", "date": "2026-12-25 (오후)", "session": "오후", "system": "비뇨기", "species": "", "rowNum": 30, "references": "05 Urinary Tract Disorders.pdf (Nelson & Couto 6e, Ch 41); 300_-Acute_Kidney_Injury.pdf (Ettinger 9e, Ch 300); 135_-_Renal_Toxicoses.pdf (Ettinger 9e, Ch 135); 102_-_Peritoneal_Dialysis.pdf (Ettinger 9e, Ch 102); 103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf (Ettinger 9e, Ch 103); IRIS_Diagnosis and Treatment of AKI (2024).pdf; IRIS_IHD (2024).pdf; IRIS_CRRT (2026).pdf; IRIS_AKI grading (2016).pdf; [v15 보강 완료: _보강분할/교과서 분할/The Cat/35 Urinary Tract Disorders_part01_p1-54.pdf (7.85 MB)] (※ 제외: Acute_Kidney_Injury.pdf 67.93 MB)", "cards": [{"tag": "", "q": "IRIS Grade I AKI의 핵심 진단 기준 2가지는?", "qHtml": "IRIS Grade I AKI의 핵심 진단 기준 2가지는?", "a": "혈청 SCr <1.6 mg/dL 비질소혈증 상태에서 48시간 내 ≥0.3 mg/dL 상승 하거나, 정상 수화 시 6시간 이상 핍뇨(<1 mL/kg/h) 가 지속되는 경우. Grade I견도 입원 사망률이 58%(비AKI 16%)에 달한다.", "aHtml": "혈청 SCr &lt;1.6 mg/dL 비질소혈증 상태에서 <b>48시간 내 ≥0.3 mg/dL 상승<\/b>하거나, 정상 수화 시 <b>6시간 이상 핍뇨(&lt;1 mL/kg/h)<\/b>가 지속되는 경우. Grade I견도 입원 사망률이 58%(비AKI 16%)에 달한다.", "sub": "", "sources": []}, {"tag": "", "q": "에틸렌글리콜 치사량과 해독제 투여 골든타임은?", "qHtml": "에틸렌글리콜 치사량과 해독제 투여 골든타임은?", "a": "치사량: 개 4.4 mL/kg , 고양이 1.4 mL/kg . 해독제(Fomepizole 우선)는 개 8시간 이내 , 고양이 3시간 이내 투여 시작하고 최소 36 h 이상 또는 EG 음성까지 유지한다.", "aHtml": "치사량: <b>개 4.4 mL/kg<\/b>, <b>고양이 1.4 mL/kg<\/b>.<br/>해독제(Fomepizole 우선)는 <b>개 8시간 이내<\/b>, <b>고양이 3시간 이내<\/b> 투여 시작하고 최소 36 h 이상 또는 EG 음성까지 유지한다.", "sub": "", "sources": []}, {"tag": "", "q": "Fomepizole 초기 부하량은 개와 고양이가 어떻게 다른가?", "qHtml": "Fomepizole 초기 부하량은 개와 고양이가 어떻게 다른가?", "a": "개 : 20 mg/kg slow IV (이후 12·24 h 15 mg/kg, 36 h 5 mg/kg). 고양이 : 125 mg/kg slow IV (이후 12·24·36 h 31.25 mg/kg). 고양이 초기 용량이 개의 6배 이상이다.", "aHtml": "<b>개<\/b>: 20 mg/kg slow IV (이후 12·24 h 15 mg/kg, 36 h 5 mg/kg).<br/><b>고양이<\/b>: <b>125 mg/kg slow IV<\/b> (이후 12·24·36 h 31.25 mg/kg). 고양이 초기 용량이 개의 6배 이상이다.", "sub": "", "sources": []}, {"tag": "", "q": "AKI에서 체액 과부하의 경고 기준과 피해야 할 수액은?", "qHtml": "AKI에서 체액 과부하의 경고 기준과 피해야 할 수액은?", "a": "체중 ≥10% 증가 는 생존율을 악화시키므로 절대 회피. 합성 콜로이드(HES)는 신독성·사망률 위험으로 피하고 균형 정질액 을 우선하며 1일 2회 이상 체중·소변량을 평가한다.", "aHtml": "체중 <b>≥10% 증가<\/b>는 생존율을 악화시키므로 절대 회피. 합성 콜로이드(HES)는 신독성·사망률 위험으로 피하고 <b>균형 정질액<\/b>을 우선하며 1일 2회 이상 체중·소변량을 평가한다.", "sub": "", "sources": []}, {"tag": "", "q": "AKI에서 Furosemide와 Mannitol 사용 시 절대 금기/주의점은?", "qHtml": "AKI에서 Furosemide와 Mannitol 사용 시 절대 금기/주의점은?", "a": "두 약물 모두 사망률을 줄인다는 근거는 없다. 탈수 교정 전 투여 금지 . Mannitol은 무뇨 환자 반복 투여·체액과부하·조절되지 않는 고혈압 시 금기다. 저용량 Dopamine은 부정맥 위험으로 비권장.", "aHtml": "두 약물 모두 사망률을 줄인다는 근거는 없다. <b>탈수 교정 전 투여 금지<\/b>. Mannitol은 무뇨 환자 반복 투여·체액과부하·조절되지 않는 고혈압 시 금기다. 저용량 Dopamine은 부정맥 위험으로 비권장.", "sub": "", "sources": []}, {"tag": "", "q": "고칼륨혈증 + 부정맥 응급 시 1차 심근 안정화 약물은?", "qHtml": "고칼륨혈증 + 부정맥 응급 시 1차 심근 안정화 약물은?", "a": "10% Calcium gluconate 0.5–1 mL/kg IV to effect (ECG 감시 하). 칼륨 농도 자체를 낮추는 약은 Regular insulin(0.5 U/kg IV) + Dextrose(1–2 g/U insulin, 4–6 h 공급).", "aHtml": "<b>10% Calcium gluconate 0.5–1 mL/kg IV to effect<\/b> (ECG 감시 하). 칼륨 농도 자체를 낮추는 약은 Regular insulin(0.5 U/kg IV) + Dextrose(1–2 g/U insulin, 4–6 h 공급).", "sub": "", "sources": []}, {"tag": "", "q": "IRIS 2026 기준 IHD·PIRRT·T-CRRT·C-CRRT의 시간 차이는?", "qHtml": "IRIS 2026 기준 IHD·PIRRT·T-CRRT·C-CRRT의 시간 차이는?", "a": "IHD 4–6 h · PIRRT 6–12 h · T-CRRT 12–24 h(IHD 전환 전 가교) · C-CRRT ≥24 h(수일 지속). 출혈 위험 환자는 전신 헤파린 대신 국소 구연산 항응고(RCA)를 고려.", "aHtml": "<b>IHD<\/b> 4–6 h · <b>PIRRT<\/b> 6–12 h · <b>T-CRRT<\/b> 12–24 h(IHD 전환 전 가교) · <b>C-CRRT<\/b> ≥24 h(수일 지속). 출혈 위험 환자는 전신 헤파린 대신 국소 구연산 항응고(RCA)를 고려.", "sub": "", "sources": []}, {"tag": "", "q": "AKI의 전신 고혈압 유병률과 1차 치료제, 예후는?", "qHtml": "AKI의 전신 고혈압 유병률과 1차 치료제, 예후는?", "a": "유병률: 개 최대 80% , 고양이 최대 60% . 목표 SBP <160 mmHg, 1차 Amlodipine (ACEi/ARB 급성기 회피). 메타분석 사망률은 개 45%, 고양이 53%.", "aHtml": "유병률: <b>개 최대 80%<\/b>, <b>고양이 최대 60%<\/b>. 목표 SBP &lt;160 mmHg, 1차 <b>Amlodipine<\/b>(ACEi/ARB 급성기 회피). 메타분석 사망률은 개 45%, 고양이 53%.", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 원인 · 종 특이 독성", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> AKI는 혈청 크레아티닌(SCr)과 BUN이 급격히 상승하는 임상 증후군으로, 만성 신장병(CKD)과 달리 보상 기전이 아직 형성되지 않아 산증·고칼륨혈증 등 임상병리 이상이 훨씬 급성·중증으로 나타난다.<\/p>\n<h3>내인성 AKI 4단계<\/h3>\n<ul>\n<li><b>유도기(Induction)<\/b>: 허혈·신독성 손상 시작. 수액·해독제 조기 개입의 골든타임.<\/li>\n<li><b>확장기(Extension)<\/b>: 저산소·염증·미세혈관 손상으로 외수질(outer medulla) 세뇨관 손상 진행.<\/li>\n<li><b>유지기(Maintenance)<\/b>: 세포 손상 확립, 핍뇨/무뇨 빈발. 원인 제거만으로 즉시 회복되지 않음.<\/li>\n<li><b>회복기(Recovery)<\/b>: 세뇨관 재생과 함께 심한 다뇨(PU)가 수일간 지속될 수 있음.<\/li>\n<\/ul>\n<h3>종 특이 주요 원인 및 치사량<\/h3>\n<table>\n<tr><th>원인 물질<\/th><th>종 구분<\/th><th>핵심 독성·임상 특징<\/th><\/tr>\n<tr>\n<td>에틸렌글리콜 (EG)<\/td>\n<td><span>개<\/span> <span>고양이<\/span><\/td>\n<td>치사량: 개 <b>4.4 mL/kg<\/b>, 고양이 <b>1.4 mL/kg<\/b>. CaOx 결정뇨·신피질 고에코.<\/td>\n<\/tr>\n<tr>\n<td>백합 (Easter/Asiatic lily)<\/td>\n<td><span>고양이 전용<\/span><\/td>\n<td>잎·꽃 전 부위 독성. 대부분 유지기 내원, SCr &gt;15 mg/dL 가능.<\/td>\n<\/tr>\n<tr>\n<td>포도 · 건포도 · 커런트<\/td>\n<td><span>개 전용<\/span><\/td>\n<td>주석산(tartaric acid) 추정. 2.8–19.6 g/kg에서 AKI, 48 h 내 구토 시 고위험.<\/td>\n<\/tr>\n<tr>\n<td>렙토스피라증<\/td>\n<td><span>개 전용<\/span><\/td>\n<td>간·신장 동시 손상, 혈소판감소, 폐출혈(LPHS) 동반 시 예후 불량. 항생제 투여 전 혈액·뇨 PCR 민감도 100% / 특이도 88%.<\/td>\n<\/tr>\n<tr>\n<td>NSAIDs · 아미노글리코사이드 · 비타민 D<\/td>\n<td><span>개·고양이 공통<\/span><\/td>\n<td>탈수 시 프로스타글란딘 차단으로 허혈 악화. 콜레칼시페롤은 4일 내 고칼슘혈증성 신석회화.<\/td>\n<\/tr>\n<\/table>\n<\/div>", "sources": [{"src": "05 Urinary Tract Disorders.pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}, {"src": "135_-_Renal_Toxicoses.pdf", "loc": "", "quote": ""}]}, {"title": "② 진단 · IRIS 등급 · 바이오마커", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> BUN·SCr과 GFR은 직각쌍곡선 관계이므로, 초기 경도 GFR 감소는 SCr에 크게 반영되지 않는다. 입원 중인 위험 환자는 최소 1일 1회 이상 능동 모니터링한다.<\/p>\n<table>\n<tr><th>IRIS 등급<\/th><th>혈청 SCr (mg/dL)<\/th><th>임상 특징<\/th><\/tr>\n<tr><td>Grade I<\/td><td>&lt;1.6 (&lt;140 µmol/L)<\/td><td>비질소혈증성 AKI. 48 h 내 SCr <b>≥0.3 mg/dL<\/b> 상승 또는 6 h 핍뇨(&lt;1 mL/kg/h)<\/td><\/tr>\n<tr><td>Grade II<\/td><td>1.7–2.5<\/td><td>경도 AKI (입원 권장: Grade II–V, IRIS 100% 합의)<\/td><\/tr>\n<tr><td>Grade III<\/td><td>2.6–5.0<\/td><td>중등도~중증 AKI<\/td><\/tr>\n<tr><td>Grade IV<\/td><td>5.1–10.0<\/td><td>중증 AKI<\/td><\/tr>\n<tr><td>Grade V<\/td><td>&gt;10.0<\/td><td>중증 AKI<\/td><\/tr>\n<\/table>\n<div>\n<b>주의 지표<\/b><br/>\n            • <b>소변량<\/b>: 정상 수화·혈액량 상태에서 &lt;1 mL/kg/h (6 h)는 핍뇨 의심, <b>&lt;0.3 mL/kg/h (6 h)<\/b>는 핍무뇨(oligoanuric) 상태.<br/>\n            • <b>FeNa<\/b>: 신전성 저관류 시 &lt;1%, 세뇨관 손상 시 상승 (생존견은 입원 중 FeNa 감소 추세).<br/>\n            • <b>신손상 바이오마커<\/b>: NGAL, KIM-1, cystatin-B, clusterin 등(cystatin-B 외 대부분 연구 단계).<br/>\n            • <b>신생검/흡인<\/b>: AKI 일반 진단에 통상 사용하지 않으나 급성 사구체신염·종양 감별 시 고려.\n<\/div>\n<div>\n<table>\n<thead><tr><th>IRIS 등급<\/th><th>혈중 Creatinine<\/th><th>핵심 임상 정의 (IRIS 2016 Table 1)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>Grade I<\/strong><\/td><td>&lt; 1.6 mg/dL (&lt;140 µmol/L)<\/td><td>비질소혈증 AKI: 병력·검사·영상 증거 / 48 h 내 Cr ≥0.3 mg/dL 상승 / 6 h 이상 핍뇨(&lt;1 mL/kg/h) 또는 무뇨<\/td><\/tr>\n<tr><td><strong>Grade II<\/strong><\/td><td>1.7 – 2.5 mg/dL (141–220 µmol/L)<\/td><td>경증 AKI: 정적·진행성 경증 질소혈증 / 기저 CKD 대비 48 h 내 Cr ≥0.3 mg/dL 상승 / 수액 반응성 포함<\/td><\/tr>\n<tr><td><strong>Grade III<\/strong><\/td><td>2.6 – 5.0 mg/dL (221–439 µmol/L)<\/td><td>중등도 AKI: 실질 손상 및 기능 저하 진행<\/td><\/tr>\n<tr><td><strong>Grade IV<\/strong><\/td><td>5.1 – 10.0 mg/dL (440–880 µmol/L)<\/td><td>중증 AKI: 고도 질소혈증 및 신부전 진행<\/td><\/tr>\n<tr><td><strong>Grade V<\/strong><\/td><td>&gt; 10.0 mg/dL (&gt;880 µmol/L)<\/td><td>최중증 AKI: 신대체요법(RRT) 없이는 5–10일 내 사망 위험 극대화<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p><strong>아등급(Subgrade, Table 2) 및 동적 변화(Table 3):<\/strong> ① <strong>NO<\/strong>(비핍뇨, &gt;1 mL/kg/h) vs <strong>O<\/strong>(핍뇨/무뇨, &lt;1 mL/kg/h over 6 h), ② <strong>RRT 필요 여부<\/strong>(모든 등급에서 부여 가능). <strong>수액 반응성(Volume responsive)<\/strong>은 6 h 내 소변량 &gt;1 mL/kg/h 증가 및/또는 48 h 내 Cr 기저치 회복으로 정의합니다. 안정기 중심의 CKD Stage와 달리 AKI Grade는 입원 중 매일 동적으로 변하며, Grade I–II는 대개 2–5일 내 회복되나 Grade IV–V는 신장 회복에 수 주가 소요되어 보존치료 생존창(5–10일)과의 격차를 메우기 위해 RRT가 필수 가교 역할을 합니다.<\/p>\n<\/div>", "sources": [{"src": "05 Urinary Tract Disorders.pdf", "loc": "", "quote": ""}, {"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}]}, {"title": "③ 수액 · 이뇨제 · 전해질 응급", "bodyHtml": "<div>\n<h3>수액 소생술 &amp; 체액 과부하 예방<\/h3>\n<ul>\n<li><span>개·고양이 공통<\/span> 저혈량증은 <b>1–2 h<\/b> 내, 탈수는 <b>6 h<\/b> 내 교정(심장질환 우려 시 12–24 h로 완만하게).<\/li>\n<li><b>합성 콜로이드(HES) 지양<\/b>: 균형 정질액(balanced crystalloid) 우선. 염소 고부하 수액은 산증·신혈관 수축 위험.<\/li>\n<li><b>체액 과부하 금지<\/b>: 체중 <b>≥10% 증가<\/b>는 생존율 악화. 최소 1일 2회 체중·신체검사·소변량 평가.<\/li>\n<li>고용량 수액으로 억지 다뇨 유도해도 GFR·사망률 개선 없음(개 10 mL/kg/h LRS, 고양이 6 mL/kg/h 0.9% NaCl).<\/li>\n<\/ul>\n<h3>이뇨제·혈관확장제 임상 실체<\/h3>\n<ul>\n<li><b>Furosemide<\/b>: 탈수 교정 전 사용 금지. 사망률 개선 근거는 없으나 체액 과부하·고칼륨혈증 조절 목적(IV/IM 1–4 mg/kg bolus; 무반응 시 CRI 비권장).<\/li>\n<li><b>Mannitol<\/b>: 0.25–1 g/kg IV(15–20분). 무뇨 환자 반복 투여·체액과부하·조절되지 않는 고혈압 시 <b>금기<\/b>.<\/li>\n<li><b>Dopamine<\/b>: 저용량(신장 용량)은 빈맥성 부정맥·심근허혈 위험만 있고 효과 없어 <b>비권장<\/b>.<\/li>\n<li><b>Fenoldopam / Diltiazem<\/b>: 임상 환자 생존율·입원기간 개선 미입증.<\/li>\n<\/ul>\n<h3>고칼륨혈증 응급 교정<\/h3>\n<table>\n<tr><th>약물<\/th><th>용량 · 기전<\/th><th>비고<\/th><\/tr>\n<tr><td>10% Calcium gluconate<\/td><td>0.5–1 mL/kg IV to effect<\/td><td>부정맥 동반 시 ECG 감시 하 심근 안정화(칼륨 농도 자체는 불변)<\/td><\/tr>\n<tr><td>Regular insulin + Dextrose<\/td><td>0.5 U/kg IV + 1–2 g dextrose/U<\/td><td>4–6 h에 걸쳐 dextrose 공급, 약 1 mmol/L/h K 하강<\/td><\/tr>\n<tr><td>Balanced crystalloid<\/td><td>1차 수액 교정<\/td><td>세포외액 희석·배설 유도<\/td><\/tr>\n<\/table>\n<div><b>인 결합제 &amp; 저칼슘혈증<\/b>: 인 결합제는 <b>경장 영양 시작 후<\/b>에만 적응(식이 인 결합). 이온화 칼슘 저하 시 떨림·경련 등 임상 증상이 있을 때만 치료.<\/div>\n<\/div>", "sources": [{"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}]}, {"title": "④ 합병증 · 혈압 · 영양 · 특수 치료", "bodyHtml": "<div>\n<h3>에틸렌글리콜 (EG) 해독제 종별 비교<\/h3>\n<div>\n<b>투여 기한<\/b>: <span>개<\/span> <b>8시간 이내<\/b> / <span>고양이<\/span> <b>3시간 이내<\/b> (최소 36 h 이상 또는 EG 음성까지 유지)<br/>\n            • <b>Fomepizole (4-MP)<\/b> 우선 선택:<br/>\n              - <span>개 전용<\/span> <b>20 mg/kg<\/b> slow IV → 12·24 h <b>15 mg/kg<\/b> → 36 h <b>5 mg/kg<\/b><br/>\n              - <span>고양이 전용<\/span> <b>125 mg/kg<\/b> slow IV → 12·24·36 h <b>31.25 mg/kg<\/b> (초기 부하량이 개의 <b>6배 이상!<\/b>)<br/>\n            • <b>Ethanol (7%)<\/b> 대체: 개·고양이 600 mg/kg (8.6 mL/kg) IV 부하 후 100 mg/kg/h (1.4 mL/kg/h) CRI. 혈액투석 시 해독제도 제거되므로 증량 필요.\n          <\/div>\n<h3>전신 고혈압 · 호흡기 · GI · 영양<\/h3>\n<ul>\n<li><b>고혈압<\/b>: 유병률 <span>개<\/span> 최대 <b>80%<\/b>, <span>고양이<\/span> 최대 <b>60%<\/b>. 하루 2–4회 측정, SBP <b>&lt;160 mmHg<\/b> 유지. 1차 <b>Amlodipine<\/b>(0.3–1 mg/kg PO q24h), 2차 Hydralazine. 급성기 ACEi/ARB 피함.<\/li>\n<li><b>호흡기 합병증<\/b>: AKI 환자의 약 1/3에서 발생(폐부종·폐렴·폐출혈·색전증).<\/li>\n<li><b>GI 보호제·항구토제<\/b>: 예방적 PPI는 비권장, 위장관 궤양 시 Omeprazole/Esomeprazole 1 mg/kg IV q12h. Ondansetron 0.5–1 mg/kg IV/SC/PO q8h.<\/li>\n<li><b>영양 지원<\/b>: 식욕부진 &gt;48 h 지속(예상) 시 경장/비경장 영양 개시. 고이화 상태이므로 <b>초기 단백질 제한 금기<\/b>.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "135_-_Renal_Toxicoses.pdf", "loc": "", "quote": ""}, {"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}]}, {"title": "⑤ 신대체요법 (PD · IHD · CRRT)", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 내과적 치료로 생명을 위협하는 질소혈증·체액 과부하·전해질/산염기 이상 또는 투석 가능 독소가 조절되지 않을 때 신장 회복 시간을 벌어주는(bridging) 치료다.<\/p>\n<table>\n<tr><th>모달리티<\/th><th>시간<\/th><th>핵심 특징 · 적응<\/th><\/tr>\n<tr><td><b>PD<\/b> (복막투석)<\/td><td>지속 교환<\/td><td>체외순환 불필요, DDS 위험 낮음. 반경직 카테터는 복막염 위험으로 72 h 초과 금지.<\/td><\/tr>\n<tr><td><b>IHD<\/b> (간헐적 혈액투석)<\/td><td><b>4–6 h<\/b><\/td><td>고효율 확산 제거. 초기 DDS 예방 위해 저강도 URR/h(목표 총 URR ≥35%)에서 점진 증량.<\/td><\/tr>\n<tr><td><b>PIRRT<\/b><\/td><td><b>6–12 h<\/b><\/td><td>IHD와 CRRT의 하이브리드. 인력·비용 여건 맞춤.<\/td><\/tr>\n<tr><td><b>T-CRRT<\/b><\/td><td><b>12–24 h<\/b><\/td><td>IHD 전환 전 가교 역할(bridging). 혈역학적 불안정·소형 환자 유리.<\/td><\/tr>\n<tr><td><b>C-CRRT<\/b><\/td><td><b>≥24 h<\/b> (수일)<\/td><td>회복기까지 지속. 혈류량이 아닌 <b>effluent dose<\/b>(mL/kg/h) 기반 처방.<\/td><\/tr>\n<\/table>\n<div>\n<b>항응고 전략<\/b>: 전신 헤파린이 일반적이나, 출혈 위험(렙토스피라 등) 환자에서는 <b>국소 구연산 항응고(RCA)<\/b> 또는 최소/무항응고를 권장한다.\n<\/div>\n<\/div>", "sources": [{"src": "IRIS_IHD (2024).pdf", "loc": "", "quote": ""}, {"src": "IRIS_CRRT (2026).pdf", "loc": "", "quote": ""}, {"src": "102_-_Peritoneal_Dialysis.pdf", "loc": "", "quote": ""}, {"src": "103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf", "loc": "", "quote": ""}]}, {"title": "⑥ 예후 · 퇴원 추적 · 참고 문헌", "bodyHtml": "<div>\n<h3>예후 &amp; 장기 추적<\/h3>\n<ul>\n<li><b>전반 사망률<\/b>: 중증 AKI는 내과·투석 치료 모두 약 <b>35%–60%<\/b>(메타분석 개 <b>45%<\/b>, 고양이 <b>53%<\/b>). Grade I AKI견도 입원 사망률 <b>58%<\/b>(비AKI견 16%).<\/li>\n<li><b>IHD 생존율<\/b>: 30일 생존율 <span>개<\/span> <b>42%<\/b>, <span>고양이<\/span> <b>48%<\/b> / 1년 생존율 개 33%, 고양이 38%.<\/li>\n<li><b>원인별 예후<\/b>: 감염성(렙토스피라 등)이 비감염성보다 유리. 포도/건포도 43견 보고 생존율 53%. SCr 수치(IRIS 등급) 단독으로 가역성을 판단하지 말 것.<\/li>\n<li><b>급성-만성(AKI on CKD)<\/b>: 단기 생존율은 약 60%로 유사하나 장기 예후는 불량.<\/li>\n<li><b>추적<\/b>: 중증 AKI 입원 약 1주~수주. 퇴원 후 며칠 내 재진, 이후 최소 첫 1년간 <b>3개월마다<\/b> 신기능 평가.<\/li>\n<\/ul>\n<h3>인용 문헌 (허용 폴더 내 ≤10 MB, 총 9건)<\/h3>\n<ul>\n<li><code>05 Urinary Tract Disorders.pdf<\/code> (Nelson &amp; Couto 6e, Ch 41)<\/li>\n<li><code>300_-Acute_Kidney_Injury.pdf<\/code> (Ettinger 9e, Ch 300)<\/li>\n<li><code>135_-_Renal_Toxicoses.pdf<\/code> (Ettinger 9e, Ch 135)<\/li>\n<li><code>102_-_Peritoneal_Dialysis.pdf<\/code> (Ettinger 9e, Ch 102)<\/li>\n<li><code>103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf<\/code> (Ettinger 9e, Ch 103)<\/li>\n<li><code>IRIS_Diagnosis and Treatment of AKI (2024).pdf<\/code><\/li>\n<li><code>IRIS_IHD (2024).pdf<\/code><\/li>\n<li><code>IRIS_CRRT (2026).pdf<\/code><\/li>\n<li><code>35 Urinary Tract Disorders_part01_p1-54.pdf<\/code> (<em>The Cat<\/em>, Ch. 35 — 고양이 정상 뇨량 20–40 mL/kg/day·침사 원심 1,000–1,500 rpm 3–5분·딥스틱 pH 오차 ±0.5)<\/li>\n<\/ul>\n<ul>\n<li><strong>IRIS AKI Grading (2016) (Larry Cowgill, UC Davis):<\/strong> Table 1 등급별 Cr 기준(I–V), Table 2 NO/O·RRT 아등급, 수액 반응성 정의 및 Table 3 입원 중 동적 등급 변화.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}, {"src": "IRIS_IHD (2024).pdf", "loc": "", "quote": ""}, {"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}]}], "slides": [{"kicker": "SLIDE 1 · 개요", "title": "Acute Kidney Injury (AKI)", "bodyHtml": "<ul><li>급격한 SCr·BUN 상승과 전해질·산염기 불균형을 동반하는 응급 증후군<\/li><li>CKD와 달리 보상 기전이 없어 초기 임상병리 이상이 훨씬 중증<\/li><li>핵심 원칙: 조기 인지 → 원인 교정 → 체액 과부하 회피 → 필요 시 RRT 가교<\/li><\/ul>"}, {"kicker": "SLIDE 2 · 병태생리", "title": "내인성 AKI 4단계", "bodyHtml": "<ul><li><b>유도기<\/b>: 허혈/독성 개시 (개입 골든타임)<\/li><li><b>확장기<\/b>: 외수질 저산소·염증·미세혈관 손상<\/li><li><b>유지기<\/b>: 핍무뇨 빈발, 원인 제거만으로 즉시 호전 안 됨<\/li><li><b>회복기<\/b>: 수일간 다뇨(PU) 지속 가능 → 전해질 추적 필수<\/li><\/ul>"}, {"kicker": "SLIDE 3 · 종 특이 독성", "title": "백합 · 포도 · 렙토스피라 · EG", "bodyHtml": "<ul><li><b>[고양이 전용] 백합<\/b>: 잎·꽃 전 부위 독성, 대부분 유지기 내원<\/li><li><b>[개 전용] 포도/건포도<\/b>: 주석산 추정, 48 h 내 구토 시 적극 치료<\/li><li><b>[개 전용] 렙토스피라<\/b>: 간·신 손상+폐출혈(LPHS) 감시, 항생제 전 PCR 민감도 100%<\/li><li><b>[공통] 에틸렌글리콜<\/b>: 치사량 개 4.4 / 고양이 1.4 mL/kg<\/li><\/ul>"}, {"kicker": "SLIDE 4 · 진단", "title": "IRIS AKI Grading (I–V)", "bodyHtml": "<ul><li><b>Grade I<\/b>: SCr &lt;1.6, 48 h 내 ≥0.3 상승 또는 6 h 핍뇨<\/li><li><b>Grade II<\/b>: 1.7–2.5 (입원 권장 기준 II–V)<\/li><li><b>Grade III<\/b>: 2.6–5.0 / <b>IV<\/b>: 5.1–10.0 / <b>V<\/b>: &gt;10.0<\/li><li>&lt;0.3 mL/kg/h (6 h) = 핍무뇨 상태<\/li><\/ul>"}, {"kicker": "SLIDE 5 · 수액", "title": "균형 정질액 & 과부하 회피", "bodyHtml": "<ul><li>저혈량증 <b>1–2 h<\/b> 내, 탈수 <b>6 h<\/b> 내 교정(심장질환 12–24 h)<\/li><li>합성 콜로이드(HES) 및 과도한 Cl⁻ 부하 회피<\/li><li><b>체중 ≥10% 증가<\/b> = 중증 체액 과부하 → 사망률 상승<\/li><li>최소 1일 2회 체중·신체검사·소변량 평가<\/li><\/ul>"}, {"kicker": "SLIDE 6 · 이뇨제", "title": "억지 다뇨 유도의 진실", "bodyHtml": "<ul><li>이뇨제로 사망률·투석 필요성을 줄인 근거 없음<\/li><li><b>탈수 교정 전 투여 절대 금지<\/b><\/li><li>Furosemide 1–4 mg/kg IV/IM: 체액과부하·고K 조절용<\/li><li>Mannitol: 무뇨 반복 투여 금기 / Dopamine: 비권장<\/li><\/ul>"}, {"kicker": "SLIDE 7 · 전해질", "title": "고칼륨혈증 & 인·칼슘 관리", "bodyHtml": "<ul><li>부정맥 시 <b>10% Ca gluconate<\/b> 0.5–1 mL/kg IV (ECG 감시)<\/li><li>Regular insulin 0.5 U/kg + Dextrose 1–2 g/U (~1 mmol/L/h↓)<\/li><li><b>인 결합제<\/b>는 경장 영양 시작 후에만 사용<\/li><li>저칼슘혈증은 이온화 칼슘+임상 증상 시 교정<\/li><\/ul>"}, {"kicker": "SLIDE 8 · 특수 해독", "title": "Fomepizole 개 vs 고양이", "bodyHtml": "<ul><li>골든타임: 개 <b>8 h 이내<\/b> / 고양이 <b>3 h 이내<\/b><\/li><li><b>[개]<\/b> 20 mg/kg IV → 12·24 h 15 → 36 h 5 mg/kg<\/li><li><b>[고양이]<\/b> <b>125 mg/kg IV<\/b> → 12·24·36 h 31.25 mg/kg<\/li><li>투석 시 해독제도 함께 제거되므로 증량 필요<\/li><\/ul>"}, {"kicker": "SLIDE 9 · 합병증", "title": "고혈압 · 영양 · GI 보호제", "bodyHtml": "<ul><li>고혈압 유병률 개 최대 <b>80%<\/b> / 고양이 최대 <b>60%<\/b><\/li><li>SBP <b>&lt;160 mmHg<\/b> 목표 · 1차 Amlodipine (ACEi/ARB 회피)<\/li><li>&gt;48 h 절식 시 영양 지원 개시 (<b>초기 단백 제한 금기<\/b>)<\/li><li>GI 보호제는 궤양 의심 시에만 Omeprazole 1 mg/kg IV q12h<\/li><\/ul>"}, {"kicker": "SLIDE 10 · RRT & 예후", "title": "신대체요법 선택과 생존율", "bodyHtml": "<ul><li><b>PD<\/b>(72 h 초과 반경직 금지) · <b>IHD<\/b>(4–6 h) · <b>PIRRT<\/b>(6–12 h) · <b>T-CRRT<\/b>(12–24 h) · <b>C-CRRT<\/b>(≥24 h)<\/li><li>출혈 위험 시 국소 구연산 항응고(RCA) 우선 고려<\/li><li>중증 AKI 사망률 35–60% (메타분석 개 45%, 고양이 53%)<\/li><li>퇴원 후 첫 1년은 3개월마다 신기능 재평가<\/li><\/ul>"}], "infographics": [{"title": "AKI 4단계 진행 & 개·고양이 핵심 비교", "html": "<svg aria-label=\"AKI 4단계 및 종별 비교\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 175\" xmlns=\"http://www.w3.org/2000/svg\">\n<!-- 4 phases -->\n<rect fill=\"#dbeafe\" height=\"36\" rx=\"8\" width=\"82\" x=\"6\" y=\"10\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"47\" y=\"25\">1. 유도기<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8\" text-anchor=\"middle\" x=\"47\" y=\"38\">조기 개입 창<\/text>\n<polygon fill=\"#64748b\" points=\"90,28 96,24 96,32\"><\/polygon>\n<rect fill=\"#fef3c7\" height=\"36\" rx=\"8\" width=\"80\" x=\"98\" y=\"10\"><\/rect>\n<text fill=\"#92400e\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"138\" y=\"25\">2. 확장기<\/text>\n<text fill=\"#92400e\" font-size=\"8\" text-anchor=\"middle\" x=\"138\" y=\"38\">외수질 저산소<\/text>\n<polygon fill=\"#64748b\" points=\"180,28 186,24 186,32\"><\/polygon>\n<rect fill=\"#ffebee\" height=\"36\" rx=\"8\" width=\"80\" x=\"188\" y=\"10\"><\/rect>\n<text fill=\"#b71c1c\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"228\" y=\"25\">3. 유지기<\/text>\n<text fill=\"#b71c1c\" font-size=\"8\" text-anchor=\"middle\" x=\"228\" y=\"38\">핍무뇨·합병증<\/text>\n<polygon fill=\"#64748b\" points=\"270,28 276,24 276,32\"><\/polygon>\n<rect fill=\"#d1fae5\" height=\"36\" rx=\"8\" width=\"76\" x=\"278\" y=\"10\"><\/rect>\n<text fill=\"#065f46\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"316\" y=\"25\">4. 회복기<\/text>\n<text fill=\"#065f46\" font-size=\"8\" text-anchor=\"middle\" x=\"316\" y=\"38\">심한 다뇨(PU)<\/text>\n<!-- Dog vs Cat comparison bars -->\n<text fill=\"currentColor\" font-size=\"10\" font-weight=\"800\" x=\"10\" y=\"68\">개 vs 고양이 주요 지표<\/text>\n<text fill=\"#526071\" font-size=\"9\" x=\"10\" y=\"88\">EG 해독 기한<\/text>\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"4\" width=\"120\" x=\"98\" y=\"79\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"8.5\" font-weight=\"700\" x=\"224\" y=\"88\">개 8 h (4.4 mL/kg)<\/text>\n<rect fill=\"#9333ea\" height=\"12\" rx=\"4\" width=\"45\" x=\"98\" y=\"95\"><\/rect>\n<text fill=\"#9333ea\" font-size=\"8.5\" font-weight=\"700\" x=\"149\" y=\"104\">고양이 3 h (1.4 mL/kg)<\/text>\n<text fill=\"#526071\" font-size=\"9\" x=\"10\" y=\"128\">고혈압 유병률<\/text>\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"4\" width=\"160\" x=\"98\" y=\"119\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"8.5\" font-weight=\"700\" x=\"264\" y=\"128\">개 ~80%<\/text>\n<rect fill=\"#9333ea\" height=\"12\" rx=\"4\" width=\"120\" x=\"98\" y=\"135\"><\/rect>\n<text fill=\"#9333ea\" font-size=\"8.5\" font-weight=\"700\" x=\"224\" y=\"144\">고양이 ~60%<\/text>\n<text fill=\"#526071\" font-size=\"8.5\" x=\"10\" y=\"164\">메타분석 사망률: 개 45% vs 고양이 53% · IHD 30일 생존율: 개 42% vs 고양이 48%<\/text>\n<\/svg>", "caption": ""}, {"title": "IRIS 2026 신대체요법(RRT) 시간 스펙트럼", "html": "<svg aria-label=\"RRT 모달리티 시간 스펙트럼\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 118\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#0f62fe\" height=\"22\" rx=\"6\" width=\"60\" x=\"10\" y=\"14\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"40\" y=\"29\">IHD 4–6 h<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"78\" y=\"29\">고효율·외래/입원 반복 (DDS 주의)<\/text>\n<rect fill=\"#00897b\" height=\"22\" rx=\"6\" width=\"105\" x=\"10\" y=\"42\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"62\" y=\"57\">PIRRT 6–12 h<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"123\" y=\"57\">하이브리드·인력/비용 절충<\/text>\n<rect fill=\"#d97706\" height=\"22\" rx=\"6\" width=\"165\" x=\"10\" y=\"70\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"92\" y=\"85\">T-CRRT 12–24 h<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"183\" y=\"85\">IHD 전환 전 가교(bridging)<\/text>\n<rect fill=\"#7c3aed\" height=\"20\" rx=\"6\" width=\"235\" x=\"10\" y=\"96\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"127\" y=\"110\">C-CRRT ≥24 h (수일 지속)<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"252\" y=\"110\">혈역학 불안정·소형<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "05 Urinary Tract Disorders.pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}, {"src": "135_-_Renal_Toxicoses.pdf", "loc": "", "quote": ""}, {"src": "05 Urinary Tract Disorders.pdf", "loc": "", "quote": ""}, {"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}, {"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}, {"src": "135_-_Renal_Toxicoses.pdf", "loc": "", "quote": ""}, {"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}, {"src": "IRIS_IHD (2024).pdf", "loc": "", "quote": ""}, {"src": "IRIS_CRRT (2026).pdf", "loc": "", "quote": ""}, {"src": "102_-_Peritoneal_Dialysis.pdf", "loc": "", "quote": ""}, {"src": "103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf", "loc": "", "quote": ""}, {"src": "300_-Acute_Kidney_Injury.pdf", "loc": "", "quote": ""}, {"src": "IRIS_IHD (2024).pdf", "loc": "", "quote": ""}, {"src": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Acute Kidney Injury (AKI)", "subtitle": "Nelson 6e · Ettinger 9e · IRIS 2024 AKI/IHD · IRIS 2026 CRRT 종합", "date": "2026-12-25 (오후)", "session": "오후", "system": "비뇨기", "species": "", "rowNum": 30, "references": "05 Urinary Tract Disorders.pdf (Nelson & Couto 6e, Ch 41); 300_-Acute_Kidney_Injury.pdf (Ettinger 9e, Ch 300); 135_-_Renal_Toxicoses.pdf (Ettinger 9e, Ch 135); 102_-_Peritoneal_Dialysis.pdf (Ettinger 9e, Ch 102); 103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf (Ettinger 9e, Ch 103); IRIS_Diagnosis and Treatment of AKI (2024).pdf; IRIS_IHD (2024).pdf; IRIS_CRRT (2026).pdf; IRIS_AKI grading (2016).pdf; [v15 보강 완료: _보강분할/교과서 분할/The Cat/35 Urinary Tract Disorders_part01_p1-54.pdf (7.85 MB)] (※ 제외: Acute_Kidney_Injury.pdf 67.93 MB)", "cards": [{"tag": "", "q": "IRIS Grade I AKI의 핵심 진단 기준 2가지는?", "qHtml": "IRIS Grade I AKI의 핵심 진단 기준 2가지는?", "a": "혈청 SCr <1.6 mg/dL 비질소혈증 상태에서 48시간 내 ≥0.3 mg/dL 상승 하거나, 정상 수화 시 6시간 이상 핍뇨(<1 mL/kg/h) 가 지속되는 경우. Grade I견도 입원 사망률이 58%(비AKI 16%)에 달한다.", "aHtml": "혈청 SCr &lt;1.6 mg/dL 비질소혈증 상태에서 <b>48시간 내 ≥0.3 mg/dL 상승<\/b>하거나, 정상 수화 시 <b>6시간 이상 핍뇨(&lt;1 mL/kg/h)<\/b>가 지속되는 경우. Grade I견도 입원 사망률이 58%(비AKI 16%)에 달한다.", "sub": "", "sources": []}, {"tag": "", "q": "에틸렌글리콜 치사량과 해독제 투여 골든타임은?", "qHtml": "에틸렌글리콜 치사량과 해독제 투여 골든타임은?", "a": "치사량: 개 4.4 mL/kg , 고양이 1.4 mL/kg . 해독제(Fomepizole 우선)는 개 8시간 이내 , 고양이 3시간 이내 투여 시작하고 최소 36 h 이상 또는 EG 음성까지 유지한다.", "aHtml": "치사량: <b>개 4.4 mL/kg<\/b>, <b>고양이 1.4 mL/kg<\/b>.<br/>해독제(Fomepizole 우선)는 <b>개 8시간 이내<\/b>, <b>고양이 3시간 이내<\/b> 투여 시작하고 최소 36 h 이상 또는 EG 음성까지 유지한다.", "sub": "", "sources": []}, {"tag": "", "q": "Fomepizole 초기 부하량은 개와 고양이가 어떻게 다른가?", "qHtml": "Fomepizole 초기 부하량은 개와 고양이가 어떻게 다른가?", "a": "개 : 20 mg/kg slow IV (이후 12·24 h 15 mg/kg, 36 h 5 mg/kg). 고양이 : 125 mg/kg slow IV (이후 12·24·36 h 31.25 mg/kg). 고양이 초기 용량이 개의 6배 이상이다.", "aHtml": "<b>개<\/b>: 20 mg/kg slow IV (이후 12·24 h 15 mg/kg, 36 h 5 mg/kg).<br/><b>고양이<\/b>: <b>125 mg/kg slow IV<\/b> (이후 12·24·36 h 31.25 mg/kg). 고양이 초기 용량이 개의 6배 이상이다.", "sub": "", "sources": []}, {"tag": "", "q": "AKI에서 체액 과부하의 경고 기준과 피해야 할 수액은?", "qHtml": "AKI에서 체액 과부하의 경고 기준과 피해야 할 수액은?", "a": "체중 ≥10% 증가 는 생존율을 악화시키므로 절대 회피. 합성 콜로이드(HES)는 신독성·사망률 위험으로 피하고 균형 정질액 을 우선하며 1일 2회 이상 체중·소변량을 평가한다.", "aHtml": "체중 <b>≥10% 증가<\/b>는 생존율을 악화시키므로 절대 회피. 합성 콜로이드(HES)는 신독성·사망률 위험으로 피하고 <b>균형 정질액<\/b>을 우선하며 1일 2회 이상 체중·소변량을 평가한다.", "sub": "", "sources": []}, {"tag": "", "q": "AKI에서 Furosemide와 Mannitol 사용 시 절대 금기/주의점은?", "qHtml": "AKI에서 Furosemide와 Mannitol 사용 시 절대 금기/주의점은?", "a": "두 약물 모두 사망률을 줄인다는 근거는 없다. 탈수 교정 전 투여 금지 . Mannitol은 무뇨 환자 반복 투여·체액과부하·조절되지 않는 고혈압 시 금기다. 저용량 Dopamine은 부정맥 위험으로 비권장.", "aHtml": "두 약물 모두 사망률을 줄인다는 근거는 없다. <b>탈수 교정 전 투여 금지<\/b>. Mannitol은 무뇨 환자 반복 투여·체액과부하·조절되지 않는 고혈압 시 금기다. 저용량 Dopamine은 부정맥 위험으로 비권장.", "sub": "", "sources": []}, {"tag": "", "q": "고칼륨혈증 + 부정맥 응급 시 1차 심근 안정화 약물은?", "qHtml": "고칼륨혈증 + 부정맥 응급 시 1차 심근 안정화 약물은?", "a": "10% Calcium gluconate 0.5–1 mL/kg IV to effect (ECG 감시 하). 칼륨 농도 자체를 낮추는 약은 Regular insulin(0.5 U/kg IV) + Dextrose(1–2 g/U insulin, 4–6 h 공급).", "aHtml": "<b>10% Calcium gluconate 0.5–1 mL/kg IV to effect<\/b> (ECG 감시 하). 칼륨 농도 자체를 낮추는 약은 Regular insulin(0.5 U/kg IV) + Dextrose(1–2 g/U insulin, 4–6 h 공급).", "sub": "", "sources": []}, {"tag": "", "q": "IRIS 2026 기준 IHD·PIRRT·T-CRRT·C-CRRT의 시간 차이는?", "qHtml": "IRIS 2026 기준 IHD·PIRRT·T-CRRT·C-CRRT의 시간 차이는?", "a": "IHD 4–6 h · PIRRT 6–12 h · T-CRRT 12–24 h(IHD 전환 전 가교) · C-CRRT ≥24 h(수일 지속). 출혈 위험 환자는 전신 헤파린 대신 국소 구연산 항응고(RCA)를 고려.", "aHtml": "<b>IHD<\/b> 4–6 h · <b>PIRRT<\/b> 6–12 h · <b>T-CRRT<\/b> 12–24 h(IHD 전환 전 가교) · <b>C-CRRT<\/b> ≥24 h(수일 지속). 출혈 위험 환자는 전신 헤파린 대신 국소 구연산 항응고(RCA)를 고려.", "sub": "", "sources": []}, {"tag": "", "q": "AKI의 전신 고혈압 유병률과 1차 치료제, 예후는?", "qHtml": "AKI의 전신 고혈압 유병률과 1차 치료제, 예후는?", "a": "유병률: 개 최대 80% , 고양이 최대 60% . 목표 SBP <160 mmHg, 1차 Amlodipine (ACEi/ARB 급성기 회피). 메타분석 사망률은 개 45%, 고양이 53%.", "aHtml": "유병률: <b>개 최대 80%<\/b>, <b>고양이 최대 60%<\/b>. 목표 SBP &lt;160 mmHg, 1차 <b>Amlodipine<\/b>(ACEi/ARB 급성기 회피). 메타분석 사망률은 개 45%, 고양이 53%.", "sub": "", "sources": []}], "summary": [{"title": "① 병태생리 · 원인 · 종 특이 독성", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> AKI는 혈청 크레아티닌(SCr)과 BUN이 급격히 상승하는 임상 증후군으로, 만성 신장병(CKD)과 달리 보상 기전이 아직 형성되지 않아 산증·고칼륨혈증 등 임상병리 이상이 훨씬 급성·중증으로 나타난다.<\/p>\n<h3>내인성 AKI 4단계<\/h3>\n<ul>\n<li><b>유도기(Induction)<\/b>: 허혈·신독성 손상 시작. 수액·해독제 조기 개입의 골든타임.<\/li>\n<li><b>확장기(Extension)<\/b>: 저산소·염증·미세혈관 손상으로 외수질(outer medulla) 세뇨관 손상 진행.<\/li>\n<li><b>유지기(Maintenance)<\/b>: 세포 손상 확립, 핍뇨/무뇨 빈발. 원인 제거만으로 즉시 회복되지 않음.<\/li>\n<li><b>회복기(Recovery)<\/b>: 세뇨관 재생과 함께 심한 다뇨(PU)가 수일간 지속될 수 있음.<\/li>\n<\/ul>\n<h3>종 특이 주요 원인 및 치사량<\/h3>\n<table>\n<tr><th>원인 물질<\/th><th>종 구분<\/th><th>핵심 독성·임상 특징<\/th><\/tr>\n<tr>\n<td>에틸렌글리콜 (EG)<\/td>\n<td><span>개<\/span> <span>고양이<\/span><\/td>\n<td>치사량: 개 <b>4.4 mL/kg<\/b>, 고양이 <b>1.4 mL/kg<\/b>. CaOx 결정뇨·신피질 고에코.<\/td>\n<\/tr>\n<tr>\n<td>백합 (Easter/Asiatic lily)<\/td>\n<td><span>고양이 전용<\/span><\/td>\n<td>잎·꽃 전 부위 독성. 대부분 유지기 내원, SCr &gt;15 mg/dL 가능.<\/td>\n<\/tr>\n<tr>\n<td>포도 · 건포도 · 커런트<\/td>\n<td><span>개 전용<\/span><\/td>\n<td>주석산(tartaric acid) 추정. 2.8–19.6 g/kg에서 AKI, 48 h 내 구토 시 고위험.<\/td>\n<\/tr>\n<tr>\n<td>렙토스피라증<\/td>\n<td><span>개 전용<\/span><\/td>\n<td>간·신장 동시 손상, 혈소판감소, 폐출혈(LPHS) 동반 시 예후 불량. 항생제 투여 전 혈액·뇨 PCR 민감도 100% / 특이도 88%.<\/td>\n<\/tr>\n<tr>\n<td>NSAIDs · 아미노글리코사이드 · 비타민 D<\/td>\n<td><span>개·고양이 공통<\/span><\/td>\n<td>탈수 시 프로스타글란딘 차단으로 허혈 악화. 콜레칼시페롤은 4일 내 고칼슘혈증성 신석회화.<\/td>\n<\/tr>\n<\/table>\n<\/div>", "sources": [{"source": "05 Urinary Tract Disorders.pdf", "loc": "", "excerpt": ""}, {"source": "300_-Acute_Kidney_Injury.pdf", "loc": "", "excerpt": ""}, {"source": "135_-_Renal_Toxicoses.pdf", "loc": "", "excerpt": ""}]}, {"title": "② 진단 · IRIS 등급 · 바이오마커", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> BUN·SCr과 GFR은 직각쌍곡선 관계이므로, 초기 경도 GFR 감소는 SCr에 크게 반영되지 않는다. 입원 중인 위험 환자는 최소 1일 1회 이상 능동 모니터링한다.<\/p>\n<table>\n<tr><th>IRIS 등급<\/th><th>혈청 SCr (mg/dL)<\/th><th>임상 특징<\/th><\/tr>\n<tr><td>Grade I<\/td><td>&lt;1.6 (&lt;140 µmol/L)<\/td><td>비질소혈증성 AKI. 48 h 내 SCr <b>≥0.3 mg/dL<\/b> 상승 또는 6 h 핍뇨(&lt;1 mL/kg/h)<\/td><\/tr>\n<tr><td>Grade II<\/td><td>1.7–2.5<\/td><td>경도 AKI (입원 권장: Grade II–V, IRIS 100% 합의)<\/td><\/tr>\n<tr><td>Grade III<\/td><td>2.6–5.0<\/td><td>중등도~중증 AKI<\/td><\/tr>\n<tr><td>Grade IV<\/td><td>5.1–10.0<\/td><td>중증 AKI<\/td><\/tr>\n<tr><td>Grade V<\/td><td>&gt;10.0<\/td><td>중증 AKI<\/td><\/tr>\n<\/table>\n<div>\n<b>주의 지표<\/b><br/>\n            • <b>소변량<\/b>: 정상 수화·혈액량 상태에서 &lt;1 mL/kg/h (6 h)는 핍뇨 의심, <b>&lt;0.3 mL/kg/h (6 h)<\/b>는 핍무뇨(oligoanuric) 상태.<br/>\n            • <b>FeNa<\/b>: 신전성 저관류 시 &lt;1%, 세뇨관 손상 시 상승 (생존견은 입원 중 FeNa 감소 추세).<br/>\n            • <b>신손상 바이오마커<\/b>: NGAL, KIM-1, cystatin-B, clusterin 등(cystatin-B 외 대부분 연구 단계).<br/>\n            • <b>신생검/흡인<\/b>: AKI 일반 진단에 통상 사용하지 않으나 급성 사구체신염·종양 감별 시 고려.\n<\/div>\n<div>\n<table>\n<thead><tr><th>IRIS 등급<\/th><th>혈중 Creatinine<\/th><th>핵심 임상 정의 (IRIS 2016 Table 1)<\/th><\/tr><\/thead>\n<tbody>\n<tr><td><strong>Grade I<\/strong><\/td><td>&lt; 1.6 mg/dL (&lt;140 µmol/L)<\/td><td>비질소혈증 AKI: 병력·검사·영상 증거 / 48 h 내 Cr ≥0.3 mg/dL 상승 / 6 h 이상 핍뇨(&lt;1 mL/kg/h) 또는 무뇨<\/td><\/tr>\n<tr><td><strong>Grade II<\/strong><\/td><td>1.7 – 2.5 mg/dL (141–220 µmol/L)<\/td><td>경증 AKI: 정적·진행성 경증 질소혈증 / 기저 CKD 대비 48 h 내 Cr ≥0.3 mg/dL 상승 / 수액 반응성 포함<\/td><\/tr>\n<tr><td><strong>Grade III<\/strong><\/td><td>2.6 – 5.0 mg/dL (221–439 µmol/L)<\/td><td>중등도 AKI: 실질 손상 및 기능 저하 진행<\/td><\/tr>\n<tr><td><strong>Grade IV<\/strong><\/td><td>5.1 – 10.0 mg/dL (440–880 µmol/L)<\/td><td>중증 AKI: 고도 질소혈증 및 신부전 진행<\/td><\/tr>\n<tr><td><strong>Grade V<\/strong><\/td><td>&gt; 10.0 mg/dL (&gt;880 µmol/L)<\/td><td>최중증 AKI: 신대체요법(RRT) 없이는 5–10일 내 사망 위험 극대화<\/td><\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<p><strong>아등급(Subgrade, Table 2) 및 동적 변화(Table 3):<\/strong> ① <strong>NO<\/strong>(비핍뇨, &gt;1 mL/kg/h) vs <strong>O<\/strong>(핍뇨/무뇨, &lt;1 mL/kg/h over 6 h), ② <strong>RRT 필요 여부<\/strong>(모든 등급에서 부여 가능). <strong>수액 반응성(Volume responsive)<\/strong>은 6 h 내 소변량 &gt;1 mL/kg/h 증가 및/또는 48 h 내 Cr 기저치 회복으로 정의합니다. 안정기 중심의 CKD Stage와 달리 AKI Grade는 입원 중 매일 동적으로 변하며, Grade I–II는 대개 2–5일 내 회복되나 Grade IV–V는 신장 회복에 수 주가 소요되어 보존치료 생존창(5–10일)과의 격차를 메우기 위해 RRT가 필수 가교 역할을 합니다.<\/p>\n<\/div>", "sources": [{"source": "05 Urinary Tract Disorders.pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "excerpt": ""}, {"source": "300_-Acute_Kidney_Injury.pdf", "loc": "", "excerpt": ""}]}, {"title": "③ 수액 · 이뇨제 · 전해질 응급", "bodyHtml": "<div>\n<h3>수액 소생술 &amp; 체액 과부하 예방<\/h3>\n<ul>\n<li><span>개·고양이 공통<\/span> 저혈량증은 <b>1–2 h<\/b> 내, 탈수는 <b>6 h<\/b> 내 교정(심장질환 우려 시 12–24 h로 완만하게).<\/li>\n<li><b>합성 콜로이드(HES) 지양<\/b>: 균형 정질액(balanced crystalloid) 우선. 염소 고부하 수액은 산증·신혈관 수축 위험.<\/li>\n<li><b>체액 과부하 금지<\/b>: 체중 <b>≥10% 증가<\/b>는 생존율 악화. 최소 1일 2회 체중·신체검사·소변량 평가.<\/li>\n<li>고용량 수액으로 억지 다뇨 유도해도 GFR·사망률 개선 없음(개 10 mL/kg/h LRS, 고양이 6 mL/kg/h 0.9% NaCl).<\/li>\n<\/ul>\n<h3>이뇨제·혈관확장제 임상 실체<\/h3>\n<ul>\n<li><b>Furosemide<\/b>: 탈수 교정 전 사용 금지. 사망률 개선 근거는 없으나 체액 과부하·고칼륨혈증 조절 목적(IV/IM 1–4 mg/kg bolus; 무반응 시 CRI 비권장).<\/li>\n<li><b>Mannitol<\/b>: 0.25–1 g/kg IV(15–20분). 무뇨 환자 반복 투여·체액과부하·조절되지 않는 고혈압 시 <b>금기<\/b>.<\/li>\n<li><b>Dopamine<\/b>: 저용량(신장 용량)은 빈맥성 부정맥·심근허혈 위험만 있고 효과 없어 <b>비권장<\/b>.<\/li>\n<li><b>Fenoldopam / Diltiazem<\/b>: 임상 환자 생존율·입원기간 개선 미입증.<\/li>\n<\/ul>\n<h3>고칼륨혈증 응급 교정<\/h3>\n<table>\n<tr><th>약물<\/th><th>용량 · 기전<\/th><th>비고<\/th><\/tr>\n<tr><td>10% Calcium gluconate<\/td><td>0.5–1 mL/kg IV to effect<\/td><td>부정맥 동반 시 ECG 감시 하 심근 안정화(칼륨 농도 자체는 불변)<\/td><\/tr>\n<tr><td>Regular insulin + Dextrose<\/td><td>0.5 U/kg IV + 1–2 g dextrose/U<\/td><td>4–6 h에 걸쳐 dextrose 공급, 약 1 mmol/L/h K 하강<\/td><\/tr>\n<tr><td>Balanced crystalloid<\/td><td>1차 수액 교정<\/td><td>세포외액 희석·배설 유도<\/td><\/tr>\n<\/table>\n<div><b>인 결합제 &amp; 저칼슘혈증<\/b>: 인 결합제는 <b>경장 영양 시작 후<\/b>에만 적응(식이 인 결합). 이온화 칼슘 저하 시 떨림·경련 등 임상 증상이 있을 때만 치료.<\/div>\n<\/div>", "sources": [{"source": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "excerpt": ""}, {"source": "300_-Acute_Kidney_Injury.pdf", "loc": "", "excerpt": ""}]}, {"title": "④ 합병증 · 혈압 · 영양 · 특수 치료", "bodyHtml": "<div>\n<h3>에틸렌글리콜 (EG) 해독제 종별 비교<\/h3>\n<div>\n<b>투여 기한<\/b>: <span>개<\/span> <b>8시간 이내<\/b> / <span>고양이<\/span> <b>3시간 이내<\/b> (최소 36 h 이상 또는 EG 음성까지 유지)<br/>\n            • <b>Fomepizole (4-MP)<\/b> 우선 선택:<br/>\n              - <span>개 전용<\/span> <b>20 mg/kg<\/b> slow IV → 12·24 h <b>15 mg/kg<\/b> → 36 h <b>5 mg/kg<\/b><br/>\n              - <span>고양이 전용<\/span> <b>125 mg/kg<\/b> slow IV → 12·24·36 h <b>31.25 mg/kg<\/b> (초기 부하량이 개의 <b>6배 이상!<\/b>)<br/>\n            • <b>Ethanol (7%)<\/b> 대체: 개·고양이 600 mg/kg (8.6 mL/kg) IV 부하 후 100 mg/kg/h (1.4 mL/kg/h) CRI. 혈액투석 시 해독제도 제거되므로 증량 필요.\n          <\/div>\n<h3>전신 고혈압 · 호흡기 · GI · 영양<\/h3>\n<ul>\n<li><b>고혈압<\/b>: 유병률 <span>개<\/span> 최대 <b>80%<\/b>, <span>고양이<\/span> 최대 <b>60%<\/b>. 하루 2–4회 측정, SBP <b>&lt;160 mmHg<\/b> 유지. 1차 <b>Amlodipine<\/b>(0.3–1 mg/kg PO q24h), 2차 Hydralazine. 급성기 ACEi/ARB 피함.<\/li>\n<li><b>호흡기 합병증<\/b>: AKI 환자의 약 1/3에서 발생(폐부종·폐렴·폐출혈·색전증).<\/li>\n<li><b>GI 보호제·항구토제<\/b>: 예방적 PPI는 비권장, 위장관 궤양 시 Omeprazole/Esomeprazole 1 mg/kg IV q12h. Ondansetron 0.5–1 mg/kg IV/SC/PO q8h.<\/li>\n<li><b>영양 지원<\/b>: 식욕부진 &gt;48 h 지속(예상) 시 경장/비경장 영양 개시. 고이화 상태이므로 <b>초기 단백질 제한 금기<\/b>.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "135_-_Renal_Toxicoses.pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "excerpt": ""}, {"source": "300_-Acute_Kidney_Injury.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑤ 신대체요법 (PD · IHD · CRRT)", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> 내과적 치료로 생명을 위협하는 질소혈증·체액 과부하·전해질/산염기 이상 또는 투석 가능 독소가 조절되지 않을 때 신장 회복 시간을 벌어주는(bridging) 치료다.<\/p>\n<table>\n<tr><th>모달리티<\/th><th>시간<\/th><th>핵심 특징 · 적응<\/th><\/tr>\n<tr><td><b>PD<\/b> (복막투석)<\/td><td>지속 교환<\/td><td>체외순환 불필요, DDS 위험 낮음. 반경직 카테터는 복막염 위험으로 72 h 초과 금지.<\/td><\/tr>\n<tr><td><b>IHD<\/b> (간헐적 혈액투석)<\/td><td><b>4–6 h<\/b><\/td><td>고효율 확산 제거. 초기 DDS 예방 위해 저강도 URR/h(목표 총 URR ≥35%)에서 점진 증량.<\/td><\/tr>\n<tr><td><b>PIRRT<\/b><\/td><td><b>6–12 h<\/b><\/td><td>IHD와 CRRT의 하이브리드. 인력·비용 여건 맞춤.<\/td><\/tr>\n<tr><td><b>T-CRRT<\/b><\/td><td><b>12–24 h<\/b><\/td><td>IHD 전환 전 가교 역할(bridging). 혈역학적 불안정·소형 환자 유리.<\/td><\/tr>\n<tr><td><b>C-CRRT<\/b><\/td><td><b>≥24 h<\/b> (수일)<\/td><td>회복기까지 지속. 혈류량이 아닌 <b>effluent dose<\/b>(mL/kg/h) 기반 처방.<\/td><\/tr>\n<\/table>\n<div>\n<b>항응고 전략<\/b>: 전신 헤파린이 일반적이나, 출혈 위험(렙토스피라 등) 환자에서는 <b>국소 구연산 항응고(RCA)<\/b> 또는 최소/무항응고를 권장한다.\n<\/div>\n<\/div>", "sources": [{"source": "IRIS_IHD (2024).pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_CRRT (2026).pdf", "loc": "", "excerpt": ""}, {"source": "102_-_Peritoneal_Dialysis.pdf", "loc": "", "excerpt": ""}, {"source": "103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf", "loc": "", "excerpt": ""}]}, {"title": "⑥ 예후 · 퇴원 추적 · 참고 문헌", "bodyHtml": "<div>\n<h3>예후 &amp; 장기 추적<\/h3>\n<ul>\n<li><b>전반 사망률<\/b>: 중증 AKI는 내과·투석 치료 모두 약 <b>35%–60%<\/b>(메타분석 개 <b>45%<\/b>, 고양이 <b>53%<\/b>). Grade I AKI견도 입원 사망률 <b>58%<\/b>(비AKI견 16%).<\/li>\n<li><b>IHD 생존율<\/b>: 30일 생존율 <span>개<\/span> <b>42%<\/b>, <span>고양이<\/span> <b>48%<\/b> / 1년 생존율 개 33%, 고양이 38%.<\/li>\n<li><b>원인별 예후<\/b>: 감염성(렙토스피라 등)이 비감염성보다 유리. 포도/건포도 43견 보고 생존율 53%. SCr 수치(IRIS 등급) 단독으로 가역성을 판단하지 말 것.<\/li>\n<li><b>급성-만성(AKI on CKD)<\/b>: 단기 생존율은 약 60%로 유사하나 장기 예후는 불량.<\/li>\n<li><b>추적<\/b>: 중증 AKI 입원 약 1주~수주. 퇴원 후 며칠 내 재진, 이후 최소 첫 1년간 <b>3개월마다<\/b> 신기능 평가.<\/li>\n<\/ul>\n<h3>인용 문헌 (허용 폴더 내 ≤10 MB, 총 9건)<\/h3>\n<ul>\n<li><code>05 Urinary Tract Disorders.pdf<\/code> (Nelson &amp; Couto 6e, Ch 41)<\/li>\n<li><code>300_-Acute_Kidney_Injury.pdf<\/code> (Ettinger 9e, Ch 300)<\/li>\n<li><code>135_-_Renal_Toxicoses.pdf<\/code> (Ettinger 9e, Ch 135)<\/li>\n<li><code>102_-_Peritoneal_Dialysis.pdf<\/code> (Ettinger 9e, Ch 102)<\/li>\n<li><code>103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf<\/code> (Ettinger 9e, Ch 103)<\/li>\n<li><code>IRIS_Diagnosis and Treatment of AKI (2024).pdf<\/code><\/li>\n<li><code>IRIS_IHD (2024).pdf<\/code><\/li>\n<li><code>IRIS_CRRT (2026).pdf<\/code><\/li>\n<li><code>35 Urinary Tract Disorders_part01_p1-54.pdf<\/code> (<em>The Cat<\/em>, Ch. 35 — 고양이 정상 뇨량 20–40 mL/kg/day·침사 원심 1,000–1,500 rpm 3–5분·딥스틱 pH 오차 ±0.5)<\/li>\n<\/ul>\n<ul>\n<li><strong>IRIS AKI Grading (2016) (Larry Cowgill, UC Davis):<\/strong> Table 1 등급별 Cr 기준(I–V), Table 2 NO/O·RRT 아등급, 수액 반응성 정의 및 Table 3 입원 중 동적 등급 변화.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "300_-Acute_Kidney_Injury.pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_IHD (2024).pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "excerpt": ""}]}], "slides": [{"kicker": "SLIDE 1 · 개요", "title": "Acute Kidney Injury (AKI)", "bodyHtml": "<ul><li>급격한 SCr·BUN 상승과 전해질·산염기 불균형을 동반하는 응급 증후군<\/li><li>CKD와 달리 보상 기전이 없어 초기 임상병리 이상이 훨씬 중증<\/li><li>핵심 원칙: 조기 인지 → 원인 교정 → 체액 과부하 회피 → 필요 시 RRT 가교<\/li><\/ul>"}, {"kicker": "SLIDE 2 · 병태생리", "title": "내인성 AKI 4단계", "bodyHtml": "<ul><li><b>유도기<\/b>: 허혈/독성 개시 (개입 골든타임)<\/li><li><b>확장기<\/b>: 외수질 저산소·염증·미세혈관 손상<\/li><li><b>유지기<\/b>: 핍무뇨 빈발, 원인 제거만으로 즉시 호전 안 됨<\/li><li><b>회복기<\/b>: 수일간 다뇨(PU) 지속 가능 → 전해질 추적 필수<\/li><\/ul>"}, {"kicker": "SLIDE 3 · 종 특이 독성", "title": "백합 · 포도 · 렙토스피라 · EG", "bodyHtml": "<ul><li><b>[고양이 전용] 백합<\/b>: 잎·꽃 전 부위 독성, 대부분 유지기 내원<\/li><li><b>[개 전용] 포도/건포도<\/b>: 주석산 추정, 48 h 내 구토 시 적극 치료<\/li><li><b>[개 전용] 렙토스피라<\/b>: 간·신 손상+폐출혈(LPHS) 감시, 항생제 전 PCR 민감도 100%<\/li><li><b>[공통] 에틸렌글리콜<\/b>: 치사량 개 4.4 / 고양이 1.4 mL/kg<\/li><\/ul>"}, {"kicker": "SLIDE 4 · 진단", "title": "IRIS AKI Grading (I–V)", "bodyHtml": "<ul><li><b>Grade I<\/b>: SCr &lt;1.6, 48 h 내 ≥0.3 상승 또는 6 h 핍뇨<\/li><li><b>Grade II<\/b>: 1.7–2.5 (입원 권장 기준 II–V)<\/li><li><b>Grade III<\/b>: 2.6–5.0 / <b>IV<\/b>: 5.1–10.0 / <b>V<\/b>: &gt;10.0<\/li><li>&lt;0.3 mL/kg/h (6 h) = 핍무뇨 상태<\/li><\/ul>"}, {"kicker": "SLIDE 5 · 수액", "title": "균형 정질액 & 과부하 회피", "bodyHtml": "<ul><li>저혈량증 <b>1–2 h<\/b> 내, 탈수 <b>6 h<\/b> 내 교정(심장질환 12–24 h)<\/li><li>합성 콜로이드(HES) 및 과도한 Cl⁻ 부하 회피<\/li><li><b>체중 ≥10% 증가<\/b> = 중증 체액 과부하 → 사망률 상승<\/li><li>최소 1일 2회 체중·신체검사·소변량 평가<\/li><\/ul>"}, {"kicker": "SLIDE 6 · 이뇨제", "title": "억지 다뇨 유도의 진실", "bodyHtml": "<ul><li>이뇨제로 사망률·투석 필요성을 줄인 근거 없음<\/li><li><b>탈수 교정 전 투여 절대 금지<\/b><\/li><li>Furosemide 1–4 mg/kg IV/IM: 체액과부하·고K 조절용<\/li><li>Mannitol: 무뇨 반복 투여 금기 / Dopamine: 비권장<\/li><\/ul>"}, {"kicker": "SLIDE 7 · 전해질", "title": "고칼륨혈증 & 인·칼슘 관리", "bodyHtml": "<ul><li>부정맥 시 <b>10% Ca gluconate<\/b> 0.5–1 mL/kg IV (ECG 감시)<\/li><li>Regular insulin 0.5 U/kg + Dextrose 1–2 g/U (~1 mmol/L/h↓)<\/li><li><b>인 결합제<\/b>는 경장 영양 시작 후에만 사용<\/li><li>저칼슘혈증은 이온화 칼슘+임상 증상 시 교정<\/li><\/ul>"}, {"kicker": "SLIDE 8 · 특수 해독", "title": "Fomepizole 개 vs 고양이", "bodyHtml": "<ul><li>골든타임: 개 <b>8 h 이내<\/b> / 고양이 <b>3 h 이내<\/b><\/li><li><b>[개]<\/b> 20 mg/kg IV → 12·24 h 15 → 36 h 5 mg/kg<\/li><li><b>[고양이]<\/b> <b>125 mg/kg IV<\/b> → 12·24·36 h 31.25 mg/kg<\/li><li>투석 시 해독제도 함께 제거되므로 증량 필요<\/li><\/ul>"}, {"kicker": "SLIDE 9 · 합병증", "title": "고혈압 · 영양 · GI 보호제", "bodyHtml": "<ul><li>고혈압 유병률 개 최대 <b>80%<\/b> / 고양이 최대 <b>60%<\/b><\/li><li>SBP <b>&lt;160 mmHg<\/b> 목표 · 1차 Amlodipine (ACEi/ARB 회피)<\/li><li>&gt;48 h 절식 시 영양 지원 개시 (<b>초기 단백 제한 금기<\/b>)<\/li><li>GI 보호제는 궤양 의심 시에만 Omeprazole 1 mg/kg IV q12h<\/li><\/ul>"}, {"kicker": "SLIDE 10 · RRT & 예후", "title": "신대체요법 선택과 생존율", "bodyHtml": "<ul><li><b>PD<\/b>(72 h 초과 반경직 금지) · <b>IHD<\/b>(4–6 h) · <b>PIRRT<\/b>(6–12 h) · <b>T-CRRT<\/b>(12–24 h) · <b>C-CRRT<\/b>(≥24 h)<\/li><li>출혈 위험 시 국소 구연산 항응고(RCA) 우선 고려<\/li><li>중증 AKI 사망률 35–60% (메타분석 개 45%, 고양이 53%)<\/li><li>퇴원 후 첫 1년은 3개월마다 신기능 재평가<\/li><\/ul>"}], "infographics": [{"title": "AKI 4단계 진행 & 개·고양이 핵심 비교", "html": "<svg aria-label=\"AKI 4단계 및 종별 비교\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 175\" xmlns=\"http://www.w3.org/2000/svg\">\n<!-- 4 phases -->\n<rect fill=\"#dbeafe\" height=\"36\" rx=\"8\" width=\"82\" x=\"6\" y=\"10\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"47\" y=\"25\">1. 유도기<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8\" text-anchor=\"middle\" x=\"47\" y=\"38\">조기 개입 창<\/text>\n<polygon fill=\"#64748b\" points=\"90,28 96,24 96,32\"><\/polygon>\n<rect fill=\"#fef3c7\" height=\"36\" rx=\"8\" width=\"80\" x=\"98\" y=\"10\"><\/rect>\n<text fill=\"#92400e\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"138\" y=\"25\">2. 확장기<\/text>\n<text fill=\"#92400e\" font-size=\"8\" text-anchor=\"middle\" x=\"138\" y=\"38\">외수질 저산소<\/text>\n<polygon fill=\"#64748b\" points=\"180,28 186,24 186,32\"><\/polygon>\n<rect fill=\"#ffebee\" height=\"36\" rx=\"8\" width=\"80\" x=\"188\" y=\"10\"><\/rect>\n<text fill=\"#b71c1c\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"228\" y=\"25\">3. 유지기<\/text>\n<text fill=\"#b71c1c\" font-size=\"8\" text-anchor=\"middle\" x=\"228\" y=\"38\">핍무뇨·합병증<\/text>\n<polygon fill=\"#64748b\" points=\"270,28 276,24 276,32\"><\/polygon>\n<rect fill=\"#d1fae5\" height=\"36\" rx=\"8\" width=\"76\" x=\"278\" y=\"10\"><\/rect>\n<text fill=\"#065f46\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"316\" y=\"25\">4. 회복기<\/text>\n<text fill=\"#065f46\" font-size=\"8\" text-anchor=\"middle\" x=\"316\" y=\"38\">심한 다뇨(PU)<\/text>\n<!-- Dog vs Cat comparison bars -->\n<text fill=\"currentColor\" font-size=\"10\" font-weight=\"800\" x=\"10\" y=\"68\">개 vs 고양이 주요 지표<\/text>\n<text fill=\"#526071\" font-size=\"9\" x=\"10\" y=\"88\">EG 해독 기한<\/text>\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"4\" width=\"120\" x=\"98\" y=\"79\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"8.5\" font-weight=\"700\" x=\"224\" y=\"88\">개 8 h (4.4 mL/kg)<\/text>\n<rect fill=\"#9333ea\" height=\"12\" rx=\"4\" width=\"45\" x=\"98\" y=\"95\"><\/rect>\n<text fill=\"#9333ea\" font-size=\"8.5\" font-weight=\"700\" x=\"149\" y=\"104\">고양이 3 h (1.4 mL/kg)<\/text>\n<text fill=\"#526071\" font-size=\"9\" x=\"10\" y=\"128\">고혈압 유병률<\/text>\n<rect fill=\"#1d4ed8\" height=\"12\" rx=\"4\" width=\"160\" x=\"98\" y=\"119\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"8.5\" font-weight=\"700\" x=\"264\" y=\"128\">개 ~80%<\/text>\n<rect fill=\"#9333ea\" height=\"12\" rx=\"4\" width=\"120\" x=\"98\" y=\"135\"><\/rect>\n<text fill=\"#9333ea\" font-size=\"8.5\" font-weight=\"700\" x=\"224\" y=\"144\">고양이 ~60%<\/text>\n<text fill=\"#526071\" font-size=\"8.5\" x=\"10\" y=\"164\">메타분석 사망률: 개 45% vs 고양이 53% · IHD 30일 생존율: 개 42% vs 고양이 48%<\/text>\n<\/svg>", "caption": ""}, {"title": "IRIS 2026 신대체요법(RRT) 시간 스펙트럼", "html": "<svg aria-label=\"RRT 모달리티 시간 스펙트럼\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 118\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect fill=\"#0f62fe\" height=\"22\" rx=\"6\" width=\"60\" x=\"10\" y=\"14\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"40\" y=\"29\">IHD 4–6 h<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"78\" y=\"29\">고효율·외래/입원 반복 (DDS 주의)<\/text>\n<rect fill=\"#00897b\" height=\"22\" rx=\"6\" width=\"105\" x=\"10\" y=\"42\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"62\" y=\"57\">PIRRT 6–12 h<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"123\" y=\"57\">하이브리드·인력/비용 절충<\/text>\n<rect fill=\"#d97706\" height=\"22\" rx=\"6\" width=\"165\" x=\"10\" y=\"70\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"92\" y=\"85\">T-CRRT 12–24 h<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"183\" y=\"85\">IHD 전환 전 가교(bridging)<\/text>\n<rect fill=\"#7c3aed\" height=\"20\" rx=\"6\" width=\"235\" x=\"10\" y=\"96\"><\/rect>\n<text fill=\"#fff\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"127\" y=\"110\">C-CRRT ≥24 h (수일 지속)<\/text>\n<text fill=\"currentColor\" font-size=\"8.5\" x=\"252\" y=\"110\">혈역학 불안정·소형<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "05 Urinary Tract Disorders.pdf", "loc": "", "excerpt": ""}, {"source": "300_-Acute_Kidney_Injury.pdf", "loc": "", "excerpt": ""}, {"source": "135_-_Renal_Toxicoses.pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_Diagnosis and Treatment of AKI (2024).pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_IHD (2024).pdf", "loc": "", "excerpt": ""}, {"source": "IRIS_CRRT (2026).pdf", "loc": "", "excerpt": ""}, {"source": "102_-_Peritoneal_Dialysis.pdf", "loc": "", "excerpt": ""}, {"source": "103_-_HemodialysisContinuous_Renal_Replacement_Therapy.pdf", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

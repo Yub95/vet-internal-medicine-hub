@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Heartworm Disease", "subtitle": "Nelson & Couto 6e (14 Infectious Diseases.pdf); Ettinger 9e (237_-Heartworm_Disease_in_Dogs_and_Cats.pdf); AHS_Canine_Heartworm Guidelines (2024).pdf; AHS_Feline HW (2020).pdf; 노랑 심장책-40. Heartworm Disease.00057.pdf; 10. heartworm-kr.pdf (IDEXX Korea); Treating the Final Stage of Heartworm Disease_ Caval Syndrome - ACVIM 2012 - VIN.pdf; Anesthesia for the Dog with Heartworm Disease - Veterinary Anesthesia Update - VIN.pdf", "date": "2026-12-22 (오후)", "session": "오후", "system": "감염", "species": "", "rowNum": 24, "references": "Nelson & Couto 6e (14 Infectious Diseases.pdf); Ettinger 9e (237_-Heartworm_Disease_in_Dogs_and_Cats.pdf); AHS_Canine_Heartworm Guidelines (2024).pdf; AHS_Feline HW (2020).pdf; 노랑 심장책-40. Heartworm Disease.00057.pdf; 10. heartworm-kr.pdf (IDEXX Korea); Treating the Final Stage of Heartworm Disease_ Caval Syndrome - ACVIM 2012 - VIN.pdf; Anesthesia for the Dog with Heartworm Disease - Veterinary Anesthesia Update - VIN.pdf", "cards": [{"tag": "", "q": "Dirofilaria immitis가 성충으로 성숙해 혈중 자충(MF)이 나타나는 시기와 수명 차이(개 vs 고양이)는?", "qHtml": "<div>Dirofilaria immitis가 성충으로 성숙해 혈중 자충(MF)이 나타나는 시기와 수명 차이(개 vs 고양이)는?<\/div>", "a": "개는 약 120일 에 성성숙하며 6~9개월 에 MF가 나타나고 성충은 5~7년 이상 생존합니다. 고양이는 불완전 숙주로 성충 수명이 2~4년 으로 짧고, MF는 매우 드물고 일시적(195~228일)입니다.", "aHtml": "<div>개는 약 <strong>120일<\/strong>에 성성숙하며 <strong>6~9개월<\/strong>에 MF가 나타나고 성충은 <strong>5~7년 이상<\/strong> 생존합니다. 고양이는 불완전 숙주로 성충 수명이 <strong>2~4년<\/strong>으로 짧고, MF는 매우 드물고 일시적(195~228일)입니다. <\/div>", "sub": "", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "Sexual maturity occurs about day 120 post infection with dogs developing patent infections... as early as 6 months but usually by 7 to 9 months... adult worms can live at least 5 years."}, {"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "the life span of the parasite in cats is thought to be 2 to 4 years... Circulating microfilariae are seldom found in infected cats... seldom persist beyond 228 days."}]}, {"tag": "", "q": "AHS 2024 기준 개의 연례 선별검사 조합과, 항원-항체 복합체(Ag-Ab complex) 위음성 비율은?", "qHtml": "<div>AHS 2024 기준 개의 연례 선별검사 조합과, 항원-항체 복합체(Ag-Ab complex) 위음성 비율은?<\/div>", "a": "7개월령 이상 모든 개 는 매년 항원(Ag) + 자충(MF) 동시 검사 가 원칙입니다. 보호소 개 연구에서 Ag-Ab 복합체로 인한 위음성(blocking)이 5.2~7.7% 보고되었으며, 열처리(heat treatment) 는 선별검사가 아닌 불일치 의심 시에만 제한적으로 고려합니다.", "aHtml": "<div><strong>7개월령 이상 모든 개<\/strong>는 매년 <strong>항원(Ag) + 자충(MF) 동시 검사<\/strong>가 원칙입니다. 보호소 개 연구에서 Ag-Ab 복합체로 인한 위음성(blocking)이 <strong>5.2~7.7%<\/strong> 보고되었으며, <strong>열처리(heat treatment)<\/strong>는 선별검사가 아닌 불일치 의심 시에만 제한적으로 고려합니다. <\/div>", "sub": "", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "annual screening for all dogs over 7 months of age with both an antigen and a microfilaria test... antigen blocking, from antigen-antibody complexes... occurred at a rate of 5.2–7.7%."}, {"src": "IDEXX 10. heartworm-kr.pdf", "loc": "", "quote": "매년 심장사상충 항원검사와 매 자충검사를 해야 함... Heartworm Ag by ELISA with Heat Treatment -C/F"}]}, {"tag": "", "q": "고양이에서 성충 없이 유충(L3/L4·미성숙 성충) 사멸만으로 발생하는 증후군(HARD)과 권장 선별검사 조합은?", "qHtml": "<div>고양이에서 성충 없이 유충(L3/L4·미성숙 성충) 사멸만으로 발생하는 증후군(HARD)과 권장 선별검사 조합은?<\/div>", "a": "HARD (Heartworm-Associated Respiratory Disease) 는 감염 3~4개월 후 미성숙 성충이 폐동맥에 도달·사멸하면서 발생하며 천식/알레르기성 기관지염으로 오진되기 쉽습니다. 고양이에서는 단일 검사로 배제할 수 없어 항원(Ag) + 항체(Ab) 병행 검사 가 권장됩니다(Ab는 감염 2개월부터 검출되나 현증 감염을 확정하지 않음).", "aHtml": "<div><strong>HARD (Heartworm-Associated Respiratory Disease)<\/strong>는 감염 3~4개월 후 미성숙 성충이 폐동맥에 도달·사멸하면서 발생하며 천식/알레르기성 기관지염으로 오진되기 쉽습니다. 고양이에서는 단일 검사로 배제할 수 없어 <strong>항원(Ag) + 항체(Ab) 병행 검사<\/strong>가 권장됩니다(Ab는 감염 2개월부터 검출되나 현증 감염을 확정하지 않음). <\/div>", "sub": "", "sources": [{"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "heartworm-associated respiratory disease (HARD)... often misdiagnosed as asthma or allergic bronchitis... both antibody and antigen tests are useful tools and when used together increase the probability of making appropriate diagnostic decisions."}]}, {"tag": "", "q": "AHS 2024 표준 성충구제 프로토콜에서 Melarsomine 3회 투여를 2회보다 우선 권장하는 이유와 일정은?", "qHtml": "<div>AHS 2024 표준 성충구제 프로토콜에서 Melarsomine 3회 투여를 2회보다 우선 권장하는 이유와 일정은?<\/div>", "a": "Day 0 예방약(ML)+Doxycycline 10 mg/kg PO BID 28일 → 1개월 휴약(Day 31–60) → Day 61 1차 Melarsomine 2.5 mg/kg IM → Day 90·91 24시간 간격 2·3차 IM. 2회 투여는 ~90% 사멸에 그치나 3회 투여는 99% 사멸하며 호흡기 합병증(6.5%)과 사망률(<0.01%)을 크게 낮춥니다.", "aHtml": "<div><strong>Day 0<\/strong> 예방약(ML)+Doxycycline 10 mg/kg PO BID 28일 → <strong>1개월 휴약(Day 31–60)<\/strong> → <strong>Day 61<\/strong> 1차 Melarsomine 2.5 mg/kg IM → <strong>Day 90·91<\/strong> 24시간 간격 2·3차 IM. 2회 투여는 <strong>~90%<\/strong> 사멸에 그치나 3회 투여는 <strong>99%<\/strong> 사멸하며 호흡기 합병증(6.5%)과 사망률(&lt;0.01%)을 크게 낮춥니다. <\/div>", "sub": "", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "The two-injection protocol... kills only about 90% of the adult worms. The three-dose alternate protocol... kills 99% of the worms... Post-treatment respiratory complication rate 6.5%, mortality <0.01%."}]}, {"tag": "", "q": "심장사상충 내 공생세균 Wolbachia를 Doxycycline으로 제거할 때 얻는 3가지 임상적 이점은?", "qHtml": "<div>심장사상충 내 공생세균 Wolbachia를 Doxycycline으로 제거할 때 얻는 3가지 임상적 이점은?<\/div>", "a": "① 성충 사멸 시 폐·신장 염증 및 혈전(PTE) 병변 감소 , ② 자충이 모기에 흡혈되어도 새 숙주에서 성충으로 자라지 못하도록 전파 차단 , ③ 암컷 생식력 저하로 자충(MF) 점진적 소실 및 유충(L3/L4) 단계에서의 ML 시너지 효과.", "aHtml": "<div>① 성충 사멸 시 <strong>폐·신장 염증 및 혈전(PTE) 병변 감소<\/strong>, ② 자충이 모기에 흡혈되어도 새 숙주에서 성충으로 자라지 못하도록 <strong>전파 차단<\/strong>, ③ 암컷 생식력 저하로 <strong>자충(MF) 점진적 소실<\/strong> 및 유충(L3/L4) 단계에서의 ML 시너지 효과. <\/div>", "sub": "", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "eliminates Wolbachia... reduces pathology associated with dead heartworms and disrupts heartworm transmission... renders the infective larvae... incapable of development to the adult stage."}, {"src": "Ettinger 9e (Ch. 237)", "loc": "", "quote": "Surface proteins on Wolbachia stimulate inflammation and have been identified in the lung, liver, and glomerulus of infected dogs and cats."}]}, {"tag": "", "q": "고양이 심장사상충 치료에서 금기·비권장되는 약물 3가지(성충구제제 포함)와 1차 내과 관리는?", "qHtml": "<div>고양이 심장사상충 치료에서 금기·비권장되는 약물 3가지(성충구제제 포함)와 1차 내과 관리는?<\/div>", "a": "Melarsomine 은 3.5 mg/kg의 저용량에서도 고양이 독성이 보고되어 비권장(금기) 됩니다. 폐 음영이 심해도 이뇨제 는 부적절하며, Aspirin/NSAIDs 도 폐병변 악화 우려로 비권장입니다. 1차 치료는 Prednisolone/Prednisone 점감 요법 (2 mg/kg/일 시작)입니다.", "aHtml": "<div><strong>Melarsomine<\/strong>은 3.5 mg/kg의 저용량에서도 고양이 독성이 보고되어 <strong>비권장(금기)<\/strong>됩니다. 폐 음영이 심해도 <strong>이뇨제<\/strong>는 부적절하며, <strong>Aspirin/NSAIDs<\/strong>도 폐병변 악화 우려로 비권장입니다. 1차 치료는 <strong>Prednisolone/Prednisone 점감 요법<\/strong>(2 mg/kg/일 시작)입니다. <\/div>", "sub": "", "sources": [{"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "melarsomine is not recommended for use in cats... toxic to cats at doses as low as 3.5 mg/kg... Diuretics are inappropriate... Aspirin and other NSAIDs... may exacerbate the parenchymal pulmonary disease."}]}, {"tag": "", "q": "Caval Syndrome(대정맥 증후군, Class 4)의 진단 3징후와 응급 처치 원칙은?", "qHtml": "<div>Caval Syndrome(대정맥 증후군, Class 4)의 진단 3징후와 응급 처치 원칙은?<\/div>", "a": "① 혈색소뇨(hemoglobinuria) , ② 빈혈 , ③ 심박출량 저하 징후 (허약·우측 심부전·우측 수축기 심잡음) + 심초음파상 삼첨판 구멍의 성충( equal signs ) 확인. 내과 치료만으로는 치명적이므로 우측 경정맥 경피적 성충 적출술 이 응급 1차 치료이며, 연속 5회 적출 실패까지 진행합니다.", "aHtml": "<div>① <strong>혈색소뇨(hemoglobinuria)<\/strong>, ② <strong>빈혈<\/strong>, ③ <strong>심박출량 저하 징후<\/strong>(허약·우측 심부전·우측 수축기 심잡음) + 심초음파상 삼첨판 구멍의 성충(<strong>equal signs<\/strong>) 확인. 내과 치료만으로는 치명적이므로 <strong>우측 경정맥 경피적 성충 적출술<\/strong>이 응급 1차 치료이며, 연속 5회 적출 실패까지 진행합니다. <\/div>", "sub": "", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "diagnosed by the constellation of hemoglobinuria, anemia, and clinical signs of reduced cardiac output... usually ends fatally if surgical extraction... is not pursued imminently."}, {"src": "ACVIM 2012 - VIN (Caval Syndrome)", "loc": "", "quote": "a cutdown was performed over the right jugular vein... Ishihara forceps were advanced into the right heart... Total of 68 worms were removed."}]}, {"tag": "", "q": "비비소계 'Slow-Kill'(ML+Doxycycline) 요법을 일상적 1차 치료로 권장하지 않는 핵심 근거는?", "qHtml": "<div>비비소계 'Slow-Kill'(ML+Doxycycline) 요법을 일상적 1차 치료로 권장하지 않는 핵심 근거는?<\/div>", "a": "치료 중 호흡기 합병증률이 25~36% 로 높고, 심장내과 의뢰 Caval syndrome 환자의 33% 가 slow-kill 치료 중이었다는 보고가 있습니다. 또한 ML 단독 장기 투여는 성충 95% 제거에 2년 이상 걸리며 내성 계통 선택 위험이 큽니다.", "aHtml": "<div>치료 중 호흡기 합병증률이 <strong>25~36%<\/strong>로 높고, 심장내과 의뢰 <strong>Caval syndrome 환자의 33%<\/strong>가 slow-kill 치료 중이었다는 보고가 있습니다. 또한 ML 단독 장기 투여는 성충 95% 제거에 2년 이상 걸리며 <strong>내성 계통 선택<\/strong> 위험이 큽니다. <\/div>", "sub": "", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "respiratory complication rates range from 25% to 36%... 33% of the patients presented at a cardiology referral practice for caval syndrome were undergoing slow-kill heartworm treatment... Any method utilizing only MLs... is not recommended."}]}], "summary": [{"title": "① 정의 · 생활사 · 병태생리 (개 vs 고양이)", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> <strong>Heartworm disease (<em>Dirofilaria immitis<\/em>)<\/strong>는 모기를 매개로 전파되는 심폐 사상충 감염증으로, 모기 체내에서 L1→L3로 발육(27°C·습도 80%에서 10~14일, <strong>14°C 이하에서는 발육 정지<\/strong>)한 뒤 흡혈 시 피부 상처로 침입한다(<strong>AHS 2024<\/strong>). 모든 발육 단계에는 그람음성 세포내 공생세균 <strong><em>Wolbachia<\/em><\/strong>가 존재하며, 표면 단백질(WSP)이 숙주의 폐·간·사구체 염증을 강력하게 유발한다. <\/p>\n<div><table>\n<tr><th>구분<\/th><th>개 (Canine)<\/th><th>고양이 (Feline)<\/th><\/tr>\n<tr><td>숙주 적합성<\/td><td>정상 종숙주 (높은 자충 수)<\/td><td>불완전 숙주 (자충 드묾·일시적)<\/td><\/tr>\n<tr><td>성충 수명<\/td><td>5~7년 이상 (자충 보유 최대 7년)<\/td><td>2~4년 (짧음)<\/td><\/tr>\n<tr><td>주요 병태생리<\/td><td>폐동맥 내막염·섬유화→폐고혈압(PH)·우심부전·Caval syndrome<\/td><td>유충 사멸 시 <strong>HARD<\/strong>·성충 1마리 사멸 시에도 치명적 급성 폐손상<\/td><\/tr>\n<tr><td>이소성 기생<\/td><td>상대적으로 드묾<\/td><td>체강·체동맥·CNS 이소성 기생 비율 높음<\/td><\/tr>\n<\/table><\/div>\n<p><span>개 전용<\/span> 성충 수보다 <strong>운동·활동량<\/strong>이 폐혈관 병변과 혈전색전증(PTE) 중증도를 더 크게 좌우한다(<strong>AHS 2024<\/strong>: 50마리+운동제한 개가 14마리+활동 허용 개보다 병변이 경미). 중형견 기준 <strong>40마리 초과<\/strong> 시 대정맥 증후군 위험이 급증한다(<strong>노랑 심장책 Ch. 40<\/strong>). <\/p>\n<p><span>고양이 전용<\/span> 보호소 부검 조사 기준 고양이 성충 감염률은 같은 지역 미예방 개의 <strong>5~15%<\/strong> 수준이며, 성충 진단 고양이의 약 <strong>25%는 실내 묘<\/strong>였다(<strong>AHS Feline 2020<\/strong>). <\/p><\/div>", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "maturation of larvae ceases at temperatures below 57°F (14°C)... Wolbachia surface protein (WSP) induces a specific IgG response... contribute to pulmonary and renal inflammation."}, {"src": "Ettinger 9e (Ch. 237)", "loc": "", "quote": "Wolbachia promotes worm growth and survival but is harmful to the infected host and contributes to disease."}, {"src": "노랑 심장책 (Ch. 40)", "loc": "", "quote": "burden of more than 40 worms is associated with higher risk for caval syndrome..."}, {"src": "Nelson & Couto 6e (14 Infectious Diseases)", "loc": "", "quote": "commercially available assays for the detection of antigens of Dirofilaria immitis... Dirofilaria imitis prevention"}, {"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "prevalence of adult heartworm infections at 5% to 15% of the rate in unprotected dogs... approximately 25% of cats diagnosed with adult heartworms were considered indoor cats."}]}, {"title": "② 임상증상 · 중증도 분류 · 감별진단", "bodyHtml": "<div>\n<p><span>개 전용<\/span> AHS 2024 임상 중증도 4단계 분류:<\/p>\n<div><table>\n<tr><th>등급<\/th><th>임상증상<\/th><\/tr>\n<tr><td>Class 1 (Mild)<\/td><td>무증상 또는 경미한 간헐적 기침<\/td><\/tr>\n<tr><td>Class 2 (Moderate)<\/td><td>기침, 운동불내성, 비정상 폐음<\/td><\/tr>\n<tr><td>Class 3 (Severe)<\/td><td>호흡곤란, 비정상 심음/폐음, 간비대, 실신, 복수, 사망<\/td><\/tr>\n<tr><td>Class 4 (Caval)<\/td><td>급성 허약·기력저하, 혈색소혈증, 혈색소뇨<\/td><\/tr>\n<\/table><\/div>\n<p><span>고양이 전용<\/span> 고양이는 만성 호흡기 증상(빈호흡·간헐적 기침), 식이와 무관한 <strong>간헐적 구토<\/strong>를 보일 수 있으며, 급성기에는 호흡곤란·운동실조·발작·실신·<strong>돌연사<\/strong>로 발현한다. 감별진단으로 고양이 천식, <em>Toxocara cati<\/em>, <em>Aelurostrongylus<\/em> 폐충 감염을 반드시 배제한다(<strong>AHS Feline 2020<\/strong>). <\/p><\/div>", "sources": [{"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "Intermittent vomiting unrelated to eating is reported frequently... Infection with Toxocara cati and Aelurostrongylus species can cause similar radiographic patterns."}]}, {"title": "③ 진단 기준 · 검사 한계 · 영상 알고리즘", "bodyHtml": "<div>\n<p><span>개 전용<\/span> <strong>연례 Ag + MF 병행 검사<\/strong>(7개월령 이상). 항원 검사는 주로 성숙 암컷 생식관 당단백을 검출(감염 후 ~5개월, 특이도 ≈100%)하며, 미검출 시 ‘negative’ 대신 <strong>NAD (No Antigen Detected)<\/strong>로 기록한다. 모든 Ag 양성 결과는 치료 전 <strong>① MF 검사 ② 다른 플랫폼 재검사 ③ 심초음파 성충 확인<\/strong> 중 하나로 반드시 확진한다. <\/p>\n<p><span>개·고양이 공통<\/span> <strong>Modified Knott 검사<\/strong>(EDTA 혈액 1 mL + 2% formalin 9 mL): <em>D. immitis<\/em> MF는 <strong>295~325 μm<\/strong>·뾰족한 두부, 비병원성 <em>Acanthocheilonema reconditum<\/em>은 250~288 μm·둔한 두부·굽은 꼬리로 감별한다. <strong>혈청 열처리(104°C 10분)<\/strong>는 Ag-Ab 복합체 해리에 유효하나 다른 항체 검사 방해 및 교차반응(<em>D. repens<\/em>, <em>A. vasorum<\/em>, <em>Spirocerca lupi<\/em>) 가능성 때문에 <strong>일상적 선별검사로는 비권장<\/strong>된다. <\/p>\n<p><span>개·고양이 공통<\/span> <strong>흉부 방사선<\/strong>: 후엽 폐동맥의 확장·굴곡·절단(truncation), 우심 종대(reverse D). <strong>심초음파/POCUS<\/strong>: 에코가 높은 두 줄의 평행선(<strong>equal signs<\/strong>)이 live adult worm의 특징적 소견이며, 삼첨판 구멍의 성충 + 혈색소뇨 시 Caval syndrome을 확진한다. <\/p><\/div>", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "negative test result should be interpreted and documented more accurately as no antigen detected (NAD)... all positive antigen tests should be confirmed through additional testing."}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "microfilariae of Dirofilaria immitis are 295 to 325 microns (μm) long and have tapered heads... routine heating of blood samples IS NOT PRESENTLY RECOMMENDED."}, {"src": "IDEXX 10. heartworm-kr.pdf", "loc": "", "quote": "Heartworm Ag by ELISA with Heat Treatment -C/F (TAT 4-6일)"}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "body wall of adult heartworms is highly echogenic and produces distinctive, short parallel-sided images with the appearance of 'equal signs'."}, {"src": "노랑 심장책 (Ch. 40)", "loc": "", "quote": "RV flow obstruction caused by the mass of worms, combined with TR and preexisting PH"}]}, {"title": "④ 치료 프로토콜 (개 AHS 2024 · 고양이 내과 · 응급 적출)", "bodyHtml": "<div>\n<p><span>개 전용<\/span> <strong>AHS 2024 표준 3회 Melarsomine 프로토콜<\/strong> (총 16~18주, 엄격한 케이지 휴식 필수):<\/p>\n<div><table>\n<tr><th>시점<\/th><th>처치 핵심<\/th><\/tr>\n<tr><td>Day 0<\/td><td>예방약(ML) 개시(MF+ 시 항히스타민·스테로이드 전처치, 8시간 관찰) + <strong>Doxycycline 10 mg/kg PO BID 28일<\/strong> + 모기 기피/살충제 + 활동제한 시작 (+ 유증상 시 Prednisone 점감)<\/td><\/tr>\n<tr><td>Day 31–60<\/td><td><strong>1개월 휴약기<\/strong> (Doxycycline 종료 후 대기)<\/td><\/tr>\n<tr><td>Day 61<\/td><td>ML + <strong>1차 Melarsomine 2.5 mg/kg 깊은 요추 근육(L3–L5) IM<\/strong> + 진통제 + <strong>Prednisone 0.5 mg/kg BID(1주)→SID(2주)→EOD(3–4주)<\/strong><\/td><\/tr>\n<tr><td>Day 90 &amp; 91<\/td><td><strong>2·3차 Melarsomine 2.5 mg/kg IM (24시간 간격, 반대편 근육)<\/strong> + Prednisone 점감 + <strong>6~8주 엄격 케이지 휴식<\/strong><\/td><\/tr>\n<tr><td>Day 120 / 365<\/td><td>Day 120 Modified Knott MF 확인 / Day 365(최종 주사 9개월 후) Ag+MF 확인(미소실 시 Doxy 28일+Melarsomine 2회 재치료)<\/td><\/tr>\n<\/table><\/div>\n<p><span>개 전용<\/span> <strong>중단 시 재개 원칙<\/strong>(예방약 지속 투여 전제): Doxycycline 완료 후 1차 Melarsomine 지연 시 <strong>6개월 이내면 Doxy 재투여 불필요<\/strong>. 1차 완료 후 2·3차 지연 시 <strong>최대 6개월 대기 가능<\/strong>하나, 재개 시 2·3차는 반드시 <strong>24시간 간격<\/strong>으로 투여한다(<strong>AHS 2024<\/strong>). Doxycycline GI 부작용 시 7.5→5 mg/kg BID 감량, 대체약으로 <strong>Minocycline<\/strong> 가능. <\/p>\n<p><span>고양이 전용<\/span> <strong>Melarsomine 비권장(금기)<\/strong>(3.5 mg/kg에서도 독성). 무증상자는 6~12개월 간격 모니터링하며 자연 치유를 기대할 수 있다. 폐병변 또는 유증상 시 <strong>Prednisolone/Prednisone 2 mg/kg/일 시작<\/strong>해 2주에 걸쳐 0.5 mg/kg EOD로 점감 후 추가 2주 뒤 중단. 급성 쇼크 시 IV 스테로이드·수액·기관지확장제·산소 공급(<strong>이뇨제·Aspirin/NSAIDs 비권장<\/strong>). <\/p>\n<p><span>개·고양이 공통<\/span> <strong>예방약(ML) &amp; 벡터 제어<\/strong>: 연중 월 1회(또는 개 SR 주사제 6/12개월) 투여. <strong>내성 계통(JYD-34 등)<\/strong> 우려로 개에서는 Moxidectin이 상대적으로 높은 방어율을 보이며, 국소 모기 기피/살충제(permethrin 등, <strong>고양이 금지<\/strong>) 및 isoxazoline 병용이 전파 차단에 유리하다. <strong>DEET는 개 사용 금지<\/strong>. <\/p><\/div>", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "no need to repeat doxycycline until 6 months has passed... delay the second and third injections for up to 6 months. However, the second and third injections MUST be given within a 24-hour period."}, {"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "empirical oral regimen is 2 mg/kg body weight/day, declining gradually to 0.5 mg/kg every other day by 2 weeks... Diuretics are inappropriate... melarsomine is not recommended."}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "moxidectin-containing products providing the highest levels of documented efficacy against resistant isolates... NOT recommended to use DEET on dogs."}]}, {"title": "⑤ 합병증(PTE·Caval·마취) · 예후 · 임상 포인트", "bodyHtml": "<div>\n<p><span>개 전용<\/span> <strong>성충구제 후 PTE<\/strong>는 주사 후 보통 <strong>7~10일<\/strong>(빠르면 5일, 늦으면 4주)에 미열·기침·객혈·우심부전 악화로 나타난다. 예방적 <strong>Aspirin은 권고되지 않으며<\/strong>, 엄격한 활동제한 + Prednisone 점감이 핵심이다. 비비소계 <strong>Slow-kill(ML+Doxy)<\/strong>은 합병증 25~36% 및 Caval syndrome 위험 때문에 아나필락시스 이력·기대여명 제한 등 예외 상황에서만 제한적으로 고려한다.<\/p>\n<p><span>개·고양이 공통<\/span> <strong>Caval Syndrome 응급 적출<\/strong>: 우측 외경정맥 접근으로 경정맥 절개 후 flexible/rigid alligator forceps(또는 Ishihara forceps/snare)를 투시·심초음파 유도 하에 삽입해 연속 5회 이상 적출되지 않을 때까지 제거한다. 성공 직후 심잡음이 약화·소실되며 혈색소뇨는 <strong>12~24시간 내 소실<\/strong>된다. <\/p>\n<p><span>개 전용<\/span> <strong>마취 주의사항<\/strong>(<strong>VIN Anesthesia<\/strong>): Class 1~2 무증상/경증 개는 선택적 수술(중성화 등)의 주술기 합병증 증가가 보고되지 않았으나, 진행성 질환 개는 수술을 <strong>성충구제 후 6개월<\/strong>로 연기한다. 전처치 시 심혈관 억제가 적은 <strong>opioid + midazolam/diazepam<\/strong>을 선호하며, 저혈압을 유발하는 <strong>acepromazine 및 Telazol은 피한다<\/strong>. <\/p><\/div>", "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "continue to be passed until worms can no longer be retrieved for five consecutive passes... within 12 to 24 hours hemoglobinuria should disappear."}, {"src": "ACVIM 2012 - VIN (Caval Syndrome)", "loc": "", "quote": "avoidance of volatile anesthesia is desirable... TIVA using injectable drugs that are short-acting"}, {"src": "VIN Anesthesia (Heartworm)", "loc": "", "quote": "Avoid acepromazine and Telazol... Fentanyl 4 ug/kg + diazepam (or midazolam) 0.1 mg/kg IV"}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "no increase in perioperative complications in heartworm-positive dogs with no to mild clinical signs... postponed in dogs exhibiting signs of more advanced disease."}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 (8종 교차 검증)", "bodyHtml": "<div>\n<ul>\n<li><strong>Nelson &amp; Couto 6e<\/strong> — <code>14 Infectious Diseases.pdf<\/code> (6.19 MB, 직접 열람)<\/li>\n<li><strong>Ettinger 9e<\/strong> — <code>237_-Heartworm_Disease_in_Dogs_and_Cats.pdf<\/code> (3.58 MB, 직접 열람)<\/li>\n<li><strong>AHS Canine Guidelines (2024)<\/strong> — <code>AHS_Canine_Heartworm Guidelines (2024).pdf<\/code> (7.15 MB, 직접 열람)<\/li>\n<li><strong>AHS Feline Guidelines (2020)<\/strong> — <code>AHS_Feline HW (2020).pdf<\/code> (4.10 MB, 직접 열람)<\/li>\n<li><strong>노랑 심장책 Ch. 40<\/strong> — <code>노랑 심장책-40. Heartworm Disease.00057.pdf<\/code> (4.82 MB, 직접 열람)<\/li>\n<li><strong>IDEXX Korea<\/strong> — <code>10. heartworm-kr.pdf<\/code> (4.16 MB, 직접 열람)<\/li>\n<li><strong>ACVIM 2012 (VIN)<\/strong> — <code>Treating the Final Stage of Heartworm Disease_ Caval Syndrome - ACVIM 2012 - VIN.pdf<\/code> (0.20 MB, 직접 열람)<\/li>\n<li><strong>VIN Anesthesia<\/strong> — <code>Anesthesia for the Dog with Heartworm Disease - Veterinary Anesthesia Update - VIN.pdf<\/code> (0.33 MB, 직접 열람)<\/li>\n<\/ul>\n<p>※ 본 회차의 핵심 참고 교과서 및 가이드라인 8종은 모두 10 MB 이하로 직접 전문 열람·교차 검증을 완료했습니다.<\/p><\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 01 / 10", "title": "핵심 개요 · 개 vs 고양이", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>병원체<\/strong>: <em>Dirofilaria immitis<\/em> (공생세균 <em>Wolbachia<\/em> 동반)<\/li><li><strong>개(정상 숙주)<\/strong>: 수명 5~7년+, 자충 풍부, 폐고혈압·Caval<\/li><li><strong>고양이(불완전 숙주)<\/strong>: 수명 2~4년, 자충 극히 드묾, HARD·돌연사<\/li><li><strong>전파 조건<\/strong>: 모기 체내 발육은 14°C 이하 정지(실내 묘도 25% 감염)<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 01 / 10", "title": "핵심 개요 · 개 vs 고양이", "bodyHtml": "<div>\n<div><ul><li><strong>병원체<\/strong>: <em>Dirofilaria immitis<\/em> (공생세균 <em>Wolbachia<\/em> 동반)<\/li><li><strong>개(정상 숙주)<\/strong>: 수명 5~7년+, 자충 풍부, 폐고혈압·Caval<\/li><li><strong>고양이(불완전 숙주)<\/strong>: 수명 2~4년, 자충 극히 드묾, HARD·돌연사<\/li><li><strong>전파 조건<\/strong>: 모기 체내 발육은 14°C 이하 정지(실내 묘도 25% 감염)<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 02 / 10", "title": "개 vs 고양이 병태생리 핵심", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>개<\/strong>: 폐동맥 내막염→근층 비대→섬유화→폐고혈압(PH)<\/li><li><strong>개 중증도 결정<\/strong>: 성충 수보다 <strong>활동량<\/strong>이 폐병변 좌우<\/li><li><strong>고양이 HARD<\/strong>: 미성숙 성충 사멸(3~4개월)만으로 소폐동맥 비대<\/li><li><strong>고양이 성충 사멸<\/strong>: 1마리 죽어도 치명적 급성 폐손상 가능<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 02 / 10", "title": "개 vs 고양이 병태생리 핵심", "bodyHtml": "<div>\n<div><ul><li><strong>개<\/strong>: 폐동맥 내막염→근층 비대→섬유화→폐고혈압(PH)<\/li><li><strong>개 중증도 결정<\/strong>: 성충 수보다 <strong>활동량<\/strong>이 폐병변 좌우<\/li><li><strong>고양이 HARD<\/strong>: 미성숙 성충 사멸(3~4개월)만으로 소폐동맥 비대<\/li><li><strong>고양이 성충 사멸<\/strong>: 1마리 죽어도 치명적 급성 폐손상 가능<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 03 / 10", "title": "임상증상 & Class 1–4", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Class 1<\/strong>: 무증상 / 경미한 기침<\/li><li><strong>Class 2<\/strong>: 기침, 운동불내성, 이상 폐음<\/li><li><strong>Class 3<\/strong>: 호흡곤란, 간비대, 실신, 복수<\/li><li><strong>Class 4 (Caval)<\/strong>: 급성 허약, 빈혈, <strong>혈색소뇨<\/strong><\/li><li><strong>고양이<\/strong>: 빈호흡, 기침, 식이 무관 <strong>구토<\/strong>, 돌연사<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 03 / 10", "title": "임상증상 & Class 1–4", "bodyHtml": "<div>\n<div><ul><li><strong>Class 1<\/strong>: 무증상 / 경미한 기침<\/li><li><strong>Class 2<\/strong>: 기침, 운동불내성, 이상 폐음<\/li><li><strong>Class 3<\/strong>: 호흡곤란, 간비대, 실신, 복수<\/li><li><strong>Class 4 (Caval)<\/strong>: 급성 허약, 빈혈, <strong>혈색소뇨<\/strong><\/li><li><strong>고양이<\/strong>: 빈호흡, 기침, 식이 무관 <strong>구토<\/strong>, 돌연사<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 04 / 10", "title": "진단 전략: 개 vs 고양이", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>개(7개월령+)<\/strong>: 매년 <strong>Ag + MF 동시 검사<\/strong><\/li><li><strong>Ag 음성 표기<\/strong>: negative 대신 <strong>NAD<\/strong> 기록<\/li><li><strong>고양이<\/strong>: <strong>Ag + Ab 병행<\/strong> (단일 검사 배제 불가)<\/li><li><strong>Ab 한계<\/strong>: 감염 2개월부터 양성이지만 현증 확정 아님<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 04 / 10", "title": "진단 전략: 개 vs 고양이", "bodyHtml": "<div>\n<div><ul><li><strong>개(7개월령+)<\/strong>: 매년 <strong>Ag + MF 동시 검사<\/strong><\/li><li><strong>Ag 음성 표기<\/strong>: negative 대신 <strong>NAD<\/strong> 기록<\/li><li><strong>고양이<\/strong>: <strong>Ag + Ab 병행<\/strong> (단일 검사 배제 불가)<\/li><li><strong>Ab 한계<\/strong>: 감염 2개월부터 양성이지만 현증 확정 아님<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 05 / 10", "title": "Modified Knott & 열처리 주의", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Modified Knott<\/strong>: <em>D. immitis<\/em> 295~325 μm (뾰족 두부) vs <em>A. reconditum<\/em> 250~288 μm (굽은 꼬리)<\/li><li><strong>Ag-Ab 복합체<\/strong>: 보호소 개 5.2~7.7% 위음성 보고<\/li><li><strong>열처리(104°C)<\/strong>: 일상 선별검사 <strong>비권장<\/strong>, 불일치 의심 시만 고려<\/li><li><strong>교차반응 주의<\/strong>: <em>D. repens<\/em>, <em>A. vasorum<\/em>, <em>S. lupi<\/em><\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 05 / 10", "title": "Modified Knott & 열처리 주의", "bodyHtml": "<div>\n<div><ul><li><strong>Modified Knott<\/strong>: <em>D. immitis<\/em> 295~325 μm (뾰족 두부) vs <em>A. reconditum<\/em> 250~288 μm (굽은 꼬리)<\/li><li><strong>Ag-Ab 복합체<\/strong>: 보호소 개 5.2~7.7% 위음성 보고<\/li><li><strong>열처리(104°C)<\/strong>: 일상 선별검사 <strong>비권장<\/strong>, 불일치 의심 시만 고려<\/li><li><strong>교차반응 주의<\/strong>: <em>D. repens<\/em>, <em>A. vasorum<\/em>, <em>S. lupi<\/em><\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 06 / 10", "title": "영상 진단 포인트", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>흉부 방사선<\/strong>: 후엽 폐동맥 확장·굴곡·절단, 우심 종대(reverse D)<\/li><li><strong>고양이 방사선<\/strong>: 병변이 가역적일 수 있으며 정상 소견도 흔함<\/li><li><strong>심초음파/POCUS<\/strong>: 고에코 평행선(<strong>equal signs<\/strong>)<\/li><li><strong>Caval 확진<\/strong>: 삼첨판 구멍 성충 + 혈색소뇨 + 저심박출<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 06 / 10", "title": "영상 진단 포인트", "bodyHtml": "<div>\n<div><ul><li><strong>흉부 방사선<\/strong>: 후엽 폐동맥 확장·굴곡·절단, 우심 종대(reverse D)<\/li><li><strong>고양이 방사선<\/strong>: 병변이 가역적일 수 있으며 정상 소견도 흔함<\/li><li><strong>심초음파/POCUS<\/strong>: 고에코 평행선(<strong>equal signs<\/strong>)<\/li><li><strong>Caval 확진<\/strong>: 삼첨판 구멍 성충 + 혈색소뇨 + 저심박출<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 07 / 10", "title": "AHS 2024 개 표준 치료", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Day 0<\/strong>: ML + <strong>Doxycycline 10 mg/kg BID 28일<\/strong> + 활동제한<\/li><li><strong>Day 31–60<\/strong>: 1개월 휴약기<\/li><li><strong>Day 61<\/strong>: 1차 Melarsomine 2.5 mg/kg IM + Pred 점감<\/li><li><strong>Day 90·91<\/strong>: 2·3차 IM (24h 간격) + <strong>6~8주 케이지 휴식<\/strong><\/li><li><strong>효율<\/strong>: 99% 사멸, 합병증 6.5%, 사망률 &lt;0.01%<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 07 / 10", "title": "AHS 2024 개 표준 치료", "bodyHtml": "<div>\n<div><ul><li><strong>Day 0<\/strong>: ML + <strong>Doxycycline 10 mg/kg BID 28일<\/strong> + 활동제한<\/li><li><strong>Day 31–60<\/strong>: 1개월 휴약기<\/li><li><strong>Day 61<\/strong>: 1차 Melarsomine 2.5 mg/kg IM + Pred 점감<\/li><li><strong>Day 90·91<\/strong>: 2·3차 IM (24h 간격) + <strong>6~8주 케이지 휴식<\/strong><\/li><li><strong>효율<\/strong>: 99% 사멸, 합병증 6.5%, 사망률 &lt;0.01%<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 08 / 10", "title": "고양이 내과 관리 & 금기", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Melarsomine<\/strong>: 3.5 mg/kg에서도 독성 → <strong>비권장(금기)<\/strong><\/li><li><strong>무증상<\/strong>: 6~12개월 추적하며 자연 치유 대기 가능<\/li><li><strong>유증상/폐병변<\/strong>: Prednisolone 2 mg/kg/일 → 점감<\/li><li><strong>급성기<\/strong>: O<sub>2<\/sub>, IV 스테로이드, 기관지확장제 (<strong>이뇨제·Aspirin 비권장<\/strong>)<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 08 / 10", "title": "고양이 내과 관리 & 금기", "bodyHtml": "<div>\n<div><ul><li><strong>Melarsomine<\/strong>: 3.5 mg/kg에서도 독성 → <strong>비권장(금기)<\/strong><\/li><li><strong>무증상<\/strong>: 6~12개월 추적하며 자연 치유 대기 가능<\/li><li><strong>유증상/폐병변<\/strong>: Prednisolone 2 mg/kg/일 → 점감<\/li><li><strong>급성기<\/strong>: O<sub>2<\/sub>, IV 스테로이드, 기관지확장제 (<strong>이뇨제·Aspirin 비권장<\/strong>)<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 09 / 10", "title": "Caval Syndrome & Slow-Kill 주의", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Caval 응급 적출<\/strong>: 우측 경정맥 경피적 제거(연속 5회 무적출까지)<\/li><li><strong>성공 지표<\/strong>: 혈색소뇨 <strong>12~24시간 내 소실<\/strong><\/li><li><strong>Slow-Kill 한계<\/strong>: 호흡기 합병증 25~36%<\/li><li><strong>중요 경고<\/strong>: 의뢰 Caval 환자의 <strong>33%가 Slow-kill 중<\/strong>이었음<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 09 / 10", "title": "Caval Syndrome & Slow-Kill 주의", "bodyHtml": "<div>\n<div><ul><li><strong>Caval 응급 적출<\/strong>: 우측 경정맥 경피적 제거(연속 5회 무적출까지)<\/li><li><strong>성공 지표<\/strong>: 혈색소뇨 <strong>12~24시간 내 소실<\/strong><\/li><li><strong>Slow-Kill 한계<\/strong>: 호흡기 합병증 25~36%<\/li><li><strong>중요 경고<\/strong>: 의뢰 Caval 환자의 <strong>33%가 Slow-kill 중<\/strong>이었음<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 10 / 10", "title": "예방 · 마취 · 중단 재개", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>지연 시 재개<\/strong>: Doxy 후 6개월 내 1차 가능 / 2·3차는 최대 6개월 대기(단 24h 간격 필수)<\/li><li><strong>내성 대응<\/strong>: 연중 ML(Moxidectin 우위) + 개 모기 기피/살충제 (<strong>DEET 금지<\/strong>)<\/li><li><strong>마취<\/strong>: Class 1~2 선택수술 안전 / Acepromazine·Telazol <strong>회피<\/strong><\/li><li><strong>선호 전처치<\/strong>: Opioid + Midazolam/Diazepam<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 10 / 10", "title": "예방 · 마취 · 중단 재개", "bodyHtml": "<div>\n<div><ul><li><strong>지연 시 재개<\/strong>: Doxy 후 6개월 내 1차 가능 / 2·3차는 최대 6개월 대기(단 24h 간격 필수)<\/li><li><strong>내성 대응<\/strong>: 연중 ML(Moxidectin 우위) + 개 모기 기피/살충제 (<strong>DEET 금지<\/strong>)<\/li><li><strong>마취<\/strong>: Class 1~2 선택수술 안전 / Acepromazine·Telazol <strong>회피<\/strong><\/li><li><strong>선호 전처치<\/strong>: Opioid + Midazolam/Diazepam<\/li><\/ul><\/div>\n<\/div>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Heartworm Disease 핵심 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 660\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<style>\n      .t-h{font:700 15px -apple-system,sans-serif;fill:#fff}\n      .t-s{font:600 11.5px -apple-system,sans-serif;fill:#1e293b}\n      .t-b{font:500 10.2px -apple-system,sans-serif;fill:#334155}\n      .t-k{font:700 10.2px -apple-system,sans-serif;fill:#0f766e}\n      .t-w{font:700 10.2px -apple-system,sans-serif;fill:#b91c1c}\n    <\/style>\n<\/defs>\n<rect fill=\"#f8fafc\" height=\"660\" rx=\"16\" width=\"360\"><\/rect>\n<rect fill=\"#0f766e\" height=\"62\" rx=\"16\" width=\"360\" x=\"0\" y=\"0\"><\/rect>\n<rect fill=\"#0f766e\" height=\"20\" width=\"360\" x=\"0\" y=\"42\"><\/rect>\n<text class=\"t-h\" x=\"18\" y=\"29\">Heartworm Disease (D. immitis)<\/text>\n<text fill=\"#ccfbf1\" font-family=\"-apple-system,sans-serif\" font-size=\"10.5\" x=\"18\" y=\"49\">감염 · 개/고양이 비교 · AHS 2024 · HARD · Caval Syndrome<\/text>\n<rect fill=\"#e0f2fe\" height=\"148\" rx=\"12\" stroke=\"#0284c7\" stroke-width=\"1.2\" width=\"161\" x=\"14\" y=\"76\"><\/rect>\n<text class=\"t-s\" fill=\"#0369a1\" x=\"26\" y=\"96\">개 (Canine)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"116\">• 정상 숙주 · 성충 5~7년+<\/text>\n<text class=\"t-b\" x=\"26\" y=\"133\">• 자충(MF) 풍부 · 6~9개월<\/text>\n<text class=\"t-b\" x=\"26\" y=\"150\">• 진단: 연례 Ag + MF 병행<\/text>\n<text class=\"t-b\" x=\"26\" y=\"167\">• 병변: 폐고혈압·Caval (&gt;40마리)<\/text>\n<text class=\"t-k\" x=\"26\" y=\"184\">• 활동량이 병변 중증도 좌우<\/text>\n<text class=\"t-b\" x=\"26\" y=\"201\">• 3회 Melarsomine → 99% 사멸<\/text>\n<rect fill=\"#fce7f3\" height=\"148\" rx=\"12\" stroke=\"#db2777\" stroke-width=\"1.2\" width=\"161\" x=\"185\" y=\"76\"><\/rect>\n<text class=\"t-s\" fill=\"#be185d\" x=\"197\" y=\"96\">고양이 (Feline)<\/text>\n<text class=\"t-b\" x=\"197\" y=\"116\">• 불완전 숙주 · 수명 2~4년<\/text>\n<text class=\"t-b\" x=\"197\" y=\"133\">• MF 극히 드묾 (195~228일)<\/text>\n<text class=\"t-b\" x=\"197\" y=\"150\">• 진단: Ag + Ab 병행 필수<\/text>\n<text class=\"t-b\" x=\"197\" y=\"167\">• HARD: 3~4개월 유충 사멸<\/text>\n<text class=\"t-w\" x=\"197\" y=\"184\">• Melarsomine 금기 (3.5 mg/kg 독성)<\/text>\n<text class=\"t-b\" x=\"197\" y=\"201\">• 1차: Prednisolone 점감<\/text>\n<rect fill=\"#ffffff\" height=\"152\" rx=\"12\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" width=\"332\" x=\"14\" y=\"238\"><\/rect>\n<text class=\"t-s\" x=\"26\" y=\"259\">AHS 2024 개 표준 치료 타임라인 (총 16~18주)<\/text>\n<line stroke=\"#0f766e\" stroke-linecap=\"round\" stroke-width=\"3\" x1=\"34\" x2=\"326\" y1=\"292\" y2=\"292\"><\/line>\n<circle cx=\"38\" cy=\"292\" fill=\"#0f766e\" r=\"7\"><\/circle><text class=\"t-k\" x=\"24\" y=\"313\">D0<\/text><text class=\"t-b\" x=\"18\" y=\"327\">ML+Doxy<\/text><text class=\"t-b\" x=\"20\" y=\"340\">28일<\/text>\n<circle cx=\"105\" cy=\"292\" fill=\"#64748b\" r=\"7\"><\/circle><text class=\"t-b\" x=\"86\" y=\"313\">D31–60<\/text><text class=\"t-b\" x=\"89\" y=\"327\">휴약기<\/text>\n<circle cx=\"174\" cy=\"292\" fill=\"#d97706\" r=\"7\"><\/circle><text class=\"t-k\" x=\"160\" y=\"313\">D61<\/text><text class=\"t-b\" x=\"152\" y=\"327\">1차 IM<\/text><text class=\"t-b\" x=\"150\" y=\"340\">+Pred<\/text>\n<circle cx=\"242\" cy=\"292\" fill=\"#dc2626\" r=\"7\"><\/circle><text class=\"t-w\" x=\"220\" y=\"313\">D90·91<\/text><text class=\"t-b\" x=\"216\" y=\"327\">2·3차 IM<\/text><text class=\"t-b\" x=\"215\" y=\"340\">6–8주 제한<\/text>\n<circle cx=\"318\" cy=\"292\" fill=\"#0284c7\" r=\"7\"><\/circle><text class=\"t-k\" x=\"296\" y=\"313\">D120/365<\/text><text class=\"t-b\" x=\"293\" y=\"327\">MF/Ag<\/text><text class=\"t-b\" x=\"295\" y=\"340\">재검사<\/text>\n<rect fill=\"#ecfdf5\" height=\"27\" rx=\"6\" width=\"308\" x=\"26\" y=\"352\"><\/rect>\n<text class=\"t-k\" x=\"36\" y=\"369\">호흡기 합병증 6.5% · 사망률 &lt;0.01% (2회 투여 90% vs 3회 99%)<\/text>\n<rect fill=\"#fef2f2\" height=\"106\" rx=\"12\" stroke=\"#fca5a5\" stroke-width=\"1.2\" width=\"332\" x=\"14\" y=\"404\"><\/rect>\n<text class=\"t-w\" x=\"26\" y=\"425\">응급 &amp; 주의 경고 (Class 4 Caval · Slow-Kill · 금기)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"445\">• Caval 3징후: 혈색소뇨 + 빈혈 + 저심박출 (+ 삼첨판 equal signs)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"463\">• 응급 적출: 우측 경정맥 경피적 제거 (연속 5회 무적출까지)<\/text>\n<text class=\"t-w\" x=\"26\" y=\"481\">• Slow-Kill 경고: 합병증 25~36% · Caval 의뢰 33%가 Slow-kill 중<\/text>\n<text class=\"t-b\" x=\"26\" y=\"499\">• 비권장: Aspirin/NSAIDs (개·고양이), 이뇨제 (고양이), DEET (개)<\/text>\n<rect fill=\"#f1f5f9\" height=\"118\" rx=\"12\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" width=\"332\" x=\"14\" y=\"524\"><\/rect>\n<text class=\"t-s\" x=\"26\" y=\"545\">핵심 진단 &amp; 마취 포인트<\/text>\n<text class=\"t-b\" x=\"26\" y=\"565\">• Modified Knott: D. immitis 295~325 μm (뾰족 두부)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"583\">• Ag-Ab 복합체 위음성 5.2~7.7% → 열처리 일상 선별 비권장<\/text>\n<text class=\"t-b\" x=\"26\" y=\"601\">• Class 1~2 선택수술 안전 / 진행성 질환은 구제 6개월 후 연기<\/text>\n<text class=\"t-k\" x=\"26\" y=\"619\">• 마취 전처치: Opioid + Midazolam (Acepromazine·Telazol 회피)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "maturation of larvae ceases at temperatures below 57°F (14°C)... Wolbachia surface protein (WSP) induces a specific IgG response... contribute to pulmonary and renal inflammation."}, {"src": "Ettinger 9e (Ch. 237)", "loc": "", "quote": "Wolbachia promotes worm growth and survival but is harmful to the infected host and contributes to disease."}, {"src": "노랑 심장책 (Ch. 40)", "loc": "", "quote": "burden of more than 40 worms is associated with higher risk for caval syndrome..."}, {"src": "Nelson & Couto 6e (14 Infectious Diseases)", "loc": "", "quote": "commercially available assays for the detection of antigens of Dirofilaria immitis... Dirofilaria imitis prevention"}, {"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "prevalence of adult heartworm infections at 5% to 15% of the rate in unprotected dogs... approximately 25% of cats diagnosed with adult heartworms were considered indoor cats."}, {"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "Intermittent vomiting unrelated to eating is reported frequently... Infection with Toxocara cati and Aelurostrongylus species can cause similar radiographic patterns."}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "negative test result should be interpreted and documented more accurately as no antigen detected (NAD)... all positive antigen tests should be confirmed through additional testing."}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "microfilariae of Dirofilaria immitis are 295 to 325 microns (μm) long and have tapered heads... routine heating of blood samples IS NOT PRESENTLY RECOMMENDED."}, {"src": "IDEXX 10. heartworm-kr.pdf", "loc": "", "quote": "Heartworm Ag by ELISA with Heat Treatment -C/F (TAT 4-6일)"}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "body wall of adult heartworms is highly echogenic and produces distinctive, short parallel-sided images with the appearance of 'equal signs'."}, {"src": "노랑 심장책 (Ch. 40)", "loc": "", "quote": "RV flow obstruction caused by the mass of worms, combined with TR and preexisting PH"}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "no need to repeat doxycycline until 6 months has passed... delay the second and third injections for up to 6 months. However, the second and third injections MUST be given within a 24-hour period."}, {"src": "AHS Feline Guidelines (2020)", "loc": "", "quote": "empirical oral regimen is 2 mg/kg body weight/day, declining gradually to 0.5 mg/kg every other day by 2 weeks... Diuretics are inappropriate... melarsomine is not recommended."}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "moxidectin-containing products providing the highest levels of documented efficacy against resistant isolates... NOT recommended to use DEET on dogs."}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "continue to be passed until worms can no longer be retrieved for five consecutive passes... within 12 to 24 hours hemoglobinuria should disappear."}, {"src": "ACVIM 2012 - VIN (Caval Syndrome)", "loc": "", "quote": "avoidance of volatile anesthesia is desirable... TIVA using injectable drugs that are short-acting"}, {"src": "VIN Anesthesia (Heartworm)", "loc": "", "quote": "Avoid acepromazine and Telazol... Fentanyl 4 ug/kg + diazepam (or midazolam) 0.1 mg/kg IV"}, {"src": "AHS Canine Guidelines (2024)", "loc": "", "quote": "no increase in perioperative complications in heartworm-positive dogs with no to mild clinical signs... postponed in dogs exhibiting signs of more advanced disease."}]};
+    const TOPIC_DATA = {"title": "Heartworm Disease", "subtitle": "Nelson & Couto 6e (14 Infectious Diseases.pdf); Ettinger 9e (237_-Heartworm_Disease_in_Dogs_and_Cats.pdf); AHS_Canine_Heartworm Guidelines (2024).pdf; AHS_Feline HW (2020).pdf; 노랑 심장책-40. Heartworm Disease.00057.pdf; 10. heartworm-kr.pdf (IDEXX Korea); Treating the Final Stage of Heartworm Disease_ Caval Syndrome - ACVIM 2012 - VIN.pdf; Anesthesia for the Dog with Heartworm Disease - Veterinary Anesthesia Update - VIN.pdf", "date": "2026-12-22 (오후)", "session": "오후", "system": "감염", "species": "", "rowNum": 24, "references": "Nelson & Couto 6e (14 Infectious Diseases.pdf); Ettinger 9e (237_-Heartworm_Disease_in_Dogs_and_Cats.pdf); AHS_Canine_Heartworm Guidelines (2024).pdf; AHS_Feline HW (2020).pdf; 노랑 심장책-40. Heartworm Disease.00057.pdf; 10. heartworm-kr.pdf (IDEXX Korea); Treating the Final Stage of Heartworm Disease_ Caval Syndrome - ACVIM 2012 - VIN.pdf; Anesthesia for the Dog with Heartworm Disease - Veterinary Anesthesia Update - VIN.pdf", "cards": [{"tag": "", "q": "Dirofilaria immitis가 성충으로 성숙해 혈중 자충(MF)이 나타나는 시기와 수명 차이(개 vs 고양이)는?", "qHtml": "<div>Dirofilaria immitis가 성충으로 성숙해 혈중 자충(MF)이 나타나는 시기와 수명 차이(개 vs 고양이)는?<\/div>", "a": "개는 약 120일 에 성성숙하며 6~9개월 에 MF가 나타나고 성충은 5~7년 이상 생존합니다. 고양이는 불완전 숙주로 성충 수명이 2~4년 으로 짧고, MF는 매우 드물고 일시적(195~228일)입니다.", "aHtml": "<div>개는 약 <strong>120일<\/strong>에 성성숙하며 <strong>6~9개월<\/strong>에 MF가 나타나고 성충은 <strong>5~7년 이상<\/strong> 생존합니다. 고양이는 불완전 숙주로 성충 수명이 <strong>2~4년<\/strong>으로 짧고, MF는 매우 드물고 일시적(195~228일)입니다. <\/div>", "sub": "", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "Sexual maturity occurs about day 120 post infection with dogs developing patent infections... as early as 6 months but usually by 7 to 9 months... adult worms can live at least 5 years."}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "the life span of the parasite in cats is thought to be 2 to 4 years... Circulating microfilariae are seldom found in infected cats... seldom persist beyond 228 days."}]}, {"tag": "", "q": "AHS 2024 기준 개의 연례 선별검사 조합과, 항원-항체 복합체(Ag-Ab complex) 위음성 비율은?", "qHtml": "<div>AHS 2024 기준 개의 연례 선별검사 조합과, 항원-항체 복합체(Ag-Ab complex) 위음성 비율은?<\/div>", "a": "7개월령 이상 모든 개 는 매년 항원(Ag) + 자충(MF) 동시 검사 가 원칙입니다. 보호소 개 연구에서 Ag-Ab 복합체로 인한 위음성(blocking)이 5.2~7.7% 보고되었으며, 열처리(heat treatment) 는 선별검사가 아닌 불일치 의심 시에만 제한적으로 고려합니다.", "aHtml": "<div><strong>7개월령 이상 모든 개<\/strong>는 매년 <strong>항원(Ag) + 자충(MF) 동시 검사<\/strong>가 원칙입니다. 보호소 개 연구에서 Ag-Ab 복합체로 인한 위음성(blocking)이 <strong>5.2~7.7%<\/strong> 보고되었으며, <strong>열처리(heat treatment)<\/strong>는 선별검사가 아닌 불일치 의심 시에만 제한적으로 고려합니다. <\/div>", "sub": "", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "annual screening for all dogs over 7 months of age with both an antigen and a microfilaria test... antigen blocking, from antigen-antibody complexes... occurred at a rate of 5.2–7.7%."}, {"source": "IDEXX 10. heartworm-kr.pdf", "loc": "", "excerpt": "매년 심장사상충 항원검사와 매 자충검사를 해야 함... Heartworm Ag by ELISA with Heat Treatment -C/F"}]}, {"tag": "", "q": "고양이에서 성충 없이 유충(L3/L4·미성숙 성충) 사멸만으로 발생하는 증후군(HARD)과 권장 선별검사 조합은?", "qHtml": "<div>고양이에서 성충 없이 유충(L3/L4·미성숙 성충) 사멸만으로 발생하는 증후군(HARD)과 권장 선별검사 조합은?<\/div>", "a": "HARD (Heartworm-Associated Respiratory Disease) 는 감염 3~4개월 후 미성숙 성충이 폐동맥에 도달·사멸하면서 발생하며 천식/알레르기성 기관지염으로 오진되기 쉽습니다. 고양이에서는 단일 검사로 배제할 수 없어 항원(Ag) + 항체(Ab) 병행 검사 가 권장됩니다(Ab는 감염 2개월부터 검출되나 현증 감염을 확정하지 않음).", "aHtml": "<div><strong>HARD (Heartworm-Associated Respiratory Disease)<\/strong>는 감염 3~4개월 후 미성숙 성충이 폐동맥에 도달·사멸하면서 발생하며 천식/알레르기성 기관지염으로 오진되기 쉽습니다. 고양이에서는 단일 검사로 배제할 수 없어 <strong>항원(Ag) + 항체(Ab) 병행 검사<\/strong>가 권장됩니다(Ab는 감염 2개월부터 검출되나 현증 감염을 확정하지 않음). <\/div>", "sub": "", "sources": [{"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "heartworm-associated respiratory disease (HARD)... often misdiagnosed as asthma or allergic bronchitis... both antibody and antigen tests are useful tools and when used together increase the probability of making appropriate diagnostic decisions."}]}, {"tag": "", "q": "AHS 2024 표준 성충구제 프로토콜에서 Melarsomine 3회 투여를 2회보다 우선 권장하는 이유와 일정은?", "qHtml": "<div>AHS 2024 표준 성충구제 프로토콜에서 Melarsomine 3회 투여를 2회보다 우선 권장하는 이유와 일정은?<\/div>", "a": "Day 0 예방약(ML)+Doxycycline 10 mg/kg PO BID 28일 → 1개월 휴약(Day 31–60) → Day 61 1차 Melarsomine 2.5 mg/kg IM → Day 90·91 24시간 간격 2·3차 IM. 2회 투여는 ~90% 사멸에 그치나 3회 투여는 99% 사멸하며 호흡기 합병증(6.5%)과 사망률(<0.01%)을 크게 낮춥니다.", "aHtml": "<div><strong>Day 0<\/strong> 예방약(ML)+Doxycycline 10 mg/kg PO BID 28일 → <strong>1개월 휴약(Day 31–60)<\/strong> → <strong>Day 61<\/strong> 1차 Melarsomine 2.5 mg/kg IM → <strong>Day 90·91<\/strong> 24시간 간격 2·3차 IM. 2회 투여는 <strong>~90%<\/strong> 사멸에 그치나 3회 투여는 <strong>99%<\/strong> 사멸하며 호흡기 합병증(6.5%)과 사망률(&lt;0.01%)을 크게 낮춥니다. <\/div>", "sub": "", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "The two-injection protocol... kills only about 90% of the adult worms. The three-dose alternate protocol... kills 99% of the worms... Post-treatment respiratory complication rate 6.5%, mortality <0.01%."}]}, {"tag": "", "q": "심장사상충 내 공생세균 Wolbachia를 Doxycycline으로 제거할 때 얻는 3가지 임상적 이점은?", "qHtml": "<div>심장사상충 내 공생세균 Wolbachia를 Doxycycline으로 제거할 때 얻는 3가지 임상적 이점은?<\/div>", "a": "① 성충 사멸 시 폐·신장 염증 및 혈전(PTE) 병변 감소 , ② 자충이 모기에 흡혈되어도 새 숙주에서 성충으로 자라지 못하도록 전파 차단 , ③ 암컷 생식력 저하로 자충(MF) 점진적 소실 및 유충(L3/L4) 단계에서의 ML 시너지 효과.", "aHtml": "<div>① 성충 사멸 시 <strong>폐·신장 염증 및 혈전(PTE) 병변 감소<\/strong>, ② 자충이 모기에 흡혈되어도 새 숙주에서 성충으로 자라지 못하도록 <strong>전파 차단<\/strong>, ③ 암컷 생식력 저하로 <strong>자충(MF) 점진적 소실<\/strong> 및 유충(L3/L4) 단계에서의 ML 시너지 효과. <\/div>", "sub": "", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "eliminates Wolbachia... reduces pathology associated with dead heartworms and disrupts heartworm transmission... renders the infective larvae... incapable of development to the adult stage."}, {"source": "Ettinger 9e (Ch. 237)", "loc": "", "excerpt": "Surface proteins on Wolbachia stimulate inflammation and have been identified in the lung, liver, and glomerulus of infected dogs and cats."}]}, {"tag": "", "q": "고양이 심장사상충 치료에서 금기·비권장되는 약물 3가지(성충구제제 포함)와 1차 내과 관리는?", "qHtml": "<div>고양이 심장사상충 치료에서 금기·비권장되는 약물 3가지(성충구제제 포함)와 1차 내과 관리는?<\/div>", "a": "Melarsomine 은 3.5 mg/kg의 저용량에서도 고양이 독성이 보고되어 비권장(금기) 됩니다. 폐 음영이 심해도 이뇨제 는 부적절하며, Aspirin/NSAIDs 도 폐병변 악화 우려로 비권장입니다. 1차 치료는 Prednisolone/Prednisone 점감 요법 (2 mg/kg/일 시작)입니다.", "aHtml": "<div><strong>Melarsomine<\/strong>은 3.5 mg/kg의 저용량에서도 고양이 독성이 보고되어 <strong>비권장(금기)<\/strong>됩니다. 폐 음영이 심해도 <strong>이뇨제<\/strong>는 부적절하며, <strong>Aspirin/NSAIDs<\/strong>도 폐병변 악화 우려로 비권장입니다. 1차 치료는 <strong>Prednisolone/Prednisone 점감 요법<\/strong>(2 mg/kg/일 시작)입니다. <\/div>", "sub": "", "sources": [{"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "melarsomine is not recommended for use in cats... toxic to cats at doses as low as 3.5 mg/kg... Diuretics are inappropriate... Aspirin and other NSAIDs... may exacerbate the parenchymal pulmonary disease."}]}, {"tag": "", "q": "Caval Syndrome(대정맥 증후군, Class 4)의 진단 3징후와 응급 처치 원칙은?", "qHtml": "<div>Caval Syndrome(대정맥 증후군, Class 4)의 진단 3징후와 응급 처치 원칙은?<\/div>", "a": "① 혈색소뇨(hemoglobinuria) , ② 빈혈 , ③ 심박출량 저하 징후 (허약·우측 심부전·우측 수축기 심잡음) + 심초음파상 삼첨판 구멍의 성충( equal signs ) 확인. 내과 치료만으로는 치명적이므로 우측 경정맥 경피적 성충 적출술 이 응급 1차 치료이며, 연속 5회 적출 실패까지 진행합니다.", "aHtml": "<div>① <strong>혈색소뇨(hemoglobinuria)<\/strong>, ② <strong>빈혈<\/strong>, ③ <strong>심박출량 저하 징후<\/strong>(허약·우측 심부전·우측 수축기 심잡음) + 심초음파상 삼첨판 구멍의 성충(<strong>equal signs<\/strong>) 확인. 내과 치료만으로는 치명적이므로 <strong>우측 경정맥 경피적 성충 적출술<\/strong>이 응급 1차 치료이며, 연속 5회 적출 실패까지 진행합니다. <\/div>", "sub": "", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "diagnosed by the constellation of hemoglobinuria, anemia, and clinical signs of reduced cardiac output... usually ends fatally if surgical extraction... is not pursued imminently."}, {"source": "ACVIM 2012 - VIN (Caval Syndrome)", "loc": "", "excerpt": "a cutdown was performed over the right jugular vein... Ishihara forceps were advanced into the right heart... Total of 68 worms were removed."}]}, {"tag": "", "q": "비비소계 'Slow-Kill'(ML+Doxycycline) 요법을 일상적 1차 치료로 권장하지 않는 핵심 근거는?", "qHtml": "<div>비비소계 'Slow-Kill'(ML+Doxycycline) 요법을 일상적 1차 치료로 권장하지 않는 핵심 근거는?<\/div>", "a": "치료 중 호흡기 합병증률이 25~36% 로 높고, 심장내과 의뢰 Caval syndrome 환자의 33% 가 slow-kill 치료 중이었다는 보고가 있습니다. 또한 ML 단독 장기 투여는 성충 95% 제거에 2년 이상 걸리며 내성 계통 선택 위험이 큽니다.", "aHtml": "<div>치료 중 호흡기 합병증률이 <strong>25~36%<\/strong>로 높고, 심장내과 의뢰 <strong>Caval syndrome 환자의 33%<\/strong>가 slow-kill 치료 중이었다는 보고가 있습니다. 또한 ML 단독 장기 투여는 성충 95% 제거에 2년 이상 걸리며 <strong>내성 계통 선택<\/strong> 위험이 큽니다. <\/div>", "sub": "", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "respiratory complication rates range from 25% to 36%... 33% of the patients presented at a cardiology referral practice for caval syndrome were undergoing slow-kill heartworm treatment... Any method utilizing only MLs... is not recommended."}]}], "summary": [{"title": "① 정의 · 생활사 · 병태생리 (개 vs 고양이)", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span> <strong>Heartworm disease (<em>Dirofilaria immitis<\/em>)<\/strong>는 모기를 매개로 전파되는 심폐 사상충 감염증으로, 모기 체내에서 L1→L3로 발육(27°C·습도 80%에서 10~14일, <strong>14°C 이하에서는 발육 정지<\/strong>)한 뒤 흡혈 시 피부 상처로 침입한다(<strong>AHS 2024<\/strong>). 모든 발육 단계에는 그람음성 세포내 공생세균 <strong><em>Wolbachia<\/em><\/strong>가 존재하며, 표면 단백질(WSP)이 숙주의 폐·간·사구체 염증을 강력하게 유발한다. <\/p>\n<div><table>\n<tr><th>구분<\/th><th>개 (Canine)<\/th><th>고양이 (Feline)<\/th><\/tr>\n<tr><td>숙주 적합성<\/td><td>정상 종숙주 (높은 자충 수)<\/td><td>불완전 숙주 (자충 드묾·일시적)<\/td><\/tr>\n<tr><td>성충 수명<\/td><td>5~7년 이상 (자충 보유 최대 7년)<\/td><td>2~4년 (짧음)<\/td><\/tr>\n<tr><td>주요 병태생리<\/td><td>폐동맥 내막염·섬유화→폐고혈압(PH)·우심부전·Caval syndrome<\/td><td>유충 사멸 시 <strong>HARD<\/strong>·성충 1마리 사멸 시에도 치명적 급성 폐손상<\/td><\/tr>\n<tr><td>이소성 기생<\/td><td>상대적으로 드묾<\/td><td>체강·체동맥·CNS 이소성 기생 비율 높음<\/td><\/tr>\n<\/table><\/div>\n<p><span>개 전용<\/span> 성충 수보다 <strong>운동·활동량<\/strong>이 폐혈관 병변과 혈전색전증(PTE) 중증도를 더 크게 좌우한다(<strong>AHS 2024<\/strong>: 50마리+운동제한 개가 14마리+활동 허용 개보다 병변이 경미). 중형견 기준 <strong>40마리 초과<\/strong> 시 대정맥 증후군 위험이 급증한다(<strong>노랑 심장책 Ch. 40<\/strong>). <\/p>\n<p><span>고양이 전용<\/span> 보호소 부검 조사 기준 고양이 성충 감염률은 같은 지역 미예방 개의 <strong>5~15%<\/strong> 수준이며, 성충 진단 고양이의 약 <strong>25%는 실내 묘<\/strong>였다(<strong>AHS Feline 2020<\/strong>). <\/p><\/div>", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "maturation of larvae ceases at temperatures below 57°F (14°C)... Wolbachia surface protein (WSP) induces a specific IgG response... contribute to pulmonary and renal inflammation."}, {"source": "Ettinger 9e (Ch. 237)", "loc": "", "excerpt": "Wolbachia promotes worm growth and survival but is harmful to the infected host and contributes to disease."}, {"source": "노랑 심장책 (Ch. 40)", "loc": "", "excerpt": "burden of more than 40 worms is associated with higher risk for caval syndrome..."}, {"source": "Nelson & Couto 6e (14 Infectious Diseases)", "loc": "", "excerpt": "commercially available assays for the detection of antigens of Dirofilaria immitis... Dirofilaria imitis prevention"}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "prevalence of adult heartworm infections at 5% to 15% of the rate in unprotected dogs... approximately 25% of cats diagnosed with adult heartworms were considered indoor cats."}]}, {"title": "② 임상증상 · 중증도 분류 · 감별진단", "bodyHtml": "<div>\n<p><span>개 전용<\/span> AHS 2024 임상 중증도 4단계 분류:<\/p>\n<div><table>\n<tr><th>등급<\/th><th>임상증상<\/th><\/tr>\n<tr><td>Class 1 (Mild)<\/td><td>무증상 또는 경미한 간헐적 기침<\/td><\/tr>\n<tr><td>Class 2 (Moderate)<\/td><td>기침, 운동불내성, 비정상 폐음<\/td><\/tr>\n<tr><td>Class 3 (Severe)<\/td><td>호흡곤란, 비정상 심음/폐음, 간비대, 실신, 복수, 사망<\/td><\/tr>\n<tr><td>Class 4 (Caval)<\/td><td>급성 허약·기력저하, 혈색소혈증, 혈색소뇨<\/td><\/tr>\n<\/table><\/div>\n<p><span>고양이 전용<\/span> 고양이는 만성 호흡기 증상(빈호흡·간헐적 기침), 식이와 무관한 <strong>간헐적 구토<\/strong>를 보일 수 있으며, 급성기에는 호흡곤란·운동실조·발작·실신·<strong>돌연사<\/strong>로 발현한다. 감별진단으로 고양이 천식, <em>Toxocara cati<\/em>, <em>Aelurostrongylus<\/em> 폐충 감염을 반드시 배제한다(<strong>AHS Feline 2020<\/strong>). <\/p><\/div>", "sources": [{"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "Intermittent vomiting unrelated to eating is reported frequently... Infection with Toxocara cati and Aelurostrongylus species can cause similar radiographic patterns."}]}, {"title": "③ 진단 기준 · 검사 한계 · 영상 알고리즘", "bodyHtml": "<div>\n<p><span>개 전용<\/span> <strong>연례 Ag + MF 병행 검사<\/strong>(7개월령 이상). 항원 검사는 주로 성숙 암컷 생식관 당단백을 검출(감염 후 ~5개월, 특이도 ≈100%)하며, 미검출 시 ‘negative’ 대신 <strong>NAD (No Antigen Detected)<\/strong>로 기록한다. 모든 Ag 양성 결과는 치료 전 <strong>① MF 검사 ② 다른 플랫폼 재검사 ③ 심초음파 성충 확인<\/strong> 중 하나로 반드시 확진한다. <\/p>\n<p><span>개·고양이 공통<\/span> <strong>Modified Knott 검사<\/strong>(EDTA 혈액 1 mL + 2% formalin 9 mL): <em>D. immitis<\/em> MF는 <strong>295~325 μm<\/strong>·뾰족한 두부, 비병원성 <em>Acanthocheilonema reconditum<\/em>은 250~288 μm·둔한 두부·굽은 꼬리로 감별한다. <strong>혈청 열처리(104°C 10분)<\/strong>는 Ag-Ab 복합체 해리에 유효하나 다른 항체 검사 방해 및 교차반응(<em>D. repens<\/em>, <em>A. vasorum<\/em>, <em>Spirocerca lupi<\/em>) 가능성 때문에 <strong>일상적 선별검사로는 비권장<\/strong>된다. <\/p>\n<p><span>개·고양이 공통<\/span> <strong>흉부 방사선<\/strong>: 후엽 폐동맥의 확장·굴곡·절단(truncation), 우심 종대(reverse D). <strong>심초음파/POCUS<\/strong>: 에코가 높은 두 줄의 평행선(<strong>equal signs<\/strong>)이 live adult worm의 특징적 소견이며, 삼첨판 구멍의 성충 + 혈색소뇨 시 Caval syndrome을 확진한다. <\/p><\/div>", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "negative test result should be interpreted and documented more accurately as no antigen detected (NAD)... all positive antigen tests should be confirmed through additional testing."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "microfilariae of Dirofilaria immitis are 295 to 325 microns (μm) long and have tapered heads... routine heating of blood samples IS NOT PRESENTLY RECOMMENDED."}, {"source": "IDEXX 10. heartworm-kr.pdf", "loc": "", "excerpt": "Heartworm Ag by ELISA with Heat Treatment -C/F (TAT 4-6일)"}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "body wall of adult heartworms is highly echogenic and produces distinctive, short parallel-sided images with the appearance of 'equal signs'."}, {"source": "노랑 심장책 (Ch. 40)", "loc": "", "excerpt": "RV flow obstruction caused by the mass of worms, combined with TR and preexisting PH"}]}, {"title": "④ 치료 프로토콜 (개 AHS 2024 · 고양이 내과 · 응급 적출)", "bodyHtml": "<div>\n<p><span>개 전용<\/span> <strong>AHS 2024 표준 3회 Melarsomine 프로토콜<\/strong> (총 16~18주, 엄격한 케이지 휴식 필수):<\/p>\n<div><table>\n<tr><th>시점<\/th><th>처치 핵심<\/th><\/tr>\n<tr><td>Day 0<\/td><td>예방약(ML) 개시(MF+ 시 항히스타민·스테로이드 전처치, 8시간 관찰) + <strong>Doxycycline 10 mg/kg PO BID 28일<\/strong> + 모기 기피/살충제 + 활동제한 시작 (+ 유증상 시 Prednisone 점감)<\/td><\/tr>\n<tr><td>Day 31–60<\/td><td><strong>1개월 휴약기<\/strong> (Doxycycline 종료 후 대기)<\/td><\/tr>\n<tr><td>Day 61<\/td><td>ML + <strong>1차 Melarsomine 2.5 mg/kg 깊은 요추 근육(L3–L5) IM<\/strong> + 진통제 + <strong>Prednisone 0.5 mg/kg BID(1주)→SID(2주)→EOD(3–4주)<\/strong><\/td><\/tr>\n<tr><td>Day 90 &amp; 91<\/td><td><strong>2·3차 Melarsomine 2.5 mg/kg IM (24시간 간격, 반대편 근육)<\/strong> + Prednisone 점감 + <strong>6~8주 엄격 케이지 휴식<\/strong><\/td><\/tr>\n<tr><td>Day 120 / 365<\/td><td>Day 120 Modified Knott MF 확인 / Day 365(최종 주사 9개월 후) Ag+MF 확인(미소실 시 Doxy 28일+Melarsomine 2회 재치료)<\/td><\/tr>\n<\/table><\/div>\n<p><span>개 전용<\/span> <strong>중단 시 재개 원칙<\/strong>(예방약 지속 투여 전제): Doxycycline 완료 후 1차 Melarsomine 지연 시 <strong>6개월 이내면 Doxy 재투여 불필요<\/strong>. 1차 완료 후 2·3차 지연 시 <strong>최대 6개월 대기 가능<\/strong>하나, 재개 시 2·3차는 반드시 <strong>24시간 간격<\/strong>으로 투여한다(<strong>AHS 2024<\/strong>). Doxycycline GI 부작용 시 7.5→5 mg/kg BID 감량, 대체약으로 <strong>Minocycline<\/strong> 가능. <\/p>\n<p><span>고양이 전용<\/span> <strong>Melarsomine 비권장(금기)<\/strong>(3.5 mg/kg에서도 독성). 무증상자는 6~12개월 간격 모니터링하며 자연 치유를 기대할 수 있다. 폐병변 또는 유증상 시 <strong>Prednisolone/Prednisone 2 mg/kg/일 시작<\/strong>해 2주에 걸쳐 0.5 mg/kg EOD로 점감 후 추가 2주 뒤 중단. 급성 쇼크 시 IV 스테로이드·수액·기관지확장제·산소 공급(<strong>이뇨제·Aspirin/NSAIDs 비권장<\/strong>). <\/p>\n<p><span>개·고양이 공통<\/span> <strong>예방약(ML) &amp; 벡터 제어<\/strong>: 연중 월 1회(또는 개 SR 주사제 6/12개월) 투여. <strong>내성 계통(JYD-34 등)<\/strong> 우려로 개에서는 Moxidectin이 상대적으로 높은 방어율을 보이며, 국소 모기 기피/살충제(permethrin 등, <strong>고양이 금지<\/strong>) 및 isoxazoline 병용이 전파 차단에 유리하다. <strong>DEET는 개 사용 금지<\/strong>. <\/p><\/div>", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "no need to repeat doxycycline until 6 months has passed... delay the second and third injections for up to 6 months. However, the second and third injections MUST be given within a 24-hour period."}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "empirical oral regimen is 2 mg/kg body weight/day, declining gradually to 0.5 mg/kg every other day by 2 weeks... Diuretics are inappropriate... melarsomine is not recommended."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "moxidectin-containing products providing the highest levels of documented efficacy against resistant isolates... NOT recommended to use DEET on dogs."}]}, {"title": "⑤ 합병증(PTE·Caval·마취) · 예후 · 임상 포인트", "bodyHtml": "<div>\n<p><span>개 전용<\/span> <strong>성충구제 후 PTE<\/strong>는 주사 후 보통 <strong>7~10일<\/strong>(빠르면 5일, 늦으면 4주)에 미열·기침·객혈·우심부전 악화로 나타난다. 예방적 <strong>Aspirin은 권고되지 않으며<\/strong>, 엄격한 활동제한 + Prednisone 점감이 핵심이다. 비비소계 <strong>Slow-kill(ML+Doxy)<\/strong>은 합병증 25~36% 및 Caval syndrome 위험 때문에 아나필락시스 이력·기대여명 제한 등 예외 상황에서만 제한적으로 고려한다.<\/p>\n<p><span>개·고양이 공통<\/span> <strong>Caval Syndrome 응급 적출<\/strong>: 우측 외경정맥 접근으로 경정맥 절개 후 flexible/rigid alligator forceps(또는 Ishihara forceps/snare)를 투시·심초음파 유도 하에 삽입해 연속 5회 이상 적출되지 않을 때까지 제거한다. 성공 직후 심잡음이 약화·소실되며 혈색소뇨는 <strong>12~24시간 내 소실<\/strong>된다. <\/p>\n<p><span>개 전용<\/span> <strong>마취 주의사항<\/strong>(<strong>VIN Anesthesia<\/strong>): Class 1~2 무증상/경증 개는 선택적 수술(중성화 등)의 주술기 합병증 증가가 보고되지 않았으나, 진행성 질환 개는 수술을 <strong>성충구제 후 6개월<\/strong>로 연기한다. 전처치 시 심혈관 억제가 적은 <strong>opioid + midazolam/diazepam<\/strong>을 선호하며, 저혈압을 유발하는 <strong>acepromazine 및 Telazol은 피한다<\/strong>. <\/p><\/div>", "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "continue to be passed until worms can no longer be retrieved for five consecutive passes... within 12 to 24 hours hemoglobinuria should disappear."}, {"source": "ACVIM 2012 - VIN (Caval Syndrome)", "loc": "", "excerpt": "avoidance of volatile anesthesia is desirable... TIVA using injectable drugs that are short-acting"}, {"source": "VIN Anesthesia (Heartworm)", "loc": "", "excerpt": "Avoid acepromazine and Telazol... Fentanyl 4 ug/kg + diazepam (or midazolam) 0.1 mg/kg IV"}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "no increase in perioperative complications in heartworm-positive dogs with no to mild clinical signs... postponed in dogs exhibiting signs of more advanced disease."}]}, {"title": "⑥ 참고 교과서 · 가이드라인 출처 (8종 교차 검증)", "bodyHtml": "<div>\n<ul>\n<li><strong>Nelson &amp; Couto 6e<\/strong> — <code>14 Infectious Diseases.pdf<\/code> (6.19 MB, 직접 열람)<\/li>\n<li><strong>Ettinger 9e<\/strong> — <code>237_-Heartworm_Disease_in_Dogs_and_Cats.pdf<\/code> (3.58 MB, 직접 열람)<\/li>\n<li><strong>AHS Canine Guidelines (2024)<\/strong> — <code>AHS_Canine_Heartworm Guidelines (2024).pdf<\/code> (7.15 MB, 직접 열람)<\/li>\n<li><strong>AHS Feline Guidelines (2020)<\/strong> — <code>AHS_Feline HW (2020).pdf<\/code> (4.10 MB, 직접 열람)<\/li>\n<li><strong>노랑 심장책 Ch. 40<\/strong> — <code>노랑 심장책-40. Heartworm Disease.00057.pdf<\/code> (4.82 MB, 직접 열람)<\/li>\n<li><strong>IDEXX Korea<\/strong> — <code>10. heartworm-kr.pdf<\/code> (4.16 MB, 직접 열람)<\/li>\n<li><strong>ACVIM 2012 (VIN)<\/strong> — <code>Treating the Final Stage of Heartworm Disease_ Caval Syndrome - ACVIM 2012 - VIN.pdf<\/code> (0.20 MB, 직접 열람)<\/li>\n<li><strong>VIN Anesthesia<\/strong> — <code>Anesthesia for the Dog with Heartworm Disease - Veterinary Anesthesia Update - VIN.pdf<\/code> (0.33 MB, 직접 열람)<\/li>\n<\/ul>\n<p>※ 본 회차의 핵심 참고 교과서 및 가이드라인 8종은 모두 10 MB 이하로 직접 전문 열람·교차 검증을 완료했습니다.<\/p><\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 01 / 10", "title": "핵심 개요 · 개 vs 고양이", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>병원체<\/strong>: <em>Dirofilaria immitis<\/em> (공생세균 <em>Wolbachia<\/em> 동반)<\/li><li><strong>개(정상 숙주)<\/strong>: 수명 5~7년+, 자충 풍부, 폐고혈압·Caval<\/li><li><strong>고양이(불완전 숙주)<\/strong>: 수명 2~4년, 자충 극히 드묾, HARD·돌연사<\/li><li><strong>전파 조건<\/strong>: 모기 체내 발육은 14°C 이하 정지(실내 묘도 25% 감염)<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 01 / 10", "title": "핵심 개요 · 개 vs 고양이", "bodyHtml": "<div>\n<div><ul><li><strong>병원체<\/strong>: <em>Dirofilaria immitis<\/em> (공생세균 <em>Wolbachia<\/em> 동반)<\/li><li><strong>개(정상 숙주)<\/strong>: 수명 5~7년+, 자충 풍부, 폐고혈압·Caval<\/li><li><strong>고양이(불완전 숙주)<\/strong>: 수명 2~4년, 자충 극히 드묾, HARD·돌연사<\/li><li><strong>전파 조건<\/strong>: 모기 체내 발육은 14°C 이하 정지(실내 묘도 25% 감염)<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 02 / 10", "title": "개 vs 고양이 병태생리 핵심", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>개<\/strong>: 폐동맥 내막염→근층 비대→섬유화→폐고혈압(PH)<\/li><li><strong>개 중증도 결정<\/strong>: 성충 수보다 <strong>활동량<\/strong>이 폐병변 좌우<\/li><li><strong>고양이 HARD<\/strong>: 미성숙 성충 사멸(3~4개월)만으로 소폐동맥 비대<\/li><li><strong>고양이 성충 사멸<\/strong>: 1마리 죽어도 치명적 급성 폐손상 가능<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 02 / 10", "title": "개 vs 고양이 병태생리 핵심", "bodyHtml": "<div>\n<div><ul><li><strong>개<\/strong>: 폐동맥 내막염→근층 비대→섬유화→폐고혈압(PH)<\/li><li><strong>개 중증도 결정<\/strong>: 성충 수보다 <strong>활동량<\/strong>이 폐병변 좌우<\/li><li><strong>고양이 HARD<\/strong>: 미성숙 성충 사멸(3~4개월)만으로 소폐동맥 비대<\/li><li><strong>고양이 성충 사멸<\/strong>: 1마리 죽어도 치명적 급성 폐손상 가능<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 03 / 10", "title": "임상증상 & Class 1–4", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Class 1<\/strong>: 무증상 / 경미한 기침<\/li><li><strong>Class 2<\/strong>: 기침, 운동불내성, 이상 폐음<\/li><li><strong>Class 3<\/strong>: 호흡곤란, 간비대, 실신, 복수<\/li><li><strong>Class 4 (Caval)<\/strong>: 급성 허약, 빈혈, <strong>혈색소뇨<\/strong><\/li><li><strong>고양이<\/strong>: 빈호흡, 기침, 식이 무관 <strong>구토<\/strong>, 돌연사<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 03 / 10", "title": "임상증상 & Class 1–4", "bodyHtml": "<div>\n<div><ul><li><strong>Class 1<\/strong>: 무증상 / 경미한 기침<\/li><li><strong>Class 2<\/strong>: 기침, 운동불내성, 이상 폐음<\/li><li><strong>Class 3<\/strong>: 호흡곤란, 간비대, 실신, 복수<\/li><li><strong>Class 4 (Caval)<\/strong>: 급성 허약, 빈혈, <strong>혈색소뇨<\/strong><\/li><li><strong>고양이<\/strong>: 빈호흡, 기침, 식이 무관 <strong>구토<\/strong>, 돌연사<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 04 / 10", "title": "진단 전략: 개 vs 고양이", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>개(7개월령+)<\/strong>: 매년 <strong>Ag + MF 동시 검사<\/strong><\/li><li><strong>Ag 음성 표기<\/strong>: negative 대신 <strong>NAD<\/strong> 기록<\/li><li><strong>고양이<\/strong>: <strong>Ag + Ab 병행<\/strong> (단일 검사 배제 불가)<\/li><li><strong>Ab 한계<\/strong>: 감염 2개월부터 양성이지만 현증 확정 아님<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 04 / 10", "title": "진단 전략: 개 vs 고양이", "bodyHtml": "<div>\n<div><ul><li><strong>개(7개월령+)<\/strong>: 매년 <strong>Ag + MF 동시 검사<\/strong><\/li><li><strong>Ag 음성 표기<\/strong>: negative 대신 <strong>NAD<\/strong> 기록<\/li><li><strong>고양이<\/strong>: <strong>Ag + Ab 병행<\/strong> (단일 검사 배제 불가)<\/li><li><strong>Ab 한계<\/strong>: 감염 2개월부터 양성이지만 현증 확정 아님<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 05 / 10", "title": "Modified Knott & 열처리 주의", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Modified Knott<\/strong>: <em>D. immitis<\/em> 295~325 μm (뾰족 두부) vs <em>A. reconditum<\/em> 250~288 μm (굽은 꼬리)<\/li><li><strong>Ag-Ab 복합체<\/strong>: 보호소 개 5.2~7.7% 위음성 보고<\/li><li><strong>열처리(104°C)<\/strong>: 일상 선별검사 <strong>비권장<\/strong>, 불일치 의심 시만 고려<\/li><li><strong>교차반응 주의<\/strong>: <em>D. repens<\/em>, <em>A. vasorum<\/em>, <em>S. lupi<\/em><\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 05 / 10", "title": "Modified Knott & 열처리 주의", "bodyHtml": "<div>\n<div><ul><li><strong>Modified Knott<\/strong>: <em>D. immitis<\/em> 295~325 μm (뾰족 두부) vs <em>A. reconditum<\/em> 250~288 μm (굽은 꼬리)<\/li><li><strong>Ag-Ab 복합체<\/strong>: 보호소 개 5.2~7.7% 위음성 보고<\/li><li><strong>열처리(104°C)<\/strong>: 일상 선별검사 <strong>비권장<\/strong>, 불일치 의심 시만 고려<\/li><li><strong>교차반응 주의<\/strong>: <em>D. repens<\/em>, <em>A. vasorum<\/em>, <em>S. lupi<\/em><\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 06 / 10", "title": "영상 진단 포인트", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>흉부 방사선<\/strong>: 후엽 폐동맥 확장·굴곡·절단, 우심 종대(reverse D)<\/li><li><strong>고양이 방사선<\/strong>: 병변이 가역적일 수 있으며 정상 소견도 흔함<\/li><li><strong>심초음파/POCUS<\/strong>: 고에코 평행선(<strong>equal signs<\/strong>)<\/li><li><strong>Caval 확진<\/strong>: 삼첨판 구멍 성충 + 혈색소뇨 + 저심박출<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 06 / 10", "title": "영상 진단 포인트", "bodyHtml": "<div>\n<div><ul><li><strong>흉부 방사선<\/strong>: 후엽 폐동맥 확장·굴곡·절단, 우심 종대(reverse D)<\/li><li><strong>고양이 방사선<\/strong>: 병변이 가역적일 수 있으며 정상 소견도 흔함<\/li><li><strong>심초음파/POCUS<\/strong>: 고에코 평행선(<strong>equal signs<\/strong>)<\/li><li><strong>Caval 확진<\/strong>: 삼첨판 구멍 성충 + 혈색소뇨 + 저심박출<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 07 / 10", "title": "AHS 2024 개 표준 치료", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Day 0<\/strong>: ML + <strong>Doxycycline 10 mg/kg BID 28일<\/strong> + 활동제한<\/li><li><strong>Day 31–60<\/strong>: 1개월 휴약기<\/li><li><strong>Day 61<\/strong>: 1차 Melarsomine 2.5 mg/kg IM + Pred 점감<\/li><li><strong>Day 90·91<\/strong>: 2·3차 IM (24h 간격) + <strong>6~8주 케이지 휴식<\/strong><\/li><li><strong>효율<\/strong>: 99% 사멸, 합병증 6.5%, 사망률 &lt;0.01%<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 07 / 10", "title": "AHS 2024 개 표준 치료", "bodyHtml": "<div>\n<div><ul><li><strong>Day 0<\/strong>: ML + <strong>Doxycycline 10 mg/kg BID 28일<\/strong> + 활동제한<\/li><li><strong>Day 31–60<\/strong>: 1개월 휴약기<\/li><li><strong>Day 61<\/strong>: 1차 Melarsomine 2.5 mg/kg IM + Pred 점감<\/li><li><strong>Day 90·91<\/strong>: 2·3차 IM (24h 간격) + <strong>6~8주 케이지 휴식<\/strong><\/li><li><strong>효율<\/strong>: 99% 사멸, 합병증 6.5%, 사망률 &lt;0.01%<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 08 / 10", "title": "고양이 내과 관리 & 금기", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Melarsomine<\/strong>: 3.5 mg/kg에서도 독성 → <strong>비권장(금기)<\/strong><\/li><li><strong>무증상<\/strong>: 6~12개월 추적하며 자연 치유 대기 가능<\/li><li><strong>유증상/폐병변<\/strong>: Prednisolone 2 mg/kg/일 → 점감<\/li><li><strong>급성기<\/strong>: O<sub>2<\/sub>, IV 스테로이드, 기관지확장제 (<strong>이뇨제·Aspirin 비권장<\/strong>)<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 08 / 10", "title": "고양이 내과 관리 & 금기", "bodyHtml": "<div>\n<div><ul><li><strong>Melarsomine<\/strong>: 3.5 mg/kg에서도 독성 → <strong>비권장(금기)<\/strong><\/li><li><strong>무증상<\/strong>: 6~12개월 추적하며 자연 치유 대기 가능<\/li><li><strong>유증상/폐병변<\/strong>: Prednisolone 2 mg/kg/일 → 점감<\/li><li><strong>급성기<\/strong>: O<sub>2<\/sub>, IV 스테로이드, 기관지확장제 (<strong>이뇨제·Aspirin 비권장<\/strong>)<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 09 / 10", "title": "Caval Syndrome & Slow-Kill 주의", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>Caval 응급 적출<\/strong>: 우측 경정맥 경피적 제거(연속 5회 무적출까지)<\/li><li><strong>성공 지표<\/strong>: 혈색소뇨 <strong>12~24시간 내 소실<\/strong><\/li><li><strong>Slow-Kill 한계<\/strong>: 호흡기 합병증 25~36%<\/li><li><strong>중요 경고<\/strong>: 의뢰 Caval 환자의 <strong>33%가 Slow-kill 중<\/strong>이었음<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 09 / 10", "title": "Caval Syndrome & Slow-Kill 주의", "bodyHtml": "<div>\n<div><ul><li><strong>Caval 응급 적출<\/strong>: 우측 경정맥 경피적 제거(연속 5회 무적출까지)<\/li><li><strong>성공 지표<\/strong>: 혈색소뇨 <strong>12~24시간 내 소실<\/strong><\/li><li><strong>Slow-Kill 한계<\/strong>: 호흡기 합병증 25~36%<\/li><li><strong>중요 경고<\/strong>: 의뢰 Caval 환자의 <strong>33%가 Slow-kill 중<\/strong>이었음<\/li><\/ul><\/div>\n<\/div>"}, {"kicker": "SLIDE 10 / 10", "title": "예방 · 마취 · 중단 재개", "bodyHtml": "<div>\n<div>\n<div><ul><li><strong>지연 시 재개<\/strong>: Doxy 후 6개월 내 1차 가능 / 2·3차는 최대 6개월 대기(단 24h 간격 필수)<\/li><li><strong>내성 대응<\/strong>: 연중 ML(Moxidectin 우위) + 개 모기 기피/살충제 (<strong>DEET 금지<\/strong>)<\/li><li><strong>마취<\/strong>: Class 1~2 선택수술 안전 / Acepromazine·Telazol <strong>회피<\/strong><\/li><li><strong>선호 전처치<\/strong>: Opioid + Midazolam/Diazepam<\/li><\/ul><\/div>\n<\/div>\n<\/div>"}, {"kicker": "SLIDE 10 / 10", "title": "예방 · 마취 · 중단 재개", "bodyHtml": "<div>\n<div><ul><li><strong>지연 시 재개<\/strong>: Doxy 후 6개월 내 1차 가능 / 2·3차는 최대 6개월 대기(단 24h 간격 필수)<\/li><li><strong>내성 대응<\/strong>: 연중 ML(Moxidectin 우위) + 개 모기 기피/살충제 (<strong>DEET 금지<\/strong>)<\/li><li><strong>마취<\/strong>: Class 1~2 선택수술 안전 / Acepromazine·Telazol <strong>회피<\/strong><\/li><li><strong>선호 전처치<\/strong>: Opioid + Midazolam/Diazepam<\/li><\/ul><\/div>\n<\/div>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Heartworm Disease 핵심 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 660\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<style>\n      .t-h{font:700 15px -apple-system,sans-serif;fill:#fff}\n      .t-s{font:600 11.5px -apple-system,sans-serif;fill:#1e293b}\n      .t-b{font:500 10.2px -apple-system,sans-serif;fill:#334155}\n      .t-k{font:700 10.2px -apple-system,sans-serif;fill:#0f766e}\n      .t-w{font:700 10.2px -apple-system,sans-serif;fill:#b91c1c}\n    <\/style>\n<\/defs>\n<rect fill=\"#f8fafc\" height=\"660\" rx=\"16\" width=\"360\"><\/rect>\n<rect fill=\"#0f766e\" height=\"62\" rx=\"16\" width=\"360\" x=\"0\" y=\"0\"><\/rect>\n<rect fill=\"#0f766e\" height=\"20\" width=\"360\" x=\"0\" y=\"42\"><\/rect>\n<text class=\"t-h\" x=\"18\" y=\"29\">Heartworm Disease (D. immitis)<\/text>\n<text fill=\"#ccfbf1\" font-family=\"-apple-system,sans-serif\" font-size=\"10.5\" x=\"18\" y=\"49\">감염 · 개/고양이 비교 · AHS 2024 · HARD · Caval Syndrome<\/text>\n<rect fill=\"#e0f2fe\" height=\"148\" rx=\"12\" stroke=\"#0284c7\" stroke-width=\"1.2\" width=\"161\" x=\"14\" y=\"76\"><\/rect>\n<text class=\"t-s\" fill=\"#0369a1\" x=\"26\" y=\"96\">개 (Canine)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"116\">• 정상 숙주 · 성충 5~7년+<\/text>\n<text class=\"t-b\" x=\"26\" y=\"133\">• 자충(MF) 풍부 · 6~9개월<\/text>\n<text class=\"t-b\" x=\"26\" y=\"150\">• 진단: 연례 Ag + MF 병행<\/text>\n<text class=\"t-b\" x=\"26\" y=\"167\">• 병변: 폐고혈압·Caval (&gt;40마리)<\/text>\n<text class=\"t-k\" x=\"26\" y=\"184\">• 활동량이 병변 중증도 좌우<\/text>\n<text class=\"t-b\" x=\"26\" y=\"201\">• 3회 Melarsomine → 99% 사멸<\/text>\n<rect fill=\"#fce7f3\" height=\"148\" rx=\"12\" stroke=\"#db2777\" stroke-width=\"1.2\" width=\"161\" x=\"185\" y=\"76\"><\/rect>\n<text class=\"t-s\" fill=\"#be185d\" x=\"197\" y=\"96\">고양이 (Feline)<\/text>\n<text class=\"t-b\" x=\"197\" y=\"116\">• 불완전 숙주 · 수명 2~4년<\/text>\n<text class=\"t-b\" x=\"197\" y=\"133\">• MF 극히 드묾 (195~228일)<\/text>\n<text class=\"t-b\" x=\"197\" y=\"150\">• 진단: Ag + Ab 병행 필수<\/text>\n<text class=\"t-b\" x=\"197\" y=\"167\">• HARD: 3~4개월 유충 사멸<\/text>\n<text class=\"t-w\" x=\"197\" y=\"184\">• Melarsomine 금기 (3.5 mg/kg 독성)<\/text>\n<text class=\"t-b\" x=\"197\" y=\"201\">• 1차: Prednisolone 점감<\/text>\n<rect fill=\"#ffffff\" height=\"152\" rx=\"12\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" width=\"332\" x=\"14\" y=\"238\"><\/rect>\n<text class=\"t-s\" x=\"26\" y=\"259\">AHS 2024 개 표준 치료 타임라인 (총 16~18주)<\/text>\n<line stroke=\"#0f766e\" stroke-linecap=\"round\" stroke-width=\"3\" x1=\"34\" x2=\"326\" y1=\"292\" y2=\"292\"><\/line>\n<circle cx=\"38\" cy=\"292\" fill=\"#0f766e\" r=\"7\"><\/circle><text class=\"t-k\" x=\"24\" y=\"313\">D0<\/text><text class=\"t-b\" x=\"18\" y=\"327\">ML+Doxy<\/text><text class=\"t-b\" x=\"20\" y=\"340\">28일<\/text>\n<circle cx=\"105\" cy=\"292\" fill=\"#64748b\" r=\"7\"><\/circle><text class=\"t-b\" x=\"86\" y=\"313\">D31–60<\/text><text class=\"t-b\" x=\"89\" y=\"327\">휴약기<\/text>\n<circle cx=\"174\" cy=\"292\" fill=\"#d97706\" r=\"7\"><\/circle><text class=\"t-k\" x=\"160\" y=\"313\">D61<\/text><text class=\"t-b\" x=\"152\" y=\"327\">1차 IM<\/text><text class=\"t-b\" x=\"150\" y=\"340\">+Pred<\/text>\n<circle cx=\"242\" cy=\"292\" fill=\"#dc2626\" r=\"7\"><\/circle><text class=\"t-w\" x=\"220\" y=\"313\">D90·91<\/text><text class=\"t-b\" x=\"216\" y=\"327\">2·3차 IM<\/text><text class=\"t-b\" x=\"215\" y=\"340\">6–8주 제한<\/text>\n<circle cx=\"318\" cy=\"292\" fill=\"#0284c7\" r=\"7\"><\/circle><text class=\"t-k\" x=\"296\" y=\"313\">D120/365<\/text><text class=\"t-b\" x=\"293\" y=\"327\">MF/Ag<\/text><text class=\"t-b\" x=\"295\" y=\"340\">재검사<\/text>\n<rect fill=\"#ecfdf5\" height=\"27\" rx=\"6\" width=\"308\" x=\"26\" y=\"352\"><\/rect>\n<text class=\"t-k\" x=\"36\" y=\"369\">호흡기 합병증 6.5% · 사망률 &lt;0.01% (2회 투여 90% vs 3회 99%)<\/text>\n<rect fill=\"#fef2f2\" height=\"106\" rx=\"12\" stroke=\"#fca5a5\" stroke-width=\"1.2\" width=\"332\" x=\"14\" y=\"404\"><\/rect>\n<text class=\"t-w\" x=\"26\" y=\"425\">응급 &amp; 주의 경고 (Class 4 Caval · Slow-Kill · 금기)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"445\">• Caval 3징후: 혈색소뇨 + 빈혈 + 저심박출 (+ 삼첨판 equal signs)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"463\">• 응급 적출: 우측 경정맥 경피적 제거 (연속 5회 무적출까지)<\/text>\n<text class=\"t-w\" x=\"26\" y=\"481\">• Slow-Kill 경고: 합병증 25~36% · Caval 의뢰 33%가 Slow-kill 중<\/text>\n<text class=\"t-b\" x=\"26\" y=\"499\">• 비권장: Aspirin/NSAIDs (개·고양이), 이뇨제 (고양이), DEET (개)<\/text>\n<rect fill=\"#f1f5f9\" height=\"118\" rx=\"12\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" width=\"332\" x=\"14\" y=\"524\"><\/rect>\n<text class=\"t-s\" x=\"26\" y=\"545\">핵심 진단 &amp; 마취 포인트<\/text>\n<text class=\"t-b\" x=\"26\" y=\"565\">• Modified Knott: D. immitis 295~325 μm (뾰족 두부)<\/text>\n<text class=\"t-b\" x=\"26\" y=\"583\">• Ag-Ab 복합체 위음성 5.2~7.7% → 열처리 일상 선별 비권장<\/text>\n<text class=\"t-b\" x=\"26\" y=\"601\">• Class 1~2 선택수술 안전 / 진행성 질환은 구제 6개월 후 연기<\/text>\n<text class=\"t-k\" x=\"26\" y=\"619\">• 마취 전처치: Opioid + Midazolam (Acepromazine·Telazol 회피)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "maturation of larvae ceases at temperatures below 57°F (14°C)... Wolbachia surface protein (WSP) induces a specific IgG response... contribute to pulmonary and renal inflammation."}, {"source": "Ettinger 9e (Ch. 237)", "loc": "", "excerpt": "Wolbachia promotes worm growth and survival but is harmful to the infected host and contributes to disease."}, {"source": "노랑 심장책 (Ch. 40)", "loc": "", "excerpt": "burden of more than 40 worms is associated with higher risk for caval syndrome..."}, {"source": "Nelson & Couto 6e (14 Infectious Diseases)", "loc": "", "excerpt": "commercially available assays for the detection of antigens of Dirofilaria immitis... Dirofilaria imitis prevention"}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "prevalence of adult heartworm infections at 5% to 15% of the rate in unprotected dogs... approximately 25% of cats diagnosed with adult heartworms were considered indoor cats."}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "Intermittent vomiting unrelated to eating is reported frequently... Infection with Toxocara cati and Aelurostrongylus species can cause similar radiographic patterns."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "negative test result should be interpreted and documented more accurately as no antigen detected (NAD)... all positive antigen tests should be confirmed through additional testing."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "microfilariae of Dirofilaria immitis are 295 to 325 microns (μm) long and have tapered heads... routine heating of blood samples IS NOT PRESENTLY RECOMMENDED."}, {"source": "IDEXX 10. heartworm-kr.pdf", "loc": "", "excerpt": "Heartworm Ag by ELISA with Heat Treatment -C/F (TAT 4-6일)"}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "body wall of adult heartworms is highly echogenic and produces distinctive, short parallel-sided images with the appearance of 'equal signs'."}, {"source": "노랑 심장책 (Ch. 40)", "loc": "", "excerpt": "RV flow obstruction caused by the mass of worms, combined with TR and preexisting PH"}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "no need to repeat doxycycline until 6 months has passed... delay the second and third injections for up to 6 months. However, the second and third injections MUST be given within a 24-hour period."}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "empirical oral regimen is 2 mg/kg body weight/day, declining gradually to 0.5 mg/kg every other day by 2 weeks... Diuretics are inappropriate... melarsomine is not recommended."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "moxidectin-containing products providing the highest levels of documented efficacy against resistant isolates... NOT recommended to use DEET on dogs."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "continue to be passed until worms can no longer be retrieved for five consecutive passes... within 12 to 24 hours hemoglobinuria should disappear."}, {"source": "ACVIM 2012 - VIN (Caval Syndrome)", "loc": "", "excerpt": "avoidance of volatile anesthesia is desirable... TIVA using injectable drugs that are short-acting"}, {"source": "VIN Anesthesia (Heartworm)", "loc": "", "excerpt": "Avoid acepromazine and Telazol... Fentanyl 4 ug/kg + diazepam (or midazolam) 0.1 mg/kg IV"}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "no increase in perioperative complications in heartworm-positive dogs with no to mild clinical signs... postponed in dogs exhibiting signs of more advanced disease."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "Sexual maturity occurs about day 120 post infection with dogs developing patent infections... as early as 6 months but usually by 7 to 9 months... adult worms can live at least 5 years."}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "the life span of the parasite in cats is thought to be 2 to 4 years... Circulating microfilariae are seldom found in infected cats... seldom persist beyond 228 days."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "annual screening for all dogs over 7 months of age with both an antigen and a microfilaria test... antigen blocking, from antigen-antibody complexes... occurred at a rate of 5.2–7.7%."}, {"source": "IDEXX 10. heartworm-kr.pdf", "loc": "", "excerpt": "매년 심장사상충 항원검사와 매 자충검사를 해야 함... Heartworm Ag by ELISA with Heat Treatment -C/F"}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "heartworm-associated respiratory disease (HARD)... often misdiagnosed as asthma or allergic bronchitis... both antibody and antigen tests are useful tools and when used together increase the probability of making appropriate diagnostic decisions."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "The two-injection protocol... kills only about 90% of the adult worms. The three-dose alternate protocol... kills 99% of the worms... Post-treatment respiratory complication rate 6.5%, mortality <0.01%."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "eliminates Wolbachia... reduces pathology associated with dead heartworms and disrupts heartworm transmission... renders the infective larvae... incapable of development to the adult stage."}, {"source": "Ettinger 9e (Ch. 237)", "loc": "", "excerpt": "Surface proteins on Wolbachia stimulate inflammation and have been identified in the lung, liver, and glomerulus of infected dogs and cats."}, {"source": "AHS Feline Guidelines (2020)", "loc": "", "excerpt": "melarsomine is not recommended for use in cats... toxic to cats at doses as low as 3.5 mg/kg... Diuretics are inappropriate... Aspirin and other NSAIDs... may exacerbate the parenchymal pulmonary disease."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "diagnosed by the constellation of hemoglobinuria, anemia, and clinical signs of reduced cardiac output... usually ends fatally if surgical extraction... is not pursued imminently."}, {"source": "ACVIM 2012 - VIN (Caval Syndrome)", "loc": "", "excerpt": "a cutdown was performed over the right jugular vein... Ishihara forceps were advanced into the right heart... Total of 68 worms were removed."}, {"source": "AHS Canine Guidelines (2024)", "loc": "", "excerpt": "respiratory complication rates range from 25% to 36%... 33% of the patients presented at a cardiology referral practice for caval syndrome were undergoing slow-kill heartworm treatment... Any method utilizing only MLs... is not recommended."}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }

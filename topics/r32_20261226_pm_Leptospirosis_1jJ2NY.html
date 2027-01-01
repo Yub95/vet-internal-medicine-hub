@@ -8,47 +8,49 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #d8e0ea;
+      --surface-soft: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --text: #0f172a;
-      --text-sub: #475569;
+      --text-sub: #334155;
       --text-muted: #64748b;
       --primary: #0f766e;
-      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.28);
       --primary-text: #0f766e;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(180, 83, 9, 0.12);
-      --info: #1d4ed8;
-      --info-soft: rgba(29, 78, 216, 0.1);
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --font-scale: 1;
       --nav-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --container-max: 680px;
-      --card-max: 560px;
+      --container-max: 700px;
+      --card-max: 580px;
     }
 
     html[data-theme="dark"] {
       --bg: #0b1117;
-      --surface: #141c24;
-      --surface-soft: #1c2632;
-      --border: #253140;
-      --text: #f3f6fb;
-      --text-sub: #c2ccd9;
-      --text-muted: #8b96a6;
+      --surface: #162033;
+      --surface-soft: #1e293b;
+      --inset: #111827;
+      --border: #334155;
+      --border-soft: #263449;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
       --primary: #2dd4bf;
       --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-border: rgba(45, 212, 191, 0.34);
       --primary-text: #5eead4;
       --ok: #34d399;
       --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
-      --info: #60a5fa;
-      --info-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
     }
 
     /* Viewport Mode Overrides */
@@ -124,15 +126,14 @@
       border-radius: 999px;
       font-size: calc(11.5px * var(--font-scale));
       font-weight: 700;
-      letter-spacing: 0.01em;
       background: var(--primary-soft);
       color: var(--primary-text);
-      border: 1px solid transparent;
+      border: 1px solid var(--primary-border);
     }
     .vh-pill-muted {
       background: var(--surface-soft);
       color: var(--text-sub);
-      border-color: var(--border);
+      border-color: var(--border-soft);
     }
     .vh-title {
       margin: 0 0 6px;
@@ -151,12 +152,8 @@
     }
 
     /* Tab Panels */
-    .vh-panel {
-      display: none;
-    }
-    .vh-panel.active {
-      display: block;
-    }
+    .vh-panel { display: none; }
+    .vh-panel.active { display: block; }
 
     /* ===== TAB 1: FLASHCARDS (Row 38 Exact Flow) ===== */
     .vh-card-shell {
@@ -192,12 +189,8 @@
       user-select: none;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .vh-flashcard:active {
-      transform: scale(0.992);
-    }
-    .vh-flashcard.is-flipped {
-      border-color: var(--primary);
-    }
+    .vh-flashcard:active { transform: scale(0.992); }
+    .vh-flashcard.is-flipped { border-color: var(--primary); }
     html[data-viewport-mode="tablet"] .vh-flashcard {
       min-height: 320px;
       padding: 26px 28px;
@@ -230,13 +223,11 @@
       padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: calc(15px * var(--font-scale));
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-fc-a strong, .vh-fc-a b {
-      color: var(--text);
-    }
+    .vh-fc-a strong, .vh-fc-a b { color: var(--text); }
     .vh-fc-sub {
       margin-top: 10px;
       font-size: calc(12.5px * var(--font-scale));
@@ -250,7 +241,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
     .vh-fc-actions, .vh-fc-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -271,26 +261,19 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
     }
-    .vh-btn:hover {
-      border-color: var(--primary);
-    }
-    .vh-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .vh-btn:hover { border-color: var(--primary); }
+    .vh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .vh-btn-retry {
-      background: var(--surface-soft);
       color: var(--warn);
-      border-color: rgba(251, 191, 36, 0.3);
+      border-color: rgba(251, 191, 36, 0.35);
     }
     .vh-btn-retry.is-active {
       background: var(--warn-soft);
       border-color: var(--warn);
     }
     .vh-btn-ok {
-      background: var(--surface-soft);
       color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.35);
     }
     .vh-btn-ok.is-active {
       background: var(--ok-soft);
@@ -315,9 +298,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .vh-link-btn:hover {
-      color: var(--primary-text);
-    }
+    .vh-link-btn:hover { color: var(--primary-text); }
 
     /* ===== TAB 2: SUMMARY ===== */
     .vh-summary-toolbar {
@@ -367,9 +348,7 @@
       gap: 12px;
       background: var(--surface);
     }
-    .vh-acc > summary::-webkit-details-marker {
-      display: none;
-    }
+    .vh-acc > summary::-webkit-details-marker { display: none; }
     .vh-acc > summary::after {
       content: "▾";
       font-size: 13px;
@@ -377,12 +356,8 @@
       transition: transform 0.16s ease;
       flex-shrink: 0;
     }
-    .vh-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
-    }
-    .vh-acc[open] > summary::after {
-      transform: rotate(180deg);
-    }
+    .vh-acc[open] > summary { border-bottom: 1px solid var(--border-soft); }
+    .vh-acc[open] > summary::after { transform: rotate(180deg); }
     .vh-acc-body {
       padding: 14px 16px 16px;
       font-size: calc(14px * var(--font-scale));
@@ -391,22 +366,11 @@
       overflow-x: auto;
       word-break: keep-all;
     }
-    .vh-acc-body p {
-      margin: 0 0 10px;
-    }
-    .vh-acc-body p:last-child {
-      margin-bottom: 0;
-    }
-    .vh-acc-body ul, .vh-acc-body ol {
-      margin: 6px 0 10px;
-      padding-left: 20px;
-    }
-    .vh-acc-body li {
-      margin-bottom: 5px;
-    }
-    .vh-acc-body strong, .vh-acc-body b {
-      color: var(--text);
-    }
+    .vh-acc-body p { margin: 0 0 10px; }
+    .vh-acc-body p:last-child { margin-bottom: 0; }
+    .vh-acc-body ul, .vh-acc-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .vh-acc-body li { margin-bottom: 5px; }
+    .vh-acc-body strong, .vh-acc-body b { color: var(--text); }
     .vh-acc-body table {
       width: 100%;
       border-collapse: collapse;
@@ -414,7 +378,7 @@
       font-size: calc(13px * var(--font-scale));
     }
     .vh-acc-body th, .vh-acc-body td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
@@ -435,19 +399,17 @@
     }
     .vh-src-btn {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary-text);
       font-family: inherit;
       font-size: calc(12px * var(--font-scale));
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .vh-src-btn:hover {
-      border-color: var(--primary);
-    }
+    .vh-src-btn:hover { border-color: var(--primary); }
 
     /* ===== TAB 3: SLIDES ===== */
     .vh-slide-shell {
@@ -465,7 +427,6 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
     html[data-viewport-mode="tablet"] .vh-slide-box {
       height: 420px;
@@ -491,16 +452,9 @@
       color: var(--text-sub);
       word-break: keep-all;
     }
-    .vh-slide-body ul, .vh-slide-body ol {
-      margin: 6px 0;
-      padding-left: 20px;
-    }
-    .vh-slide-body li {
-      margin-bottom: 6px;
-    }
-    .vh-slide-body strong, .vh-slide-body b {
-      color: var(--text);
-    }
+    .vh-slide-body ul, .vh-slide-body ol { margin: 6px 0; padding-left: 20px; }
+    .vh-slide-body li { margin-bottom: 6px; }
+    .vh-slide-body strong, .vh-slide-body b { color: var(--text); }
     .vh-slide-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -559,7 +513,6 @@
       line-height: 1.45;
     }
 
-    /* Empty Fallback State */
     .vh-empty {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -570,33 +523,29 @@
       font-size: calc(14px * var(--font-scale));
     }
 
-    /* Safe Source Modal — NEVER renders empty */
+    /* ===== SOURCE & EXCERPT MODAL (VetJournal Hub v36 Style) ===== */
     .vh-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.74);
       z-index: 2000;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .vh-modal-backdrop.open {
-      display: flex;
-    }
+    .vh-modal-backdrop.open { display: flex; }
     @media (min-width: 768px) {
-      .vh-modal-backdrop {
-        align-items: center;
-      }
+      .vh-modal-backdrop { align-items: center; }
     }
     .vh-modal {
       width: 100%;
-      max-width: 600px;
-      max-height: 78vh;
+      max-width: 680px;
+      max-height: 82vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -605,53 +554,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .vh-modal-head-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .vh-modal-head h3 {
       margin: 0;
       font-size: calc(15px * var(--font-scale));
       font-weight: 800;
       color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vh-modal-meta {
+      font-size: calc(11.5px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
     }
     .vh-modal-close {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .vh-modal-body {
       padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .vh-src-item {
+    .vh-src-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
-    .vh-src-name {
-      font-size: calc(13px * var(--font-scale));
+    .vh-src-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .vh-src-card-title {
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .vh-src-card-title .vh-src-lbl {
       color: var(--primary-text);
-      margin-bottom: 4px;
+      margin-right: 4px;
+    }
+    .vh-src-loc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 7px;
       word-break: break-word;
     }
     .vh-src-quote {
-      font-size: calc(12.5px * var(--font-scale));
-      color: var(--text-sub);
-      line-height: 1.5;
       margin: 0;
+      padding: 10px 12px 10px 13px;
+      background: var(--inset);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: calc(13px * var(--font-scale));
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-sub);
       word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .vh-src-missing {
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--inset);
+      border-left: 3px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.45;
     }
 
     /* Fixed 4-Tab Bottom Bar (standalone mode) */
@@ -671,13 +678,11 @@
       z-index: 1500;
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
     }
-    html.vh-embedded .vh-bottom-nav {
-      display: none !important;
-    }
+    html.vh-embedded .vh-bottom-nav { display: none !important; }
     .vh-tab-btn {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--border-soft);
       background: transparent;
       color: var(--text-muted);
       height: var(--nav-h);
@@ -693,13 +698,8 @@
       padding: 4px;
       min-width: 0;
     }
-    .vh-tab-btn:last-child {
-      border-right: none;
-    }
-    .vh-tab-btn .vh-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .vh-tab-btn:last-child { border-right: none; }
+    .vh-tab-btn .vh-ico { font-size: 17px; line-height: 1; }
     .vh-tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -714,12 +714,10 @@
       <p class="vh-subtitle" id="vhSubtitle"></p>
     </header>
 
-    <!-- TAB 1: CARDS -->
     <section class="vh-panel active" id="panel-cards" aria-label="플래시카드">
       <div class="vh-card-shell" id="cardsMount"></div>
     </section>
 
-    <!-- TAB 2: SUMMARY -->
     <section class="vh-panel" id="panel-summary" aria-label="요약">
       <div class="vh-summary-toolbar" id="summaryToolbar">
         <button class="vh-chip-btn" id="btnExpandAll" type="button">모두 펼치기</button>
@@ -728,22 +726,23 @@
       <div class="vh-acc-list" id="summaryMount"></div>
     </section>
 
-    <!-- TAB 3: SLIDES -->
     <section class="vh-panel" id="panel-slides" aria-label="슬라이드">
       <div class="vh-slide-shell" id="slidesMount"></div>
     </section>
 
-    <!-- TAB 4: INFOGRAPHIC -->
     <section class="vh-panel" id="panel-infographic" aria-label="인포그래픽">
       <div class="vh-info-list" id="infoMount"></div>
     </section>
   </main>
 
-  <!-- Source Modal (hidden unless real source data exists) -->
+  <!-- Source & Verbatim Excerpt Modal (VetJournal Hub v36 Design) -->
   <div class="vh-modal-backdrop" id="vhSrcModal" role="dialog" aria-modal="true" aria-labelledby="vhSrcModalTitle">
     <div class="vh-modal">
       <div class="vh-modal-head">
-        <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+        <div class="vh-modal-head-left">
+          <h3 id="vhSrcModalTitle">출처 및 원문 발췌</h3>
+          <span class="vh-modal-meta" id="vhSrcModalMeta"></span>
+        </div>
         <button class="vh-modal-close" id="vhSrcClose" type="button" aria-label="닫기">×</button>
       </div>
       <div class="vh-modal-body" id="vhSrcBody"></div>
@@ -771,9 +770,10 @@
   </nav>
 
   <script>
-    const TOPIC_DATA = {"title": "Leptospirosis", "subtitle": "6섹션 종합 요약 · 인라인 출처 팝업", "date": "2026-12-26 (오후)", "session": "오후", "system": "감염", "species": "", "rowNum": 32, "references": "14 Infectious Diseases.pdf (Nelson & Couto 6e, Ch. 94); 192_-_Leptospirosis.pdf (Ettinger 9e, Ch. 192); ACVIM_Leptospirosis (2023).pdf (Sykes et al., JVIM 2023); 7_-_Antimicrobial_Stewardship.pdf (Ettinger 9e, Ch. 7); [v15 보강 완료: _보강분할/교과서 분할/The Cat/Section V Infectious Diseasesand Zoonoses_part06_p87-110.pdf (3.64 MB), part07_p111-119.pdf (0.37 MB)] (※ 제외: Leptospirosis.pdf, Cote 67.7 MB)", "cards": [{"tag": "both", "q": "Leptospira가 다른 그람음성균과 달리 감염 초기 전격성 패혈성 쇼크를 곧바로 일으키지 않는 이유는?", "qHtml": "Leptospira가 다른 그람음성균과 달리 감염 초기 전격성 패혈성 쇼크를 곧바로 일으키지 않는 이유는?", "a": "렙토스피라 LPS의 내독소 활성(endotoxic potential)이 낮기 때문이다. 초기에는 보체 활성화 억제 인자를 표면에 결합해 면역을 회피하며, 항체 형성 후에는 눈·신세뇨관 같은 면역특권 부위에 생존한다. (Ettinger Ch.192)", "aHtml": "렙토스피라 LPS의 내독소 활성(endotoxic potential)이 낮기 때문이다. 초기에는 보체 활성화 억제 인자를 표면에 결합해 면역을 회피하며, 항체 형성 후에는 눈·신세뇨관 같은 면역특권 부위에 생존한다. (Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "개 렙토스피라증에서 저칼륨성 비핍뇨성 AKI와 저삼투뇨가 나타나는 기전은?", "qHtml": "개 렙토스피라증에서 저칼륨성 비핍뇨성 AKI와 저삼투뇨가 나타나는 기전은?", "a": "• 세뇨관 Na⁺-K⁺-ATPase 억제 → 신성 칼륨 소실(저칼륨성 비핍뇨성 AKI)\n• 내측 수질 집합관의 항이뇨호르몬(vasopressin) 저항성 → 저삼투뇨·등장뇨 (Ettinger Ch.192)", "aHtml": "• 세뇨관 Na⁺-K⁺-ATPase 억제 → 신성 칼륨 소실(저칼륨성 비핍뇨성 AKI)\n• 내측 수질 집합관의 항이뇨호르몬(vasopressin) 저항성 → 저삼투뇨·등장뇨 (Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "스위스 298두 코호트에서 보고된 신장·폐(LPHS)·간·DIC 침범 비율은?", "qHtml": "스위스 298두 코호트에서 보고된 신장·폐(LPHS)·간·DIC 침범 비율은?", "a": "• 신장 이상: 99.6%\n• 폐 이상(LPHS 포함): 76.7%\n• 간 이상: 26%\n• DIC 의심: 18.2%\n(의뢰 병원 핍뇨/무뇨 약 30%, Ettinger Ch.192)", "aHtml": "• 신장 이상: 99.6%\n• 폐 이상(LPHS 포함): 76.7%\n• 간 이상: 26%\n• DIC 의심: 18.2%\n(의뢰 병원 핍뇨/무뇨 약 30%, Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "ACVIM 2023에서 단일 MAT ≥1:800과 페어 MAT ≥4배 상승의 차이는?", "qHtml": "ACVIM 2023에서 단일 MAT ≥1:800과 페어 MAT ≥4배 상승의 차이는?", "a": "• 단일 MAT ≥1:800 = 추정 사례(Probable)의 supportive 기준 (백신 교차반응·초기 위음성 한계)\n• 1–2주 간격 페어 MAT ≥4배 상승 = 확진 사례(Confirmed)의 confirmatory 기준\n(ACVIM 2023, Ettinger Ch.192)", "aHtml": "• 단일 MAT ≥1:800 = 추정 사례(Probable)의 supportive 기준 (백신 교차반응·초기 위음성 한계)\n• 1–2주 간격 페어 MAT ≥4배 상승 = 확진 사례(Confirmed)의 confirmatory 기준\n(ACVIM 2023, Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "both", "q": "백신을 최근 접종한 개에서 MAT 해석이 어려울 때 우선 보완해야 하는 검사는?", "qHtml": "백신을 최근 접종한 개에서 MAT 해석이 어려울 때 우선 보완해야 하는 검사는?", "a": "혈액 및 요 PCR 동시 의뢰(가능하면 항생제 투여 전). 불활성화 백신은 PCR 양성을 유발하지 않는다. 단, 시기별 위음성 가능성이 있어 음성만으로 배제할 수 없다. (Nelson Ch.94, Ettinger Ch.192)", "aHtml": "혈액 및 요 PCR 동시 의뢰(가능하면 항생제 투여 전). 불활성화 백신은 PCR 양성을 유발하지 않는다. 단, 시기별 위음성 가능성이 있어 음성만으로 배제할 수 없다. (Nelson Ch.94, Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "페니실린 계열 항생제 투여 시 IRIS Grade 4 이상(Cr >5 mg/dL)에서 반드시 해야 할 용량 조절은?", "qHtml": "페니실린 계열 항생제 투여 시 IRIS Grade 4 이상(Cr &gt;5 mg/dL)에서 반드시 해야 할 용량 조절은?", "a": "투여 간격을 2배로 연장한다! (예: Ampicillin/Amoxicillin 20–30 mg/kg IV q6–8h → q12–16h)\n균혈증 안정 후 신세뇨관 보균 제거를 위해 반드시 Doxycycline 5 mg/kg PO q12h × 14일 마무리. (ACVIM 2023)", "aHtml": "투여 간격을 2배로 연장한다! (예: Ampicillin/Amoxicillin 20–30 mg/kg IV q6–8h → q12–16h)\n균혈증 안정 후 신세뇨관 보균 제거를 위해 반드시 Doxycycline 5 mg/kg PO q12h × 14일 마무리. (ACVIM 2023)", "sub": "", "sources": []}, {"tag": "cat", "q": "고양이 렙토스피라증의 임상적 특징과 신장병과의 연관성은?", "qHtml": "고양이 렙토스피라증의 임상적 특징과 신장병과의 연관성은?", "a": "개보다 임상 발병에 훨씬 저항성이 높아 대부분 불현성 감염 후 요로 간헐 배설한다. 하지만 급성·만성 신장병 고양이는 건강한 고양이보다 항체 양성 및 요중 배설 비율이 더 높았으며(Rodriguez 2014), 병리적으로 간질성 신염이 가장 일관된다.", "aHtml": "개보다 임상 발병에 훨씬 저항성이 높아 대부분 불현성 감염 후 요로 간헐 배설한다. 하지만 급성·만성 신장병 고양이는 건강한 고양이보다 항체 양성 및 요중 배설 비율이 더 높았으며(Rodriguez 2014), 병리적으로 간질성 신염이 가장 일관된다.", "sub": "", "sources": []}, {"tag": "dog", "q": "개 렙토스피라증에서 사망·안락사 OR이 16.4배였던 빌리루빈 컷오프와 1년 후 신기능 잔존율은?", "qHtml": "개 렙토스피라증에서 사망·안락사 OR이 16.4배였던 빌리루빈 컷오프와 1년 후 신기능 잔존율은?", "a": "• TBil ≥10 μmol/L (0.6 mg/dL) → 사망·안락사 OR 16.4 (P<0.001, ACVIM 2023)\n• 급성기 생존견 중 약 50%는 퇴원 1년 이상 후에도 신기능 저하 지속 (Ettinger Ch.192)", "aHtml": "• TBil ≥10 μmol/L (0.6 mg/dL) → 사망·안락사 OR 16.4 (P&lt;0.001, ACVIM 2023)\n• 급성기 생존견 중 약 50%는 퇴원 1년 이상 후에도 신기능 저하 지속 (Ettinger Ch.192)", "sub": "", "sources": []}], "summary": [{"title": "① 역학·원인체 및 병태생리", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span><strong>원인체 특성<\/strong>: <em>Leptospira<\/em> 속은 가늘고 운동성이 강한 나선균(spirochete)으로, 끝이 갈고리처럼 휘어진(hooked ends) 형태가 특징이다. 250개 이상의 병원성 혈청형(serovar)과 24개 혈청군(serogroup)으로 나뉘며, 유전체 기반으로는 P1(병원성)·P2(중간)·S1/S2(부생성) 4개 subclade로 분류된다.<\/p>\n<h4>역학 및 감염 경로<\/h4>\n<ul>\n<li><span>개·고양이 공통<\/span>주요 보유숙주(reservoir host)는 설치류(특히 <em>Rattus norvegicus<\/em>)이며, 신세뇨관에 정착해 요로 간헐 배설한다. 오염된 물·토양과 점막 또는 상처난 피부의 접촉, 교상, 교배, 태반 전파로 감염된다.<\/li>\n<li><span>개 전용<\/span>과거에는 개가 Canicola 혈청형의 유일한 보유숙주라고 여겼으나, ACVIM 2023에서는 다른 동물(설치류·말·돼지 등) 유래 감염과 개의 급성 Canicola 발병이 보고되어 무조건 개를 보유숙주로 가정하지 말도록 권고한다(LOA 12/12).<\/li>\n<li><span>개 전용<\/span>연령·품종·성별·생활환경·계절과 무관하게 모든 개를 위험군으로 간주해야 한다. 다만 따뜻한 계절·강우/홍수 후 야외 물 노출이 위험을 높인다.<\/li>\n<li><span>고양이 전용<\/span>고양이는 대부분 불현성(subclinical)이나 감염된 설치류 섭식 등으로 감염되며 항체 양성률은 지역별로 0–35%로 보고된다. 풍토병 지역에서 급성 신손상(AKI)이 있는 고양이는 <em>Leptospira<\/em> spp. PCR 검사를 고려해야 하며, 병적 균주 요 배설에 따른 인수공통감염 위험을 과소평가하지 않는다(Dorsch et al., 2020). 치료는 초기 정맥 ampicillin 또는 amoxicillin 투여 후 경구 doxycycline 3주 및 신기능 지지요법이다.<\/li>\n<\/ul>\n<h4>장기별 손상 기전<\/h4>\n<ul>\n<li><span>개·고양이 공통<\/span>초기 혈행성 전파 시 LPS의 내독소 활성(endotoxic potential)이 낮아 전형적 그람음성 패혈성 쇼크를 곧바로 일으키지 않고, 보체 활성화 억제 인자를 표면에 결합해 면역을 회피한다. 항체 형성 후 혈중에서는 제거되지만 눈·신세뇨관 같은 면역특권 부위에 지속 생존할 수 있다.<\/li>\n<li><span>개 전용<\/span><strong>신장<\/strong>: 급성 간질성 신염 및 세뇨관 괴사. 세뇨관 Na<sup>+<\/sup>-K<sup>+<\/sup>-ATPase 억제로 <em>저칼륨성 비핍뇨성 AKI<\/em>를 유발할 수 있으며, 내측 수질 집합관의 항이뇨호르몬(vasopressin) 저항성으로 저삼투뇨/등장뇨가 나타난다.<\/li>\n<li><span>개 전용<\/span><strong>간<\/strong>: 담즙정체성 간염(cholestatic hepatitis) 및 간세포 간 연접 파괴로 인한 모세담관 붕괴. 고빌리루빈혈증은 간세포 괴사 정도보다 담즙정체 기전과 강하게 연관된다.<\/li>\n<li><span>개 전용<\/span><strong>폐(LPHS)<\/strong>: 뚜렷한 염증세포 침윤이나 혈관염 없이 광범위한 폐포 내 출혈이 발생한다. 직접 세균 침윤은 적으며 면역매개·내피 손상·응고장애가 복합 작용하는 것으로 본다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "The Cat Section V_part06_p87-110.pdf", "loc": "", "quote": ""}, {"src": "The Cat Section V_part07_p111-119.pdf", "loc": "", "quote": ""}]}, {"title": "② 임상증상 및 종별 차이", "bodyHtml": "<div>\n<ul>\n<li><span>개 전용<\/span><strong>임상 발현 빈도<\/strong>(스위스 298두 코호트, Ettinger Ch.192 인용): 신장 이상 <strong>99.6%<\/strong>, 폐 이상(LPHS 포함) <strong>76.7%<\/strong>, 간 이상 <strong>26%<\/strong>, DIC 의심 소견 <strong>18.2%<\/strong>. 핍뇨/무뇨는 의뢰 병원에서 약 30%에서 관찰된다.<\/li>\n<li><span>개 전용<\/span>주요 증상: 식욕부진, 구토, 설사, 기력저하, 복통(췌장염/장중첩증 가능), 근육통/경직, 황달, 다음·다뇨 또는 핍뇨/무뇨, 빈호흡·호흡곤란·객혈, 출혈 경향(점상/반상출혈, 비출혈, 흑변, 혈뇨), 포도막염/공막충혈.<\/li>\n<li><span>개 전용<\/span>만성 경과 시 만성 간질성 신염, 만성 활동성/육아종성 간염으로 진행하여 다음·다뇨, 체중감소, 복수, 간성뇌증을 보일 수 있다.<\/li>\n<li><span>고양이 전용<\/span>임상 질환에 개보다 훨씬 저항성이 높으며 대체로 불현성 감염 후 요로 간헐 배설한다. 드물게 다음·다뇨 및 신부전이 보고되며, 급성·만성 신장병 고양이는 건강한 고양이보다 항체 양성 및 요중 병원성 <em>Leptospira<\/em> 배설 비율이 높다(Rodriguez et al., 2014). 조직학적으로 간질성 신염이 가장 일관된 소견이다.<\/li>\n<\/ul>\n<div><strong>[개·고양이 공통] 혈액·요검사 핵심 단서<\/strong>: 호중구 증가증(급성기에는 백혈구감소 가능), 혈소판감소증, 고질소혈증, ALP &amp; TBil 상승(ALT보다 두드러짐), CK 상승(근염), 정상혈당성 신성 요당(18–83%), 원주뇨(8–67%), 단백뇨(대부분 UPC &lt;5, 최대 20 보고). 일반 광학현미경 요침사에서는 균체가 보이지 않는다.<\/div>\n<\/div>", "sources": [{"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}]}, {"title": "③ 진단 전략 및 ACVIM 2023 사례 정의", "bodyHtml": "<div>\n<table>\n<thead>\n<tr><th>검사법<\/th><th>장점 / 적용 시기<\/th><th>핵심 한계<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>MAT<\/strong><\/td><td>골드스탠다드. 1–2주 간격 페어 검사로 <strong>≥4배 상승<\/strong> 확인 시 확진적<\/td><td>초기 위음성, 백신 접종 후 1:6400 이상 교차반응(일부 12개월 지속), 검사실 간 편차<\/td><\/tr>\n<tr><td><strong>PCR (혈액+요)<\/strong><\/td><td>항생제 투여 전 혈액·요 동시 의뢰. <strong>백신 영향 없음<\/strong><\/td><td>감염 시기에 따른 위음성(초기 1주 혈액, 이후 요), 항생제 투여 후 위음성<\/td><\/tr>\n<tr><td><strong>PoC ELISA (IgM 등)<\/strong><\/td><td>병원 내 신속 선별, 급성기 IgM이 가장 먼저 양전 가능<\/td><td>초기 위음성·백신 위양성 가능 → 반드시 MAT와 병행<\/td><\/tr>\n<tr><td><strong>배양 / 암시야<\/strong><\/td><td>병원체 직접 확인<\/td><td>배양 최대 6개월 소요, 민감도 극히 낮아 일상 진단 비권장<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p>출처 교차검증: Nelson Ch.94는 단일 MAT &gt;1:3200을 시사적 기준으로 제시하는 반면, Ettinger Ch.192와 ACVIM 2023은 비접종/적절한 임상상황에서 단일 MAT ≥1:800을 지지적 기준으로, <strong>페어 MAT ≥4배 상승<\/strong>을 확진적 기준으로 사용한다.<\/p>\n<h4>ACVIM 2023 개 사례 정의 (Case Definition)<\/h4>\n<ul>\n<li><span>개 전용<\/span><strong>임상 기준<\/strong>: 2주 이내 전신 질환 + 렙토스피라 의심 증상(위장관/폐/안구/AKI/황달/출혈) <strong>AND<\/strong> 임상병리·영상 이상 2개 이상.<\/li>\n<li><strong>Supportive (추정, Probable)<\/strong>: 단일 MAT ≥1:800, 급성기 IgM 양성, 요 PCR 양성, 암시야 관찰.<\/li>\n<li><strong>Confirmatory (확진, Confirmed)<\/strong>: MAT ≥4배 상승(또는 음성→회복기 ≥1:800), 혈액 PCR 양성, 배양 양성.<\/li>\n<\/ul>\n<p><span>개·고양이 공통<\/span><strong>영상 소견<\/strong>: 흉부 X선에서 미측배측 간질성~폐포성 침윤(LPHS, 호흡기 증상 없어도 스크리닝 권장). 복부 초음파에서 신피질 고에코, 신종대, 수질 고에코 띠(medullary band), 신장 주위 액체, 경미한 신우확장, 간·비장 종대, 췌장염 소견.<\/p>\n<\/div>", "sources": [{"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}]}, {"title": "④ 항생제·지지치료 및 용량 조절", "bodyHtml": "<div>\n<p><span>개 전용<\/span><strong>검사 결과를 기다리지 말고 의심 시 즉시 항생제를 시작<\/strong>한다(ACVIM 2023, LOA 12/12). 페니실린 계열은 균혈증 억제에는 효과적이나 신세뇨관 보균을 확실히 제거하지 못하므로, 궁극적으로 <strong>독시사이클린 2주 투여<\/strong>가 필수다.<\/p>\n<table>\n<thead>\n<tr><th>약물<\/th><th>용량 / 기간<\/th><th>특이사항<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Doxycycline<\/strong> (최종 선택)<\/td><td><strong>5 mg/kg PO q12h × 14일<\/strong><br/>(Ettinger: 10 mg/kg q24h 대안 병기)<\/td><td>신장 보균 제거 필수. ACVIM 2023은 7일 단축 가능성 언급하나 근거 추가 필요<\/td><\/tr>\n<tr><td><strong>Ampicillin<\/strong> (초기 구토 시)<\/td><td>ACVIM: 20–30 mg/kg IV q6–8h<br/>Nelson: 22 mg/kg IV q8h<\/td><td>IRIS <strong>Grade 4 이상(Cr &gt;5 mg/dL, 440 μmol/L)<\/strong> 시 <strong>투여 간격 2배<\/strong> 연장<\/td><\/tr>\n<tr><td><strong>Amoxicillin<\/strong> (초기 대안)<\/td><td>20–30 mg/kg IV q6–8h<\/td><td>동일하게 IRIS Grade 4+에서 투여 간격 2배 연장<\/td><\/tr>\n<tr><td><strong>Penicillin G<\/strong> (초기 대안)<\/td><td>25,000–40,000 U/kg IV q6–8h<\/td><td>동일하게 IRIS Grade 4+에서 투여 간격 2배 연장<\/td><\/tr>\n<\/tbody>\n<\/table>\n<div><strong>주의 · 항생제 스튜어드십 &amp; 동거견<\/strong>: 과거 일부 문헌(Adin 2000 등)에서 enrofloxacin 병용이 언급되었으나(Nelson Ch.94), ACVIM 2023 및 Ettinger Ch.7 항생제 스튜어드십 원칙에 따라 광범위/중요 항생제(플루오로퀴놀론·3세대 세팔로스포린 등)의 불필요한 남용을 피하고 페니실린→독시사이클린 단계적 전략을 우선한다. 같은 환경에 노출된 <strong>동거견은 독시사이클린 2주 예방적 투여<\/strong>가 권고된다.<\/div>\n<h4>핵심 지지치료<\/h4>\n<ul>\n<li><span>개 전용<\/span><strong>수액·전해질·투석<\/strong>: 탈수·전해질 불균형 교정, <em>과수화 회피<\/em>(특히 LPHS 동반 시 치명적). 내과 치료 실패 전 조기 체외 신대체요법(투석) 의뢰 권장.<\/li>\n<li><strong>혈압·진통<\/strong>: 1일 2회 이상 혈압 측정, 지속 고혈압 시 <strong>amlodipine 0.25–0.75 mg/kg/day PO<\/strong>. 진통은 오피오이드 우선, <strong>NSAIDs 절대 금기<\/strong>.<\/li>\n<li><strong>조기 경장영양<\/strong>: 일반 신장 처방식은 단백질이 부족하고 지방이 높아 동반 췌장염을 악화시킬 수 있음 → 고소화성·정상~고단백·충분한 열량의 식이를 조기 급여(LOA 10/10).<\/li>\n<li><strong>간 보조제 &amp; LPHS<\/strong>: SAMe·silymarin·vitamin E·UDCA의 유효성 근거는 부족하며 특히 UDCA는 담즙정체 병태생리상 유해 가능성 주의(LOA 11/11). LPHS에 대한 스테로이드·데스모프레신·혈장교환술은 사람 연구만 존재하며 개에서의 효과는 미확립.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.7 (7_-_Antimicrobial_Stewardship.pdf)", "loc": "", "quote": ""}]}, {"title": "⑤ 예후·모니터링·백신 및 인수공통 예방", "bodyHtml": "<div>\n<h4>모니터링 및 예후<\/h4>\n<ul>\n<li><span>개 전용<\/span>입원 중 최소 <strong>24시간마다<\/strong> 혈청화학(신장·빌리루빈·간효소·단백·CRP·전해질·산염기) 및 PCV, <strong>48시간마다<\/strong> CBC 재검.<\/li>\n<li><strong>불량 예후 인자<\/strong>: 고빌리루빈혈증(스위스 254두 연구에서 TBil ≥10 μmol/L [0.6 mg/dL] 시 사망·안락사 OR 16.4, P&lt;0.001), 저응고상태(hypocoagulability), LPHS, 핍뇨/무뇨.<\/li>\n<li><strong>원문 교차검증 메모<\/strong>: Ettinger Ch.192 본문에는 동일한 스위스 254두 코호트 수치가 <em>\"≥10 μmol/L (≥171 micromol/L)\"<\/em>로 단위 오기되어 있으나, ACVIM 2023 원문에는 <strong>≥10 μmol/L (0.6 mg/dL)<\/strong>로 정확히 병기되어 있다.<\/li>\n<li><span>개 전용<\/span>급성기 생존 후에도 신기능 회복은 수개월 지속되며, 퇴원 1년 이상 경과 시 생존견의 <strong>약 50%<\/strong>에서 신기능 저하가 지속되므로 장기 CKD 모니터링이 필수다.<\/li>\n<\/ul>\n<h4>예방 백신 &amp; 인수공통 감염 관리<\/h4>\n<ul>\n<li><span>개 전용<\/span><strong>4가 백신(L4) 권장<\/strong>: 생후 <strong>12주령 이상<\/strong>에서 2–4주 간격 2회 기초접종 후 매년 추가접종. 계절별 특정 시기를 맞춰 접종할 필요는 없다(ACVIM 2023, LOA 12/12). Nelson Ch.94는 최신 4가 백신의 과민반응률을 약 6.5/10,000두로 보고.<\/li>\n<li><span>개·고양이 공통<\/span><strong>공중보건/병원 관리<\/strong>: 환자의 요·혈액 취급 시 장갑 착용 및 손 씻기, 요 오염 부위는 즉시 일반 소독제로 청소. 케이지에 경고 라벨 부착, 임신부 접촉 금지. 다만 개 간/개→사람 전파 효율이 낮으므로 <strong>별도 격리병동 입원은 불필요<\/strong>하며 집중치료 저하 위험을 피해야 한다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}]}, {"title": "⑥ 참고 문헌 및 대용량 파일 미열람 고지", "bodyHtml": "<div>\n<h4>인용 문헌 (6개 PDF 교차검증)<\/h4>\n<ul>\n<li><strong>Nelson &amp; Couto 6e<\/strong>: <code>14 Infectious Diseases.pdf<\/code> (Ch. 94 Polysystemic Bacterial Diseases — Leptospirosis, 6.19 MB)<\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>192_-_Leptospirosis.pdf<\/code> (Ch. 192 Leptospirosis, Simone Schuller, 0.94 MB)<\/li>\n<li><strong>ACVIM Consensus<\/strong>: <code>ACVIM_Leptospirosis (2023).pdf<\/code> (Sykes et al., JVIM 2023;37:1966–1994, 1.40 MB)<\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>7_-_Antimicrobial_Stewardship.pdf<\/code> (Ch. 7 Antimicrobial Stewardship, J. Scott Weese, 0.96 MB)<\/li>\n<li><strong>The Cat (분할 보강)<\/strong>: <code>Section V Infectious Diseasesand Zoonoses_part06_p87-110.pdf<\/code> (3.64 MB) · <code>part07_p111-119.pdf<\/code> (0.37 MB)<\/li>\n<\/ul>\n<div><strong>미열람 파일 안내 (제외 대상)<\/strong><br/>\n          • <code>Leptospirosis.pdf<\/code> (<em>Cote<\/em>, 67.7 MB)<\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 01 · OVERVIEW", "title": "Leptospirosis 핵심 요약", "bodyHtml": "<ul><li>끝이 갈고리형인 운동성 나선균(<em>Leptospira<\/em> spp.)에 의한 인수공통감염병<\/li><li>병원성 P1·P2 vs 부생성 S1·S2, 250개 이상 혈청형·24개 혈청군<\/li><li>Nelson Ch.94 · Ettinger Ch.192 · ACVIM 2023 · Ettinger Ch.7 교차검증<\/li><\/ul>"}, {"kicker": "SLIDE 02 · EPIDEMIOLOGY", "title": "역학 및 위험군 패러다임 변화", "bodyHtml": "<ul><li>주요 보유숙주: 설치류(<em>Rattus norvegicus<\/em> 등), 신세뇨관 정착·요 배설<\/li><li>Canicola = 개 유일 보유숙주 가정 폐기(ACVIM 2023, LOA 12/12)<\/li><li>연령·품종·성별·계절·도시/농촌 불문 <strong>모든 개<\/strong>를 위험군으로 간주<\/li><\/ul>"}, {"kicker": "SLIDE 03 · PATHOPHYSIOLOGY", "title": "저내독소성 면역회피 & 신장·간 기전", "bodyHtml": "<ul><li>낮은 LPS 내독소 활성 → 초기 전격성 쇼크 없이 보체 회피<\/li><li><strong>신장<\/strong>: 급성 간질성 신염, Na⁺-K⁺-ATPase 억제(저K 비핍뇨), AVP 저항성<\/li><li><strong>간<\/strong>: 담즙정체성 간염, 간세포 간 연접 파괴로 모세담관 붕괴<\/li><\/ul>"}, {"kicker": "SLIDE 04 · LPHS", "title": "폐출혈 증후군 (LPHS)", "bodyHtml": "<ul><li>스위스 298두 코호트에서 폐 이상 <strong>76.7%<\/strong>(신장 99.6%, 간 26%, DIC 18.2%)<\/li><li>염증세포 침윤·혈관염이 뚜렷하지 않은 광범위 폐포 내 출혈<\/li><li>호흡기 증상이 없어도 흉부 X선 스크리닝 + <strong>과수화 절대 회피<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 05 · DIAGNOSIS", "title": "MAT vs PCR vs PoC ELISA", "bodyHtml": "<ul><li><strong>MAT<\/strong>: 페어 ≥4배 상승이 확진. 초기 위음성·백신 위양성(1:6400+) 주의<\/li><li><strong>PCR<\/strong>: 항생제 투여 전 혈액+요 동시 의뢰. 백신 영향 없음<\/li><li><strong>PoC IgM<\/strong>: 초기 선별에 유용하나 MAT와 반드시 병행<\/li><\/ul>"}, {"kicker": "SLIDE 06 · ACVIM 2023", "title": "개 사례 정의 (Probable vs Confirmed)", "bodyHtml": "<ul><li><strong>공통 임상<\/strong>: 2주 내 전신증상 + 의심 증상 AND 검사 이상 ≥2<\/li><li><strong>추정<\/strong>: 단일 MAT ≥1:800, 급성 IgM(+), 요 PCR(+), 암시야(+)<\/li><li><strong>확진<\/strong>: 페어 MAT ≥4배, 혈액 PCR(+), 배양(+)<\/li><\/ul>"}, {"kicker": "SLIDE 07 · ANTIBIOTICS", "title": "단계적 항생제 & 신기능 간격 조절", "bodyHtml": "<ul><li>검사 결과 대기 금지, 의심 시 즉시 투여(ACVIM 2023, LOA 12/12)<\/li><li>초기(구토 시): Ampicillin/Amox 20–30 mg/kg IV 또는 Pen G 25k–40k U/kg q6–8h<\/li><li><strong>IRIS Grade 4+ (Cr &gt;5 mg/dL) → 투여 간격 2배!<\/strong><\/li><li>최종: <strong>Doxycycline 5 mg/kg PO q12h × 14일<\/strong>(동거견 동일 예방)<\/li><\/ul>"}, {"kicker": "SLIDE 08 · SUPPORTIVE CARE", "title": "지지치료의 핵심 함정 회피", "bodyHtml": "<ul><li>고혈압: amlodipine 0.25–0.75 mg/kg/day PO / 진통: 오피오이드(NSAIDs 금기)<\/li><li>영양: 저단백·고지방 신장식 지양 → <strong>고소화성 정상~고단백<\/strong> 조기 급여<\/li><li>간 보조제(SAMe·UDCA) 근거 부족, 특히 UDCA는 유해 가능성 주의<\/li><\/ul>"}, {"kicker": "SLIDE 09 · FELINE", "title": "고양이 렙토스피라증", "bodyHtml": "<ul><li>임상 발병 저항성이 높아 대부분 불현성 감염·간헐적 요 배설<\/li><li>드물게 PU/PD·신부전 발생(Nelson Ch.94)<\/li><li>급·만성 신장병 고양이는 항체 양성·요 배설률 유의하게 높음(Rodriguez 2014)<\/li><\/ul>"}, {"kicker": "SLIDE 10 · PROGNOSIS & PUBLIC HEALTH", "title": "예후 · 백신 · 공중보건", "bodyHtml": "<ul><li>TBil ≥10 μmol/L (0.6 mg/dL) → 사망·안락사 <strong>OR 16.4<\/strong> (Ettinger 단위 오기 교차검증)<\/li><li>생존견 약 50%는 1년+ 후에도 신기능 저하 → 장기 CKD 추적<\/li><li>L4 백신: 12주령+ 2회 후 매년 접종(계절 제한 없음)<\/li><li>장갑·손씻기·소독·임신부 회피, <strong>격리병동 입원은 불필요<\/strong><\/li><\/ul>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Leptospirosis 진단 치료 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 590\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<lineargradient id=\"hdrGrad\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\">\n<stop offset=\"0%\" stop-color=\"#0f766e\"><\/stop>\n<stop offset=\"100%\" stop-color=\"#115e59\"><\/stop>\n<\/lineargradient>\n<\/defs>\n<!-- Header -->\n<rect fill=\"url(#hdrGrad)\" height=\"62\" rx=\"12\" width=\"348\" x=\"6\" y=\"6\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"30\">Leptospirosis 핵심 알고리즘<\/text>\n<text fill=\"#ccfbf1\" font-size=\"10.5\" text-anchor=\"middle\" x=\"180\" y=\"51\">Nelson · Ettinger Ch.192 · ACVIM 2023 교차검증<\/text>\n<!-- Step 1: Transmission & Organs -->\n<rect fill=\"var(--surface-2)\" height=\"96\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"80\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"100\">1. 감염 경로 및 주요 표적 장기<\/text>\n<rect fill=\"#dbeafe\" height=\"54\" rx=\"8\" width=\"102\" x=\"18\" y=\"110\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"69\" y=\"130\">신장 (99.6%)<\/text>\n<text fill=\"#1e40af\" font-size=\"8.8\" text-anchor=\"middle\" x=\"69\" y=\"145\">간질성 신염 · 저K<\/text>\n<text fill=\"#1e40af\" font-size=\"8.8\" text-anchor=\"middle\" x=\"69\" y=\"157\">신성 요당 · AVP 저항<\/text>\n<rect fill=\"#fee2e2\" height=\"54\" rx=\"8\" width=\"102\" x=\"129\" y=\"110\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"130\">폐 LPHS (76.7%)<\/text>\n<text fill=\"#b91c1c\" font-size=\"8.8\" text-anchor=\"middle\" x=\"180\" y=\"145\">비염증성 폐포출혈<\/text>\n<text fill=\"#b91c1c\" font-size=\"8.8\" text-anchor=\"middle\" x=\"180\" y=\"157\">과수화 절대 회피<\/text>\n<rect fill=\"#fef3c7\" height=\"54\" rx=\"8\" width=\"102\" x=\"240\" y=\"110\"><\/rect>\n<text fill=\"#92400e\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"291\" y=\"130\">간 (26%)<\/text>\n<text fill=\"#b45309\" font-size=\"8.8\" text-anchor=\"middle\" x=\"291\" y=\"145\">담즙정체성 간염<\/text>\n<text fill=\"#b45309\" font-size=\"8.8\" text-anchor=\"middle\" x=\"291\" y=\"157\">TBil↑ = 불량 예후<\/text>\n<!-- Arrow -->\n<path d=\"M180 176 L180 192\" stroke=\"var(--accent)\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"var(--accent)\" points=\"174,189 186,189 180,198\"><\/polygon>\n<!-- Step 2: ACVIM 2023 Diagnosis -->\n<rect fill=\"var(--surface-2)\" height=\"122\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"198\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"218\">2. ACVIM 2023 사례 정의 (개 전용)<\/text>\n<rect fill=\"var(--surface)\" height=\"28\" rx=\"6\" stroke=\"var(--border)\" width=\"324\" x=\"18\" y=\"228\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"246\">임상: 2주 내 전신증상 + 의심 소견 AND 임상병리 이상 ≥2<\/text>\n<rect fill=\"#fef3c7\" height=\"46\" rx=\"8\" stroke=\"#f59e0b\" width=\"156\" x=\"18\" y=\"264\"><\/rect>\n<text fill=\"#92400e\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"96\" y=\"280\">추정 (Probable)<\/text>\n<text fill=\"#78350f\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"294\">단일 MAT ≥1:800 / 급성 IgM<\/text>\n<text fill=\"#78350f\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"305\">요 PCR(+) / 암시야(+)<\/text>\n<rect fill=\"#dcfce7\" height=\"46\" rx=\"8\" stroke=\"#16a34a\" width=\"156\" x=\"186\" y=\"264\"><\/rect>\n<text fill=\"#166534\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"264\" y=\"280\">확진 (Confirmed)<\/text>\n<text fill=\"#14532d\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"294\">페어 MAT ≥4배 상승<\/text>\n<text fill=\"#14532d\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"305\">혈액 PCR(+) / 배양(+)<\/text>\n<!-- Arrow -->\n<path d=\"M180 320 L180 336\" stroke=\"var(--accent)\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"var(--accent)\" points=\"174,333 186,333 180,342\"><\/polygon>\n<!-- Step 3: Sequential Antibiotics -->\n<rect fill=\"var(--surface-2)\" height=\"106\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"342\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"362\">3. 항생제 단계적 프로토콜 (검사 대기 금지)<\/text>\n<rect fill=\"#0f766e\" height=\"62\" rx=\"8\" width=\"148\" x=\"18\" y=\"373\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"92\" y=\"392\">초기 (구토·GI 증상)<\/text>\n<text fill=\"#ccfbf1\" font-size=\"8.5\" text-anchor=\"middle\" x=\"92\" y=\"406\">Ampicillin/Amox 20–30 mg/kg IV<\/text>\n<text fill=\"#ccfbf1\" font-size=\"8.5\" text-anchor=\"middle\" x=\"92\" y=\"418\">또는 Pen G 25k–40k U/kg q6–8h<\/text>\n<text fill=\"#fde68a\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\" x=\"92\" y=\"430\">IRIS Gr 4+ → 간격 2배<\/text>\n<text fill=\"var(--accent)\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"408\">→<\/text>\n<rect fill=\"#1d4ed8\" height=\"62\" rx=\"8\" width=\"148\" x=\"194\" y=\"373\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"268\" y=\"392\">유지 (보균 제거 필수)<\/text>\n<text fill=\"#dbeafe\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\" x=\"268\" y=\"407\">Doxycycline<\/text>\n<text fill=\"#dbeafe\" font-size=\"8.6\" text-anchor=\"middle\" x=\"268\" y=\"420\">5 mg/kg PO q12h × 14일<\/text>\n<text fill=\"#bfdbfe\" font-size=\"8\" text-anchor=\"middle\" x=\"268\" y=\"431\">동거견 동일 2주 예방<\/text>\n<!-- Step 4: Species Comparison & Prognosis -->\n<rect fill=\"var(--surface-2)\" height=\"122\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"458\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"478\">4. 종별 비교 · 예후 · 공중보건<\/text>\n<rect fill=\"#dbeafe\" height=\"80\" rx=\"8\" width=\"156\" x=\"18\" y=\"488\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"96\" y=\"505\">[개 전용]<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"520\">• 급성 치명적 다장기 질환<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"533\">• TBil ≥0.6 mg/dL → OR 16.4<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"546\">• 1년 후 약 50% 신기능 저하<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"559\">• L4 백신: 12주+ 매년 접종<\/text>\n<rect fill=\"#fae8ff\" height=\"80\" rx=\"8\" width=\"156\" x=\"186\" y=\"488\"><\/rect>\n<text fill=\"#86198f\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"264\" y=\"505\">[고양이 전용]<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"520\">• 대부분 불현성 감염·배설<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"533\">• 신장병 묘에서 양성·배설↑<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"546\">• 병리: 간질성 신염 흔함<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"559\">• 격리병동 불필요(장갑·소독)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "The Cat Section V_part06_p87-110.pdf", "loc": "", "quote": ""}, {"src": "The Cat Section V_part07_p111-119.pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.7 (7_-_Antimicrobial_Stewardship.pdf)", "loc": "", "quote": ""}, {"src": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "quote": ""}, {"src": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "quote": ""}, {"src": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "quote": ""}]};
+    const TOPIC_DATA = {"title": "Leptospirosis", "subtitle": "6섹션 종합 요약 · 인라인 출처 팝업", "date": "2026-12-26 (오후)", "session": "오후", "system": "감염", "species": "", "rowNum": 32, "references": "14 Infectious Diseases.pdf (Nelson & Couto 6e, Ch. 94); 192_-_Leptospirosis.pdf (Ettinger 9e, Ch. 192); ACVIM_Leptospirosis (2023).pdf (Sykes et al., JVIM 2023); 7_-_Antimicrobial_Stewardship.pdf (Ettinger 9e, Ch. 7); [v15 보강 완료: _보강분할/교과서 분할/The Cat/Section V Infectious Diseasesand Zoonoses_part06_p87-110.pdf (3.64 MB), part07_p111-119.pdf (0.37 MB)] (※ 제외: Leptospirosis.pdf, Cote 67.7 MB)", "cards": [{"tag": "both", "q": "Leptospira가 다른 그람음성균과 달리 감염 초기 전격성 패혈성 쇼크를 곧바로 일으키지 않는 이유는?", "qHtml": "Leptospira가 다른 그람음성균과 달리 감염 초기 전격성 패혈성 쇼크를 곧바로 일으키지 않는 이유는?", "a": "렙토스피라 LPS의 내독소 활성(endotoxic potential)이 낮기 때문이다. 초기에는 보체 활성화 억제 인자를 표면에 결합해 면역을 회피하며, 항체 형성 후에는 눈·신세뇨관 같은 면역특권 부위에 생존한다. (Ettinger Ch.192)", "aHtml": "렙토스피라 LPS의 내독소 활성(endotoxic potential)이 낮기 때문이다. 초기에는 보체 활성화 억제 인자를 표면에 결합해 면역을 회피하며, 항체 형성 후에는 눈·신세뇨관 같은 면역특권 부위에 생존한다. (Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "개 렙토스피라증에서 저칼륨성 비핍뇨성 AKI와 저삼투뇨가 나타나는 기전은?", "qHtml": "개 렙토스피라증에서 저칼륨성 비핍뇨성 AKI와 저삼투뇨가 나타나는 기전은?", "a": "• 세뇨관 Na⁺-K⁺-ATPase 억제 → 신성 칼륨 소실(저칼륨성 비핍뇨성 AKI)\n• 내측 수질 집합관의 항이뇨호르몬(vasopressin) 저항성 → 저삼투뇨·등장뇨 (Ettinger Ch.192)", "aHtml": "• 세뇨관 Na⁺-K⁺-ATPase 억제 → 신성 칼륨 소실(저칼륨성 비핍뇨성 AKI)\n• 내측 수질 집합관의 항이뇨호르몬(vasopressin) 저항성 → 저삼투뇨·등장뇨 (Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "스위스 298두 코호트에서 보고된 신장·폐(LPHS)·간·DIC 침범 비율은?", "qHtml": "스위스 298두 코호트에서 보고된 신장·폐(LPHS)·간·DIC 침범 비율은?", "a": "• 신장 이상: 99.6%\n• 폐 이상(LPHS 포함): 76.7%\n• 간 이상: 26%\n• DIC 의심: 18.2%\n(의뢰 병원 핍뇨/무뇨 약 30%, Ettinger Ch.192)", "aHtml": "• 신장 이상: 99.6%\n• 폐 이상(LPHS 포함): 76.7%\n• 간 이상: 26%\n• DIC 의심: 18.2%\n(의뢰 병원 핍뇨/무뇨 약 30%, Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "ACVIM 2023에서 단일 MAT ≥1:800과 페어 MAT ≥4배 상승의 차이는?", "qHtml": "ACVIM 2023에서 단일 MAT ≥1:800과 페어 MAT ≥4배 상승의 차이는?", "a": "• 단일 MAT ≥1:800 = 추정 사례(Probable)의 supportive 기준 (백신 교차반응·초기 위음성 한계)\n• 1–2주 간격 페어 MAT ≥4배 상승 = 확진 사례(Confirmed)의 confirmatory 기준\n(ACVIM 2023, Ettinger Ch.192)", "aHtml": "• 단일 MAT ≥1:800 = 추정 사례(Probable)의 supportive 기준 (백신 교차반응·초기 위음성 한계)\n• 1–2주 간격 페어 MAT ≥4배 상승 = 확진 사례(Confirmed)의 confirmatory 기준\n(ACVIM 2023, Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "both", "q": "백신을 최근 접종한 개에서 MAT 해석이 어려울 때 우선 보완해야 하는 검사는?", "qHtml": "백신을 최근 접종한 개에서 MAT 해석이 어려울 때 우선 보완해야 하는 검사는?", "a": "혈액 및 요 PCR 동시 의뢰(가능하면 항생제 투여 전). 불활성화 백신은 PCR 양성을 유발하지 않는다. 단, 시기별 위음성 가능성이 있어 음성만으로 배제할 수 없다. (Nelson Ch.94, Ettinger Ch.192)", "aHtml": "혈액 및 요 PCR 동시 의뢰(가능하면 항생제 투여 전). 불활성화 백신은 PCR 양성을 유발하지 않는다. 단, 시기별 위음성 가능성이 있어 음성만으로 배제할 수 없다. (Nelson Ch.94, Ettinger Ch.192)", "sub": "", "sources": []}, {"tag": "dog", "q": "페니실린 계열 항생제 투여 시 IRIS Grade 4 이상(Cr >5 mg/dL)에서 반드시 해야 할 용량 조절은?", "qHtml": "페니실린 계열 항생제 투여 시 IRIS Grade 4 이상(Cr &gt;5 mg/dL)에서 반드시 해야 할 용량 조절은?", "a": "투여 간격을 2배로 연장한다! (예: Ampicillin/Amoxicillin 20–30 mg/kg IV q6–8h → q12–16h)\n균혈증 안정 후 신세뇨관 보균 제거를 위해 반드시 Doxycycline 5 mg/kg PO q12h × 14일 마무리. (ACVIM 2023)", "aHtml": "투여 간격을 2배로 연장한다! (예: Ampicillin/Amoxicillin 20–30 mg/kg IV q6–8h → q12–16h)\n균혈증 안정 후 신세뇨관 보균 제거를 위해 반드시 Doxycycline 5 mg/kg PO q12h × 14일 마무리. (ACVIM 2023)", "sub": "", "sources": []}, {"tag": "cat", "q": "고양이 렙토스피라증의 임상적 특징과 신장병과의 연관성은?", "qHtml": "고양이 렙토스피라증의 임상적 특징과 신장병과의 연관성은?", "a": "개보다 임상 발병에 훨씬 저항성이 높아 대부분 불현성 감염 후 요로 간헐 배설한다. 하지만 급성·만성 신장병 고양이는 건강한 고양이보다 항체 양성 및 요중 배설 비율이 더 높았으며(Rodriguez 2014), 병리적으로 간질성 신염이 가장 일관된다.", "aHtml": "개보다 임상 발병에 훨씬 저항성이 높아 대부분 불현성 감염 후 요로 간헐 배설한다. 하지만 급성·만성 신장병 고양이는 건강한 고양이보다 항체 양성 및 요중 배설 비율이 더 높았으며(Rodriguez 2014), 병리적으로 간질성 신염이 가장 일관된다.", "sub": "", "sources": []}, {"tag": "dog", "q": "개 렙토스피라증에서 사망·안락사 OR이 16.4배였던 빌리루빈 컷오프와 1년 후 신기능 잔존율은?", "qHtml": "개 렙토스피라증에서 사망·안락사 OR이 16.4배였던 빌리루빈 컷오프와 1년 후 신기능 잔존율은?", "a": "• TBil ≥10 μmol/L (0.6 mg/dL) → 사망·안락사 OR 16.4 (P<0.001, ACVIM 2023)\n• 급성기 생존견 중 약 50%는 퇴원 1년 이상 후에도 신기능 저하 지속 (Ettinger Ch.192)", "aHtml": "• TBil ≥10 μmol/L (0.6 mg/dL) → 사망·안락사 OR 16.4 (P&lt;0.001, ACVIM 2023)\n• 급성기 생존견 중 약 50%는 퇴원 1년 이상 후에도 신기능 저하 지속 (Ettinger Ch.192)", "sub": "", "sources": []}], "summary": [{"title": "① 역학·원인체 및 병태생리", "bodyHtml": "<div>\n<p><span>개·고양이 공통<\/span><strong>원인체 특성<\/strong>: <em>Leptospira<\/em> 속은 가늘고 운동성이 강한 나선균(spirochete)으로, 끝이 갈고리처럼 휘어진(hooked ends) 형태가 특징이다. 250개 이상의 병원성 혈청형(serovar)과 24개 혈청군(serogroup)으로 나뉘며, 유전체 기반으로는 P1(병원성)·P2(중간)·S1/S2(부생성) 4개 subclade로 분류된다.<\/p>\n<h4>역학 및 감염 경로<\/h4>\n<ul>\n<li><span>개·고양이 공통<\/span>주요 보유숙주(reservoir host)는 설치류(특히 <em>Rattus norvegicus<\/em>)이며, 신세뇨관에 정착해 요로 간헐 배설한다. 오염된 물·토양과 점막 또는 상처난 피부의 접촉, 교상, 교배, 태반 전파로 감염된다.<\/li>\n<li><span>개 전용<\/span>과거에는 개가 Canicola 혈청형의 유일한 보유숙주라고 여겼으나, ACVIM 2023에서는 다른 동물(설치류·말·돼지 등) 유래 감염과 개의 급성 Canicola 발병이 보고되어 무조건 개를 보유숙주로 가정하지 말도록 권고한다(LOA 12/12).<\/li>\n<li><span>개 전용<\/span>연령·품종·성별·생활환경·계절과 무관하게 모든 개를 위험군으로 간주해야 한다. 다만 따뜻한 계절·강우/홍수 후 야외 물 노출이 위험을 높인다.<\/li>\n<li><span>고양이 전용<\/span>고양이는 대부분 불현성(subclinical)이나 감염된 설치류 섭식 등으로 감염되며 항체 양성률은 지역별로 0–35%로 보고된다. 풍토병 지역에서 급성 신손상(AKI)이 있는 고양이는 <em>Leptospira<\/em> spp. PCR 검사를 고려해야 하며, 병적 균주 요 배설에 따른 인수공통감염 위험을 과소평가하지 않는다(Dorsch et al., 2020). 치료는 초기 정맥 ampicillin 또는 amoxicillin 투여 후 경구 doxycycline 3주 및 신기능 지지요법이다.<\/li>\n<\/ul>\n<h4>장기별 손상 기전<\/h4>\n<ul>\n<li><span>개·고양이 공통<\/span>초기 혈행성 전파 시 LPS의 내독소 활성(endotoxic potential)이 낮아 전형적 그람음성 패혈성 쇼크를 곧바로 일으키지 않고, 보체 활성화 억제 인자를 표면에 결합해 면역을 회피한다. 항체 형성 후 혈중에서는 제거되지만 눈·신세뇨관 같은 면역특권 부위에 지속 생존할 수 있다.<\/li>\n<li><span>개 전용<\/span><strong>신장<\/strong>: 급성 간질성 신염 및 세뇨관 괴사. 세뇨관 Na<sup>+<\/sup>-K<sup>+<\/sup>-ATPase 억제로 <em>저칼륨성 비핍뇨성 AKI<\/em>를 유발할 수 있으며, 내측 수질 집합관의 항이뇨호르몬(vasopressin) 저항성으로 저삼투뇨/등장뇨가 나타난다.<\/li>\n<li><span>개 전용<\/span><strong>간<\/strong>: 담즙정체성 간염(cholestatic hepatitis) 및 간세포 간 연접 파괴로 인한 모세담관 붕괴. 고빌리루빈혈증은 간세포 괴사 정도보다 담즙정체 기전과 강하게 연관된다.<\/li>\n<li><span>개 전용<\/span><strong>폐(LPHS)<\/strong>: 뚜렷한 염증세포 침윤이나 혈관염 없이 광범위한 폐포 내 출혈이 발생한다. 직접 세균 침윤은 적으며 면역매개·내피 손상·응고장애가 복합 작용하는 것으로 본다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "excerpt": ""}, {"source": "The Cat Section V_part06_p87-110.pdf", "loc": "", "excerpt": ""}, {"source": "The Cat Section V_part07_p111-119.pdf", "loc": "", "excerpt": ""}]}, {"title": "② 임상증상 및 종별 차이", "bodyHtml": "<div>\n<ul>\n<li><span>개 전용<\/span><strong>임상 발현 빈도<\/strong>(스위스 298두 코호트, Ettinger Ch.192 인용): 신장 이상 <strong>99.6%<\/strong>, 폐 이상(LPHS 포함) <strong>76.7%<\/strong>, 간 이상 <strong>26%<\/strong>, DIC 의심 소견 <strong>18.2%<\/strong>. 핍뇨/무뇨는 의뢰 병원에서 약 30%에서 관찰된다.<\/li>\n<li><span>개 전용<\/span>주요 증상: 식욕부진, 구토, 설사, 기력저하, 복통(췌장염/장중첩증 가능), 근육통/경직, 황달, 다음·다뇨 또는 핍뇨/무뇨, 빈호흡·호흡곤란·객혈, 출혈 경향(점상/반상출혈, 비출혈, 흑변, 혈뇨), 포도막염/공막충혈.<\/li>\n<li><span>개 전용<\/span>만성 경과 시 만성 간질성 신염, 만성 활동성/육아종성 간염으로 진행하여 다음·다뇨, 체중감소, 복수, 간성뇌증을 보일 수 있다.<\/li>\n<li><span>고양이 전용<\/span>임상 질환에 개보다 훨씬 저항성이 높으며 대체로 불현성 감염 후 요로 간헐 배설한다. 드물게 다음·다뇨 및 신부전이 보고되며, 급성·만성 신장병 고양이는 건강한 고양이보다 항체 양성 및 요중 병원성 <em>Leptospira<\/em> 배설 비율이 높다(Rodriguez et al., 2014). 조직학적으로 간질성 신염이 가장 일관된 소견이다.<\/li>\n<\/ul>\n<div><strong>[개·고양이 공통] 혈액·요검사 핵심 단서<\/strong>: 호중구 증가증(급성기에는 백혈구감소 가능), 혈소판감소증, 고질소혈증, ALP &amp; TBil 상승(ALT보다 두드러짐), CK 상승(근염), 정상혈당성 신성 요당(18–83%), 원주뇨(8–67%), 단백뇨(대부분 UPC &lt;5, 최대 20 보고). 일반 광학현미경 요침사에서는 균체가 보이지 않는다.<\/div>\n<\/div>", "sources": [{"source": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "excerpt": ""}]}, {"title": "③ 진단 전략 및 ACVIM 2023 사례 정의", "bodyHtml": "<div>\n<table>\n<thead>\n<tr><th>검사법<\/th><th>장점 / 적용 시기<\/th><th>핵심 한계<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>MAT<\/strong><\/td><td>골드스탠다드. 1–2주 간격 페어 검사로 <strong>≥4배 상승<\/strong> 확인 시 확진적<\/td><td>초기 위음성, 백신 접종 후 1:6400 이상 교차반응(일부 12개월 지속), 검사실 간 편차<\/td><\/tr>\n<tr><td><strong>PCR (혈액+요)<\/strong><\/td><td>항생제 투여 전 혈액·요 동시 의뢰. <strong>백신 영향 없음<\/strong><\/td><td>감염 시기에 따른 위음성(초기 1주 혈액, 이후 요), 항생제 투여 후 위음성<\/td><\/tr>\n<tr><td><strong>PoC ELISA (IgM 등)<\/strong><\/td><td>병원 내 신속 선별, 급성기 IgM이 가장 먼저 양전 가능<\/td><td>초기 위음성·백신 위양성 가능 → 반드시 MAT와 병행<\/td><\/tr>\n<tr><td><strong>배양 / 암시야<\/strong><\/td><td>병원체 직접 확인<\/td><td>배양 최대 6개월 소요, 민감도 극히 낮아 일상 진단 비권장<\/td><\/tr>\n<\/tbody>\n<\/table>\n<p>출처 교차검증: Nelson Ch.94는 단일 MAT &gt;1:3200을 시사적 기준으로 제시하는 반면, Ettinger Ch.192와 ACVIM 2023은 비접종/적절한 임상상황에서 단일 MAT ≥1:800을 지지적 기준으로, <strong>페어 MAT ≥4배 상승<\/strong>을 확진적 기준으로 사용한다.<\/p>\n<h4>ACVIM 2023 개 사례 정의 (Case Definition)<\/h4>\n<ul>\n<li><span>개 전용<\/span><strong>임상 기준<\/strong>: 2주 이내 전신 질환 + 렙토스피라 의심 증상(위장관/폐/안구/AKI/황달/출혈) <strong>AND<\/strong> 임상병리·영상 이상 2개 이상.<\/li>\n<li><strong>Supportive (추정, Probable)<\/strong>: 단일 MAT ≥1:800, 급성기 IgM 양성, 요 PCR 양성, 암시야 관찰.<\/li>\n<li><strong>Confirmatory (확진, Confirmed)<\/strong>: MAT ≥4배 상승(또는 음성→회복기 ≥1:800), 혈액 PCR 양성, 배양 양성.<\/li>\n<\/ul>\n<p><span>개·고양이 공통<\/span><strong>영상 소견<\/strong>: 흉부 X선에서 미측배측 간질성~폐포성 침윤(LPHS, 호흡기 증상 없어도 스크리닝 권장). 복부 초음파에서 신피질 고에코, 신종대, 수질 고에코 띠(medullary band), 신장 주위 액체, 경미한 신우확장, 간·비장 종대, 췌장염 소견.<\/p>\n<\/div>", "sources": [{"source": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}]}, {"title": "④ 항생제·지지치료 및 용량 조절", "bodyHtml": "<div>\n<p><span>개 전용<\/span><strong>검사 결과를 기다리지 말고 의심 시 즉시 항생제를 시작<\/strong>한다(ACVIM 2023, LOA 12/12). 페니실린 계열은 균혈증 억제에는 효과적이나 신세뇨관 보균을 확실히 제거하지 못하므로, 궁극적으로 <strong>독시사이클린 2주 투여<\/strong>가 필수다.<\/p>\n<table>\n<thead>\n<tr><th>약물<\/th><th>용량 / 기간<\/th><th>특이사항<\/th><\/tr>\n<\/thead>\n<tbody>\n<tr><td><strong>Doxycycline<\/strong> (최종 선택)<\/td><td><strong>5 mg/kg PO q12h × 14일<\/strong><br/>(Ettinger: 10 mg/kg q24h 대안 병기)<\/td><td>신장 보균 제거 필수. ACVIM 2023은 7일 단축 가능성 언급하나 근거 추가 필요<\/td><\/tr>\n<tr><td><strong>Ampicillin<\/strong> (초기 구토 시)<\/td><td>ACVIM: 20–30 mg/kg IV q6–8h<br/>Nelson: 22 mg/kg IV q8h<\/td><td>IRIS <strong>Grade 4 이상(Cr &gt;5 mg/dL, 440 μmol/L)<\/strong> 시 <strong>투여 간격 2배<\/strong> 연장<\/td><\/tr>\n<tr><td><strong>Amoxicillin<\/strong> (초기 대안)<\/td><td>20–30 mg/kg IV q6–8h<\/td><td>동일하게 IRIS Grade 4+에서 투여 간격 2배 연장<\/td><\/tr>\n<tr><td><strong>Penicillin G<\/strong> (초기 대안)<\/td><td>25,000–40,000 U/kg IV q6–8h<\/td><td>동일하게 IRIS Grade 4+에서 투여 간격 2배 연장<\/td><\/tr>\n<\/tbody>\n<\/table>\n<div><strong>주의 · 항생제 스튜어드십 &amp; 동거견<\/strong>: 과거 일부 문헌(Adin 2000 등)에서 enrofloxacin 병용이 언급되었으나(Nelson Ch.94), ACVIM 2023 및 Ettinger Ch.7 항생제 스튜어드십 원칙에 따라 광범위/중요 항생제(플루오로퀴놀론·3세대 세팔로스포린 등)의 불필요한 남용을 피하고 페니실린→독시사이클린 단계적 전략을 우선한다. 같은 환경에 노출된 <strong>동거견은 독시사이클린 2주 예방적 투여<\/strong>가 권고된다.<\/div>\n<h4>핵심 지지치료<\/h4>\n<ul>\n<li><span>개 전용<\/span><strong>수액·전해질·투석<\/strong>: 탈수·전해질 불균형 교정, <em>과수화 회피<\/em>(특히 LPHS 동반 시 치명적). 내과 치료 실패 전 조기 체외 신대체요법(투석) 의뢰 권장.<\/li>\n<li><strong>혈압·진통<\/strong>: 1일 2회 이상 혈압 측정, 지속 고혈압 시 <strong>amlodipine 0.25–0.75 mg/kg/day PO<\/strong>. 진통은 오피오이드 우선, <strong>NSAIDs 절대 금기<\/strong>.<\/li>\n<li><strong>조기 경장영양<\/strong>: 일반 신장 처방식은 단백질이 부족하고 지방이 높아 동반 췌장염을 악화시킬 수 있음 → 고소화성·정상~고단백·충분한 열량의 식이를 조기 급여(LOA 10/10).<\/li>\n<li><strong>간 보조제 &amp; LPHS<\/strong>: SAMe·silymarin·vitamin E·UDCA의 유효성 근거는 부족하며 특히 UDCA는 담즙정체 병태생리상 유해 가능성 주의(LOA 11/11). LPHS에 대한 스테로이드·데스모프레신·혈장교환술은 사람 연구만 존재하며 개에서의 효과는 미확립.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.7 (7_-_Antimicrobial_Stewardship.pdf)", "loc": "", "excerpt": ""}]}, {"title": "⑤ 예후·모니터링·백신 및 인수공통 예방", "bodyHtml": "<div>\n<h4>모니터링 및 예후<\/h4>\n<ul>\n<li><span>개 전용<\/span>입원 중 최소 <strong>24시간마다<\/strong> 혈청화학(신장·빌리루빈·간효소·단백·CRP·전해질·산염기) 및 PCV, <strong>48시간마다<\/strong> CBC 재검.<\/li>\n<li><strong>불량 예후 인자<\/strong>: 고빌리루빈혈증(스위스 254두 연구에서 TBil ≥10 μmol/L [0.6 mg/dL] 시 사망·안락사 OR 16.4, P&lt;0.001), 저응고상태(hypocoagulability), LPHS, 핍뇨/무뇨.<\/li>\n<li><strong>원문 교차검증 메모<\/strong>: Ettinger Ch.192 본문에는 동일한 스위스 254두 코호트 수치가 <em>\"≥10 μmol/L (≥171 micromol/L)\"<\/em>로 단위 오기되어 있으나, ACVIM 2023 원문에는 <strong>≥10 μmol/L (0.6 mg/dL)<\/strong>로 정확히 병기되어 있다.<\/li>\n<li><span>개 전용<\/span>급성기 생존 후에도 신기능 회복은 수개월 지속되며, 퇴원 1년 이상 경과 시 생존견의 <strong>약 50%<\/strong>에서 신기능 저하가 지속되므로 장기 CKD 모니터링이 필수다.<\/li>\n<\/ul>\n<h4>예방 백신 &amp; 인수공통 감염 관리<\/h4>\n<ul>\n<li><span>개 전용<\/span><strong>4가 백신(L4) 권장<\/strong>: 생후 <strong>12주령 이상<\/strong>에서 2–4주 간격 2회 기초접종 후 매년 추가접종. 계절별 특정 시기를 맞춰 접종할 필요는 없다(ACVIM 2023, LOA 12/12). Nelson Ch.94는 최신 4가 백신의 과민반응률을 약 6.5/10,000두로 보고.<\/li>\n<li><span>개·고양이 공통<\/span><strong>공중보건/병원 관리<\/strong>: 환자의 요·혈액 취급 시 장갑 착용 및 손 씻기, 요 오염 부위는 즉시 일반 소독제로 청소. 케이지에 경고 라벨 부착, 임신부 접촉 금지. 다만 개 간/개→사람 전파 효율이 낮으므로 <strong>별도 격리병동 입원은 불필요<\/strong>하며 집중치료 저하 위험을 피해야 한다.<\/li>\n<\/ul>\n<\/div>", "sources": [{"source": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}]}, {"title": "⑥ 참고 문헌 및 대용량 파일 미열람 고지", "bodyHtml": "<div>\n<h4>인용 문헌 (6개 PDF 교차검증)<\/h4>\n<ul>\n<li><strong>Nelson &amp; Couto 6e<\/strong>: <code>14 Infectious Diseases.pdf<\/code> (Ch. 94 Polysystemic Bacterial Diseases — Leptospirosis, 6.19 MB)<\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>192_-_Leptospirosis.pdf<\/code> (Ch. 192 Leptospirosis, Simone Schuller, 0.94 MB)<\/li>\n<li><strong>ACVIM Consensus<\/strong>: <code>ACVIM_Leptospirosis (2023).pdf<\/code> (Sykes et al., JVIM 2023;37:1966–1994, 1.40 MB)<\/li>\n<li><strong>Ettinger 9e<\/strong>: <code>7_-_Antimicrobial_Stewardship.pdf<\/code> (Ch. 7 Antimicrobial Stewardship, J. Scott Weese, 0.96 MB)<\/li>\n<li><strong>The Cat (분할 보강)<\/strong>: <code>Section V Infectious Diseasesand Zoonoses_part06_p87-110.pdf<\/code> (3.64 MB) · <code>part07_p111-119.pdf<\/code> (0.37 MB)<\/li>\n<\/ul>\n<div><strong>미열람 파일 안내 (제외 대상)<\/strong><br/>\n          • <code>Leptospirosis.pdf<\/code> (<em>Cote<\/em>, 67.7 MB)<\/div>\n<\/div>", "sources": []}], "slides": [{"kicker": "SLIDE 01 · OVERVIEW", "title": "Leptospirosis 핵심 요약", "bodyHtml": "<ul><li>끝이 갈고리형인 운동성 나선균(<em>Leptospira<\/em> spp.)에 의한 인수공통감염병<\/li><li>병원성 P1·P2 vs 부생성 S1·S2, 250개 이상 혈청형·24개 혈청군<\/li><li>Nelson Ch.94 · Ettinger Ch.192 · ACVIM 2023 · Ettinger Ch.7 교차검증<\/li><\/ul>"}, {"kicker": "SLIDE 02 · EPIDEMIOLOGY", "title": "역학 및 위험군 패러다임 변화", "bodyHtml": "<ul><li>주요 보유숙주: 설치류(<em>Rattus norvegicus<\/em> 등), 신세뇨관 정착·요 배설<\/li><li>Canicola = 개 유일 보유숙주 가정 폐기(ACVIM 2023, LOA 12/12)<\/li><li>연령·품종·성별·계절·도시/농촌 불문 <strong>모든 개<\/strong>를 위험군으로 간주<\/li><\/ul>"}, {"kicker": "SLIDE 03 · PATHOPHYSIOLOGY", "title": "저내독소성 면역회피 & 신장·간 기전", "bodyHtml": "<ul><li>낮은 LPS 내독소 활성 → 초기 전격성 쇼크 없이 보체 회피<\/li><li><strong>신장<\/strong>: 급성 간질성 신염, Na⁺-K⁺-ATPase 억제(저K 비핍뇨), AVP 저항성<\/li><li><strong>간<\/strong>: 담즙정체성 간염, 간세포 간 연접 파괴로 모세담관 붕괴<\/li><\/ul>"}, {"kicker": "SLIDE 04 · LPHS", "title": "폐출혈 증후군 (LPHS)", "bodyHtml": "<ul><li>스위스 298두 코호트에서 폐 이상 <strong>76.7%<\/strong>(신장 99.6%, 간 26%, DIC 18.2%)<\/li><li>염증세포 침윤·혈관염이 뚜렷하지 않은 광범위 폐포 내 출혈<\/li><li>호흡기 증상이 없어도 흉부 X선 스크리닝 + <strong>과수화 절대 회피<\/strong><\/li><\/ul>"}, {"kicker": "SLIDE 05 · DIAGNOSIS", "title": "MAT vs PCR vs PoC ELISA", "bodyHtml": "<ul><li><strong>MAT<\/strong>: 페어 ≥4배 상승이 확진. 초기 위음성·백신 위양성(1:6400+) 주의<\/li><li><strong>PCR<\/strong>: 항생제 투여 전 혈액+요 동시 의뢰. 백신 영향 없음<\/li><li><strong>PoC IgM<\/strong>: 초기 선별에 유용하나 MAT와 반드시 병행<\/li><\/ul>"}, {"kicker": "SLIDE 06 · ACVIM 2023", "title": "개 사례 정의 (Probable vs Confirmed)", "bodyHtml": "<ul><li><strong>공통 임상<\/strong>: 2주 내 전신증상 + 의심 증상 AND 검사 이상 ≥2<\/li><li><strong>추정<\/strong>: 단일 MAT ≥1:800, 급성 IgM(+), 요 PCR(+), 암시야(+)<\/li><li><strong>확진<\/strong>: 페어 MAT ≥4배, 혈액 PCR(+), 배양(+)<\/li><\/ul>"}, {"kicker": "SLIDE 07 · ANTIBIOTICS", "title": "단계적 항생제 & 신기능 간격 조절", "bodyHtml": "<ul><li>검사 결과 대기 금지, 의심 시 즉시 투여(ACVIM 2023, LOA 12/12)<\/li><li>초기(구토 시): Ampicillin/Amox 20–30 mg/kg IV 또는 Pen G 25k–40k U/kg q6–8h<\/li><li><strong>IRIS Grade 4+ (Cr &gt;5 mg/dL) → 투여 간격 2배!<\/strong><\/li><li>최종: <strong>Doxycycline 5 mg/kg PO q12h × 14일<\/strong>(동거견 동일 예방)<\/li><\/ul>"}, {"kicker": "SLIDE 08 · SUPPORTIVE CARE", "title": "지지치료의 핵심 함정 회피", "bodyHtml": "<ul><li>고혈압: amlodipine 0.25–0.75 mg/kg/day PO / 진통: 오피오이드(NSAIDs 금기)<\/li><li>영양: 저단백·고지방 신장식 지양 → <strong>고소화성 정상~고단백<\/strong> 조기 급여<\/li><li>간 보조제(SAMe·UDCA) 근거 부족, 특히 UDCA는 유해 가능성 주의<\/li><\/ul>"}, {"kicker": "SLIDE 09 · FELINE", "title": "고양이 렙토스피라증", "bodyHtml": "<ul><li>임상 발병 저항성이 높아 대부분 불현성 감염·간헐적 요 배설<\/li><li>드물게 PU/PD·신부전 발생(Nelson Ch.94)<\/li><li>급·만성 신장병 고양이는 항체 양성·요 배설률 유의하게 높음(Rodriguez 2014)<\/li><\/ul>"}, {"kicker": "SLIDE 10 · PROGNOSIS & PUBLIC HEALTH", "title": "예후 · 백신 · 공중보건", "bodyHtml": "<ul><li>TBil ≥10 μmol/L (0.6 mg/dL) → 사망·안락사 <strong>OR 16.4<\/strong> (Ettinger 단위 오기 교차검증)<\/li><li>생존견 약 50%는 1년+ 후에도 신기능 저하 → 장기 CKD 추적<\/li><li>L4 백신: 12주령+ 2회 후 매년 접종(계절 제한 없음)<\/li><li>장갑·손씻기·소독·임신부 회피, <strong>격리병동 입원은 불필요<\/strong><\/li><\/ul>"}], "infographics": [{"title": "인포그래픽 1", "html": "<svg aria-label=\"Leptospirosis 진단 치료 인포그래픽\" role=\"img\" style=\"width:100%;height:auto;max-width:100%;display:block;\" viewbox=\"0 0 360 590\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<lineargradient id=\"hdrGrad\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\">\n<stop offset=\"0%\" stop-color=\"#0f766e\"><\/stop>\n<stop offset=\"100%\" stop-color=\"#115e59\"><\/stop>\n<\/lineargradient>\n<\/defs>\n<!-- Header -->\n<rect fill=\"url(#hdrGrad)\" height=\"62\" rx=\"12\" width=\"348\" x=\"6\" y=\"6\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"30\">Leptospirosis 핵심 알고리즘<\/text>\n<text fill=\"#ccfbf1\" font-size=\"10.5\" text-anchor=\"middle\" x=\"180\" y=\"51\">Nelson · Ettinger Ch.192 · ACVIM 2023 교차검증<\/text>\n<!-- Step 1: Transmission & Organs -->\n<rect fill=\"var(--surface-2)\" height=\"96\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"80\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"100\">1. 감염 경로 및 주요 표적 장기<\/text>\n<rect fill=\"#dbeafe\" height=\"54\" rx=\"8\" width=\"102\" x=\"18\" y=\"110\"><\/rect>\n<text fill=\"#1e3a8a\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"69\" y=\"130\">신장 (99.6%)<\/text>\n<text fill=\"#1e40af\" font-size=\"8.8\" text-anchor=\"middle\" x=\"69\" y=\"145\">간질성 신염 · 저K<\/text>\n<text fill=\"#1e40af\" font-size=\"8.8\" text-anchor=\"middle\" x=\"69\" y=\"157\">신성 요당 · AVP 저항<\/text>\n<rect fill=\"#fee2e2\" height=\"54\" rx=\"8\" width=\"102\" x=\"129\" y=\"110\"><\/rect>\n<text fill=\"#991b1b\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"130\">폐 LPHS (76.7%)<\/text>\n<text fill=\"#b91c1c\" font-size=\"8.8\" text-anchor=\"middle\" x=\"180\" y=\"145\">비염증성 폐포출혈<\/text>\n<text fill=\"#b91c1c\" font-size=\"8.8\" text-anchor=\"middle\" x=\"180\" y=\"157\">과수화 절대 회피<\/text>\n<rect fill=\"#fef3c7\" height=\"54\" rx=\"8\" width=\"102\" x=\"240\" y=\"110\"><\/rect>\n<text fill=\"#92400e\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" x=\"291\" y=\"130\">간 (26%)<\/text>\n<text fill=\"#b45309\" font-size=\"8.8\" text-anchor=\"middle\" x=\"291\" y=\"145\">담즙정체성 간염<\/text>\n<text fill=\"#b45309\" font-size=\"8.8\" text-anchor=\"middle\" x=\"291\" y=\"157\">TBil↑ = 불량 예후<\/text>\n<!-- Arrow -->\n<path d=\"M180 176 L180 192\" stroke=\"var(--accent)\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"var(--accent)\" points=\"174,189 186,189 180,198\"><\/polygon>\n<!-- Step 2: ACVIM 2023 Diagnosis -->\n<rect fill=\"var(--surface-2)\" height=\"122\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"198\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"218\">2. ACVIM 2023 사례 정의 (개 전용)<\/text>\n<rect fill=\"var(--surface)\" height=\"28\" rx=\"6\" stroke=\"var(--border)\" width=\"324\" x=\"18\" y=\"228\"><\/rect>\n<text fill=\"var(--text)\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\" x=\"180\" y=\"246\">임상: 2주 내 전신증상 + 의심 소견 AND 임상병리 이상 ≥2<\/text>\n<rect fill=\"#fef3c7\" height=\"46\" rx=\"8\" stroke=\"#f59e0b\" width=\"156\" x=\"18\" y=\"264\"><\/rect>\n<text fill=\"#92400e\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"96\" y=\"280\">추정 (Probable)<\/text>\n<text fill=\"#78350f\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"294\">단일 MAT ≥1:800 / 급성 IgM<\/text>\n<text fill=\"#78350f\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"305\">요 PCR(+) / 암시야(+)<\/text>\n<rect fill=\"#dcfce7\" height=\"46\" rx=\"8\" stroke=\"#16a34a\" width=\"156\" x=\"186\" y=\"264\"><\/rect>\n<text fill=\"#166534\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"264\" y=\"280\">확진 (Confirmed)<\/text>\n<text fill=\"#14532d\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"294\">페어 MAT ≥4배 상승<\/text>\n<text fill=\"#14532d\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"305\">혈액 PCR(+) / 배양(+)<\/text>\n<!-- Arrow -->\n<path d=\"M180 320 L180 336\" stroke=\"var(--accent)\" stroke-width=\"2.5\"><\/path>\n<polygon fill=\"var(--accent)\" points=\"174,333 186,333 180,342\"><\/polygon>\n<!-- Step 3: Sequential Antibiotics -->\n<rect fill=\"var(--surface-2)\" height=\"106\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"342\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"362\">3. 항생제 단계적 프로토콜 (검사 대기 금지)<\/text>\n<rect fill=\"#0f766e\" height=\"62\" rx=\"8\" width=\"148\" x=\"18\" y=\"373\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"92\" y=\"392\">초기 (구토·GI 증상)<\/text>\n<text fill=\"#ccfbf1\" font-size=\"8.5\" text-anchor=\"middle\" x=\"92\" y=\"406\">Ampicillin/Amox 20–30 mg/kg IV<\/text>\n<text fill=\"#ccfbf1\" font-size=\"8.5\" text-anchor=\"middle\" x=\"92\" y=\"418\">또는 Pen G 25k–40k U/kg q6–8h<\/text>\n<text fill=\"#fde68a\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\" x=\"92\" y=\"430\">IRIS Gr 4+ → 간격 2배<\/text>\n<text fill=\"var(--accent)\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"180\" y=\"408\">→<\/text>\n<rect fill=\"#1d4ed8\" height=\"62\" rx=\"8\" width=\"148\" x=\"194\" y=\"373\"><\/rect>\n<text fill=\"#ffffff\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"268\" y=\"392\">유지 (보균 제거 필수)<\/text>\n<text fill=\"#dbeafe\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\" x=\"268\" y=\"407\">Doxycycline<\/text>\n<text fill=\"#dbeafe\" font-size=\"8.6\" text-anchor=\"middle\" x=\"268\" y=\"420\">5 mg/kg PO q12h × 14일<\/text>\n<text fill=\"#bfdbfe\" font-size=\"8\" text-anchor=\"middle\" x=\"268\" y=\"431\">동거견 동일 2주 예방<\/text>\n<!-- Step 4: Species Comparison & Prognosis -->\n<rect fill=\"var(--surface-2)\" height=\"122\" rx=\"10\" stroke=\"var(--border)\" width=\"348\" x=\"6\" y=\"458\"><\/rect>\n<text fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"800\" x=\"18\" y=\"478\">4. 종별 비교 · 예후 · 공중보건<\/text>\n<rect fill=\"#dbeafe\" height=\"80\" rx=\"8\" width=\"156\" x=\"18\" y=\"488\"><\/rect>\n<text fill=\"#1d4ed8\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"96\" y=\"505\">[개 전용]<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"520\">• 급성 치명적 다장기 질환<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"533\">• TBil ≥0.6 mg/dL → OR 16.4<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"546\">• 1년 후 약 50% 신기능 저하<\/text>\n<text fill=\"#1e3a8a\" font-size=\"8.4\" text-anchor=\"middle\" x=\"96\" y=\"559\">• L4 백신: 12주+ 매년 접종<\/text>\n<rect fill=\"#fae8ff\" height=\"80\" rx=\"8\" width=\"156\" x=\"186\" y=\"488\"><\/rect>\n<text fill=\"#86198f\" font-size=\"9.8\" font-weight=\"800\" text-anchor=\"middle\" x=\"264\" y=\"505\">[고양이 전용]<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"520\">• 대부분 불현성 감염·배설<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"533\">• 신장병 묘에서 양성·배설↑<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"546\">• 병리: 간질성 신염 흔함<\/text>\n<text fill=\"#701a75\" font-size=\"8.4\" text-anchor=\"middle\" x=\"264\" y=\"559\">• 격리병동 불필요(장갑·소독)<\/text>\n<\/svg>", "caption": ""}], "sources": [{"source": "Ettinger 9e Ch.192 (192_-_Leptospirosis.pdf)", "loc": "", "excerpt": ""}, {"source": "Nelson & Couto 6e Ch.94 (14 Infectious Diseases.pdf)", "loc": "", "excerpt": ""}, {"source": "ACVIM_Leptospirosis (2023).pdf", "loc": "", "excerpt": ""}, {"source": "The Cat Section V_part06_p87-110.pdf", "loc": "", "excerpt": ""}, {"source": "The Cat Section V_part07_p111-119.pdf", "loc": "", "excerpt": ""}, {"source": "Ettinger 9e Ch.7 (7_-_Antimicrobial_Stewardship.pdf)", "loc": "", "excerpt": ""}]};
 
     (() => {
+      const MISSING_EXCERPT_TEXT = "원문 발췌 미수록 (출처만 기록된 기존 회차)";
       const htmlEl = document.documentElement;
       const STORAGE_KEYS = {
         theme: "vet-hub-theme",
@@ -781,15 +781,12 @@
         viewportMode: "vet-hub-viewport-mode"
       };
 
-      // Detect iframe embedded mode
       if (window.self !== window.top) {
         htmlEl.classList.add("vh-embedded");
       }
 
-      // Apply saved settings
       function applyTheme(theme) {
-        const t = theme === "light" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", t);
+        htmlEl.setAttribute("data-theme", theme === "light" ? "light" : "dark");
       }
       function applyFontScale(scale) {
         const n = parseFloat(scale);
@@ -807,7 +804,6 @@
         applyViewportMode(localStorage.getItem(STORAGE_KEYS.viewportMode) || "auto");
       } catch (_) {}
 
-      // Escape helper for plain text
       function esc(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -816,7 +812,17 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Render Header
+      function getSrcName(s) {
+        return String((s && (s.source || s.src)) || "").trim();
+      }
+      function getSrcExcerpt(s) {
+        return String((s && (s.excerpt || s.quote)) || "").trim();
+      }
+      function getSrcLoc(s) {
+        return String((s && (s.loc || s.note)) || "").trim();
+      }
+
+      // Header
       const badgeRow = document.getElementById("vhBadgeRow");
       const badges = [];
       if (TOPIC_DATA.system) badges.push(`<span class="vh-pill">${esc(TOPIC_DATA.system)}</span>`);
@@ -830,30 +836,43 @@
       document.getElementById("vhTitle").textContent = TOPIC_DATA.title || "내과 데일리 스터디";
       const subText = TOPIC_DATA.subtitle || TOPIC_DATA.references || "";
       const subEl = document.getElementById("vhSubtitle");
-      if (subText) {
-        subEl.textContent = subText;
-      } else {
-        subEl.style.display = "none";
-      }
+      if (subText) subEl.textContent = subText;
+      else subEl.style.display = "none";
 
-      // Source Modal
+      // Source & Excerpt Modal (VetJournal Hub v36 card style)
       const modalEl = document.getElementById("vhSrcModal");
       const modalBody = document.getElementById("vhSrcBody");
+      const modalMeta = document.getElementById("vhSrcModalMeta");
       const modalClose = document.getElementById("vhSrcClose");
 
       function closeModal() {
         modalEl.classList.remove("open");
       }
       function openSources(list, title) {
-        const valid = (list || []).filter(s => s && (s.src || s.quote));
+        const valid = (list || []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
         if (!valid.length) return;
+        const withExcerpt = valid.filter(s => Boolean(getSrcExcerpt(s))).length;
         document.getElementById("vhSrcModalTitle").textContent = title || "출처 및 원문 발췌";
-        modalBody.innerHTML = valid.map(s => `
-          <div class="vh-src-item">
-            ${s.src ? `<div class="vh-src-name">${esc(s.src)}${s.loc ? ` · ${esc(s.loc)}` : ""}</div>` : ""}
-            ${s.quote ? `<p class="vh-src-quote">${esc(s.quote)}</p>` : ""}
-          </div>
-        `).join("");
+        modalMeta.textContent = `총 ${valid.length}건 · 원문 발췌 수록 ${withExcerpt}건`;
+        modalBody.innerHTML = valid.map(s => {
+          const srcName = getSrcName(s) || "출처명 미기재";
+          const loc = getSrcLoc(s);
+          const excerpt = getSrcExcerpt(s);
+          return `
+            <article class="vh-src-card">
+              <div class="vh-src-card-head">
+                <div class="vh-src-card-title">
+                  <span class="vh-src-lbl">출처:</span>${esc(srcName)}
+                </div>
+                ${loc ? `<span class="vh-src-loc-badge">${esc(loc)}</span>` : ""}
+              </div>
+              ${excerpt
+                ? `<blockquote class="vh-src-quote">${esc(excerpt)}</blockquote>`
+                : `<p class="vh-src-missing">${MISSING_EXCERPT_TEXT}</p>`
+              }
+            </article>
+          `;
+        }).join("");
         modalEl.classList.add("open");
       }
       modalClose.addEventListener("click", closeModal);
@@ -861,7 +880,7 @@
         if (e.target === modalEl) closeModal();
       });
 
-      // Tab Switching
+      // Tabs
       const tabBtns = Array.from(document.querySelectorAll(".vh-tab-btn"));
       const panels = {
         cards: document.getElementById("panel-cards"),
@@ -872,17 +891,11 @@
 
       function switchTab(tabName) {
         const key = panels[tabName] ? tabName : "cards";
-        Object.keys(panels).forEach(k => {
-          panels[k].classList.toggle("active", k === key);
-        });
-        tabBtns.forEach(b => {
-          b.classList.toggle("active", b.dataset.tab === key);
-        });
+        Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === key));
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === key));
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      tabBtns.forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
       // postMessage sync from index_v13.html
       window.addEventListener("message", (event) => {
@@ -905,14 +918,14 @@
         }
       });
 
-      // ===== RENDER TAB 1: CARDS =====
+      // ===== TAB 1: CARDS =====
       const cardsMount = document.getElementById("cardsMount");
       const rawCards = Array.isArray(TOPIC_DATA.cards) ? TOPIC_DATA.cards : [];
       const cardStoreKey = `vet-hub-fc|${TOPIC_DATA.date || ""}-${TOPIC_DATA.session || ""}|${TOPIC_DATA.title || ""}`;
       let fcIdx = 0;
       let fcFlipped = false;
       let fcOrder = rawCards.map((_, i) => i);
-      let fcMarks = {}; // idx -> "known" | "retry"
+      let fcMarks = {};
 
       try {
         const saved = JSON.parse(localStorage.getItem(cardStoreKey) || "{}");
@@ -935,7 +948,8 @@
         const mark = fcMarks[realIdx] || "";
         const tag = card.tag || TOPIC_DATA.species || "핵심 정리";
         const sub = card.sub || "";
-        const hasSources = Array.isArray(card.sources) && card.sources.length > 0;
+        const validSrcs = (Array.isArray(card.sources) ? card.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+        const excerptCount = validSrcs.filter(s => Boolean(getSrcExcerpt(s))).length;
 
         cardsMount.innerHTML = `
           <div class="vh-card-status">
@@ -953,7 +967,12 @@
                 <div class="vh-fc-a">
                   ${card.aHtml || esc(card.a || "")}
                   ${sub ? `<div class="vh-fc-sub">${esc(sub)}</div>` : ""}
-                  ${hasSources ? `<div class="vh-src-bar"><button class="vh-src-btn" id="vhCardSrcBtn" type="button">출처 보기 (${card.sources.length})</button></div>` : ""}
+                  ${validSrcs.length ? `
+                    <div class="vh-src-bar">
+                      <button class="vh-src-btn" id="vhCardSrcBtn" type="button">
+                        출처·원문 (${validSrcs.length}${excerptCount ? ` · 발췌 ${excerptCount}` : ""})
+                      </button>
+                    </div>` : ""}
                 </div>
               ` : ""}
             </div>
@@ -990,18 +1009,16 @@
         if (cardSrcBtn) {
           cardSrcBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openSources(card.sources, `CARD ${realIdx + 1} 출처`);
+            openSources(validSrcs, `CARD ${realIdx + 1} · 출처 및 원문 발췌`);
           });
         }
         document.getElementById("vhBtnRetry").addEventListener("click", () => {
-          fcMarks[realIdx] = "retry";
-          saveMarks();
+          fcMarks[realIdx] = "retry"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
         document.getElementById("vhBtnKnown").addEventListener("click", () => {
-          fcMarks[realIdx] = "known";
-          saveMarks();
+          fcMarks[realIdx] = "known"; saveMarks();
           if (fcIdx < fcOrder.length - 1) { fcIdx++; fcFlipped = false; }
           renderCards();
         });
@@ -1016,21 +1033,15 @@
             const j = Math.floor(Math.random() * (i + 1));
             [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
           }
-          fcIdx = 0;
-          fcFlipped = false;
-          renderCards();
+          fcIdx = 0; fcFlipped = false; renderCards();
         });
         document.getElementById("vhBtnReset").addEventListener("click", () => {
-          fcMarks = {};
-          fcOrder = rawCards.map((_, i) => i);
-          fcIdx = 0;
-          fcFlipped = false;
-          saveMarks();
-          renderCards();
+          fcMarks = {}; fcOrder = rawCards.map((_, i) => i);
+          fcIdx = 0; fcFlipped = false; saveMarks(); renderCards();
         });
       }
 
-      // ===== RENDER TAB 2: SUMMARY =====
+      // ===== TAB 2: SUMMARY =====
       const summaryMount = document.getElementById("summaryMount");
       const summaryToolbar = document.getElementById("summaryToolbar");
       const rawSummary = Array.isArray(TOPIC_DATA.summary) ? TOPIC_DATA.summary : [];
@@ -1042,7 +1053,8 @@
           return;
         }
         summaryMount.innerHTML = rawSummary.map((sec, idx) => {
-          const srcs = Array.isArray(sec.sources) ? sec.sources.filter(s => s && (s.src || s.quote)) : [];
+          const srcs = (Array.isArray(sec.sources) ? sec.sources : []).filter(s => s && (getSrcName(s) || getSrcExcerpt(s)));
+          const exCount = srcs.filter(s => Boolean(getSrcExcerpt(s))).length;
           return `
             <details class="vh-acc" ${idx === 0 ? "open" : ""}>
               <summary>${esc(sec.title || `섹션 ${idx + 1}`)}</summary>
@@ -1050,7 +1062,9 @@
                 ${sec.bodyHtml || ""}
                 ${srcs.length ? `
                   <div class="vh-src-bar">
-                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">출처 및 원문 (${srcs.length})</button>
+                    <button class="vh-src-btn" data-sec-src="${idx}" type="button">
+                      출처 및 원문 발췌 (${srcs.length}${exCount ? ` · 발췌 ${exCount}` : ""})
+                    </button>
                   </div>
                 ` : ""}
               </div>
@@ -1063,7 +1077,7 @@
             const idx = parseInt(btn.getAttribute("data-sec-src"), 10);
             const sec = rawSummary[idx];
             if (sec && sec.sources) {
-              openSources(sec.sources, sec.title || "출처 및 원문 발췌");
+              openSources(sec.sources, `${sec.title || "섹션"} · 출처 및 원문 발췌`);
             }
           });
         });
@@ -1076,7 +1090,7 @@
         });
       }
 
-      // ===== RENDER TAB 3: SLIDES =====
+      // ===== TAB 3: SLIDES =====
       const slidesMount = document.getElementById("slidesMount");
       const rawSlides = Array.isArray(TOPIC_DATA.slides) ? TOPIC_DATA.slides : [];
       let slIdx = 0;
@@ -1107,7 +1121,7 @@
         });
       }
 
-      // ===== RENDER TAB 4: INFOGRAPHIC =====
+      // ===== TAB 4: INFOGRAPHIC =====
       const infoMount = document.getElementById("infoMount");
       const rawInfos = Array.isArray(TOPIC_DATA.infographics) ? TOPIC_DATA.infographics : [];
 
@@ -1116,7 +1130,7 @@
           infoMount.innerHTML = `<div class="vh-empty">이 회차에 등록된 인포그래픽이 없습니다.</div>`;
           return;
         }
-        infoMount.innerHTML = rawInfos.map((info, idx) => `
+        infoMount.innerHTML = rawInfos.map(info => `
           <div class="vh-info-card">
             ${info.title ? `<h3 class="vh-info-title">${esc(info.title)}</h3>` : ""}
             <div class="vh-info-graphic">${info.html || ""}</div>
@@ -1137,7 +1151,6 @@
         }
       });
 
-      // Notify parent ready
       if (window.self !== window.top) {
         try { window.parent.postMessage({ type: "vet-hub-topic-ready" }, "*"); } catch (_) {}
       }
