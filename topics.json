@@ -1,14 +1,37 @@
 {
-  "updatedAt": "2027-01-01 01:30 KST",
+  "updatedAt": "2027-01-01 10:56 KST",
   "sheetId": "1ziS7ebsZfED0uGJMblsHQ3BL87sZCwHvjT_MLfY6YaU",
   "sheetName": "진도표",
   "stats": {
-    "total": 41,
-    "completed": 41,
-    "htmlReady": 41,
-    "audioReady": 41
+    "total": 42,
+    "completed": 42,
+    "htmlReady": 42,
+    "audioReady": 42
   },
   "topics": [
+    {
+      "id": "20270101-am-43",
+      "date": "2027-01-01 (오전)",
+      "dateKey": "20270101",
+      "session": "오전",
+      "system": "감염",
+      "title": "Feline Leukemia Virus Infection (Feline)",
+      "displayTitle": "Feline Leukemia Virus Infection (Feline)",
+      "originalTitle": "Feline Leukemia Virus Infection (Feline)",
+      "status": "완료",
+      "references": "199_-_Feline_Leukemia_Virus_Infection.pdf (Ettinger 9e Ch.199); Nelson소동물내과학 2_part64_p837-850.pdf (Nelson Ch.96); 11. felv-kr.pdf (IDEXX/2020 AAFP 가이드라인 요약); Small_Animal_Internal_Medicine,_6th_Edition_(VetBooks.ir)_Nelson,넬슨_part30_p1371-1457.pdf",
+      "htmlPath": "./topics/topic_20270101_1wLWKN-l.html",
+      "htmlFileName": "topic_20270101_1wLWKN-l.html",
+      "htmlDriveId": "1wLWKN-lnqAydHCm78yR5UyZGnXXQEDq_",
+      "htmlDriveUrl": "https://drive.google.com/file/d/1wLWKN-lnqAydHCm78yR5UyZGnXXQEDq_/view",
+      "audioPath": "./audio/audio_20270101_18xbuXey.mp3",
+      "audioFileName": "audio_20270101_18xbuXey.mp3",
+      "audioDriveId": "18xbuXeyI9OvcDTyaPp5-42e9oWXlAqlr",
+      "audioDriveUrl": "https://drive.google.com/file/d/18xbuXeyI9OvcDTyaPp5-42e9oWXlAqlr/view",
+      "audioDuration": "12:16",
+      "ready": true,
+      "pendingNote": ""
+    },
     {
       "id": "20261231-pm-42",
       "date": "2026-12-31 (오후)",
